@@ -269,6 +269,30 @@ anything that must survive lives here instead.
   four portraits against distributions rebuilt in the test (not read from the figure file); mutation-tested 85/85
   (scratchpad `l2/mutazioni-va.py`; the first run missed one mutant because that test read its expectation from the figure
   file).
+- Liceo 3rd-year chapters 30–31 figures (space geometry: lines, planes, sphere): tools in `spazio.ts` (coordinate planes,
+  projections, distance from an axis, mirror images in the origin, an axis or a coordinate plane, octant signs; angles with atan2
+  so perpendicular vectors give exactly 90°, direction cosines; cross product, triple product, `sarrus` with its six products,
+  tetrahedron volume; lines X = p + t · v with `parametroDi`, traces on the coordinate planes, `posizioneRette` (coincident,
+  parallel, intersecting, skew by the triple product) and the distance between lines; planes {a, b, c, d} kept with coprime
+  integers by `semplificaPiano`, through three points, intercepts, line and plane, two planes, angles, Hesse distance, foot and
+  mirror image; spheres from centre and radius or from the expanded equation (`daEquazione` returns a sphere, a point or nothing),
+  point position, nearest and furthest point, cross-section by a plane, tangent plane, line and sphere by the discriminant, two
+  spheres with the radical plane, `trilaterazione` (GPS), perpendicular bisector plane, sphere through four points; the Earth with
+  `daGeografiche`, arc and chord, using RAGGIO_TERRA_KM of scienze.ts; and the view: an orthographic projection `vista` /
+  `proietta`, azimuth 30°, elevation 20°, so a sphere of radius r is drawn as a circle of radius scala · r). It reuses the 3-D
+  vectors and `determinante3` of vettori.ts and `sistema3` of funzioni.ts. 20 figures `mat-sp-*` and `mat-sf-*` in
+  `figureSpazio.ts`, all seen from the same direction (`VISTA`) through a small `Scena` class; circles in space are polylines
+  split into a solid front part and a dashed back part (`spezza`): on filled spheres by the sphere's visible hemisphere, on
+  wire-frame spheres by the circle's own front half (`cerchioDavanti`). Keys `mat.sp.*`, 33 of them (French « non coplanaires »,
+  German « windschief » and « Mittelnormalebene », English « skew » and « bisector plane »). Label positions were found by the
+  scratchpad `spazio/posa.cjs`, which looks for the smallest move that frees a label in all four languages, and are written in the
+  figure file. No Cartesian grid, so not in `PIANI_CON_RETICOLO`. Checks in `tests/spazio.test.cjs` (35 tests): tools re-derived
+  another way (Levi-Civita symbol and Lagrange's identity, Leibniz's six-term determinant, distances by least squares and grid
+  searches, the haversine formula, GPS starting from a known point), the view read back from the drawn axes (φ and θ from the
+  slopes of the x and y axes), every figure's scale and origin fitted from its labelled points (residual under 1 px), spheres,
+  circles in space, arcs, arrows and the tangent square read back from the drawing; mutation-tested 105/105 (scratchpad
+  `l2/mutazioni-sp.py`; the first run missed one mutant, all signs flipped in a mirror image, because the test only checked the
+  midpoint).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -575,6 +599,32 @@ anything that must survive lives here instead.
   `costruisci.py` and accepted by `isCorrect` (3160 trials). Loaded with `liceo_variabili_import_temporaneo` / `_pulizia`;
   after it: 734 lessons, 2202 translations, 746 curriculum rows, 247 lesson_meta, old rows' md5 unchanged; browser check
   80/80 pages (screenshots checked). Still missing from the 3rd-year Piano: space geometry (lines, planes, sphere).
+  Covered on 23 December 2026 (request « Space geometry »): the Piano field « Geometria: vettori e analitica » of the classe terza
+  (vectors by components, vector methods in space, equations of a line, a plane and a sphere; development: cross and triple product,
+  3 × 3 determinants, also in the advanced course; the 2nd-year Piano already names the line in space and, as a development goal,
+  the plane and the sphere). Chapters « 30. Liceo, 3º anno – Rette e piani nello spazio » (positions 284–293: coordinate planes,
+  octants, projections and mirror images, linking to `mat-ve-spazio`; angles and direction cosines; the cross product with
+  Hamilton (16 October 1843) and Gibbs (1881, 1884); Sarrus (1798–1861) and the triple product as a volume; the line X = A + t · v
+  with Clairaut (1731); two lines on a cube: intersecting, parallel, skew; the plane and its normal; a line and a plane, two
+  planes; distance from a plane (Hesse, 1811–1874), foot and mirror image; final test with the tetrahedron O, (6; 0; 0),
+  (0; 6; 0), (0; 0; 6)) and « 31. Liceo, 3º anno – La sfera e i problemi nello spazio » (294–303: equation of a sphere; centre and
+  radius by completing the square, r² = 0 a point and r² < 0 nothing; point inside, on or outside; cross-section by a plane;
+  tangent plane; line and sphere by the discriminant; two spheres and GPS (gps.gov: at least 24 satellites, about 20 200 km up,
+  at least four in view; the fourth corrects the clock); the Earth as a sphere with Lugano and Zurich from swisstopo (arc 153.9 km,
+  the chord 3.7 m shorter, Lugano's parallel about 27 800 km); perpendicular bisector plane and the sphere through four points;
+  final test with x² + y² + z² − 2x + 4y − 4z = 0). fr « Gymnase, 3e année – Droites et plans dans l'espace / La sphère et les
+  problèmes dans l'espace », de « 3. Gymnasialjahr – Geraden und Ebenen im Raum / Die Kugel und Aufgaben im Raum », en « Upper
+  secondary, year 3 – Lines and planes in space / The sphere and problems in space ». Terms: skew lines « sghembe » /
+  « non coplanaires » (also « gauches ») / « windschief » / « skew »; triple product « prodotto misto » / « produit mixte » /
+  « Spatprodukt » / « scalar triple product »; bisector plane « piano assiale » / « plan médiateur » / « Mittelnormalebene »
+  (mathekurs.ch) / « perpendicular bisector plane ». Curriculum slots `mat-sp-01..10` (position − 283) and `mat-sf-01..10`
+  (position − 293), ambito « Geometria vettoriale e analitica », cycle 4, school year 14, `tradotta`; lesson_meta sources: the
+  Piano, plus MacTutor (Hamilton, Gibbs, Clairaut, Hesse), fr.wikipedia « Pierre-Frédéric Sarrus », gps.gov « Space Segment »,
+  the swisstopo search API and mathekurs.ch where a lesson quotes them. 124 exercises per language, every answer re-computed by
+  `costruisci.py` and accepted by `isCorrect` (3020 trials). Loaded with `liceo_spazio_import_temporaneo` / `_pulizia`; after it:
+  754 lessons, 2262 translations, 766 curriculum rows, 267 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages
+  (screenshots checked). With this every field of the 3rd-year Piano list has lessons (exponentials, logarithms and the
+  trigonometric functions were written earlier as the 2nd-year chapters 19–21).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

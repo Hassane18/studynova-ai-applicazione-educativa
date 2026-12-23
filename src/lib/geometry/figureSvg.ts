@@ -39,6 +39,7 @@ import './figureVettori';
 import './figureProbabilita';
 import './figureAnalisi';
 import './figureVariabili';
+import './figureSpazio';
 import './figureCantoni';
 
 const COLORI: Record<Tinta, string> = {
