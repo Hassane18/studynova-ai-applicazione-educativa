@@ -1,0 +1,592 @@
+# CLAUDE.md
+
+## Durable project rules (hand-written — do NOT put these inside the handoff block)
+
+The `handoff:learnings` block below is REPLACED wholesale on every handoff save, so
+anything that must survive lives here instead.
+
+### Database and content
+- `curriculum` is the authoritative backlog: slot_id, subject_id, area, ambito, cycle,
+  school_year (8-11 HarmoS; liceo 12-15 with cycle 4, since `liceo_anni_scolastici`), chapter, topic, subtopic, title_it, position, status
+  (da_scrivere/scritta/tradotta/verificata), lesson_id. ALWAYS set `status` and
+  `lesson_id` when a lesson is written, or a later session rewrites it — this already
+  happened once, with "Grandezze e misure".
+- `loadChapters` groups by `topic`, NOT by `chapter`. Chapter order = minimum position
+  among its lessons; lesson order within a chapter = position. A new lesson must reuse
+  the exact per-language topic string or the chapter splits into two groups.
+- `lessons` has no unique index on `position`, so a CASE-based bulk renumber is safe.
+- Fractions stay as `1/2` in the database; only the rendering stacks them, because
+  `isCorrect` is an exact string match after `normalizeAnswer`.
+- Never recreate the app, delete lessons or subjects, change didactic content, or modify
+  existing it/fr/de/en translations.
+
+### Code
+- `src/lib/i18n/dict.ts` holds four blocks it/fr/de/en; `tests/i18n.test.cjs` enforces
+  exact key parity, placeholder parity and non-empty values. Only ADD keys — never modify
+  an existing translation.
+- `npm run test:math` compiles a NAMED LIST of `src/lib` files into `.math-build`, then
+  runs `node --test` over named test files. `.tsx` is NOT compiled, so any rule that needs
+  a unit test must live in a pure `src/lib` module. Adding a new lib file or test file
+  means editing that list in `package.json`.
+- A figure text's `p` is its visual CENTRE, not its baseline: `Figura.tsx` and
+  `figureSvg.ts` draw the baseline at `p.y + 0.35 · corpo`. Put a label at the centre of
+  its box or circle (`y + h / 2`, `c.y`) and a strike-through line at `p.y`. The chemistry,
+  physics and biology figures were drawn as if `p` were the baseline, so their labels sit
+  about 0.35 · corpo low (left as delivered, pending the user's go-ahead); the maths
+  figures were corrected and `tests/misure.test.cjs` enforces the rule for `mat-` and
+  `gfa-` figures (its generic layout tests run on both prefixes, via `controllata`).
+- Geography figures are `gfa-*`: tools in `src/lib/geometry/geografia.ts`, figures and
+  their sourced data (`DATI`, `CANTONI`) in `figureGeografia.ts`, checks in
+  `tests/geografia.test.cjs`. The `gfa.*` dictionary keys use the typographic apostrophe
+  (l’Italia, d’un), as the UI strings already do, never the straight one and never a space.
+- History figures are `sto-*`: tools in `src/lib/geometry/storia.ts` (years: no year zero,
+  `durata`, `secolo`, `scalaTempo` in scale), figures and their sourced data (`DATI`, `MONDO`,
+  `LUOGHI`) in `figureStoria.ts`, checks in `tests/storia.test.cjs`; `controllata` in
+  `tests/misure.test.cjs` covers `sto-` too. The era is never literal text: BC/AD labels use
+  `etichettaAnno`, which puts the number in `testo` and the era in the keys `sto.aC`/`sto.dC`
+  (a.C. / av. J.-C. / v. Chr. / BC). Dates, decimals and large numbers in history labels live in
+  the dictionary, written as each language writes them (65,7 in it/fr, 65.7 in de/en; 21 000 in
+  it/fr/de, 21,000 in en; British dates such as 28 June 1914), and the test checks them against `DATI`.
+- Informatics figures are `inf-*`: tools in `src/lib/geometry/informatica.ts` (binario, decimale,
+  pesi, divisioniSuccessive, codiceAscii, secondiPerProvarle, massimoPassoPasso, `contaGiri`
+  which really runs a loop), figures and their data (`DATI`, `RETE`, `FLUSSO`) in
+  `figureInformatica.ts`, checks in `tests/informatica.test.cjs`; `controllata` covers `inf-`.
+  Flowchart symbols keep one colour each in every figure (`COLORI_FORME`: oval green,
+  parallelogram ochre, rectangle blue, diamond violet); every diamond has exactly two exits, and
+  the test runs `FLUSSO` as a program. Password times assume 10 million tries a second (the
+  lesson says "milioni"), lower-case letters only.
+- Science figures are `sci-*` (subject `scienze`: Earth, resources, energy, biodiversity, climate,
+  health, scientific method): tools in `src/lib/geometry/scienze.ts` (quadretti, raggioAProfondita
+  with RAGGIO_TERRA_KM 6371, crescitaLibera/crescitaFrenata, suQuadrante24/oreFra/arcoOre,
+  kWhAlGiorno, livelloTermometro, and drawing helpers such as casetta, nuvola, termometro), figures
+  and their sourced data (`DATI`, sources in comments: BAFU, USGS, NOAA Mauna Loa, WFN, IPCC, BAG,
+  EnergieSchweiz) in `figureScienze.ts`, checks in `tests/scienze.test.cjs`; `controllata` covers
+  `sci-`. Its test « nessuna scritta di scienze tocca un contorno disegnato » measures, in all four
+  languages, every label against every visible outline (lines, polygon sides, path curves and arcs,
+  circles, ellipses, filled arrowheads) with one unit of air: in December 2026 it found five French
+  and German labels touching a border that the Italian screenshots did not show. Its path reader
+  takes only absolute commands (M L H V Q C A Z) and fails loudly on anything else; since the music
+  figures it also reads rotated arcs (the tilted note heads), with the old results unchanged for rotation 0.
+- Economics figures are `eco-*` (subject `economia`): tools in `src/lib/geometry/economia.ts` (profitto,
+  interesseSemplice / capitaliSemplici / capitaliComposti with `centesimi`, pareggio, costoMedio,
+  equilibrio and offertaRidotta on lines p = p0 + pendenza · q, conAumento, costoARate, partecipazione
+  for the health-insurance cost share, `scala`; icons such as `negozi`, which draws many shops as one
+  path per part so that ten shops stay under the 12000-character SVG limit), figures and their data
+  (`DATI`) in `figureEconomia.ts`, checks in `tests/economia.test.cjs`; `controllata` covers `eco-`.
+  The 4-language checks (text overlaps, text on outlines with one unit of air, text on solid fills)
+  and `numeriIn`, which reads the numbers of a label as each language writes them, live in
+  `tests/aiuti-figure.cjs`, shared by the science and economics tests: new subjects should use it.
+  Two figures carry official Swiss figures with their source on the drawing, to be updated if they
+  change: VAT 8.1% and 2.6% since 2024 (AFC/ESTV) and the adult health-insurance cost share, 300
+  francs ordinary deductible then 10% up to 700 francs a year (UFSP/BAG), in `DATI.iva` and
+  `DATI.cassaMalati` and in the matching `eco.*` keys.
+- Civics figures are `civ-*` (subject `educazione-civica`): tools in `src/lib/geometry/civica.ts`
+  (`emiciclo` places exactly n seats in rows proportional to their radius, or in rows given by
+  `perFila`: two equal rows put the two seats of a canton at the same angle; `dividi` splits seats
+  into groups that must add up; `puntini` draws seats as round dots in one path, because axis-aligned
+  squares on an arc touch at their corners; `seggiAgliStati`, `votiCantonali`, `maggioranzaCantoni`
+  with half votes (23 cantonal votes, majority 12, a tie is not enough), `doppiaMaggioranza`,
+  `ripartizione` with the highest-averages method, which gives the same seats as Hagenbach-Bischoff
+  and refuses a tie only lots could settle; icons such as `parlamento`, `bilancia`, `urna`,
+  `foglioFirme`), figures and their sourced data (`DATI`) in `figureCivica.ts`, checks in
+  `tests/civica.test.cjs`, which also locks `DATI` to the sourced values; `controllata` covers `civ-`.
+  The parliament figure carries real seats by canton (National Council: Zurich 36, Ticino 8, Uri 1,
+  the same for the 2023 and 2027 elections, admin.ch and parlament.ch): update `DATI.nazionale` if
+  the distribution changes.
+- Music figures are `mus-*` (subject `musica`): tools in `src/lib/geometry/musica.ts`. A note is letter +
+  accidental + octave (`nota('C4')`, C4 = middle C = semitone 60); from it come `gradino`, `semitono`,
+  `posizione` on the staff (bottom line E4 in treble, G2 in bass, so G sits on line 2 and F on line 4, as the
+  lesson says), `tagli` (ledger lines), `intervallo` counted with both ends included (`passi` is one less),
+  `scalaMaggiore` built from the recipe tone, tone, semitone, tone, tone, tone, semitone (it refuses double
+  accidentals), `triade` / `tipoDiTriade` (a third of 4 or 3 semitones), `quarti`, `battuta` (refuses a bar
+  that does not add up to its time signature) and `secondi` (BPM). The signs are real SVG paths measured in
+  staff spaces: the treble clef is the public-domain Wikimedia Commons outline File:GClef.svg (« ineligible
+  for copyright »; the CC BY-SA File:FClef.svg is NOT used), while the bass clef, note heads, flags, beams,
+  rests and accidentals are drawn in the file. A head is a tilted ellipse made of two rotated arcs; a hollow
+  head adds a reversed inner contour, so the fill leaves a real hole. `tastiera` draws the keys as really white
+  (`chiaro`) and black (`inchiostro`) things; `sinusoide` uses one cubic curve per quarter wave. `componi`
+  merges lines and paths of the same style into one path, which keeps the busiest figures under the
+  12000-character SVG limit, but never merges a hollow head with a head it touches (its hole would punch the
+  neighbour). Figures and sourced data (`DATI`: typical voice ranges from Wikipedia « Voice type » after
+  McKinney, composers' dates from Britannica) are in `figureMusica.ts`; checks in `tests/musica.test.cjs`
+  read the note heads back from the paths and count their staff positions; `controllata` covers `mus-`. The
+  time-signature digits (corpo ≥ 14) are the only labels that sit on staff lines on purpose, excluded by name
+  from the outline check. `tests/figure.test.cjs` now reads cubic curves (C) in its bounds check.
+- Element figures are `chi-el-*` (subject `chimica`, chapter « 3. La tavola periodica »): the data of the
+  118 elements are in `src/lib/geometry/elementi.ts` (`ELEMENTI`: Z, symbol, mass as a string as the source
+  writes it, category, state at 25 °C). Masses: CIAAW 2024 abridged standard atomic weights (zirconium 91.222
+  since 2024); elements without a standard weight carry the mass number of the most stable known isotope in
+  square brackets, as in Wikipedia's « List of chemical elements » (NUBASE2020), and PubChem disagrees for Sg, Hs,
+  Mt, Ds, Cn, Fl and Og (the lesson says the sources differ). Categories and states: PubChem; state « ignoto »
+  for At, Fr and Z ≥ 100 (nobody has seen a piece). The place in the table is COMPUTED from Z by `posizione`
+  (IUPAC layout: La–Lu and Ac–Lr in rows 8 and 9, group null; group 3 of periods 6 and 7 shows the 57–71 and
+  89–103 boxes), never written by hand. Semi-metals are those of the old `chi-tavola-zone` (B Si Ge As Sb Te Po);
+  astatine is a halogen here and a semi-metal in that figure, and the test names this exception. Names and masses
+  live in the dictionary as `chi.el.Simbolo` and `chi.massa.Simbolo` (decimal comma in it/fr, point in de/en),
+  categories as `chi.cat.*`; English uses « sulphur » and « aluminium », German « Silizium » and « Iod », as the
+  older lessons do. Figures in `figureElementi.ts`: the complete table is TWO figures (`chi-el-tavola`, the seven
+  periods, and `chi-el-tavola-f`, the two bottom rows with the key) because 118 symbols in one SVG exceed 12000
+  characters; it fits only because touching cells are drawn as colour runs plus ONE grid path and the baseline
+  falls on whole numbers (corpo 10, centre half a unit up). Colours per category in `ASPETTO_CATEGORIA`: light
+  fills with theme ink, strong fills (halogens, noble gases, lanthanides, actinides) only with `inchiostro`;
+  other metals are neutral `sfondo` cells. `chi-el-casella` explains a full box (iron, polonium for brackets);
+  one strip per family with a mini-table where the family is blue; exercise figures `es-chi-el-*` hide one
+  symbol, `es-chi-el-dove-*` show a red box to identify. Checks in `tests/elementi.test.cjs` (data against the
+  sources, positions, every figure read back from the drawing, labels in four languages; mutation-tested, 24/24);
+  `controllata` covers `chi-el-` and `es-chi-el-`.
+- Second-degree maths figures are `mat-sg-*` and `es-mat-sg-*` (liceo, 1st year): tools in
+  `src/lib/geometry/secondoGrado.ts` (Δ, `soluzioni` sorted with a double root kept single, vertex, Viète,
+  `risolviDisequazione` and `insiemeDaiSegni` with included/excluded endpoints, `tabellaSegni` for products and
+  quotients where a zero of a denominator is excluded, `scriviIntervalli` writing ]a; b[ in it/fr/de and (a, b) in
+  en, `scriviDisuguaglianze` with oppure/ou/oder/or), figures and the lesson trinomials (`ESEMPI`) in
+  `figureSecondoGrado.ts`, checks in `tests/secondoGrado.test.cjs` (tools re-derived from trinomials built from
+  their roots; every figure read back from the drawing: axes, numbers, curve points, root dots, green above / red
+  below, sign bands, sign table, interval dots; labels in four languages; mutation-tested, 39/39). A parabola arc
+  is a chain of exact quadratic Béziers (control point at the x-midpoint on the tangent), cut so that each control
+  point stays within 1.5 units of the curve: `tests/figure.test.cjs` bounds paths by their control points. The
+  numbers of the roots are written beside their tick, on the side the curve does not cross (`numeriSoluzioni`).
+  These figures have a Cartesian grid, so `tests/misure.test.cjs` lists their prefixes in `PIANI_CON_RETICOLO`:
+  for them only, a thin grid line crossed by grid verticals is not a « riga di separazione »; every other figure
+  keeps the old check unchanged. `controllata` covers them through the `mat-` prefix.
+- Liceo 1st-year chapters 12 and 13 figures: tools in `src/lib/geometry/funzioni.ts` (candidates and domain
+  restrictions `filtraCondizioni`, `risolviIrrazionale` with extraneous roots, `risolviBiquadratica`, `ruffini` and
+  `radiciIntere`, `sistema2`/`sistema3`, `intersezione` of solution sets (an endpoint stays included only if every set
+  includes it), and for functions `zeri`, `simmetria`, strict `monotona`/`iniettiva`, `componi`, `inversaAffine`,
+  `trasforma` = k·f(h·(x − p)) + s). They REUSE the app's own maths code: `findRoots` (math/functions), Ruffini
+  `divideByXminus` and `evalPolyNum` (calculus/poly), Cramer `solveSystem` (math/equations): no duplicate solver.
+  Figures `mat-eq-*`, `mat-sis-*`, `es-mat-sis-rette` in `figureEquazioniLiceo.ts` (numbers of zeros go on the side
+  where the curve is above the axis, `numeroZero`) and `mat-fl-*`, `es-mat-fl-*` in `figureFunzioni.ts`; dictionary
+  keys `mat.eq.*` and `mat.fl.*` (German: `mat.fl.lineare` = « proportional », `mat.fl.affine` = « linear », as German
+  schools say). Checks in `tests/funzioni.test.cjs`: tools re-derived another way, every curve read back from the
+  drawing (2-D distance ≤ 1 px from the true curve, scale from the tick marks), every dot matched with its colour and
+  filled/hollow state, labels in four languages; mutation-tested, 56/56. Their prefixes are in `PIANI_CON_RETICOLO`.
+- Liceo 1st-year chapters 14–17 figures, each with its own tools, figures and test file (tools re-derived another way,
+  every figure read back from the drawing, labels in four languages, mutation-tested): sets and logic in `insiemi.ts` /
+  `figureInsiemi.ts` (`mat-ins-*`, `mat-log-*`, keys `mat.ins.*`; truth values V/F, W/F in German, T/F in English);
+  powers, radicals and algebraic fractions in `calcoloAlgebrico.ts` / `figureCalcoloAlgebrico.ts` (`mat-alg-*`, keys
+  `mat.alg.*`; reuses math/numbers and calculus/poly); descriptive statistics in `statisticaLiceo.ts` /
+  `figureStatisticaLiceo.ts` (`mat-sta-*`, keys `mat.sta.*`; reuses media/mediana of statistica.ts; figures write only
+  integers, decimals live in the dictionary); Euclidean geometry in `geometriaEuclidea.ts` / `figureGeometriaEuclidea.ts`
+  (`mat-geo-*`, keys `mat.geo.*`; triangle 15-20-25 with projections 9 and 16, Euclid's proof of Pythagoras with legs 3
+  and 4, Archimedes' cone : sphere : cylinder = 1 : 2 : 3). Tests: `insiemi`, `calcoloAlgebrico`, `statisticaLiceo` and
+  `geometriaEuclidea` `.test.cjs` (mutation scores 40/40, 32/32, 36/36, 50/50).
+- Liceo 2nd-year chapters 18–19 figures (trigonometry and trigonometric functions): tools in `trigonometria.ts` (degrees
+  and radians, `frazioneDiPi` / `scriviPi` for labels such as 3π/2, arcs and sectors, right triangles reusing
+  `solveRightTriangle` of math/trig, slopes in per cent, `VALORI_ESATTI` for 0°–90°, unit circle `puntoGoniometrico`
+  rounded to 1e-9, quadrants and signs, related angles, sinusoid amplitude and period, solutions in [0°, 360°) of sin, cos,
+  tan = k, inverse functions in degrees, addition and double-angle formulas, law of cosines, law of sines with
+  `triangoliSSA` counting the ambiguous case, circumradius, area ½ab·sin γ); 20 figures `mat-tr-*` and `mat-gn-*` in
+  `figureTrigonometria.ts` (keys `mat.tr.*`; German says Gegenkathete / Ankathete, Bogenmass, Einheitskreis, Sinussatz,
+  Kosinussatz; French « théorème du sinus / du cosinus », « cercle trigonométrique »). Graph labels with π are placed by
+  `numeriPi`, which looks for a free spot under each tick; the figures have no Cartesian grid, so they are NOT in
+  `PIANI_CON_RETICOLO`. Checks in `tests/trigonometria.test.cjs`: tools re-derived another way (rotations built step by
+  step, arc lengths of polylines, shoelace areas, bisection, SSA triangles counted by construction), every figure read
+  back from the drawing (graph scales from the ticks), π labels under their ticks, numbers equal in four languages;
+  mutation-tested 69/69 (one escaped mutant, sine and cosine swapped in `rapporti`, led to a stronger test).
+- Liceo 2nd-year chapters 20–21 figures (exponential functions and logarithms): tools in `esponenziali.ts` (powers and
+  logarithms in any base, `logEsatto` as a small fraction, change of base, growth and decay with doubling time and half-life,
+  compound interest reusing `capitaliComposti` of economia, `eulero` = (1 + 1/n)^n, exponential equations with the same base
+  or with t = aˣ, log equations that return accepted and rejected candidates, inequalities reusing `risolviDisequazione` and
+  `intersezione`, domain of log of a trinomial, pH, earthquake amplitude and energy ratios, decibels); 20 figures `mat-ex-*`
+  and `mat-lg-*` in `figureEsponenziali.ts` (keys `mat.ex.*`, 40 of them; base-10 log is « log » in it/fr/en and « lg » in
+  German, as ISO 80000 and Swiss formula books write it, while the calculator key stays « log »; decimals of figure labels
+  live in the keys). `curvaLog` samples a log curve geometrically so its path stays short; the slide rule (`REGOLO`,
+  `suRegolo`) and the semi-log paper (`CARTA`, `suCarta`) are drawn to scale. Checks in `tests/esponenziali.test.cjs`:
+  tools re-derived another way (log by bisection, powers by repeated multiplication, compounding year by year, inequalities
+  by grid scans), every curve read back from the drawing with its formula and inverse, labels in four languages, « lg » only
+  in German; mutation-tested 66/66 (two equivalent mutants left out and documented in the script). Not in
+  `PIANI_CON_RETICOLO` (no Cartesian grid).
+- Liceo 2nd-year chapters 22–23 figures (vectors and analytic geometry): tools in `vettori.ts` (vectors as
+  « tip minus tail », sums and multiples, length, unit vector, midpoint and centroid, `coordinateInBase` by Cramer,
+  collinearity by the 2×2 determinant, dot product, angle with atan2 so parallel lines give exactly 0°, projection,
+  parallelogram and triangle areas, 3-D vectors, lines as {a, b, c} for ax + by + c = 0 kept with coprime integers by
+  `semplifica`, parametric ↔ Cartesian, relative position of two lines reusing `sistema2`, point–line distance and foot,
+  circles from centre/radius, from the expanded equation and through three points, line–circle position by distance and
+  by discriminant, tangent at a point, points of contact from an external point, position of two circles); 20 figures
+  `mat-ve-*` and `mat-ga-*` in `figureVettori.ts` (keys `mat.ve.*`, 27 of them; German Betrag, Richtungsvektor,
+  Normalenvektor, Skalarprodukt, Mittelsenkrechte, Sekante / Tangente / Passante; French colinéaires, vecteur directeur /
+  normal, médiatrice, sécante / tangente / extérieure). A vector's name in a figure is drawn by `nomeVettore`: the letters
+  are text and the arrow above them is a drawn line with a small filled head. The LV95 figure uses swisstopo coordinates
+  in km (Lugano 2717/1096, Bellinzona 2722/1117, Locarno 2705/1114, from `cantoniLuoghi` through `daGradi`, rounded to
+  the km). These figures have a Cartesian grid, so `mat-ve-` and `mat-ga-` are in `PIANI_CON_RETICOLO`. Checks in
+  `tests/vettori.test.cjs` (39 tests): tools re-derived another way (random integer cases, law of cosines, Gauss and
+  Heron areas, distance by search, Pythagoras twice in space), every figure read back from the drawing (scale from the
+  smallest tick gap plus least squares, origin from the axis numbers), the oblique lattice of the basis figure checked
+  family by family; mutation-tested 87/87 (one escaped mutant, a lattice drawn all parallel to a, led to the family check).
+- Liceo 2nd-year chapters 24–25 figures (combinatorics and probability): tools in `probabilita.ts` (multiplication principle,
+  `fattoriale` that refuses results above the safe integers (19! throws), permutations, arrangements with and without
+  repetition, `combinazioni` computed multiplicatively, permutations with repetition and `anagrammi`, lattice paths, Pascal rows
+  built by addition, binomial expansion, listing helpers, sample spaces of dice and coins, Laplace probability, complement,
+  union, « at least one », conditional probability (refuses an impossible condition), independence, 2×2 tables, draws without
+  replacement, `lotto` and `SWISS_LOTTO` {42, 6, 6 lucky numbers}, and a seeded die simulation `lanciDado(n, seme)` (mulberry32)
+  with `frequenzaCumulata`); it reuses `frazione` and `probabilita` of statistica.ts. 20 figures `mat-cb-*` and `mat-pr-*` in
+  `figureProbabilita.ts` (keys `mat.pr.*`, 43 of them; French face / pile, numéro chance, arrangements; German Variationen,
+  Glückszahl; the English lotto count uses commas « 5,245,786 · 6 = 31,474,716 »; the two-dice table reuses `mat.primoDado` /
+  `mat.secondoDado`). The frequency figure is the simulation with seed 103: 600 throws, exactly 100 sixes, a 6 on throws 2
+  and 4 (the lesson quotes these). Open lines (lattice path, frequency curve) need `chiusa: false`. No Cartesian grid, so not in
+  `PIANI_CON_RETICOLO`. Checks in `tests/probabilita.test.cjs` (35 tests): tools re-derived by enumeration (base-n sequences,
+  bitmask subsets, a Pascal table up to 45, Heap permutations, lattice dynamic programming, set unions), every figure read back
+  from the drawing (tree leaves by multiplying the fractions written on the branches), labels in four languages; mutation-tested
+  102/102.
+- Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
+  `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
+  swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
+  in LV95 (tenths of a km), each canton and lake a list of rings of pieces (a negative index = the piece reversed),
+  so two neighbours always share exactly the same line. Moutier is already in JU (it moved on 1.1.2026). Tools in
+  `cantoni.ts` (Douglas–Peucker per piece, areas, neighbours computed from shared pieces, foreign border, union
+  outline of a group, `daGradi` = swisstopo WGS84→LV95 formulas, polygon and line clipping, `posaScritta` label
+  placer). Places in `cantoniLuoghi.ts` (towns = swisstopo swissNAMES3D settlement points from the api3.geo.admin.ch
+  search, checked in the test against GeoNames within 1.5 km; highest points from Wikipedia « List of Swiss cantons
+  by elevation », with the heights copied again in the test; foreign GeoNames towns used only to know which country
+  a label sits in: a point belongs to a country only if that country's nearest town is at least 1.5 times nearer
+  than any other country's). Mutation test (scratchpad `cantoni/mutazioni.py`): 15/15 caught. Figures in
+  `figureCantoni.ts`: `gfa-cantoni-regioni` (7 BFS major regions, 9 largest lakes; tolerances 2.2 km / 1 km to stay
+  under 12000 characters; sigle positions stored in `SIGLE_PANORAMICA`), `gfa-ct-xx` (26 canton maps: region
+  colour, neighbours, lakes on top, capital, towns, highest point, foreign countries, inset, scale, north) and
+  `gfa-ct-quiz-xx` (26 quiz maps, one canton red, no text). Where every label goes is NOT computed at app start:
+  `scripts/posa-cantoni.cjs` (run after `npm run test:math`, then run test:math again) writes the GENERATED file
+  `cantoniPosti.ts` (tolerance per map, inset corner, label positions, leader lines). `tests/cantoni.test.cjs`
+  checks data against sources (BFS areas, Büsingen and Campione as the only holes, known neighbours, the 11
+  cantons without a foreign border, lake areas) and every map read back from the drawing.
+- `chiaro` is fixed white in BOTH themes, while `base` and `tenue` turn light in dark mode, so
+  anything base/tenue drawn on a `chiaro` fill disappears in the dark theme. Three roles fix it
+  (December 2026, approved by the user), and in the light theme and the printed SVG they have
+  exactly the old colours (all 1400 figure × language SVGs were checked byte-identical):
+  `inchiostro` (fixed #17171C) and `inchiostroTenue` (fixed light-theme muted) for text and lines
+  ON a really white thing (hydrogen atom, clock dial, hazard pictogram, paper, the top face of a
+  cube); `sfondo` (= `C.card`, the figure's own background) for masks that hide a wire behind a
+  symbol and for plain table cells or "neutral" boxes. `tests/figure.test.cjs` enforces it on every
+  figure: nothing base/tenue over `chiaro`, no white mask, inks equal to `theme.tsx` LIGHT values.
+- The chemistry figure `chi-velocita` (lesson `chi-velocita-reazione`) was drawn after the
+  centre rule, so `controllata` names it and the generic layout checks cover it; the other `chi-`
+  figures stay out. Its tests in `tests/chimica.test.cjs` check the drawing against `VELOCITA`
+  and `superficieTagliata` (cutting a cube into n pieces per edge multiplies the surface by n,
+  and the label says ×n in every language), and that no label covers any ink in any language.
+  Its particle arrows (rounded to 0.1) and its sawdust (one path) are drawn lightly because the
+  printed SVG must stay under 12000 characters.
+- A mutation script rebuilds `.math-build` for every mutant and restores only the source: run
+  `npm run test:math` again before rendering or packaging, or the drawings come from the last
+  mutant (it happened once: a misplaced legend that was not in the source).
+- Figure captions (`didascaliaChiave`) exist in every catalogue but neither `Figura.tsx` nor
+  `figureSvg.ts` renders them, in any subject. Showing them would change the figure design:
+  pending the user's decision.
+- On the web build, figure labels appear in the browser's default serif font, because
+  `Figura.tsx` sets no font family (all subjects, seen in December 2026; native not checked).
+  Setting one would change every figure's look: pending the user's decision.
+- Numbers written in figures are literal text and do not follow the language: they show
+  the decimal comma (0,2) everywhere, while the English lessons write 0.2 (and some
+  German translations use 0.75, others 0,2). Fixing it means a rule in the shared
+  renderers `Figura.tsx` and `figureSvg.ts`, which also touches geometry: pending the
+  user's decision.
+
+### Decisions worth keeping
+- The official CDPE document "Competenze fondamentali per la matematica" (16 June 2011,
+  Italian version) is the source of truth for maths topics. Fetch it with `curl -L`: the
+  plain record URL returns a 163-byte HTML redirect, not a PDF.
+- Maths lesson `position` values were reordered once to widen the Funzioni block; the old
+  values are backed up in `lessons_posizioni_backup`. A maths reorder changes ONLY
+  `lessons.position`.
+- The Ticino figure of geography lesson 15 is a simplified map TO SCALE: towns and rivers
+  are real coordinates (`DATI.ticino`, checked on Wikipedia and GeoNames in December 2026)
+  projected by `cartaLocale`; only lake shores are simplified. An earlier hand-drawn schema
+  put Lugano east of Bellinzona, which is false. Directions on any geography figure must be
+  true, and a test checks them.
+- Geography lesson 11 language figure uses bars, not a pie: the BFS main-language shares
+  allow several answers and leave out other languages, so they do not add up to 100. The
+  figure's two notes say both things.
+- History lessons (subject `storia`, 29 lessons) each carry one `[fig:sto-…]` marker; backups of
+  the texts before insertion are `storia_backup_figure` and `storia_backup_figure_trad`. Lesson-text
+  issues found while drawing, NOT changed (pending the user's go-ahead): lesson 25 says migration
+  "reverses after 1945" (Switzerland was a net immigration country from about 1890); lesson 22
+  says September 1942 (the closure order was 13 August 1942) and names Pilet-Golaz "according to
+  Koller" (usually von Steiger and Rothmund are named); lesson 27 says "comuni" where the late
+  ones were cantons (AR 1989, AI 1990). The figures avoid all three claims.
+- Chemistry lesson `chi-velocita-reazione` carries `[fig:chi-velocita]` after line 7 (the worked
+  example), in all four languages; backups `chimica_backup_velocita` and
+  `chimica_backup_velocita_trad`. The German chemistry lessons say « Ausgangsstoff », while the
+  shared key `chi.reagenti` (reactions figure) says « Edukte »: `chi-velocita` uses its own key
+  `chi.velReagenti` with the lesson's word; the old key was NOT changed (pending the user's go-ahead).
+- Informatics lessons (subject `informatica`, 20 lessons) each carry one `[fig:inf-…]` marker;
+  backups of the texts before insertion are `informatica_backup_figure` and
+  `informatica_backup_figure_trad`. The Italian lesson 10 says "20 euro" where fr/de/en say francs
+  (not changed; the figure shows no currency).
+- Science lessons (subject `scienze`, 23 lessons) each carry one `[fig:sci-…]` marker, inserted
+  after the same line number in all four languages; backups of the texts before insertion are
+  `scienze_backup_figure` and `scienze_backup_figure_trad`. Lesson-text issues found while drawing,
+  NOT changed (pending the user's go-ahead): `sci-dipendenze` gives the federal ages (16 beer and
+  wine, 18 spirits, tobacco, e-cigarettes) but not that Ticino sells no alcohol under 18 (the figure
+  says it); the German `sci-vettori-energia` calls a photovoltaic panel « Sonnenkollektor » (a solar
+  thermal collector; the figure says « Solarpanel »); the Italian `sci-struttura-terra` opens with
+  « Nessuno è mai scavato » (« ha mai scavato »). The rocks figure shows sand → sandstone, as the
+  lesson's worked example does, not « sand and clay ».
+- Economics lessons (subject `economia`, 19 lessons) each carry one `[fig:eco-…]` marker, after the
+  same line number in all four languages; backups `economia_backup_figure` and
+  `economia_backup_figure_trad`. Lesson-text issue found, NOT changed: `eco-profitto` counts in euro
+  in all four languages while every other economics lesson uses francs (the figure shows numbers only).
+- Civics lessons (subject `educazione-civica`, 16 lessons) each carry one `[fig:civ-…]` marker, after
+  the same line number in all four languages; backups `civica_backup_figure` and
+  `civica_backup_figure_trad`. Lesson-text issues found, NOT changed (pending the user's go-ahead):
+  `civ-tribunale-federale` says the Federal Supreme Court sees to it that laws respect the Federal
+  Constitution, which does not hold for federal laws (art. 190: federal acts are binding on it); the
+  figure avoids the claim and a test guards it in all four languages. The same lesson has a line on
+  women's suffrage (1971) that belongs to another topic. `civ-democrazia-diretta` gives 100 000
+  signatures without the 18-month deadline (art. 139); the figure adds it, and "(or 8 cantons)" for
+  the referendum (art. 141).
+- Music lessons (subject `musica`, 17 lessons) each carry one `[fig:mus-…]` marker right after the explanation
+  it illustrates, after the same line number in all four languages except `mus-note` in German (line 5
+  instead of 4: the German lesson has one more line, about H and B); backups `musica_backup_figure` and
+  `musica_backup_figure_trad`. Two lesson-text errors found while drawing were CORRECTED on 11 December 2026
+  at the user's request, one sentence each (backup of the five texts before the change:
+  `musica_backup_correzioni`): `mus-romanticismo-novecento` listed sound recording among the twentieth-century
+  novelties in all four languages, but Edison's phonograph dates from 1877 (Scott's phonautograph, 1857, could
+  not play back): the sentence now says that recording, invented at the end of the nineteenth century, spreads
+  in the twentieth; the figure still avoids the claim and a test guards every `mus.` word. The French `mus-note`
+  said that German writes the notes C, D, E, F, G, A, B, but German writes H for Si: it now says so. Note names,
+  interval names and composers' spellings follow each lesson (Händel/Handel, Stravinskij/Stravinsky/
+  Strawinsky, Schönberg/Schoenberg).
+- Element lessons (December 2026, request « tavola periodica completa »): 16 NEW lessons `chi-el-*` in the
+  existing topic « La tavola periodica », positions 23–38, so they appear inside chapter 3 right after lessons
+  10–12 without renumbering any old lesson (chapter order = minimum position, lessons by position). One overview,
+  one lesson per family with a card per element (identity line generated from `elementi.ts`, then « Che cos'è »
+  and « Usi e vita di ogni giorno »; superheavy elements and Fm–Lr have only « Che cos'è », their lessons say they
+  have no uses), one review. 118 elements, each in exactly one lesson; 108 exercises per language; curriculum
+  rows `tradotta` with lesson_id, lesson_meta with objectives and sources. Swiss facts checked online on
+  16 December 2026: nuclear 27.2 % of Swiss electricity production in 2025 (SFOE press release, 18 June 2026);
+  10/20 centimes and franc coins cupronickel 75/25 (SNB); iodised salt since 1922 (SAMS); radon worst in the
+  Alps, Ticino included, and the Jura (FOPH); Valcambi, PAMP and Argor-Heraeus in the Mendrisiotto. The texts
+  were loaded without passing through the chat: a temporary table and a SECURITY DEFINER function guarded by
+  the SHA-256 of a random token (migration `elementi_import_temporaneo`), filled from the container through the
+  REST API with the public key, checked by md5 against the local copy, copied with one statement, then both
+  dropped (`elementi_import_pulizia`). The old 495 lessons, 1485 translations and curriculum kept their md5.
+- Liceo maths (December 2026, request « matematica fino al liceo »): chapter « 11. Liceo, 1º anno – Equazioni e
+  disequazioni di 2º grado » (fr « Gymnase, 1re année – … », de « 1. Gymnasialjahr – … », en « Upper secondary,
+  year 1 – … »), 15 NEW lessons `mat-sg-*` at positions 98–112, after all middle-school chapters, grade « Liceo,
+  1º anno », 92 exercises per language, each answer re-computed by a script before loading. Source: Ticino « Piano
+  degli studi liceali » of 5 June 2024 (1st year: second-degree equations and inequalities, sign study, rational
+  inequalities, the quadratic function). The migration `liceo_anni_scolastici` widened the CHECKs of `curriculum`
+  and `lesson_meta` to cycle 1–4 and school_year 1–15 (no row changed): liceo = cycle 4, HarmoS years 12–15; these
+  lessons are year 12. Loaded like the element lessons (temporary table and token-guarded function, md5 checked,
+  dropped by `secondo_grado_import_pulizia`); old lessons, translations, curriculum and lesson_meta kept their md5.
+  The exercise list shows the lesson title in capitals, so a title must not contain a formula with letters
+  (« y = ax² » would read « Y = AX² »): the parabola lesson is « La parabola: grafico della funzione di secondo grado ».
+  Chapters « 12. Liceo, 1º anno – Altre equazioni e sistemi » (6 lessons, positions 113–118: rational, radical and
+  higher-degree equations, linear systems of 2 and 3 equations, systems of inequalities, final test) and « 13. Liceo,
+  1º anno – Funzioni » (15 lessons, positions 119–133: definition, domain, graph, zeros and sign, monotonicity,
+  injective/surjective/bijective, even/odd, elementary functions, 1/x and √x, absolute value and piecewise,
+  translations, stretches and reflections, composition, inverse, final test) were added in December 2026, 130 exercises
+  per language, every answer re-computed by `costruisci.py` and accepted by `isCorrect` in its written form. Curriculum
+  slots `mat-eq-01..06` (ambito « Altre equazioni e sistemi ») and `mat-fl-01..15` (ambito « Funzioni »), cycle 4,
+  year 12, `tradotta`; lesson_meta with objectives and the Piano as source. Loaded the same token-guarded way
+  (migrations `liceo_eq_funzioni_import_temporaneo` / `_pulizia`); old lessons (526), translations (1578), curriculum
+  (538) and lesson_meta (39) kept their md5. The middle-school lesson « La funzione lineare y = m·x + q » calls mx + q
+  « lineare »: the liceo lesson `mat-fl-elementari` says so openly and explains linear (mx) versus affine (mx + q).
+  The rest of the 1st-year plan was added on 16–17 December 2026 (request « Completa il 1º anno »), 30 NEW lessons after
+  the functions chapter, without renumbering anything: « 14. … Insiemi e logica » (positions 134–141, slots `mat-ins-01..08`,
+  ids `mat-ins-*` and `mat-log-*`), « 15. … Potenze, radicali e frazioni algebriche » (142–149, `mat-alg-01..08`), « 16. …
+  Statistica descrittiva » (150–153, `mat-sta-01..04`; variance divided by n, the n − 1 version only mentioned; French says
+  « effectif » as the middle-school lessons do) and « 17. … Geometria euclidea » (154–163, `mat-geo-01..10`). Topic strings
+  per language are in the builder (« Gymnase, 1re année – … », « 1. Gymnasialjahr – … », « Upper secondary, year 1 – … »).
+  Naming checked online: « teorema di Talete » / « théorème de Thalès » is the intercept theorem (de « Strahlensatz », en
+  « intercept theorem »), while « Satz des Thales » / « Thales's theorem » is the right angle in a semicircle; both lessons
+  say so. Euclid: it « primo/secondo teorema di Euclide », fr « théorème d'Euclide » / « théorème de la hauteur », de
+  « Kathetensatz » / « Höhensatz ». Every answer was re-computed by `costruisci.py` and accepted by `isCorrect`; loaded the
+  same token-guarded way (migrations `liceo_insiemi_…`, `liceo_algebra_…`, `liceo_statistica_…`, `liceo_geometria_import_
+  temporaneo` / `_pulizia`), old rows checked by md5 each time. The 1st-year Piano list is now covered; the 2nd year
+  (trigonometry) is next.
+  2nd year, trigonometry (18 December 2026, request « Trigonometria liceo »): chapters « 18. Liceo, 2º anno – Trigonometria »
+  (positions 164–173: radians, sin/cos/tan of an acute angle, solving right triangles, slopes and angles of elevation with
+  the Pilatus 48 % and Stoos 110 % records, exact values, unit circle, laws of sines and cosines, problems in space, final
+  test) and « 19. Liceo, 2º anno – Funzioni goniometriche » (174–183: tangent, sin² + cos² = 1, related angles, graphs of
+  sine, cosine and tangent, a · sin(bx), inverse functions, basic equations, addition and double-angle formulas, final
+  test); fr « Gymnase, 2e année – Trigonométrie / Fonctions trigonométriques », de « 2. Gymnasialjahr – Trigonometrie /
+  Trigonometrische Funktionen », en « Upper secondary, year 2 – Trigonometry / Trigonometric functions »; grade « Liceo, 2º
+  anno », curriculum slots `mat-tr-01..10` and `mat-gn-01..10`, ambito « Trigonometria e goniometria », cycle 4, school
+  year 13. 124 exercises per language; `costruisci.py` re-computes every answer in degrees with Python's own math library
+  and now also refuses an answer whose number of decimals differs from the rounding the question asks for (« arrotonda al
+  centesimo » with 44,7 would mark 44,70 wrong). Lessons say « sin » and note that Italian also writes « sen » (the
+  middle-school lesson). `curriculum` has a unique index on (subject_id, lower(title_it)): the first insert failed because
+  « Seno, coseno e tangente nel triangolo rettangolo » is the middle-school lesson's title, so the new lesson is « Seno, coseno
+  e tangente di un angolo acuto » in all four languages. Loaded with `liceo_trigonometria_import_temporaneo` / `_pulizia`;
+  after it: 634 lessons, 1902 translations, 646 curriculum rows, 147 lesson_meta, old rows' md5 unchanged. The test
+  account `verifica.lingue@studynova.test` no longer exists, so the browser check rendered the 80 pages from the local copy,
+  whose md5 equals the database rows (80/80 pages: one drawing each, no placeholder left, every line shown, no JS error).
+  2nd year, exponentials and logarithms (23 December 2026, request « Esponenziali e logaritmi », the Piano field « Funzioni
+  esponenziali e logaritmiche »): chapters « 20. Liceo, 2º anno – Funzioni esponenziali » (positions 184–193: real exponents,
+  the function aˣ, role of the base, shifts and reflections, compound interest, half-life with caesium-137 and the BAG fact
+  that Ticino was the Swiss region most hit by Chernobyl fallout, the number e with Bernoulli 1683 and Euler 1731, equations
+  with the same base, inequalities, final test) and « 21. Liceo, 2º anno – Logaritmi » (194–203: definition, laws with the
+  slide rule and Napier 1614 / Jost Bürgi of Lichtensteig 1620, common and natural logs and change of base, the log function
+  as inverse, domains, exponential equations solved with logs, log equations with rejected candidates, log inequalities,
+  logarithmic scales pH / magnitude (Basel 1356 ≈ 6.6, +1 = amplitude ×10, energy ≈ ×32) / decibels (+10 dB ≈ twice as loud,
+  two equal sources +3 dB), final test); fr « Gymnase, 2e année – Fonctions exponentielles / Logarithmes », de
+  « 2. Gymnasialjahr – Exponentialfunktionen / Logarithmen », en « Upper secondary, year 2 – Exponential functions /
+  Logarithms ». Curriculum slots `mat-ex-01..10` and `mat-lg-01..10`, ambito « Funzioni esponenziali e logaritmiche »,
+  cycle 4, school year 13, `tradotta`; lesson_meta sources: the Piano, plus BAG, MacTutor, IUPAC Gold Book, canton BS,
+  canton FR and BAFU where a lesson quotes them. 124 exercises per language, every answer re-computed by `costruisci.py`
+  with Python's math library and accepted by `isCorrect` (also with the other decimal mark and the typographic minus);
+  inequality answers are numbers (a bound k, the smallest integer, how many integers), never « x > 2 ». German lessons
+  write lg, the others log. Loaded with `liceo_esponenziali_import_temporaneo` / `_pulizia` (no duplicate titles found);
+  after it: 654 lessons, 1962 translations, 666 curriculum rows, 167 lesson_meta, old rows' md5 unchanged; browser check
+  80/80 pages from the local copy, whose md5 equals the database rows.
+  2nd year, vectors and analytic geometry (23 December 2026, request « Vettori e geometria », the Piano field « Geometria:
+  vettori e analitica » of the classe seconda, normal and advanced course alike): chapters « 22. Liceo, 2º anno – Vettori »
+  (positions 204–213: what a vector is, linking to the physics lesson `fis-forze-vettori`; sum and difference with the
+  parallelogram; multiples; components and AB = B − A; length and distance with the LV95 example Lugano–Bellinzona
+  √466 ≈ 21.6 km; linear combinations and bases; linear dependence, collinear and coplanar; vectors in space; dot product
+  and angle; final test) and « 23. Liceo, 2º anno – Geometria analitica » (214–223: 2×2 determinant and areas; parametric
+  line; Cartesian line and normal vector; two lines; point–line distance and angle between lines; equation of a circle
+  and completing the square; circle through three points with the perpendicular bisectors « asse » / « médiatrice » /
+  « Mittelsenkrechte »; line and circle with chord length; tangents, tangent length from an external point, the circle with
+  diameter MQ (an angle in a semicircle is right: in Italian this is NOT « teorema di Talete »), two circles and the radical
+  axis; final test); fr « Gymnase, 2e année – Vecteurs / Géométrie analytique », de « 2. Gymnasialjahr – Vektoren /
+  Analytische Geometrie », en « Upper secondary, year 2 – Vectors / Analytic geometry ». Curriculum slots `mat-ve-01..10`
+  and `mat-ga-01..10`, ambito « Geometria vettoriale e analitica », cycle 4, school year 13, `tradotta`; lesson_meta
+  sources: the Piano, plus swisstopo « Schweizer Koordinatensystem » for `mat-ve-modulo`. 124 exercises per language, every
+  answer re-computed by `costruisci.py` and accepted by `isCorrect` (3028 trials). Points are written (x; y), in French
+  (x ; y). NOTATION: in lesson text a vector is the letter followed by a plain arrow, « v→ », « AB→ » (U+2192), and the
+  first lesson says so in all four languages, while the figures draw the arrow above. The combining arrow above a letter
+  (U+20D7, « v⃗ ») was used first and rendered as an empty box in the web build although a system font had the glyph:
+  never use combining marks in lesson text; the browser check compares text, so look at a screenshot too. The German
+  lessons write the discriminant Δ, as the older German lessons do, never D (D is a coefficient of the circle equation).
+  Loaded with `liceo_vettori_import_temporaneo` / `_pulizia`, then the arrow fix with `liceo_vettori_frecce_temporaneo` /
+  `_pulizia` (only the 80 new rows' body and exercises updated); after it: 674 lessons, 2022 translations, 686 curriculum
+  rows, 187 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages. Note from the Piano: in the NORMAL course,
+  exponentials and logarithms and the trigonometric functions with their inverses belong to the classe terza; only the
+  advanced course (« livello approfondito ») has them in seconda. Chapters 19–21 say « 2º anno » (not changed).
+  Still missing from the 2nd-year Piano (checked again on 23.12.2026, after the user had been told wrongly that the year was
+  complete): the field « Statistica e probabilità » (random experiment, sample space, algebra of events, the set model of
+  probability, combinatorics; Kolmogorov's axioms as a development goal; data, centre and spread, variance, standard
+  deviation). The middle-school probability lessons and the 1st-year chapter 16 cover only part of it.
+  Covered on 23 December 2026 (request « Probabilità seconda »): chapters « 24. Liceo, 2º anno – Calcolo combinatorio »
+  (positions 224–233: multiplication principle, factorial and permutations, permutations with repeated elements, arrangements
+  without and with repetition, combinations, binomial coefficient and Pascal's triangle with Yang Hui 1261 / Tartaglia / Khayyam,
+  binomial theorem, « which formula? » with two questions (does order matter? can items repeat?), final test with lattice paths)
+  and « 25. Liceo, 2º anno – Probabilità » (234–243: random experiment and sample space, algebra of events, Laplace with the
+  two-dice mistake 1/11 and a 36-card Jass deck, relative frequency and Jakob Bernoulli's law of large numbers (Ars Conjectandi,
+  Basel 1713) with the gambler's fallacy, Kolmogorov's axioms (1933) and the addition rule, probability with combinations
+  (Swiss Lotto 1 in 31 474 716 for the jackpot, « only from 18 », exactly 3 right ≈ 0.03, four aces at Jass ≈ 0.002), tree
+  diagrams with de Méré's 0.518 / 0.491 and Pascal–Fermat 1654, conditional probability with a rain/late-bus table, independent
+  events (mutually exclusive ≠ independent, with and without replacement), final test with an urn of 5 red and 3 blue). Lessons
+  241–242 say openly that the Piano puts conditional probability and independence in the advanced course of the 2nd year and in
+  the 3rd year of the normal course. fr « Gymnase, 2e année – Combinatoire / Probabilités », de « 2. Gymnasialjahr – Kombinatorik /
+  Wahrscheinlichkeitsrechnung », en « Upper secondary, year 2 – Combinatorics / Probability ». Notation: the binomial
+  coefficient is C(n, k), in French C(n ; k) (as French writes points (x ; y)); calculator keys nPr and nCr; the complement is
+  written in words (non A, nicht A, not A), never with a bar; exponents such as nᵏ and aⁿ⁻ᵏbᵏ and subscripts k₁ render fine in the
+  web build (screenshots checked). Probability answers are « k/36: what is k? » counts or rounded decimals, never a fraction
+  with « / ». Curriculum slots `mat-cb-01..10` (position − 223) and `mat-pr-01..10` (position − 233), ambito « Statistica e
+  probabilità », cycle 4, school year 13, `tradotta`; lesson_meta sources: the Piano, plus de.wikipedia « Pascalsches Dreieck »,
+  MacTutor (Laplace, Jacob Bernoulli, Kolmogorov, Pascal), it.wikipedia « Jass » and Swisslos « Swiss Lotto in breve » where a
+  lesson quotes them. 124 exercises per language, every answer re-computed by `costruisci.py` (whose checks now accept
+  factorials such as « 5! » before French punctuation and English thousands such as « 3,628,800 ») and accepted by `isCorrect`
+  (3124 trials). Loaded with `liceo_probabilita_import_temporaneo` / `_pulizia`; after it: 694 lessons, 2082 translations, 706
+  curriculum rows, 207 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages. With this the 2nd-year Piano list is
+  covered.
+- Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
+  « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
+  and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
+  Northwestern Switzerland, Zurich, Eastern and Central Switzerland, a final review chapter; the Ticino card goes
+  into the existing chapter « 4. Il Ticino » (same topic strings), the three old Ticino lessons are untouched.
+  Lesson ids `geo-ct-xx`, `geo-cantoni-*`, `geo-ripasso-*`; curriculum slot = lesson id, cycle 3, school year 10.
+  Every number comes from a stated source: population BFS 31.12.2025 (STATPOP via PXWeb, also for municipalities;
+  Moutier still counted in BE there), areas BFS, climate = 1991–2020 mean of MeteoSwiss open SwissMetNet yearly
+  values computed by us, vineyard areas FOAG « L'année viticole 2025 » (VS 4578 ha, VD 3749, GE 1361: it.wikipedia's
+  « Vaud is the largest wine producer » is wrong and was not used; nor its « Aletsch, largest glacier in Europe »:
+  it is the largest in the Alps). Built and checked by the scratchpad `cantoni/costruisci.py` (numbers of each
+  canton present in every language, answers recomputed from `dati.py`), loaded with the same token-guarded
+  temporary table (migrations `cantoni_c6_c7_import_temporaneo` / `_pulizia`), old rows checked by md5.
+  Chapter « 8. L'Espace Mittelland » (positions 26–31: BE, FR, SO, NE, JU, `geo-ripasso-mittelland`) loaded the same
+  way (`cantoni_c8_import_temporaneo` / `_pulizia`). Its extra facts: Fribourg main languages 2024 French 68.3 %,
+  German 25.1 % (fr.ch); Moutier vote 28.3.2021, 54.9 % yes, in JU since 1.1.2026 (jura.ch); Bern old town UNESCO
+  1983, La Chaux-de-Fonds / Le Locle 2009; La Brévine −41.8 °C on 12.1.1987 (MeteoSwiss). The JU lesson gives
+  75 178 inhabitants (BFS, Moutier still in BE) and says that with Moutier (7053) the canton has about 82 231.
+  Chapter « 9. La Svizzera nordoccidentale » (positions 32–35: BS, BL, AG, `geo-ripasso-nordovest`) loaded the same
+  way (`cantoni_c9_import_temporaneo` / `_pulizia`; the first cleanup attempt timed out waiting for a confirmation, the
+  second one dropped the table and function, checked with to_regclass). Facts checked
+  online on 17.12.2026: Basel Fasnacht UNESCO 7.12.2017, 72 hours from 4.00 on the Monday after Ash Wednesday; University
+  of Basel 1460; Amerbach collection bought 1661; Art Basel 1970; Roche Bau 2 205 m; Rhine ports Kleinhüningen,
+  Birsfelden, Muttenz (port-of-switzerland.ch says 12 % of imports, Wikipedia 10 %: the lessons say « about a tenth »);
+  Basel split 1833, merger vote 28.9.2014 (BS yes 54.91 %, BL no); Augusta Raurica 44 BC; Schweizerhalle 1.11.1986;
+  Laufental to BL 1.1.1994; Habsburg c. 1020/30; Aarau Helvetic capital 1798; Baden 18 springs about 47 °C; BBC Baden
+  1891; Rüeblimärt since 1981; Wasserschloss 40 % of Swiss area; Beznau and Leibstadt in AG (Leibstadt about 15 %
+  of Swiss electricity, Axpo); Vindonissa the only Roman legion camp in Switzerland. Neighbours computed from the map
+  data: BS 1 (BL), BL 4, AG 6.
+  Chapter « 10. Zurigo » (positions 36–37: ZH and `geo-ripasso-zurigo`, « Zurigo e i suoi vicini », with quiz maps of
+  ZH, SH, TG, ZG) loaded with `cantoni_c10_import_temporaneo` / `_pulizia` (the Supabase server asks the user before a
+  DROP; the first attempt timed out, the second dropped both, checked with to_regclass). Facts: Zurich Airport 32 593 966 passengers in 2025 (record); ETH 1855;
+  University of Zurich 1833, first in Europe founded by a democratic state; Zwingli at the Grossmünster from 1.1.1519;
+  Böögg lit at 18.00 on the Sechseläuten Monday; Winterthur sixth Swiss city; ZH neighbours SZ, ZG, SH, SG, AG, TG,
+  foreign border about 14 %. de.wikipedia gives the Schnebelhorn 1291 m, the elevation list and the map 1292 m:
+  the lesson keeps 1292.
+  Chapter « 11. La Svizzera orientale » (positions 38–45: GL, SH, AR, AI, SG, GR, TG, `geo-ripasso-oriente`) loaded with
+  `cantoni_c11_import_temporaneo` / `_pulizia` (cleanup passed first time). Source: the de.wikipedia articles of the seven
+  cantons, saved in the scratchpad `cantoni/fonti/wiki/*.md`, plus official pages (IWC 1868, Sardona UNESCO 2008,
+  Silvesterchlausen 31.12 and 13.1, Appenzeller cheese area by Agroscope, National Park 1.8.1914, RhB UNESCO 7.7.2008).
+  AR and AI have no long-series SwissMetNet station of their own: their climate line uses St. Gallen and says so.
+  Not used: Wikipedia's GR language table (Romansh and Italian both 13.9 %, one cell copied into the other), SH « most
+  rainfall-poor in German-speaking Switzerland » (BS has less), the Rheinfall as « largest in Europe » (second in
+  continental Europe after Sarpsfossen, by water). Small height differences kept from the elevation list: Tödi 3614
+  (de.wikipedia 3612), Ringelspitz 3248 (3247).
+  Chapter « 12. La Svizzera centrale » (positions 46–52: LU, UR, SZ, OW, NW, ZG, `geo-ripasso-centro`) loaded with
+  `cantoni_c12_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 610 lessons, 1830 translations, 622
+  curriculum rows, 123 lesson_meta). Sources: the de.wikipedia articles of the six cantons (scratchpad `cantoni/fonti/wiki/`),
+  plus Stoosbahn (15.12.2017, up to 110 %, steepest funicular), Pilatus railway (1889, 48 %, steepest cogwheel), Gotthard
+  Base Tunnel (December 2016, about 57 km), Morgarten 15.11.1315, Bruder Klaus 1417–1487, saint 1947, Diet of Stans 1481,
+  Zuger Kirschtorte 1915. NW and ZG have no climate station of their own in our series: their line uses nearby Luzern and
+  says so. Avoided on purpose: Lucerne's lowest point (403.1 m in de.wikipedia, 406 in the list), the year NW abolished its
+  Landsgemeinde (1996 or 1997, Wikipedia disagrees with itself), the claim that the Swiss flag comes from the Schwyz flag
+  (they arose independently: the SZ lesson says so). Wildspitz 1580 (elevation list) while de.wikipedia's ZG article gives
+  the Rossberg 1582: the lesson keeps 1580.
+  The Ticino card `geo-ct-ti` (« Il Canton Ticino: la scheda completa ») sits in the existing chapter « 4. Il Ticino » at
+  position 53, so it comes last in that chapter (after the three old lessons, positions 14–16, untouched) without moving
+  any chapter. Chapter « 13. Ripasso: i 26 cantoni » (positions 54–56: `geo-ripasso-capoluoghi`, `geo-ripasso-regioni`,
+  `geo-quiz-finale`, the last with 8 quiz maps incl. TI, SZ, NW, AR, never quizzed before) closes the geography request.
+  Both loaded together with `cantoni_ti_c13_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 614 lessons,
+  1842 translations, 626 curriculum rows, 127 lesson_meta). Ticino facts: it.wikipedia « Canton Ticino » (saved in the
+  scratchpad `cantoni/fonti/wiki/TI.*`), Ceneri Base Tunnel opened 4.9.2020, 15.4 km (UVEK), vineyards 2025 1143 ha with
+  Merlot 74.8 % (ti.ch « Annata viticola 2025 »), Locarno Film Festival since 1946 (locarnofestival.ch). The border share
+  (334 km, 198 with Italy, about 59 %) is measured on our map data, and the lesson says « sulla carta della lezione ».
+  No official 2025 count of cross-border commuters for Ticino alone was found: the lesson says « decine di migliaia » (FSO:
+  410 000 in Switzerland, 22.7 % living in Italy). Chapter 13 counts are computed from `dati.py` (e.g. 7 cantons whose capital
+  is not the largest municipality, from the FSO commune list; 11 cantons without a foreign border and Bern's 11 neighbours,
+  from the map data). Chapter 6 already holds the national records, so chapter 13 does not repeat them.
+- No lesson was written for the CDPE "UTILIZZARE STRUMENTI" descriptor (calculator and
+  spreadsheet for tables and graphs): it is a hands-on tool skill that does not suit a
+  reading lesson. The gap is stated openly rather than filled with a hollow lesson.
+
+<!-- handoff:learnings:begin -->
+## Session Learnings (auto-updated by handoff)
+
+### Implicit Rules
+- Stack: Expo SDK 58, Expo Router, React 19, RN 0.88, react-native-web, TypeScript, react-native-svg, Supabase JS; no AsyncStorage, no new dependencies
+- Supabase project ref: see EXPO_PUBLIC_SUPABASE_URL in the private .env (never commit it, the repository is public); Italian text in lessons.body, fr/de/en in lesson_translations.body (no 'it' row); never paste Supabase URL or key; never npm audit fix --force; user email private, never sent to external services
+- WAF workaround when reading lesson text via SQL: replace(body, '''', '’')
+- [fig:name] marker renders only alone on its line, same line index in all 4 languages; figure ids equal lesson ids (prefixes gfa-, sto-, inf-, sci-, eco-, civ-, mus-, mat-)
+- Figure colours are role names, never hex; nothing base/tenue on chiaro; text prim p is visual CENTRE (baseline 0.35·corpo lower)
+- Figure words via dictionary keys; numbers literal; decimals and large numbers written per language in dict (comma it/fr, point de/en)
+- dict.ts: no straight apostrophe (newer keys use typographic ’), no ß (Swiss German ss), no double or edge spaces; insert via scratchpad l2/inserisci.py <modulo_dizionario> <prefix> <figure file>; key parity tested
+- figure.test.cjs limits: width 120-500, height 80-400, aspect 0.8-3.2, SVG < 12000 chars
+- npm run test:math compiles NAMED list of src/lib files into .math-build then runs named tests; new lib or test file means editing package.json lists; mutation scripts rebuild .math-build per mutant — rerun test:math before rendering/packaging
+- Lesson builder scratchpad l2/costruisci.py: FILES lezioni_ins1/2, alg1/2, sta, geo1/2/3; every Italian exercise has a 4th element (Python check); answers only [0-9a-z +<>=,.\-]; spaced ' / ' after radicals/letters; French space before : ; ? !; titles without letter formulas
+- Load chapter: python3 l2/prepara.py <cap> → migration liceo_X_import_temporaneo → node POST to /rest/v1/rpc/carica_import_liceo_X reading .env → md5 checks → CTE insert → old md5 checks → liceo_X_import_pulizia → delete gettone.txt
+- Scratchpad tools: foglio.cjs (contact sheets per prefix/language), serve.cjs (port 8099, stop with pkill), vere.cjs (FILE json, NOME, ALTO) after npx expo export -p web --output-dir dist
+- Code reaches Mac only as tgz extracted in ~/Desktop/StudyNova-nuova/studynova-app (old copy ~/Desktop/studynova-app lacks math/lab screens); Supabase content reaches Mac instantly
+- Cumulative package = previous lista-*.txt + new files (latest list: lista-anno1.txt, 71 files); verify with tar extract + cmp; send with SendUserFile
+- User style: Italian, patient teacher from zero, analogies, worked examples, exercises (answers only after user tries); exactly ONE terminal command at a time, then wait; report after each phase what was added and which checks ran
+- Research online (official sources) before writing any school content; cloud memory notice already given, never repeat
+
+### Key Decisions
+- Decision: append chapters 14–17 after functions chapter, no renumbering — Reason: Piano leaves 1st-year order to teacher; renumbering risks touching existing rows
+- Decision: one tools file + one figures file + one test file per chapter (insiemi, calcoloAlgebrico, statisticaLiceo, geometriaEuclidea) — Reason: npm run test:math compiles named src/lib files; pure modules testable; mirrors earlier subjects
+- Decision: statisticaLiceo.ts reuses media/mediana/somma from statistica.ts, calcoloAlgebrico reuses math/numbers and calculus/poly — Reason: no duplicate solvers
+- Decision: chapter 16/17 figures write only integers; decimals (10,27 / 10.27) live in dict keys per language — Reason: figure numbers are literal and do not localise (pending user decision in CLAUDE.md)
+- Decision: variance divided by n, n−1 sample version only mentioned — Reason: school definition; checked it.wikipedia Scarto quadratico medio and de.wikipedia Empirische Varianz
+- Decision: French lessons/dict say 'effectif' for f — Reason: middle-school French lessons use 'tableau des effectifs'
+- Decision: both Thales lessons state naming difference (it/fr intercept theorem; de Strahlensatz, en intercept theorem; Satz des Thales/Thales's theorem = semicircle right angle) — Reason: same name means different theorems across the 4 languages
+- Decision: Euclid named primo/secondo teorema (it), théorème d'Euclide / de la hauteur (fr), Kathetensatz / Höhensatz (de), leg/altitude theorem (en) — Reason: verified on EPFL lexicon, fokus-nachhilfe.ch, capmaturite.ch
+- Decision: existence figure uses 3-4-8 (no) vs 3-4-5 (yes), base label near B inside green circle — Reason: 3-4-6 triangle too flat and base label sat on dashed circle
+- Decision: circle figure central angle 140° with P,Q at 70°/110°, exercise uses 100° → x = 50 — Reason: chords no longer pass through O, label O readable
+- Decision: tests strengthened before mutation: existence formula must be a true inequality; each Pythagoras number must lie inside the shape whose area it states — Reason: reasoning showed two mutants would have escaped
+- Decision: DB load via temporary RLS table + SECURITY DEFINER function guarded by sha256 of random token, POST from container with public key, md5 check, single CTE insert (lessons, translations, curriculum with status tradotta + lesson_id, lesson_meta with objectives from first body line and Piano source), md5 check of old rows, cleanup migration — Reason: lesson text never passes through chat; proven safe pattern
+- Decision: curriculum slots mat-sta-01..04 (position − 149), mat-geo-01..10 (position − 153), ambito 'Statistica descrittiva' / 'Geometria euclidea', cycle 4, school_year 12 — Reason: consistent with earlier liceo chapters
+
+<!-- handoff:learnings:end -->
