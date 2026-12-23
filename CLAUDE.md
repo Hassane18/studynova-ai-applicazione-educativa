@@ -245,6 +245,30 @@ anything that must survive lives here instead.
   asymptotes, numbers equal in four languages; mutation-tested 83/83 (one equivalent mutant replaced and documented in the
   scratchpad `l2/mutazioni-an.py`, two escaped mutants led to new cases: `ragioneGeometrica` with a zero term, and a hole of
   (x² − 4)/(2x − 4)).
+- Liceo 3rd-year chapters 28–29 figures (random variables and distributions): tools in `variabiliAleatorie.ts` (a discrete
+  distribution as sorted values with probabilities, checked to add up to 1 and with equal values merged; counts over a sample
+  space with `contaEsiti`, `sommaDueDadi`, `testeInMonete`; the cumulative distribution function, expected value, variance
+  divided by n, standard deviation, modes, aX + b, the sum of two independent variables, gains and fair games, European
+  roulette {37, pays 35}; binomial with mean, variance, « at most » / « at least » and the mode near (n + 1)p; Galton paths
+  from `rigaTartaglia`; uniform, geometric (trial of the first success, k ≥ 1), hypergeometric and Poisson with their means and
+  variances; `BORTKIEWICZ` {10 corps, 20 years, [109, 65, 22, 3, 1]}; relative frequencies of the seeded die `lanciDado`); it
+  reuses `combinazioni`, `almenoUno`, `rigaTartaglia`, `spazioDueDadi`, `spazioMonete` and `lanciDado` of probabilita.ts. 20
+  figures `mat-va-*` and `mat-bi-*` in `figureVariabili.ts`, mostly bar charts built on one `Barre` frame (`xBarra`, `yBarra`,
+  tick labels at x0 − 8); decimals of tick labels live in the keys `mat.va.d01`…`d04` (keys `mat.va.*`, 58 of them; the coins
+  reuse `mat.pr.testa` / `mat.pr.croce`; success / failure letters S / F in Italian (fallimento), S / E in French, T / N
+  (Treffer / Niete) in German, S / F in English; German short names « binomial », « geometrisch », « hypergeometrisch »,
+  « Poisson » so the four-portrait panels do not touch their formula). The simulated-die figure uses seed 3: 60 throws give
+  9, 5, 13, 9, 16, 8 (mean 3.7), 6000 throws 1003, 985, 1013, 1004, 1004, 991 (mean 3.499); counts are written centred
+  inside the bars (a single label in a rectangle must be centred in height). The roulette's black pockets are `inchiostro`,
+  the chosen pocket has a `giallo` outline. No Cartesian grid (the step function uses `piano` with `griglia: false`), so not
+  in `PIANI_CON_RETICOLO`. Checks in `tests/variabili.test.cjs` (32 tests): tools re-derived by enumerating coin sequences,
+  urn subsets and Galton paths, E(X²) − E(X)², long sums for the geometric and Poisson laws, Poisson as the limit of a
+  floating-point binomial with n = 100000 (the exact `combinazioni` refuses such n); Bortkiewicz re-counted from the
+  original 20 × 14 table copied into the test (Fisher's 10 corps: 200 corps-years, 122 deaths; all 14: 280, 196); every
+  bar read back through the axis scale, the balance points checked by moments, arrows from each outcome to its value, the
+  four portraits against distributions rebuilt in the test (not read from the figure file); mutation-tested 85/85
+  (scratchpad `l2/mutazioni-va.py`; the first run missed one mutant because that test read its expectation from the figure
+  file).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -525,6 +549,32 @@ anything that must survive lives here instead.
   (3088 trials). Loaded with `liceo_analisi_import_temporaneo` / `_pulizia`; after it: 714 lessons, 2142 translations, 726
   curriculum rows, 227 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages (screenshots checked). Still missing
   from the 3rd-year Piano: discrete random variables and space geometry (lines, planes, sphere).
+  Covered on 23 December 2026 (request « Random variables », after the analysis chapters): the Piano field « Probabilità e
+  statistica » of the classe terza (discrete random variables, distribution, expected value and variance; development:
+  estimate a distribution from data and compare it with theory), plus what the advanced course of terza and the normal course
+  of quarta add (cumulative distribution function, binomial and other distributions; lessons 266 and 275 say so openly).
+  Chapters « 28. Liceo, 3º anno – Variabili aleatorie » (positions 264–273: what a random variable is with three coins,
+  distribution of the total of two dice, cumulative distribution function, expected value with Huygens (Paris 1655,
+  De ratiociniis in ludo aleae 1657), fair games and roulette (−1/37) with the St Petersburg paradox (Nicolaus Bernoulli's
+  letter of 9 September 1713, Daniel Bernoulli 1738), variance and standard deviation, aX + b, sums of independent variables,
+  frequencies against probabilities with the seeded die and Jakob Bernoulli's law of large numbers, final test with a school
+  fête wheel of fortune, E = 2.375 francs for a 3-franc ticket) and « 29. Liceo, 3º anno – Distribuzioni di probabilità »
+  (274–283: Bernoulli trials, the binomial distribution with a 10-question multiple-choice test, its shape and the Galton
+  board (Natural Inheritance 1889, de Moivre 13 November 1733), np and np(1 − p) with B(20; 0.3) where μ ± σ holds about
+  78 %, « at most » / « at least » with quality control and de Méré, uniform, geometric (the die thrown until a 6), hyper-
+  geometric (urn of 10 with 4 red, Swiss Lotto, delegates of a class), Poisson with Bortkiewicz's horse kicks (λ = 0.61,
+  predicted 108.7 / 66.3 / 20.2 / 4.1 / 0.6 against 109 / 65 / 22 / 3 / 1), final test « which distribution? »). fr
+  « Gymnase, 3e année – Variables aléatoires / Lois de probabilité », de « 3. Gymnasialjahr – Zufallsvariablen / Wahrschein-
+  lichkeitsverteilungen », en « Upper secondary, year 3 – Random variables / Probability distributions ». Notation: B(n; p) in
+  it/de, B(n ; p) in fr, B(n, p) in en; C(n, k), in French C(n ; k); Var(X) in it/en, V(X) in fr/de; coins T/C (it), F/P (fr,
+  face / pile), K/Z (de), H/T (en); e^(−λ) is written as text and explained in the lesson. Curriculum slots `mat-va-01..10`
+  (position − 263) and `mat-bi-01..10` (position − 273), ambito « Statistica e probabilità », cycle 4, school year 14,
+  `tradotta`; lesson_meta sources: the Piano, plus MacTutor (Huygens, Jacob Bernoulli, De Moivre, Poisson, Bortkiewicz), the
+  Stanford Encyclopedia of Philosophy « The St. Petersburg Paradox », en.wikipedia « Roulette » and « Galton board », and the R
+  vcd documentation « HorseKicks » where a lesson quotes them. 124 exercises per language, every answer re-computed by
+  `costruisci.py` and accepted by `isCorrect` (3160 trials). Loaded with `liceo_variabili_import_temporaneo` / `_pulizia`;
+  after it: 734 lessons, 2202 translations, 746 curriculum rows, 247 lesson_meta, old rows' md5 unchanged; browser check
+  80/80 pages (screenshots checked). Still missing from the 3rd-year Piano: space geometry (lines, planes, sphere).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
