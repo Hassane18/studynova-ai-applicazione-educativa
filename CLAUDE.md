@@ -675,8 +675,8 @@ anything that must survive lives here instead.
   exercises per language, every answer re-computed by `costruisci.py` and accepted by `isCorrect` (3068 trials). Loaded with
   `liceo_derivate_import_temporaneo` (after it: 774 lessons, 2322 translations, 786 curriculum rows, 287 lesson_meta, old rows'
   md5 unchanged, new texts' md5 equal to the local copy); the cleanup migration `liceo_derivate_import_pulizia` timed out waiting
-  for the user's confirmation, so the temporary table and function were still there at the end of that turn (harmless: RLS without
-  policies, token file deleted); browser check 80/80 pages (screenshots checked). Still missing from the 4th-year Piano: the
+  for the user's confirmation (the table and function stayed, harmless: RLS without policies, token file deleted) and was applied
+  later the same day at the user's request (to_regclass null, 0 functions); browser check 80/80 pages (screenshots checked). Still missing from the 4th-year Piano: the
   integral and the fundamental theorem, and in probability the normal distribution.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
