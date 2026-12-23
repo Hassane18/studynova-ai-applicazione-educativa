@@ -293,6 +293,27 @@ anything that must survive lives here instead.
   circles in space, arcs, arrows and the tangent square read back from the drawing; mutation-tested 105/105 (scratchpad
   `l2/mutazioni-sp.py`; the first run missed one mutant, all signs flipped in a mirror image, because the test only checked the
   midpoint).
+- Liceo 4th-year chapters 32–33 figures (derivative, curve sketching and applications): tools in `derivate.ts` (difference
+  quotient, secant and average speed, a symmetric numeric derivative used by the tests, tangent from f and f′, the zero of a line;
+  polynomials as coefficient arrays highest degree first, reusing `valore` and `pulito` of analisi.ts: exact derivative, sum,
+  difference, product, composition, product / quotient / chain rules; `zeriPolinomio` finds every real zero exactly by splitting the
+  axis at the zeros of the derivative, recursively, so double roots such as x² at 0 are found too; sign `tratti`, `monotonia`,
+  `stazionari` classified by the sign of f′ on both sides (maximum, minimum, horizontal inflection), `concavita`, `flessi` with the
+  tangent slope, `estremiAssoluti` on [a; b] comparing endpoints and inner stationary points and returning every x that reaches the
+  extreme value; `rolle` and `valorMedio` (for a constant or a straight line every c works, the midpoint is returned), `hopital` for
+  0/0, `newton` iterates, and the open box V(x) = x · (L − 2x)² with its best x = L/6). 20 figures `mat-de-*` and `mat-sd-*` in
+  `figureDerivate.ts`, all drawn with `piano` (no grid); two-panel figures place a second `piano` with a small `sposta` that shifts
+  lines, polylines, arrows, circles and texts. The sign table under y = x³ − 3x breaks its dashed column lines around the 0 that sits
+  on them; the sine figure writes π/2, π, 3π/2, 2π under ticks every π/2 and puts its « 1 » above the tick (the cosine would cross it
+  on the left). Keys `mat.de.*`, 32 of them (German Hochpunkt, Tiefpunkt, Wendepunkt, Knickstelle, Mittelwertsatz; French point
+  anguleux, point d’inflexion, théorème des accroissements finis; decimals such as 3,5 / 3.5 and √2 ≈ 1,41421 / 1.41421 live in keys).
+  No Cartesian grid, so not in `PIANI_CON_RETICOLO`. Checks in `tests/derivate.test.cjs` (37 tests): tools re-derived another way
+  (difference quotients with tiny h, products and compositions evaluated term by term, polynomials built from their roots, extremes
+  by looking at neighbouring values, absolute extremes and the box by dense grids, Newton against 3/2, 17/12, 577/408 with the error
+  squared at each step), every figure read back from the drawing (scale fitted from the axis numbers, curves within 1 px, lines by
+  slope and intercept, dots by colour), the figure constants locked by a test of their own; mutation-tested 58/58 (scratchpad
+  `l2/mutazioni-de.py`; the first run missed « polynomial sum aligned to the left », because inside the rules the first addend is
+  never the shorter one: the test now adds, subtracts and multiplies polynomials of different lengths in both orders).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -625,6 +646,38 @@ anything that must survive lives here instead.
   754 lessons, 2262 translations, 766 curriculum rows, 267 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages
   (screenshots checked). With this every field of the 3rd-year Piano list has lessons (exponentials, logarithms and the
   trigonometric functions were written earlier as the 2nd-year chapters 19–21).
+  4th year, the derivative (23 December 2026, request « Liceo 4º anno »; the Piano of the classe quarta, normal course: « the last
+  year is characterised by the introduction of differentiation and integration »; fields: continuous functions, the derivative and
+  its rules, classical theorems on differentiable functions, the integral and the fundamental theorem; development: l'Hôpital,
+  numerical methods for equations, applications to geometry and physics; in probability the discrete random variable and the normal
+  distribution). Chapters « 32. Liceo, 4º anno – La derivata » (positions 304–313: from the secant to the tangent with Fermat and
+  Leibniz's « Nova Methodus » (Acta Eruditorum, Leipzig 1684); average and instantaneous speed with a falling stone s = 5t² and the
+  Swiss motorway limit 120 km/h (ch.ch); the derivative as the limit of the difference quotient, notations f′ (Lagrange, Turin 1736,
+  Théorie des fonctions analytiques 1797) and dy/dx; differentiability and corners with |x² − 1|; the derivative function and the
+  power rule; product and quotient rules with the area picture and Leibniz's manuscript of 21 November 1675; the chain rule with
+  gears; sin, cos, eˣ, ln x; the tangent line and the normal; final test with y = x³ − 2x) and « 33. Liceo, 4º anno – Studio di
+  funzione e applicazioni » (314–323: sign of f′ and the sign table; relative and absolute extremes (the box on [0; 4] where 5 is
+  reached twice); Rolle (1691) and Lagrange / mean value theorem with 50 km in 20 minutes = 150 km/h; concavity, inflection and the
+  second-derivative test with x⁴ − 6x²; full study of x³ − 3x²; a rational function x² / (x − 1) whose minimum (2; 4) lies above its
+  maximum (0; 0); optimisation (the open box from a 12 cm sheet, the fence with and without a wall); l'Hôpital's rule, printed in
+  1696 but due to Johann Bernoulli of Basel (agreement of 1694, 300 livres a year); Newton's method for √2 and x³ + x − 1 with
+  De analysi (1669) and Raphson (1690); final test with x³ − 3x + 2 = (x − 1)² · (x + 2)). fr « Gymnase, 4e année – La dérivée /
+  Étude de fonctions et applications », de « 4. Gymnasialjahr – Die Ableitung / Kurvendiskussion und Anwendungen », en « Upper
+  secondary, year 4 – The derivative / Curve sketching and applications »; grade « Liceo, 4º anno ». Notation: prime f′ (U+2032)
+  and f″ (U+2033), never an apostrophe; tangent intercept q in it/de, p in French, c in English; intervals ]a; b[ (it/de),
+  ]a ; b[ (fr), (a, b) (en); German says Hochpunkt / Tiefpunkt / Wendepunkt, links- / rechtsgekrümmt, Regel von de l'Hospital,
+  Newton-Verfahren, Horner-Schema; French théorème des accroissements finis, point critique, convexe / concave, règle de L'Hôpital.
+  Decimal answers use the existing phrase « Scrivi il numero decimale. » (fr « Écris le nombre décimal. », de « Schreibe die
+  Dezimalzahl. », en « Write the decimal number. »). Weierstrass's continuous nowhere-differentiable function was NOT mentioned (the
+  source was not checked). Curriculum slots `mat-de-01..10` (position − 303) and `mat-sd-01..10` (position − 313), ambito
+  « Analisi », cycle 4, school year 15, `tradotta`; lesson_meta sources: the Piano, plus MacTutor (Fermat, Leibniz, Newton,
+  Lagrange, Rolle, de l'Hôpital, Johann Bernoulli), ch.ch and en.wikipedia « Newton's method » where a lesson quotes them. 124
+  exercises per language, every answer re-computed by `costruisci.py` and accepted by `isCorrect` (3068 trials). Loaded with
+  `liceo_derivate_import_temporaneo` (after it: 774 lessons, 2322 translations, 786 curriculum rows, 287 lesson_meta, old rows'
+  md5 unchanged, new texts' md5 equal to the local copy); the cleanup migration `liceo_derivate_import_pulizia` timed out waiting
+  for the user's confirmation, so the temporary table and function were still there at the end of that turn (harmless: RLS without
+  policies, token file deleted); browser check 80/80 pages (screenshots checked). Still missing from the 4th-year Piano: the
+  integral and the fundamental theorem, and in probability the normal distribution.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

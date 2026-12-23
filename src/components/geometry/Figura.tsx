@@ -48,6 +48,7 @@ import '../../lib/geometry/figureProbabilita';
 import '../../lib/geometry/figureAnalisi';
 import '../../lib/geometry/figureVariabili';
 import '../../lib/geometry/figureSpazio';
+import '../../lib/geometry/figureDerivate';
 import '../../lib/geometry/figureCantoni';
 
 // I colori didattici, uno per ruolo. Nel tema scuro vengono schiariti, come già

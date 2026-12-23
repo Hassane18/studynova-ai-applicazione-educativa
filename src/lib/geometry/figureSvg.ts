@@ -40,6 +40,7 @@ import './figureProbabilita';
 import './figureAnalisi';
 import './figureVariabili';
 import './figureSpazio';
+import './figureDerivate';
 import './figureCantoni';
 
 const COLORI: Record<Tinta, string> = {
