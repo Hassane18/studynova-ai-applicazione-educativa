@@ -314,6 +314,24 @@ anything that must survive lives here instead.
   slope and intercept, dots by colour), the figure constants locked by a test of their own; mutation-tested 58/58 (scratchpad
   `l2/mutazioni-de.py`; the first run missed « polynomial sum aligned to the left », because inside the rules the first addend is
   never the shorter one: the test now adds, subtracts and multiplies polynomials of different lengths in both orders).
+- Liceo 4th-year chapters 34–35 figures (the integral and its applications): tools in `integrali.ts` (Riemann sums with the
+  point on the left, right or in the middle, exact lower and upper sums `sommeDarboux` taking the minimum and maximum of each strip
+  with `estremiAssoluti`, the trapezium rule and Simpson's rule (n even), exact antiderivatives of polynomials whose coefficients stay
+  unrounded, definite integrals F(b) − F(a), the integral function with F(a) = 0, the area between a curve and the axis split at the
+  zeros, the area between two curves between their first and last intersection, the mean value with every c in [a; b], volumes of
+  revolution from f or from r(x)² (`volumeDaRaggioQuadro`, for √x and the sphere), arc length by Simpson and the length of an
+  inscribed polyline, `controllaPrimitiva(F, p)` which differentiates F as the lesson teaches); it reuses `valore`, `pulito` of
+  analisi.ts and the polynomial tools of derivate.ts. 20 figures `mat-in-*` and `mat-ap-*` in `figureIntegrali.ts`, all with `piano`
+  (no grid); light fills (`pieno*`) are moved under the axes by `ordina` / `finale`, so they no longer cover the y-axis numbers; two
+  figures with a long x-axis name set `margine: { dx }` by hand, because `piano`'s own margin left the name 2 px from the edge and
+  a rounding flipped it over the arrow (piano.ts itself was not changed). Keys `mat.in.*`, 34 of them, all under one prefix (German
+  Obersumme / Untersumme / Streckenzug, French somme inférieure / supérieure / ligne brisée, English lower / upper sum, polygonal
+  path). No Cartesian grid, so not in `PIANI_CON_RETICOLO`. Checks in `tests/integrali.test.cjs` (34 tests): tools re-derived another
+  way (closed formulas for sums of squares, dense midpoint sums, primitives differentiated back, discs summed one by one, polylines
+  that grow towards 14/3), every figure read back from the drawing (scale from the axis numbers, curves within 1 px, every coloured
+  region measured with the shoelace formula against the area the lesson states), T₄ and the polyline recomputed in the test, not read
+  from the figure file; mutation-tested 54/54 (scratchpad `l2/mutazioni-in.py`; the first run missed « antiderivative check always
+  true », because `controllaPrimitiva(p)` built its own primitive: it now takes F and p and the test also tries wrong ones).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -678,6 +696,30 @@ anything that must survive lives here instead.
   for the user's confirmation (the table and function stayed, harmless: RLS without policies, token file deleted) and was applied
   later the same day at the user's request (to_regclass null, 0 functions); browser check 80/80 pages (screenshots checked). Still missing from the 4th-year Piano: the
   integral and the fundamental theorem, and in probability the normal distribution.
+  4th year, the integral (23 December 2026, request « Integrali »; the Piano of the classe quarta: « L'integrale. Teorema
+  fondamentale », integral definite and indefinite of a continuous function; development: apply the integral to geometry and physics;
+  advanced course: integration techniques, numerical integration, arc lengths, which three lessons say openly). Chapters « 34. Liceo,
+  4º anno – L'integrale » (positions 324–333: the area problem with lower and upper sums, Archimedes and Cavalieri (1635); the definite
+  integral as their common value, ∫ in a Leibniz manuscript of 1675, the word « integral » in print in 1690 (Jakob Bernoulli of Basel,
+  Acta Eruditorum), Riemann 1854; signed area and properties; antiderivatives and the indefinite integral; the integral function and
+  the fundamental theorem with Barrow (Lectiones geometricae, 1670); F(b) − F(a) and powers; standard integrals; substitution and by
+  parts; the trapezium rule with 1/(1 + x²), T₄ ≈ 0.7828 against π/4; final test with Archimedes' quadrature of the parabola, 32/3 =
+  2/3 of 16 = 4/3 of 8) and « 35. Liceo, 4º anno – Applicazioni dell'integrale » (334–343: area against integral with sin x on
+  [0; 2π]; area between two curves; solids of revolution with Kepler's wine barrels (wedding 1613, Nova stereometria 1615); the
+  sphere, with Archimedes' sphere and cylinder on the tomb Cicero found in 75 BC; mean value; distance from speed (s = 5t² of chapter
+  32, displacement against distance covered); work of a spring with Hooke (« Of Spring », 1678); arc length; total amount from a flow
+  rate and kWh from kW; final test with y = 2x and y = x², area 4/3, volume (64/15) · π). fr « Gymnase, 4e année – L'intégrale /
+  Applications de l'intégrale », de « 4. Gymnasialjahr – Das Integral / Anwendungen des Integrals », en « Upper secondary, year 4 –
+  The integral / Applications of the integral ». Terms: it primitiva / fr primitive / de Stammfunktion / en antiderivative; fr relation
+  de Chasles, théorème fondamental de l'analyse; de Hauptsatz der Differential- und Integralrechnung, Grundintegrale, Trapezregel,
+  Rotationskörper, Bogenlänge; en trapezium rule, standard integrals. Lesson text avoids subscripts and superscripts that may lack a
+  glyph (ₐ, ᵇ, ₙ, ˣ, ₋): it writes ∫₀², ∫₁⁵ with digit limits, or « the integral of f from a to b » in words. Curriculum slots
+  `mat-in-01..10` (position − 323) and `mat-ap-01..10` (position − 333), ambito « Analisi », cycle 4, school year 15, `tradotta`;
+  lesson_meta sources: the Piano, plus MacTutor (Archimedes, Cavalieri, Leibniz, Jacob Bernoulli, Riemann, Barrow, Kepler, Hooke)
+  where a lesson quotes them. 124 exercises per language, every answer re-computed by `costruisci.py` and accepted by `isCorrect`
+  (3088 trials). Loaded with `liceo_integrali_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 794 lessons, 2382
+  translations, 806 curriculum rows, 307 lesson_meta, old rows' md5 unchanged, new texts' md5 equal to the local copy; browser check
+  80/80 pages (screenshots checked). Still missing from the 4th-year Piano: in probability, the normal distribution.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
