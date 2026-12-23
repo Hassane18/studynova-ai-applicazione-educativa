@@ -50,6 +50,7 @@ import '../../lib/geometry/figureVariabili';
 import '../../lib/geometry/figureSpazio';
 import '../../lib/geometry/figureDerivate';
 import '../../lib/geometry/figureIntegrali';
+import '../../lib/geometry/figureNormale';
 import '../../lib/geometry/figureCantoni';
 
 // I colori didattici, uno per ruolo. Nel tema scuro vengono schiariti, come già

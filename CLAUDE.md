@@ -332,6 +332,25 @@ anything that must survive lives here instead.
   region measured with the shoelace formula against the area the lesson states), T₄ and the polyline recomputed in the test, not read
   from the figure file; mutation-tested 54/54 (scratchpad `l2/mutazioni-in.py`; the first run missed « antiderivative check always
   true », because `controllaPrimitiva(p)` built its own primitive: it now takes F and p and the test also tries wrong ones).
+- Liceo 4th-year chapter 36 figures (the normal distribution): tools in `normale.ts` (the density, which refuses σ ≤ 0, its
+  maximum 1/(σ√(2π)), the inflections μ ± σ, `standardizza` / `destandardizza`; `Phi` computed as an integral with Simpson's rule
+  of integrali.ts, integrating the tail directly when |z| ≥ 1, because 1 − (0.5 + …) drifted above 1 and broke monotonicity by
+  floating noise; `probabilitaFra`, `entroKSigma` = 2Φ(k) − 1, `quantile` by 80 bisection steps on [−9; 9]; for any continuous
+  density `probabilitaContinua`, `mediaContinua`, `varianzaContinua` (Simpson, n = 2000), `eDensita` (non-negative on a 400-point
+  grid and area 1) and `uniformeContinua`; `regolaPratica` n · p · (1 − p) ≥ 9, `binomialeFra` reusing `binomiale` of
+  variabiliAleatorie.ts, `approssimaBinomiale` with the ± 0.5 continuity correction). 10 figures `mat-no-*` in `figureNormale.ts`,
+  all with `piano` (no grid): the uniform bus wait U[0; 10] with the zone [2; 5], density x/2 and F = x²/4 in two panels, the
+  triangle on a fulcrum at 4/3, three bells N(0; 1), N(0; 2), N(3; 1) with the inflection dots, N(170; 10) above and the z
+  panel below with equal areas, the area Φ(1) and the Φ curve, the 68–95–99.7 bands with three dimension lines BELOW the axis
+  (`margine: { giu: 110 }`: placed beside the curve they crossed the y axis), the 0.95 quantile, B(36; 0.5) as bars under
+  N(18; 3), and the bottles N(500; 4) with the tail below 492. Keys `mat.no.*`, 30 of them: percentages « 68,27 % » in it/fr,
+  « 68.27 % » in German, « 68.27% » in English, so even « 95 % » and « 5 % » are keys (`q95`, `q5`); B(36; 0,5) / B(36 ; 0,5) /
+  B(36; 0.5) / B(36, 0.5). Not in `PIANI_CON_RETICOLO`. Checks in `tests/normale.test.cjs` (22 tests): Φ against an independent
+  erf Taylor series and Laplace's continued fraction for the tails (1e-11 on [−6; 6]), table values, the famous quantiles 1.2816
+  / 1.6449 / 1.96 / 2.3263, the binomial against Pascal's triangle and the continuity correction beating no correction; every
+  figure read back from the drawing (zones by the shoelace formula against Φ, the triangle's centroid at 4/3, curves within 1 px,
+  dashed verticals, dimension-line spans, bar heights against the binomial), numbers equal in four languages; mutation-tested
+  50/50 at the first run (scratchpad `l2/mutazioni-no.py`).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -720,6 +739,31 @@ anything that must survive lives here instead.
   (3088 trials). Loaded with `liceo_integrali_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 794 lessons, 2382
   translations, 806 curriculum rows, 307 lesson_meta, old rows' md5 unchanged, new texts' md5 equal to the local copy; browser check
   80/80 pages (screenshots checked). Still missing from the 4th-year Piano: in probability, the normal distribution.
+  4th year, the normal distribution (23 December 2026, request « Distribuzione normale »; the Piano of the classe quarta, normal
+  course: « variabile aleatoria discreta e distribuzione normale », development goal « approssimare una distribuzione binomiale
+  mediante la distribuzione normale »; advanced course: continuous random variable, normal and standard normal, the « curva degli
+  errori » as an integral function). One chapter of ten, « 36. Liceo, 4º anno – La distribuzione normale » (positions 344–353:
+  continuous random variables with the bus wait and P(X = a) = 0; density and distribution function with F′ = f, f = x/2,
+  F = x²/4, median √2; expected value and variance by integrals, 4/3 and 2/9, the uniform (a + b)/2 and (b − a)²/12; the normal
+  curve, its maximum and its inflections, de Moivre 1733, Gauss 1809, the « curva degli errori » on the German 10-mark note until
+  2001; the standard normal and z = (x − μ)/σ with heights N(170; 10) that the lesson calls invented; Φ and its table with
+  Φ(−z) = 1 − Φ(z); the 68–95–99.7 rule with 1.96 for exactly 95 %; quantiles and inverse problems; the binomial approximated
+  with B(36; 0.5), μ = 18, σ = 3, the continuity correction (0.758 against the exact 0.757), the rule n · p · (1 − p) ≥ 9, de
+  Moivre's Latin pamphlet of 13 November 1733 and Laplace's central limit theorem of 1810; test with bottles N(500; 4): 2.28 %
+  below 492 ml, 509.3 ml for the top 1 %, μ ≈ 502.3 ml to reject at most 0.5 %). fr « Gymnase, 4e année – La loi normale », de
+  « 4. Gymnasialjahr – Die Normalverteilung », en « Upper secondary, year 4 – The normal distribution ». NOTATION: this chapter
+  writes N(μ; σ) with the standard deviation (fr N(μ ; σ), en N(μ, σ)) and lesson 347 says that many books write N(μ; σ²) with
+  the variance. Terms: fr loi normale centrée réduite, centrer et réduire, correction de continuité, théorème central limite; de
+  Standardnormalverteilung, Dichtefunktion, Verteilungsfunktion, Stetigkeitskorrektur, Faustregel, zentraler Grenzwertsatz; en
+  z-score, cumulative distribution function, continuity correction, rule of thumb. Exercises give the Φ values and quantiles
+  they need (« Sapendo che Φ(2) ≈ 0,9772 », « Usa z ≈ 1,6449 »), so no table is needed; `costruisci.py` rechecks them with
+  `math.erf` and `statistics.NormalDist`. 62 exercises per language (6 per lesson, 8 in the test), every answer accepted by
+  `isCorrect` (1640 trials). Curriculum slots `mat-no-01..10` (position − 343), ambito « Statistica e probabilità », cycle 4,
+  school year 15, `tradotta`; lesson_meta sources: the Piano, plus MacTutor « De Moivre », en.wikipedia « Normal distribution »,
+  de.wikipedia « Carl Friedrich Gauß » and « Normalverteilung » and it.wikipedia « Distribuzione normale » where a lesson quotes
+  them. Loaded with `liceo_normale_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 804 lessons, 2412
+  translations, 816 curriculum rows, 317 lesson_meta, old rows' md5 unchanged, new texts' md5 equal to the local copy; browser
+  check 40/40 pages (screenshots checked). With this every field of the 4th-year Piano list (normal course) has lessons.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
