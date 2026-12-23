@@ -228,6 +228,23 @@ anything that must survive lives here instead.
   bitmask subsets, a Pascal table up to 45, Heap permutations, lattice dynamic programming, set unions), every figure read back
   from the drawing (tree leaves by multiplying the fractions written on the branches), labels in four languages; mutation-tested
   102/102.
+- Liceo 3rd-year chapters 26–27 figures (sequences, series, limits and asymptotes): tools in `analisi.ts` (sequences by formula
+  and by recursion, Fibonacci, arithmetic and geometric terms and sums, the common difference and ratio (null if a term is 0),
+  monotonicity, `indiceDaCui` = first index from which every term stays within ε, partial sums, the geometric series (null if
+  |q| ≥ 1), harmonic sums and `armonicaSupera` (4, 11, 31, 83 terms to pass 2, 3, 4, 5), Basel sums and π²/6, recurring
+  decimals as fractions, nested intervals, polynomials as coefficient arrays highest degree first with Horner `valore` and
+  `dividi`, limits of rational functions at ±∞, horizontal and oblique asymptotes, `puntiCritici` (vertical asymptote with the
+  sign on each side, or a hole after simplifying with `ruffini`), and `classifica` of a discontinuity as jump, removable or
+  infinite); it reuses `radiciIntere` and `ruffini` of funzioni.ts. 20 figures `mat-su-*` and `mat-li-*` in `figureAnalisi.ts`
+  (keys `mat.an.*`, 31 of them; the common difference is written through `mat.an.ragioneD`, « d = 3 » but « r = 3 » in French,
+  as French lessons call it « raison r »; German senkrechte / waagrechte / schiefe Asymptote, Sprungstelle, hebbar, Polstelle;
+  French formes indéterminées, prolongeable). The ε-strip figure uses ε = 0.3 so that N = 4 (with 0.15 the 7th term sat on the
+  edge). Holes are circles filled with `sfondo`. The figures draw axes without a grid (`griglia: false`), so they are NOT in
+  `PIANI_CON_RETICOLO`. Checks in `tests/analisi.test.cjs` (36 tests): tools re-derived another way, every curve read back from
+  the drawing within 1 px (scale fitted from the axis numbers by least squares), at least 3 px between labels and the dashed
+  asymptotes, numbers equal in four languages; mutation-tested 83/83 (one equivalent mutant replaced and documented in the
+  scratchpad `l2/mutazioni-an.py`, two escaped mutants led to new cases: `ragioneGeometrica` with a zero term, and a hole of
+  (x² − 4)/(2x − 4)).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -481,6 +498,33 @@ anything that must survive lives here instead.
   (3124 trials). Loaded with `liceo_probabilita_import_temporaneo` / `_pulizia`; after it: 694 lessons, 2082 translations, 706
   curriculum rows, 207 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages. With this the 2nd-year Piano list is
   covered.
+  3rd year, analysis (23 December 2026, request « continua con altri lezione », the Piano field « Analisi » of the classe
+  terza, which calls the meaning of the limit « uno dei cardini del programma di terza »): chapters « 26. Liceo, 3º anno –
+  Successioni e serie » (positions 244–253: what a sequence is, recursion with Fibonacci's rabbits (Liber abaci 1202),
+  arithmetic sequences with Gauss's 1 + … + 100 and the Niesen stairway (11 674 steps, 1669 m), geometric sequences, monotonic
+  and bounded sequences, the limit of a sequence with the ε-strip, the geometric series with Zeno's Achilles, Archimedes' 4/3
+  and 0.999… = 1, convergent and divergent series with Oresme (c. 1350), Jakob Bernoulli (sum of 1/n² below 2) and Euler
+  (born in Basel 1707, π²/6 « around 1735 »: MacTutor says 1735 on Euler's page and 1737 on Bernoulli's), completeness of R
+  with Dedekind's cuts (Zurich, Polytechnikum, 24 November 1858; published 1872), final test with a bouncing ball, 12 m) and
+  « 27. Liceo, 3º anno – Limiti e asintoti » (254–263: the idea of the limit of a function with Cauchy 1821 and Weierstrass,
+  limits at infinity and horizontal asymptotes, infinite limits and vertical asymptotes from the left and from the right,
+  rules and the indeterminate forms, rational functions at infinity by comparing degrees, 0/0 by factorising (Ruffini) or
+  rationalising, continuous functions with the three kinds of discontinuity and Bolzano's zero theorem (1817), oblique
+  asymptotes by polynomial division, sin x / x → 1 by the squeeze theorem and (1 + 1/n)ⁿ → e, final test with
+  (x² − x − 2)/(x − 1)). fr « Gymnase, 3e année – Suites et séries / Limites et asymptotes », de « 3. Gymnasialjahr – Folgen
+  und Reihen / Grenzwerte und Asymptoten », en « Upper secondary, year 3 – Sequences and series / Limits and asymptotes »;
+  grade « Liceo, 3º anno ». Names of the squeeze theorem: it « confronto » / « carabinieri », fr « gendarmes », de
+  « Einschnürungssatz » / « Sandwichsatz », en « squeeze theorem »; the zero theorem is « théorème des valeurs
+  intermédiaires » in French, « Nullstellensatz » in German. French calls the common difference « raison r » (lessons and the
+  figure key), the other languages d. Intervals ]a; b[ in it/de, ]a ; b[ in fr, (a, b) in en; limits are written « lim f(x) = L
+  per x → x₀ » on one line, one-sided x → 2⁻ / 2⁺. Curriculum slots `mat-su-01..10` (position − 243) and `mat-li-01..10`
+  (position − 253), ambito « Analisi », cycle 4, school year 14, `tradotta`; lesson_meta sources: the Piano, plus MacTutor
+  (Fibonacci, Gauss, Zeno, Archimedes, Jacob Bernoulli, Euler, Dedekind, Cauchy, Weierstrass, Bolzano), Frutigländer
+  8.6.2022 for the Niesen stairway and Kifowit–Stamps « The Harmonic Series Diverges Again and Again » for Oresme, where a
+  lesson quotes them. 124 exercises per language, every answer re-computed by `costruisci.py` and accepted by `isCorrect`
+  (3088 trials). Loaded with `liceo_analisi_import_temporaneo` / `_pulizia`; after it: 714 lessons, 2142 translations, 726
+  curriculum rows, 227 lesson_meta, old rows' md5 unchanged; browser check 80/80 pages (screenshots checked). Still missing
+  from the 3rd-year Piano: discrete random variables and space geometry (lines, planes, sphere).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

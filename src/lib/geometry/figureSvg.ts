@@ -37,6 +37,7 @@ import './figureTrigonometria';
 import './figureEsponenziali';
 import './figureVettori';
 import './figureProbabilita';
+import './figureAnalisi';
 import './figureCantoni';
 
 const COLORI: Record<Tinta, string> = {

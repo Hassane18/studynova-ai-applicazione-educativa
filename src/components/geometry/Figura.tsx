@@ -45,6 +45,7 @@ import '../../lib/geometry/figureTrigonometria';
 import '../../lib/geometry/figureEsponenziali';
 import '../../lib/geometry/figureVettori';
 import '../../lib/geometry/figureProbabilita';
+import '../../lib/geometry/figureAnalisi';
 import '../../lib/geometry/figureCantoni';
 
 // I colori didattici, uno per ruolo. Nel tema scuro vengono schiariti, come già
