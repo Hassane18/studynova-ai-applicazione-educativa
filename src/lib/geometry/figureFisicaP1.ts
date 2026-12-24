@@ -514,3 +514,219 @@ function cubo(x: number, y: number, lato: number, riempi: Tinta, bordo: Tinta): 
   prims.push(scritta(390, 384, '', { chiave: 'fis.p1.ognaTacca', corpo: 11, peso: 'normale', corsivo: true, ancora: 'fine', tinta: 'tenue' }));
   registra('fis-p1-ordini', fig(400, 396, prims, 'fis.p1.ordiniDid'));
 }
+
+// ===========================================================================
+// Lezioni 11–15 della parte 1 (24 dicembre 2026, terza tappa)
+// ===========================================================================
+export const DATI_P1C = {
+  // 340 000 = 3,4 · 10⁵: la virgola, che sta in fondo al numero, salta di 5 posti verso sinistra.
+  notazione: { cifre: '340000', x0: 120, passo: 34, y: 84, salti: 5 },
+  // Il righello della lezione sugli strumenti: portata 20 cm, sensibilità 1 mm.
+  portata: { x0: 30, y: 104, pxCm: 17, cm: 20, zoomCm: 15 },
+  // Il termometro dell'esercizio: da 0 °C a 50 °C, una tacca per grado, il liquido a 23 °C.
+  termometro: { x: 120, y0: 300, pxGrado: 5, max: 50, valore: 23 },
+  // Cinque misure dello stesso tempo, in secondi: media 2,4 s, errore assoluto (2,6 − 2,2) : 2 = 0,2 s.
+  misure: [2.3, 2.5, 2.4, 2.6, 2.2],
+  asse: { x0: 40, y: 112, da: 2.0, a: 2.8, pxDecimo: 40 },
+  // I quattro bersagli: centro, scostamento della media dal centro e dispersione dei colpi.
+  bersagli: [
+    { c: P(100, 74), chiave: 'fis.p1.tPA', media: P(0, 0), raggio: 8 },
+    { c: P(300, 74), chiave: 'fis.p1.tPnA', media: P(20, -14), raggio: 8 },
+    { c: P(100, 214), chiave: 'fis.p1.tAnP', media: P(0, 0), raggio: 26 },
+    { c: P(300, 214), chiave: 'fis.p1.tNN', media: P(16, 14), raggio: 22 },
+  ],
+};
+
+// Lezione 11: 340 000 = 3,4 · 10⁵.
+{
+  const { cifre, x0, passo, y, salti } = DATI_P1C.notazione;
+  const prims: Prim[] = [];
+  [...cifre].forEach((c, i) => prims.push(scritta(x0 + passo * i, y, c, { corpo: 28, tinta: i < 2 ? 'blu' : 'base' })));
+  // I posti della virgola: fra una cifra e l'altra, e in fondo al numero.
+  const posto = (k: number): number => x0 + passo * k - passo / 2;
+  const fine = cifre.length;
+  prims.push(puntino(P(posto(fine), y + 12), 'rosso', 3));
+  let d = '';
+  for (let k = fine; k > fine - salti; k--) d += `M${posto(k)} ${y - 20}Q${posto(k) - passo / 2} ${y - 38} ${posto(k - 1)} ${y - 20}`;
+  prims.push({ t: 'path', d, bordo: 'rosso', spessore: 1.6 });
+  prims.push({ t: 'freccia', da: P(posto(fine), 34), a: P(posto(fine - salti), 34), tinta: 'rosso', spessore: 1.8 });
+  prims.push(scritta((posto(fine) + posto(fine - salti)) / 2, 14, '', { chiave: 'fis.p1.salti5', corpo: 12, tinta: 'rosso' }));
+  // Il segno dei decimali della lingua: virgola in italiano e francese, punto in tedesco e inglese.
+  prims.push(scritta(posto(fine - salti), y + 4, '', { chiave: 'fis.p1.virgola', corpo: 28, tinta: 'rosso' }));
+  // Sotto: 3,4 · 10⁵, con i nomi delle due parti.
+  const yr = 156;
+  prims.push(scritta(140, yr, '', { chiave: 'fis.p1.n34', corpo: 28, tinta: 'blu' }));
+  prims.push(scritta(190, yr, '·', { corpo: 28 }));
+  prims.push(scritta(232, yr + 2, '10', { corpo: 28 }));
+  prims.push(scritta(252, yr - 12, String(salti), { corpo: 17, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(segmento(P(140, yr + 20), P(118, 196), 'tenue', 1.2));
+  prims.push(segmento(P(240, yr + 20), P(290, 196), 'tenue', 1.2));
+  prims.push(scritta(114, 208, '', { chiave: 'fis.p1.fra1e10', corpo: 12, tinta: 'blu' }));
+  prims.push(scritta(300, 208, '', { chiave: 'fis.p1.potenza10', corpo: 12 }));
+  registra('fis-p1-notazione', fig(400, 224, prims, 'fis.p1.notazioneDid'));
+}
+
+// Lezione 12: com'è fatta una formula, v = d : t, e come si controllano le unità.
+{
+  const prims: Prim[] = [];
+  const y = 80;
+  prims.push(scritta(110, y, 'v', { corpo: 34, tinta: 'blu', corsivo: true }));
+  prims.push(scritta(150, y, '=', { corpo: 30 }));
+  prims.push(scritta(200, y - 22, 'd', { corpo: 30, tinta: 'verde', corsivo: true }));
+  prims.push(segmento(P(180, y), P(220, y), 'base', 2.2));
+  prims.push(scritta(200, y + 24, 't', { corpo: 30, tinta: 'rosso', corsivo: true }));
+  // I nomi delle tre lettere.
+  prims.push(scritta(110, y + 44, '', { chiave: 'fis.p1.velocita', corpo: 12, tinta: 'blu' }));
+  prims.push({ t: 'freccia', da: P(262, y - 22), a: P(218, y - 22), tinta: 'verde', spessore: 1.4 });
+  prims.push(scritta(268, y - 22, '', { chiave: 'fis.p1.distanza', corpo: 12, tinta: 'verde', ancora: 'inizio' }));
+  prims.push({ t: 'freccia', da: P(262, y + 24), a: P(218, y + 24), tinta: 'rosso', spessore: 1.4 });
+  prims.push(scritta(268, y + 24, '', { chiave: 'fis.p1.tempo', corpo: 12, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(segmento(P(20, 152), P(380, 152), 'tenue', 1, true));
+  // Le unità seguono la stessa formula: m/s = m : s.
+  const yu = 200;
+  prims.push(scritta(110, yu, 'm/s', { corpo: 22, tinta: 'blu' }));
+  prims.push(scritta(150, yu, '=', { corpo: 22 }));
+  prims.push(scritta(200, yu - 16, 'm', { corpo: 22, tinta: 'verde' }));
+  prims.push(segmento(P(184, yu), P(216, yu), 'base', 1.8));
+  prims.push(scritta(200, yu + 17, 's', { corpo: 22, tinta: 'rosso' }));
+  prims.push(scritta(200, yu + 46, '', { chiave: 'fis.p1.unitaCalcolo', corpo: 12 }));
+  registra('fis-p1-formula', fig(400, 262, prims, 'fis.p1.formulaDid'));
+}
+
+// Lezione 13: il triangolo di d = v · t e le tre formule che se ne leggono.
+{
+  const prims: Prim[] = [];
+  const A = P(110, 24), B = P(20, 196), C = P(200, 196);
+  prims.push({ t: 'poly', punti: [A, B, C], riempi: 'pieno', bordo: 'blu', spessore: 2.2, chiusa: true });
+  prims.push(segmento(P(56, 128), P(164, 128), 'blu', 2));
+  prims.push(segmento(P(110, 128), P(110, 196), 'blu', 2));
+  prims.push(scritta(110, 88, 'd', { corpo: 30, tinta: 'verde', corsivo: true }));
+  prims.push(scritta(78, 166, 'v', { corpo: 30, tinta: 'blu', corsivo: true }));
+  prims.push(scritta(142, 166, 't', { corpo: 30, tinta: 'rosso', corsivo: true }));
+  // A destra le tre formule: le frazioni sono disegnate impilate.
+  prims.push(scritta(268, 50, 'd = v · t', { corpo: 18, corsivo: true }));
+  prims.push(scritta(258, 112, 'v =', { corpo: 18, corsivo: true }));
+  prims.push(...frazione(300, 112, 'd', 't'));
+  prims.push(scritta(258, 180, 't =', { corpo: 18, corsivo: true }));
+  prims.push(...frazione(300, 180, 'd', 'v'));
+  prims.push(scritta(200, 226, '', { chiave: 'fis.p1.copri', corpo: 12, peso: 'normale', corsivo: true }));
+  registra('fis-p1-triangolo', fig(400, 240, prims, 'fis.p1.triangoloDid'));
+}
+
+// Lezione 13: la bilancia in equilibrio di x + 3 = 7. I piatti stanno sopra il giogo, sorretti da due aste.
+export const BILANCIA = { giogo: 150, piatti: 130, centri: [90, 310], lato: 16 };
+{
+  const { giogo, piatti, centri, lato } = BILANCIA;
+  const prims: Prim[] = [];
+  const fulcro = P(200, giogo);
+  prims.push({ t: 'poly', punti: [fulcro, P(174, 204), P(226, 204)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6, chiusa: true });
+  prims.push(segmento(P(centri[0], giogo), P(centri[1], giogo), 'base', 3));
+  prims.push({ t: 'cerchio', c: fulcro, r: 4, riempi: 'base', bordo: 'base', spessore: 1 });
+  for (const cx of centri) {
+    prims.push(segmento(P(cx, piatti), P(cx, giogo), 'base', 2.4));
+    prims.push(segmento(P(cx - 60, piatti), P(cx + 60, piatti), 'base', 3));
+  }
+  // A sinistra la scatola x e 3 pesetti da 1; a destra 7 pesetti da 1, su due file.
+  const pesetto = (x: number, yb: number): Prim[] => [rettangolo(x - lato / 2, yb - lato, lato, lato, 'pienoVerde', 'verde', 1.2), scritta(x, yb - lato / 2, '1', { corpo: 10, peso: 'normale' })];
+  const base = piatti - 2;
+  prims.push(rettangolo(46, base - 32, 32, 32, 'pieno', 'blu', 1.6));
+  prims.push(scritta(62, base - 16, 'x', { corpo: 16, tinta: 'blu', corsivo: true }));
+  for (const x of [94, 114, 134]) prims.push(...pesetto(x, base));
+  for (let i = 0; i < 4; i++) prims.push(...pesetto(280 + i * 20, base));
+  for (let i = 0; i < 3; i++) prims.push(...pesetto(290 + i * 20, base - lato - 2));
+  prims.push(scritta(centri[0], 70, 'x + 3', { corpo: 18, tinta: 'blu', corsivo: true }));
+  prims.push(scritta(200, 70, '=', { corpo: 18 }));
+  prims.push(scritta(centri[1], 70, '7', { corpo: 18 }));
+  prims.push(scritta(200, 18, '', { chiave: 'fis.p1.togliTre', corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(200, 42, 'x = 7 − 3 = 4', { corpo: 16, tinta: 'rosso', corsivo: true }));
+  registra('fis-p1-bilancia', fig(400, 214, prims, 'fis.p1.bilanciaDid'));
+}
+
+// Lezione 14: portata e sensibilità di un righello.
+{
+  const { x0, y, pxCm, cm, zoomCm } = DATI_P1C.portata;
+  const prims: Prim[] = [...righello(x0, y, pxCm, cm)];
+  // La portata: una quota sopra il righello, da 0 a 20 cm.
+  const xf = x0 + cm * pxCm;
+  prims.push(segmento(P(x0, 80), P(xf, 80), 'blu', 1.6));
+  prims.push(segmento(P(x0, 73), P(x0, 87), 'blu', 1.6));
+  prims.push(segmento(P(xf, 73), P(xf, 87), 'blu', 1.6));
+  prims.push(scritta((x0 + xf) / 2, 62, '', { chiave: 'fis.p1.portata20', corpo: 13, tinta: 'blu' }));
+  // La sensibilità: una lente che ingrandisce due millimetri vicino al 15.
+  const zx = x0 + zoomCm * pxCm;
+  const L = P(300, 222);
+  prims.push(segmento(P(zx, y + 40), P(L.x - 10, L.y - 38), 'tenue', 1.2, true));
+  prims.push({ t: 'cerchio', c: L, r: 40, riempi: 'sfondo', bordo: 'rosso', spessore: 2 });
+  let d = '';
+  for (const dx of [-24, 0, 24]) d += `M${L.x + dx} ${L.y - 24}V${L.y - (dx === 0 ? 4 : 10)}`;
+  prims.push({ t: 'path', d, bordo: 'base', spessore: 1.6 });
+  prims.push(segmento(P(L.x, L.y + 8), P(L.x + 24, L.y + 8), 'rosso', 1.6));
+  prims.push(segmento(P(L.x, L.y + 3), P(L.x, L.y + 13), 'rosso', 1.4));
+  prims.push(segmento(P(L.x + 24, L.y + 3), P(L.x + 24, L.y + 13), 'rosso', 1.4));
+  prims.push(scritta(L.x + 12, L.y + 24, '1 mm', { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(150, 222, '', { chiave: 'fis.p1.sensib1mm', corpo: 13, tinta: 'rosso' }));
+  registra('fis-p1-portata', fig(400, 272, prims, 'fis.p1.portataDid'));
+}
+
+// Esercizio della lezione 14: che temperatura segna il termometro?
+{
+  const { x, y0, pxGrado, max, valore } = DATI_P1C.termometro;
+  const prims: Prim[] = [];
+  const cima = y0 - max * pxGrado;
+  prims.push(rettangolo(x - 9, cima - 14, 18, y0 - cima + 14, 'sfondo', 'base', 1.8));
+  prims.push({ t: 'cerchio', c: P(x, y0 + 16), r: 16, riempi: 'rosso', bordo: 'base', spessore: 1.8 });
+  prims.push(rettangolo(x - 4, y0 - valore * pxGrado, 8, valore * pxGrado + 4, 'rosso', 'rosso', 0.5));
+  let d = '';
+  for (let g = 0; g <= max; g++) {
+    const yy = y0 - g * pxGrado;
+    d += `M${x + 9} ${yy}H${x + 9 + (g % 10 === 0 ? 18 : g % 5 === 0 ? 12 : 6)}`;
+  }
+  prims.push({ t: 'path', d, bordo: 'base', spessore: 1 });
+  for (let g = 0; g <= max; g += 10) prims.push(scritta(x + 46, y0 - g * pxGrado, String(g), { corpo: 13, peso: 'normale' }));
+  prims.push(scritta(x + 46, cima - 26, '°C', { corpo: 14 }));
+  registra('es-fis-p1-termometro', fig(280, 340, prims));
+}
+
+// Lezione 15: precisione e accuratezza, quattro bersagli.
+{
+  const prims: Prim[] = [];
+  for (const { c, chiave, media, raggio } of DATI_P1C.bersagli) {
+    for (const [r, f] of [[44, 'sfondo'], [30, 'pieno'], [16, 'sfondo']] as [number, Tinta][]) prims.push({ t: 'cerchio', c, r, riempi: f, bordo: 'tenue', spessore: 1.4 });
+    prims.push({ t: 'cerchio', c, r: 4, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+    // Cinque colpi attorno alla loro media, a distanza « raggio » (uno proprio sulla media).
+    const m = P(c.x + media.x, c.y + media.y);
+    const colpi = [P(0, 0), P(raggio, 0), P(-raggio, 0), P(0, raggio), P(0, -raggio)];
+    for (const k of colpi) prims.push(puntino(P(m.x + k.x, m.y + k.y), 'blu', 3));
+    prims.push(scritta(c.x, c.y + 58, '', { chiave, corpo: 12 }));
+  }
+  registra('fis-p1-bersagli', fig(400, 290, prims, 'fis.p1.bersagliDid'));
+}
+
+// Lezione 15: cinque misure su una retta, la media e l'errore assoluto.
+{
+  const { x0, y, da, a, pxDecimo } = DATI_P1C.asse;
+  const misure = DATI_P1C.misure;
+  const X = (v: number): number => d1(x0 + ((v - da) * 10) * pxDecimo);
+  const prims: Prim[] = [];
+  prims.push({ t: 'freccia', da: P(x0 - 16, y), a: P(X(a) + 22, y), tinta: 'base', spessore: 1.8 });
+  let d = '';
+  for (let k = 0; k <= Math.round((a - da) * 10); k++) d += `M${x0 + k * pxDecimo} ${y - 5}V${y + 5}`;
+  prims.push({ t: 'path', d, bordo: 'base', spessore: 1.4 });
+  for (const [v, chiave] of [[2.0, 'fis.p1.d20'], [2.2, 'fis.p1.d22'], [2.4, 'fis.p1.d24'], [2.6, 'fis.p1.d26'], [2.8, 'fis.p1.d28']] as [number, string][]) prims.push(scritta(X(v), y + 18, '', { chiave, corpo: 12, peso: 'normale' }));
+  prims.push(scritta(X(a) + 22, y + 18, 's', { corpo: 12, ancora: 'mezzo' }));
+  for (const v of misure) prims.push(puntino(P(X(v), y - 16), 'blu', 5));
+  // La media, in rosso, tratteggiata.
+  const media = misure.reduce((s, v) => s + v, 0) / misure.length;
+  prims.push(segmento(P(X(media), y - 46), P(X(media), y + 6), 'rosso', 1.6, true));
+  prims.push(scritta(X(media), y - 56, '', { chiave: 'fis.p1.valoreMedio', corpo: 12, tinta: 'rosso' }));
+  // Sotto: la dispersione (massimo − minimo) e la sua metà.
+  const lo = Math.min(...misure), hi = Math.max(...misure);
+  const yq = y + 46;
+  prims.push(segmento(P(X(lo), yq), P(X(hi), yq), 'verde', 1.6));
+  prims.push(segmento(P(X(lo), yq - 6), P(X(lo), yq + 6), 'verde', 1.6));
+  prims.push(segmento(P(X(hi), yq - 6), P(X(hi), yq + 6), 'verde', 1.6));
+  prims.push(scritta(X(media), yq + 18, '', { chiave: 'fis.p1.dispMaxMin', corpo: 12, tinta: 'verde' }));
+  prims.push(scritta(200, yq + 46, '', { chiave: 'fis.p1.errAss', corpo: 12 }));
+  prims.push(scritta(200, yq + 72, '', { chiave: 'fis.p1.risultatoT', corpo: 16, tinta: 'blu' }));
+  registra('fis-p1-dispersione', fig(400, 250, prims, 'fis.p1.dispersioneDid'));
+}

@@ -8,7 +8,7 @@ così una sessione nuova riparte esattamente da qui.
 
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
-| 1 – Le fondamenta della fisica | 20 | 10 di 21 (argomenti 1–10) | 350 | 13 + 1 riusata | it fr de en | in corso |
+| 1 – Le fondamenta della fisica | 20 | 15 di 21 (argomenti 1–15) | 525 | 21 + 1 riusata | it fr de en | in corso |
 | 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
@@ -21,8 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 1, argomento 11 « La notazione scientifica » (posizione 111), poi gli
-argomenti 12–20 e la lezione di ripasso della parte (posizione 190).
+**Prossimo punto da sviluppare:** Parte 1, argomento 16 « Le cifre significative » (posizione 116), poi gli
+argomenti 17–20 e la lezione di ripasso della parte (posizione 190).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -38,13 +38,17 @@ argomenti 12–20 e la lezione di ripasso della parte (posizione 190).
 | 108 | fis-p1-08-prefissi | Multipli e sottomultipli | 35 | 24 | fis-p1-potenze |
 | 109 | fis-p1-09-conversioni | Le conversioni | 35 | 26 | fis-p1-scala, fis-p1-quadrato |
 | 110 | fis-p1-10-potenze | Le potenze di 10 | 35 | 27 | fis-p1-ordini |
+| 111 | fis-p1-11-notazione | La notazione scientifica | 35 | 23 | fis-p1-notazione |
+| 112 | fis-p1-12-formule | Le formule in fisica | 35 | 21 | fis-p1-formula |
+| 113 | fis-p1-13-incognita | Isolare un'incognita | 35 | 20 | fis-p1-bilancia, fis-p1-triangolo |
+| 114 | fis-p1-14-strumenti | Gli strumenti di misura | 35 | 21 | fis-p1-portata; esercizio es-fis-p1-termometro |
+| 115 | fis-p1-15-errori | Gli errori di misura | 35 | 19 | fis-p1-bersagli, fis-p1-dispersione |
 
-Totale: 350 attività per lingua (1400 nelle quattro lingue), 164 errori tipici per lingua.
+Totale: 525 attività per lingua (2100 nelle quattro lingue), 268 errori tipici per lingua.
 
 ### Ordine degli argomenti della parte 1 (da scrivere)
 
-111 La notazione scientifica · 112 Le formule in fisica · 113 Isolare un'incognita ·
-114 Gli strumenti di misura · 115 Gli errori di misura · 116 Le cifre significative · 117 Proporzionalità diretta
+116 Le cifre significative · 117 Proporzionalità diretta
 e inversa · 118 Tabelle e grafici · 119 Leggere un grafico · 120 Il metodo scientifico · 190 Ripasso e test
 finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
 Nota: « Potenze di 10 » viene **prima** di « Notazione scientifica » (nella richiesta erano 11 e 10), perché la
@@ -165,6 +169,20 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   **prima** del caricamento (dicono « unità molto usate che non fanno parte del SI »). Le lezioni vecchie di scuola media
   non sono state controllate su questo punto né toccate.
 
+- Lezioni 11–15 (lette online il 24.12.2026): OpenStax, Prealgebra 2e, 10.5 « Integer Exponents and Scientific Notation »
+  (il primo fattore va da 1 a meno di 10); NASA Earth Fact Sheet (massa della Terra 5,9722 · 10²⁴ kg); OpenStax, College
+  Physics 2e, 2.3 « Time, Velocity, and Speed » (velocità media = Δx : Δt, Δ = finale meno iniziale); NIST SP 811 (2008),
+  sez. 10.1 e lista di controllo n. 14 (simboli delle grandezze in corsivo, delle unità in carattere dritto: la pagina
+  « Writing with SI Units » non lo dice, per questo si cita SP 811); OpenStax, Prealgebra 2e, 8.1 e 3.5 (la stessa
+  operazione sui due lati, controllo sostituendo; il primo indirizzo provato, « 2-2-… », non esiste: si cita quello
+  vero); Zanichelli « Errori di misura » (portata = valore massimo, sensibilità = valore minimo apprezzabile, errori
+  sistematici e accidentali, valore medio, semidispersione massima, errore relativo); OpenStax, College Physics 2e,
+  1.3 « Accuracy, Precision, and Significant Figures » (accuratezza, precisione, il bersaglio, A ± δA). Termini nelle
+  lingue: fr portée / sensibilité / incertitude absolue et relative / précises et justes; de Messbereich / Auflösung /
+  absoluter und relativer Fehler / präzise und richtig; en range / resolution / absolute and percentage uncertainty /
+  precise and accurate. Una frase tedesca su un altro nome della risoluzione (non verificato) è stata tolta prima del
+  caricamento.
+
 ## Test effettuati
 
 - 24.12.2026: `npm run test:math` 1128/1128 (compresi i 4 test nuovi delle spiegazioni e i 13 delle figure
@@ -188,6 +206,17 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fisica_p1b_import_temporaneo` / `_pulizia`; dopo: 826 lezioni, 2478 traduzioni, 826 righe di curriculum, 339
   lesson_meta); browser: 40/40 pagine di lezione (10 lezioni × 4 lingue) e scheda Esercizi in 4 lingue, compresa
   quella della lezione 7 con la figura del cilindro nella domanda.
+- 24.12.2026, lezioni 11–15: `npm run test:math` 1143/1143 (8 test nuovi che rileggono le figure dal disegno: le 5 cifre
+  di 340 000 e i 5 salti della virgola, che in ogni lingua è il segno dei decimali di quella lingua (virgola in it/fr,
+  punto in de/en); d sopra t e m sopra s nella formula; il triangolo e le sue tre formule; i pesetti 3 e 7 della
+  bilancia con « x = 7 − 3 = 4 »; portata 20 cm e 1 mm nella lente; il termometro con una tacca per grado e il
+  liquido a 23 °C; media e dispersione dei colpi nei quattro bersagli; le cinque misure, la media 2,4 s e l'errore
+  0,2 s, con i numeri delle etichette uguali ai conti in ogni lingua); controllo dei tipi senza errori; costruttore:
+  nessun problema; prova delle risposte con `isCorrect` / `erroreRiconosciuto`: 13 992 prove, 0 errori; database:
+  righe vecchie con le stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700
+  esercizi, 416 errori tipici nelle 4 lingue; migrazioni `fisica_p1c_import_temporaneo` / `_pulizia`; dopo: 831
+  lezioni, 2493 traduzioni, 831 righe di curriculum, 344 lesson_meta); browser: 60/60 pagine di lezione (15 lezioni ×
+  4 lingue) e scheda Esercizi della lezione 14 in 4 lingue, con il termometro nella domanda.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

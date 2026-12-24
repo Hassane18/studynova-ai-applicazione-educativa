@@ -169,6 +169,167 @@ test('gli ordini di grandezza: una tacca per ogni potenza di 10, e ogni cosa sul
   }
 });
 
+
+// ---------------------------------------------------------------------------
+// Le figure delle lezioni 11–15
+// ---------------------------------------------------------------------------
+const Cc = FP.DATI_P1C;
+const numeriEn = (k) => (DICT.en[k].match(/\d+(?:\.\d+)?/g) || []).map(Number);
+
+test('la notazione scientifica: 340 000, la virgola salta di 5 posti e diventa 3,4 · 10⁵', () => {
+  const { cifre, x0, passo, salti } = Cc.notazione;
+  const t = testi('fis-p1-notazione');
+  const grandi = t.filter((q) => q.corpo === 28 && /^\d$/.test(q.testo)).sort((a, b) => a.p.x - b.p.x);
+  assert.equal(grandi.map((q) => q.testo).join(''), cifre);
+  grandi.forEach((q, i) => assert.ok(vicino(q.p.x, x0 + passo * i), `cifra ${i}`));
+  const archi = grezze('fis-p1-notazione').find((q) => q.t === 'path' && q.bordo === 'rosso');
+  assert.equal((archi.d.match(/Q/g) || []).length, salti, 'un arco per salto');
+  const freccia = grezze('fis-p1-notazione').find((q) => q.t === 'freccia');
+  assert.ok(freccia.a.x < freccia.da.x && vicino(freccia.da.x - freccia.a.x, passo * salti), 'la freccia va a sinistra di 5 posti');
+  const virgola = t.find((q) => q.chiave === 'fis.p1.virgola');
+  assert.ok(vicino(virgola.p.x, x0 + passo / 2), 'la virgola nuova sta fra la prima e la seconda cifra');
+  assert.equal(t.find((q) => q.corpo === 17).testo, String(salti));
+  // 3,4 · 10⁵ è proprio 340 000, in ogni lingua.
+  for (const l of LINGUE) assert.equal(Math.round(Number(DICT[l]['fis.p1.n34'].replace(',', '.')) * 10 ** salti), Number(cifre), l);
+  for (const l of LINGUE) assert.ok(DICT[l]['fis.p1.n34'].includes(DICT[l]['fis.p1.virgola']), `${l}: lo stesso segno dei decimali`);
+  const coeff = Number(DICT.en['fis.p1.n34']);
+  assert.ok(coeff >= 1 && coeff < 10, 'il numero davanti sta fra 1 e 10');
+});
+
+test('la formula v = d : t: d sopra la linea, t sotto, e le unità fanno lo stesso: m sopra, s sotto', () => {
+  const t = testi('fis-p1-formula');
+  const linee = grezze('fis-p1-formula').filter((q) => q.t === 'linea' && q.da.y === q.a.y && !q.tratteggio);
+  for (const [sopra, sotto] of [['d', 't'], ['m', 's']]) {
+    const a = t.find((q) => q.testo === sopra);
+    const b = t.find((q) => q.testo === sotto);
+    const l = linee.find((x) => vicino((x.da.x + x.a.x) / 2, a.p.x) && a.p.y < x.da.y && b.p.y > x.da.y);
+    assert.ok(l, `${sopra} sopra e ${sotto} sotto la stessa linea`);
+    assert.ok(vicino(a.p.x, b.p.x), 'centrati');
+  }
+  // I nomi giusti accanto alle lettere giuste.
+  assert.equal(t.find((q) => q.chiave === 'fis.p1.distanza').tinta, t.find((q) => q.testo === 'd').tinta);
+  assert.equal(t.find((q) => q.chiave === 'fis.p1.tempo').tinta, t.find((q) => q.testo === 't').tinta);
+  assert.equal(t.find((q) => q.chiave === 'fis.p1.velocita').tinta, t.find((q) => q.testo === 'v').tinta);
+});
+
+test('il triangolo di d = v · t: d in alto, v e t in basso, e le tre formule scritte a destra', () => {
+  const g = grezze('fis-p1-triangolo');
+  const t = testi('fis-p1-triangolo');
+  const tri = g.find((q) => q.t === 'poly' && q.punti.length === 3);
+  const divisorio = g.find((q) => q.t === 'linea' && q.da.y === q.a.y && q.tinta === 'blu');
+  const d = t.find((q) => q.testo === 'd' && q.corpo === 30);
+  const v = t.find((q) => q.testo === 'v' && q.corpo === 30);
+  const tt = t.find((q) => q.testo === 't' && q.corpo === 30);
+  assert.ok(d.p.y < divisorio.da.y && v.p.y > divisorio.da.y && tt.p.y > divisorio.da.y);
+  assert.ok(v.p.x < tt.p.x);
+  const top = tri.punti.reduce((a, b) => (a.y < b.y ? a : b));
+  assert.ok(vicino(d.p.x, top.x), 'd sotto la punta');
+  assert.ok(t.some((q) => q.testo === 'd = v · t'));
+  // v = d sopra t, t = d sopra v: si leggono coprendo la lettera cercata.
+  for (const [chi, num, den] of [['v =', 'd', 't'], ['t =', 'd', 'v']]) {
+    const eq = t.find((q) => q.testo === chi);
+    const n = t.find((q) => q.testo === num && q.corpo === 15 && vicino(q.p.y, eq.p.y - 12));
+    const dd = t.find((q) => q.testo === den && q.corpo === 15 && vicino(q.p.y, eq.p.y + 13));
+    assert.ok(n && dd && vicino(n.p.x, dd.p.x), chi);
+  }
+});
+
+test('la bilancia: x più 3 pesetti a sinistra, 7 pesetti a destra, e la scritta x = 7 − 3 = 4 torna', () => {
+  const { centri } = FP.BILANCIA;
+  const g = grezze('fis-p1-bilancia');
+  const pesi = g.filter((q) => q.t === 'poly' && q.riempi === 'pienoVerde');
+  const cx = (q) => (Math.min(...q.punti.map((p) => p.x)) + Math.max(...q.punti.map((p) => p.x))) / 2;
+  const sx = pesi.filter((q) => cx(q) < 200).length;
+  const dx = pesi.filter((q) => cx(q) > 200).length;
+  assert.deepEqual([sx, dx], [3, 7]);
+  const scatola = g.find((q) => q.t === 'poly' && q.riempi === 'pieno');
+  assert.ok(cx(scatola) < 200, 'la scatola x è a sinistra');
+  assert.ok(testi('fis-p1-bilancia').some((q) => q.testo === `x = ${dx} − ${sx} = ${dx - sx}`));
+  // Ogni pesetto ha il suo 1 al centro, e nessun peso sporge dal suo piatto.
+  for (const q of pesi) {
+    const c = cx(q);
+    assert.ok(testi('fis-p1-bilancia').some((t) => t.testo === '1' && vicino(t.p.x, c)));
+    const piatto = centri.find((x) => Math.abs(x - c) < 60);
+    assert.ok(piatto !== undefined, 'il peso sta su un piatto');
+  }
+});
+
+test('il righello degli strumenti: portata 20 cm dalla tacca 0 alla 20, e la lente con 1 mm fra due tacche', () => {
+  const { x0, pxCm, cm } = Cc.portata;
+  assert.equal(cm, 20);
+  const quote = grezze('fis-p1-portata').filter((q) => q.t === 'linea' && q.tinta === 'blu' && q.da.y === q.a.y);
+  assert.ok(quote.some((q) => vicino(q.da.x, x0) && vicino(q.a.x, x0 + cm * pxCm)));
+  assert.ok(numeriEn('fis.p1.portata20').includes(cm));
+  const lente = grezze('fis-p1-portata').find((q) => q.t === 'cerchio' && q.r === 40);
+  const tacche = [...grezze('fis-p1-portata').filter((q) => q.t === 'path')[1].d.matchAll(/M([\d.]+) /g)].map((m) => Number(m[1]));
+  assert.equal(tacche.length, 3);
+  assert.ok(vicino(tacche[1] - tacche[0], tacche[2] - tacche[1]));
+  const misura = grezze('fis-p1-portata').filter((q) => q.t === 'linea' && q.tinta === 'rosso' && q.da.y === q.a.y)[0];
+  assert.ok(vicino(misura.a.x - misura.da.x, tacche[1] - tacche[0]), 'la quota rossa è lunga una tacca');
+  assert.ok(Math.hypot(misura.da.x - lente.c.x, misura.da.y - lente.c.y) < 40);
+  assert.ok(numeriEn('fis.p1.sensib1mm').includes(1));
+});
+
+test('il termometro dell’esercizio: una tacca per grado, i numeri sulle tacche lunghe, il liquido a 23 °C', () => {
+  const { x, y0, pxGrado, max, valore } = Cc.termometro;
+  const g = grezze('es-fis-p1-termometro');
+  const tac = [...g.find((q) => q.t === 'path').d.matchAll(/M([\d.]+) ([\d.]+)H([\d.]+)/g)].map((m) => ({ y: Number(m[2]), l: Number(m[3]) - Number(m[1]) }));
+  assert.equal(tac.length, max + 1);
+  tac.forEach((q, gr) => {
+    assert.ok(vicino(q.y, y0 - gr * pxGrado), `tacca ${gr}`);
+    assert.equal(q.l, gr % 10 === 0 ? 18 : gr % 5 === 0 ? 12 : 6);
+  });
+  for (let gr = 0; gr <= max; gr += 10) assert.ok(testi('es-fis-p1-termometro').some((q) => q.testo === String(gr) && vicino(q.p.y, y0 - gr * pxGrado)));
+  const liquido = g.find((q) => q.t === 'poly' && q.riempi === 'rosso');
+  assert.ok(vicino(Math.min(...liquido.punti.map((p) => p.y)), y0 - valore * pxGrado), 'la cima del liquido');
+  assert.ok(x > 0 && valore === 23);
+});
+
+test('i quattro bersagli: la media dei colpi e la loro dispersione dicono davvero accurate e precise', () => {
+  const g = grezze('fis-p1-bersagli');
+  const colpi = g.filter((q) => q.t === 'cerchio' && q.riempi === 'blu');
+  const centri = g.filter((q) => q.t === 'cerchio' && q.riempi === 'rosso');
+  assert.equal(centri.length, 4);
+  const attese = { 'fis.p1.tPA': [true, true], 'fis.p1.tPnA': [true, false], 'fis.p1.tAnP': [false, true], 'fis.p1.tNN': [false, false] };
+  for (const c of centri) {
+    const miei = colpi.filter((q) => Math.hypot(q.c.x - c.c.x, q.c.y - c.c.y) < 50);
+    assert.equal(miei.length, 5);
+    const m = { x: miei.reduce((s, q) => s + q.c.x, 0) / 5, y: miei.reduce((s, q) => s + q.c.y, 0) / 5 };
+    const accurata = Math.hypot(m.x - c.c.x, m.y - c.c.y) < 3;
+    const precisa = Math.max(...miei.map((q) => Math.hypot(q.c.x - m.x, q.c.y - m.y))) <= 10;
+    // I colpi non si toccano: si contano uno per uno.
+    for (const a of miei) for (const b of miei) if (a !== b) assert.ok(Math.hypot(a.c.x - b.c.x, a.c.y - b.c.y) > a.r + b.r, 'colpi staccati');
+    const nome = testi('fis-p1-bersagli').find((q) => vicino(q.p.x, c.c.x) && q.p.y > c.c.y && q.p.y < c.c.y + 70);
+    assert.deepEqual([precisa, accurata], attese[nome.chiave], nome.chiave);
+  }
+});
+
+test('cinque misure: ogni puntino sul suo valore, la media 2,4 s, l’errore assoluto (2,6 − 2,2) : 2 = 0,2 s', () => {
+  const { x0, da, pxDecimo } = Cc.asse;
+  const mis = Cc.misure;
+  const X = (v) => x0 + (v - da) * 10 * pxDecimo;
+  const g = grezze('fis-p1-dispersione');
+  const punti = g.filter((q) => q.t === 'cerchio' && q.riempi === 'blu').map((q) => q.c.x).sort((a, b) => a - b);
+  assert.deepEqual(punti.map((x) => Math.round(x * 10) / 10), mis.slice().sort().map((v) => Math.round(X(v) * 10) / 10));
+  const media = mis.reduce((s, v) => s + v, 0) / mis.length;
+  const lo = Math.min(...mis), hi = Math.max(...mis);
+  assert.ok(vicino(media, 2.4, 1e-9));
+  const rossa = g.find((q) => q.t === 'linea' && q.tinta === 'rosso' && q.tratteggio);
+  assert.ok(vicino(rossa.da.x, X(media), 0.06));
+  const verde = g.find((q) => q.t === 'linea' && q.tinta === 'verde' && q.da.y === q.a.y);
+  assert.ok(vicino(verde.da.x, X(lo), 0.06) && vicino(verde.a.x, X(hi), 0.06));
+  // I numeri scritti nelle etichette sono quelli dei conti, in ogni lingua (qui in inglese, col punto).
+  assert.ok(vicino(numeriEn('fis.p1.valoreMedio')[0], media, 1e-9));
+  assert.ok(vicino(numeriEn('fis.p1.dispMaxMin')[0], hi - lo, 1e-9));
+  const e = numeriEn('fis.p1.errAss');
+  assert.ok(vicino(e[0], hi - lo, 1e-9) && e[1] === 2 && vicino(e[2], (hi - lo) / 2, 1e-9));
+  assert.deepEqual(numeriEn('fis.p1.risultatoT'), [media, (hi - lo) / 2].map((v) => Math.round(v * 10) / 10));
+  for (const [k, v] of [['fis.p1.d20', 2.0], ['fis.p1.d22', 2.2], ['fis.p1.d24', 2.4], ['fis.p1.d26', 2.6], ['fis.p1.d28', 2.8]]) {
+    for (const l of LINGUE) assert.equal(Number(DICT[l][k].replace(',', '.')), v, `${k} ${l}`);
+    assert.ok(testi('fis-p1-dispersione').some((q) => q.chiave === k && vicino(q.p.x, X(v), 0.06)), `${k} sotto la sua tacca`);
+  }
+});
+
 test('la velocità del suono che le lezioni usano è 340 m/s', () => {
   assert.equal(FP.DATI_P1.velocitaSuono, 340);
 });
@@ -312,7 +473,7 @@ test('il cilindro graduato: una tacca ogni 2 mL, i numeri sulle tacche lunghe e 
 
 test('le parole: tutte le chiavi fis.p1.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p1.'));
-  assert.equal(chiavi.length, 75);
+  assert.equal(chiavi.length, 107);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
   // I nomi che le lezioni usano.
@@ -341,5 +502,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p1-cilindro', 'es-fis-p1-righello', 'fis-p1-bicicletta', 'fis-p1-derivate', 'fis-p1-fenomeni', 'fis-p1-litro', 'fis-p1-misura', 'fis-p1-ordini', 'fis-p1-potenze', 'fis-p1-quadrato', 'fis-p1-rami', 'fis-p1-scala', 'fis-p1-storia-si']);
+  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p1-cilindro', 'es-fis-p1-righello', 'es-fis-p1-termometro', 'fis-p1-bersagli', 'fis-p1-bicicletta', 'fis-p1-bilancia', 'fis-p1-derivate', 'fis-p1-dispersione', 'fis-p1-fenomeni', 'fis-p1-formula', 'fis-p1-litro', 'fis-p1-misura', 'fis-p1-notazione', 'fis-p1-ordini', 'fis-p1-portata', 'fis-p1-potenze', 'fis-p1-quadrato', 'fis-p1-rami', 'fis-p1-scala', 'fis-p1-storia-si', 'fis-p1-triangolo']);
 });

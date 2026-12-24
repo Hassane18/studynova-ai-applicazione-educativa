@@ -845,6 +845,14 @@ anything that must survive lives here instead.
   for the exponent of 10 instead. Since 4 June 2026 (SI Brochure 9th ed., version 4.01) the BIPM says non-SI units
   (litre, tonne, hour, hectare…) have NO special status in the SI: the old phrase « accepted for use with the SI » is
   gone, and lessons must say « widely used units that are not part of the SI ». The degree Celsius IS an SI unit.
+  Lessons 11–15 (positions 111–115: scientific notation, formulas, solving for an unknown, measuring instruments,
+  measurement errors) were loaded the same day with `fisica_p1c_import_temporaneo` / `_pulizia`; their figure data are
+  `DATI_P1C` and `BILANCIA` in `figureFisicaP1.ts`. The jumping decimal mark of `fis-p1-notazione` is the key
+  `fis.p1.virgola` (comma in it/fr, point in de/en), so it always matches « 3,4 » / « 3.4 » in the same figure.
+  Terms used: portata / sensibilità (fr portée / sensibilité, de Messbereich / Auflösung, en range / resolution);
+  errore assoluto = (max − min) : 2 (fr incertitude absolue, de absoluter Fehler, en absolute uncertainty);
+  precise / accurate (fr précises / justes, de präzise / richtig). The italic-quantity / upright-unit rule is cited
+  from NIST SP 811 (2008, § 10.1), NOT from the NIST page « Writing with SI Units », which does not state it.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
