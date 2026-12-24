@@ -839,6 +839,12 @@ anything that must survive lives here instead.
   Valais 28.1 %, Graubünden 21.4 %, Ticino 3485 GWh/a). Open questions for the user (in PHYSICS_PROGRESS.md): a
   chapter filter in the Exercises tab before the course reaches thousands of exercises, a printable PDF per part,
   real photographs and animations.
+  Lessons 6–10 (positions 106–110: SI, units, prefixes, conversions, powers of 10) were loaded the same day with
+  `fisica_p1b_import_temporaneo` / `_pulizia`; their figure data are `DATI_P1B` in `figureFisicaP1.ts`. Answers stay
+  below 10 000 (a student may type « 10 000 » with a space, which `isCorrect` keeps): ask for « how many million km » or
+  for the exponent of 10 instead. Since 4 June 2026 (SI Brochure 9th ed., version 4.01) the BIPM says non-SI units
+  (litre, tonne, hour, hectare…) have NO special status in the SI: the old phrase « accepted for use with the SI » is
+  gone, and lessons must say « widely used units that are not part of the SI ». The degree Celsius IS an SI unit.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

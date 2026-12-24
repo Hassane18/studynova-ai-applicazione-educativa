@@ -8,7 +8,7 @@ così una sessione nuova riparte esattamente da qui.
 
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
-| 1 – Le fondamenta della fisica | 20 | 5 di 21 (argomenti 1–5) | 175 | 6 + 1 riusata | it fr de en | in corso |
+| 1 – Le fondamenta della fisica | 20 | 10 di 21 (argomenti 1–10) | 350 | 13 + 1 riusata | it fr de en | in corso |
 | 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
@@ -21,8 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 1, argomento 6 « Il Sistema Internazionale (SI) » (posizione 106), poi gli
-argomenti 7–20 e la lezione di ripasso della parte (posizione 190).
+**Prossimo punto da sviluppare:** Parte 1, argomento 11 « La notazione scientifica » (posizione 111), poi gli
+argomenti 12–20 e la lezione di ripasso della parte (posizione 190).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -30,16 +30,20 @@ argomenti 7–20 e la lezione di ripasso della parte (posizione 190).
 |---|---|---|---|---|---|
 | 101 | fis-p1-01-fisica | Che cos'è la fisica? | 35 | 4 | fis-p1-rami |
 | 102 | fis-p1-02-quotidiano | A cosa serve la fisica nella vita quotidiana? | 35 | 5 | fis-p1-bicicletta |
-| 103 | fis-p1-03-materia | La materia e i fenomeni fisici | 35 | 6 | fis-p1-fenomeni |
-| 104 | fis-p1-04-grandezze | Le grandezze fisiche | 35 | 8 | fis-p1-misura; esercizio es-fis-p1-righello |
-| 105 | fis-p1-05-derivate | Grandezze fondamentali e derivate | 35 | 10 | fis-unita-si (vecchia, riusata), fis-p1-derivate |
+| 103 | fis-p1-03-materia | La materia e i fenomeni fisici | 35 | 4 | fis-p1-fenomeni |
+| 104 | fis-p1-04-grandezze | Le grandezze fisiche | 35 | 7 | fis-p1-misura; esercizio es-fis-p1-righello |
+| 105 | fis-p1-05-derivate | Grandezze fondamentali e derivate | 35 | 13 | fis-unita-si (vecchia, riusata), fis-p1-derivate |
+| 106 | fis-p1-06-si | Il Sistema Internazionale (SI) | 35 | 31 | fis-p1-storia-si |
+| 107 | fis-p1-07-unita | Le unità di misura | 35 | 23 | fis-p1-litro; esercizio es-fis-p1-cilindro |
+| 108 | fis-p1-08-prefissi | Multipli e sottomultipli | 35 | 24 | fis-p1-potenze |
+| 109 | fis-p1-09-conversioni | Le conversioni | 35 | 26 | fis-p1-scala, fis-p1-quadrato |
+| 110 | fis-p1-10-potenze | Le potenze di 10 | 35 | 27 | fis-p1-ordini |
 
-Totale: 175 attività per lingua (700 nelle quattro lingue), 33 errori tipici per lingua.
+Totale: 350 attività per lingua (1400 nelle quattro lingue), 164 errori tipici per lingua.
 
 ### Ordine degli argomenti della parte 1 (da scrivere)
 
-106 Il Sistema Internazionale (SI) · 107 Le unità di misura · 108 Multipli e sottomultipli · 109 Conversioni ·
-110 Le potenze di 10 · 111 La notazione scientifica · 112 Le formule in fisica · 113 Isolare un'incognita ·
+111 La notazione scientifica · 112 Le formule in fisica · 113 Isolare un'incognita ·
 114 Gli strumenti di misura · 115 Gli errori di misura · 116 Le cifre significative · 117 Proporzionalità diretta
 e inversa · 118 Tabelle e grafici · 119 Leggere un grafico · 120 Il metodo scientifico · 190 Ripasso e test
 finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
@@ -122,7 +126,8 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   Gli esercizi delle altre materie non hanno questi campi, quindi restano identici.
 - `src/app/lab/[id].tsx`: passa i due campi e mostra la **calcolatrice anche in fisica** (prima solo in
   matematica); la calcolatrice non è cambiata.
-- `src/lib/i18n/dict.ts`: 2 etichette (`lab.explanationLabel`, `lab.mistakeLabel`) e 36 parole `fis.p1.*`.
+- `src/lib/i18n/dict.ts`: 2 etichette (`lab.explanationLabel`, `lab.mistakeLabel`) e 75 parole `fis.p1.*` (36 con le
+  lezioni 1–5, 39 con le lezioni 6–10).
 - `figureFisicaP1.ts`, `tests/fisicaP1.test.cjs`, liste in `package.json`, `figureSvg.ts`, `Figura.tsx`,
   `tests/misure.test.cjs` (solo aggiunte alle liste).
 
@@ -145,6 +150,20 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Piano di studio della scuola dell'obbligo ticinese, capitolo 18 Scienze naturali (processi chiave:
   esplorare e misurare, raccogliere e rappresentare dati, modellizzare, valutare, comunicare).
 - Galileo Galilei, Il Saggiatore (1623), la frase sul libro della natura « scritto in lingua matematica ».
+- Lezioni 6–10 (lette per intero il 24.12.2026): BIPM « Metre Convention » (20.5.1875, 17 Stati firmatari fra cui la
+  Svizzera, nasce il BIPM); BIPM « SI defining constants » (cesio 9 192 631 770 Hz, c = 299 792 458 m/s; CGPM 1960 nome
+  SI, 1983 metro, revisione 2018 in vigore dal 20.5.2019); BIPM « Historical perspective: metre »; rapporto
+  dell'Accademia delle scienze del 19.3.1791 (Founders Online: un decimilionesimo del quarto di meridiano, arco
+  Dunkerque–Barcellona); NIST « Writing with SI (Metric System) Units » (spazio fra numero e simbolo, niente plurale né
+  punto, maiuscole); BIPM « SI prefixes »; BIPM SI Brochure 9a ed., tabella 8 (min, h, d, litro l o L con L dal 1979,
+  ettaro, tonnellata); BIPM, notizia del 4.6.2026 sulla versione 4.01 della brochure; NASA, Mars Climate Orbiter Mishap
+  Investigation Board, Phase I Report (10.11.1999: sonda persa il 23.9.1999, dati in lbf·s invece che N·s, fattore 4,45);
+  NASA Earth Fact Sheet (raggio medio 6371 km); NASA JPL, glossario « au » (149 597 870 700 m).
+- **Correzione trovata durante la verifica:** dal 4 giugno 2026 (SI Brochure, versione 4.01) il BIPM precisa che le unità
+  non SI (litro, tonnellata, ora, ettaro…) **non hanno nessuno stato speciale nel SI**: la vecchia categoria « unità
+  ammesse insieme al SI » non c'è più. Le lezioni 6 e 7 erano state scritte con la vecchia formula e sono state corrette
+  **prima** del caricamento (dicono « unità molto usate che non fanno parte del SI »). Le lezioni vecchie di scuola media
+  non sono state controllate su questo punto né toccate.
 
 ## Test effettuati
 
@@ -161,6 +180,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Browser (versione web, telefono di 420 punti): 20/20 pagine di lezione (figure presenti, nessun segnaposto a
   vista, tutte le righe), scheda Esercizi in 4 lingue: 35 schede, pulsante della calcolatrice, errore tipico
   mostrato dopo la risposta sbagliata, procedimento nascosto prima e mostrato dopo la risposta giusta.
+- 24.12.2026, lezioni 6–10: `npm run test:math` 1135/1135 (7 test nuovi che rileggono le figure dal disegno: tappe
+  della storia del SI, cubi del litro 10 : 1, caselle km…mm e frecce, reticolo 10 · 10 del dm², righe della tabella
+  delle potenze, tacche e menisco del cilindro, ordini di grandezza confrontati con le misure vere delle fonti);
+  costruttore: nessun problema; prova delle risposte con `isCorrect` / `erroreRiconosciuto`: 9116 prove, 0 errori;
+  database: righe vecchie con le stesse impronte md5 prima e dopo, testi nuovi uguali alla copia locale (migrazioni
+  `fisica_p1b_import_temporaneo` / `_pulizia`; dopo: 826 lezioni, 2478 traduzioni, 826 righe di curriculum, 339
+  lesson_meta); browser: 40/40 pagine di lezione (10 lezioni × 4 lingue) e scheda Esercizi in 4 lingue, compresa
+  quella della lezione 7 con la figura del cilindro nella domanda.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

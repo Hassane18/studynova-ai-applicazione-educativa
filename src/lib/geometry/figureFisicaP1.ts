@@ -294,3 +294,223 @@ function frazione(x: number, y: number, num: string, den: string, tinta: Tinta =
   prims.push(scritta(354, righe[2], 'kg/m³', { corpo: 16, tinta: 'rosso' }));
   registra('fis-p1-derivate', fig(400, 228, prims, 'fis.p1.derivateDid'));
 }
+
+// ===========================================================================
+// Lezioni 6–10 della parte 1 (24 dicembre 2026, seconda tappa)
+// ===========================================================================
+
+// I dati delle figure 6–10, riletti dai test.
+export const DATI_P1B = {
+  // La storia del SI, in ordine: anno e le due righe che lo spiegano. I punti sono equidistanti:
+  // la figura dice « non in scala », perché fra il 1960 e il 1983 passano solo 23 anni.
+  storia: [
+    [1791, 'fis.p1.s1791a', 'fis.p1.s1791b'],
+    [1875, 'fis.p1.s1875a', 'fis.p1.s1875b'],
+    [1960, 'fis.p1.s1960a', 'fis.p1.s1960b'],
+    [1983, 'fis.p1.s1983a', 'fis.p1.s1983b'],
+    [2019, 'fis.p1.s2019a', 'fis.p1.s2019b'],
+  ] as [number, string, string][],
+  // I due cubi del litro: 12 px per centimetro, lato 10 cm e lato 1 cm.
+  litro: { pxCm: 12, grande: 10, piccolo: 1 },
+  // La scala delle lunghezze, dal km al mm.
+  scala: ['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'],
+  // Il decimetro quadrato diviso in 100 centimetri quadrati: 15 px per centimetro.
+  quadrato: { x0: 28, y0: 26, pxCm: 15, lato: 10 },
+  // Le potenze di 10 della tabella, da 10³ a 10⁻³, con la chiave del numero e del prefisso.
+  potenze: [
+    [3, '1000', 'fis.p1.pKilo'],
+    [2, '100', 'fis.p1.pEtto'],
+    [1, '10', 'fis.p1.pDeca'],
+    [0, '1', ''],
+    [-1, 'fis.p1.n01', 'fis.p1.pDeci'],
+    [-2, 'fis.p1.n001', 'fis.p1.pCenti'],
+    [-3, 'fis.p1.n0001', 'fis.p1.pMilli'],
+  ] as [number, string, string][],
+  // Gli ordini di grandezza della lezione 10 (lunghezze in metri, esponente della potenza di 10):
+  // atomo di idrogeno circa 1 · 10⁻¹⁰ m (raggio di Bohr 0,53 · 10⁻¹⁰ m), globulo rosso circa 7,5 µm,
+  // granello di sabbia circa 1 mm (la sabbia va da 0,0625 a 2 mm), una persona circa 1,7 m,
+  // diametro della Terra 12 742 km (NASA, raggio medio 6371 km), Terra–Sole 149 597 870 700 m (IAU 2012).
+  ordini: [
+    [-10, 'fis.p1.oAtomo'],
+    [-5, 'fis.p1.oGlobulo'],
+    [-3, 'fis.p1.oSabbia'],
+    [0, 'fis.p1.oPersona'],
+    [7, 'fis.p1.oTerra'],
+    [11, 'fis.p1.oSole'],
+  ] as [number, string][],
+  // La scala verticale degli ordini: 15 punti per ogni potenza di 10, 10⁻¹⁰ in basso.
+  scalaOrdini: { x: 140, yMin: 352, pxPotenza: 15, da: -10, a: 11 },
+  // Il cilindro graduato dell'esercizio: da 0 a 50 mL, una tacca ogni 2 mL, acqua a 34 mL.
+  cilindro: { x: 124, larghezza: 64, y0: 330, pxMl: 6, max: 50, passo: 2, acqua: 34 },
+};
+
+// Lezione 6: la storia del Sistema Internazionale, su una linea del tempo.
+{
+  const prims: Prim[] = [];
+  const y = 110;
+  prims.push({ t: 'freccia', da: P(20, y), a: P(390, y), tinta: 'base', spessore: 2 });
+  DATI_P1B.storia.forEach(([anno, a, b], i) => {
+    const x = 60 + i * 70;
+    const sopra = i % 2 === 0;
+    prims.push(segmento(P(x, y - 6), P(x, y + 6), 'base', 2));
+    prims.push({ t: 'cerchio', c: P(x, y), r: 6, riempi: i === 4 ? 'rosso' : 'blu', bordo: 'base', spessore: 1.2 });
+    if (sopra) {
+      prims.push(scritta(x, y - 22, String(anno), { corpo: 14, tinta: 'blu' }));
+      prims.push(scritta(x, y - 62, '', { chiave: a, corpo: 11, peso: 'normale' }));
+      prims.push(scritta(x, y - 47, '', { chiave: b, corpo: 11, peso: 'normale' }));
+    } else {
+      prims.push(scritta(x, y + 22, String(anno), { corpo: 14, tinta: 'blu' }));
+      prims.push(scritta(x, y + 47, '', { chiave: a, corpo: 11, peso: 'normale' }));
+      prims.push(scritta(x, y + 62, '', { chiave: b, corpo: 11, peso: 'normale' }));
+    }
+  });
+  prims.push(scritta(390, 204, '', { chiave: 'fis.p1.nonInScala', corpo: 10, peso: 'normale', corsivo: true, ancora: 'fine', tinta: 'tenue' }));
+  registra('fis-p1-storia-si', fig(400, 214, prims, 'fis.p1.storiaDid'));
+}
+
+// Un cubo in prospettiva cavaliera: faccia davanti quadrata, profondità a 45° dimezzata.
+function cubo(x: number, y: number, lato: number, riempi: Tinta, bordo: Tinta): Prim[] {
+  const f = lato * 0.5 * Math.SQRT1_2;
+  const d = (p: Punto): Punto => P(d1(p.x + f), d1(p.y - f));
+  const A = P(x, y + lato), B = P(x + lato, y + lato), C = P(x + lato, y), D = P(x, y);
+  return [
+    { t: 'poly', punti: [D, C, d(C), d(D)], riempi: 'pienoVerde', bordo, spessore: 1.6, chiusa: true },
+    { t: 'poly', punti: [B, C, d(C), d(B)], riempi: 'pienoOcra', bordo, spessore: 1.6, chiusa: true },
+    { t: 'poly', punti: [A, B, C, D], riempi, bordo, spessore: 1.8, chiusa: true },
+  ];
+}
+
+// Lezione 7: un litro è un decimetro cubo, un millilitro è un centimetro cubo.
+{
+  const { pxCm, grande, piccolo } = DATI_P1B.litro;
+  const prims: Prim[] = [];
+  const L = grande * pxCm;
+  const l = piccolo * pxCm;
+  prims.push(...cubo(30, 60, L, 'pieno', 'blu'));
+  prims.push(segmento(P(30, 60 + L + 12), P(30 + L, 60 + L + 12), 'base', 1.2));
+  prims.push(segmento(P(30, 60 + L + 7), P(30, 60 + L + 17), 'base', 1.2));
+  prims.push(segmento(P(30 + L, 60 + L + 7), P(30 + L, 60 + L + 17), 'base', 1.2));
+  prims.push(scritta(30 + L / 2, 60 + L + 26, '10 cm = 1 dm', { corpo: 12, peso: 'normale' }));
+  prims.push(scritta(290, 96, '1 dm³ = 1 L', { corpo: 16, tinta: 'blu' }));
+  prims.push(...cubo(232, 162, l, 'pienoVerde', 'verde'));
+  prims.push(scritta(312, 168, '1 cm³ = 1 mL', { corpo: 14, tinta: 'verde' }));
+  registra('fis-p1-litro', fig(400, 236, prims, 'fis.p1.litroDid'));
+}
+
+// Lezione 8: le unità di lunghezza in fila, dal km al mm: verso destra × 10 a ogni passo, verso sinistra : 10.
+{
+  const prims: Prim[] = [];
+  const passo = 54;
+  const x0 = 38;
+  const y = 112;
+  DATI_P1B.scala.forEach((s, i) => {
+    const x = x0 + passo * i;
+    const base = s === 'm';
+    prims.push(rettangolo(x - 22, y - 16, 44, 32, base ? 'pieno' : 'sfondo', base ? 'blu' : 'base', base ? 2.2 : 1.4));
+    prims.push(scritta(x, y, s, { corpo: 15, tinta: base ? 'blu' : 'base' }));
+  });
+  const ultimo = x0 + passo * (DATI_P1B.scala.length - 1);
+  // Sopra: verso le unità più piccole si moltiplica per 10 a ogni passo.
+  prims.push({ t: 'freccia', da: P(x0 - 16, 70), a: P(ultimo + 16, 70), tinta: 'verde', spessore: 2.2 });
+  prims.push(scritta(200, 46, '', { chiave: 'fis.p1.perDieci', corpo: 13, tinta: 'verde' }));
+  // Sotto: verso le unità più grandi si divide per 10 a ogni passo.
+  prims.push({ t: 'freccia', da: P(ultimo + 16, 154), a: P(x0 - 16, 154), tinta: 'rosso', spessore: 2.2 });
+  prims.push(scritta(200, 178, '', { chiave: 'fis.p1.divisoDieci', corpo: 13, tinta: 'rosso' }));
+  registra('fis-p1-scala', fig(400, 200, prims, 'fis.p1.scalaDid'));
+}
+
+// Lezione 9: un decimetro quadrato contiene 10 · 10 = 100 centimetri quadrati.
+{
+  const { x0, y0, pxCm, lato } = DATI_P1B.quadrato;
+  const prims: Prim[] = [];
+  const L = pxCm * lato;
+  prims.push(rettangolo(x0, y0, L, L, 'pieno', 'blu', 2.2));
+  // Un quadretto di 1 cm² colorato, in alto a destra.
+  prims.push(rettangolo(x0 + L - pxCm, y0, pxCm, pxCm, 'pienoVerde', 'verde', 1.2));
+  let d = '';
+  for (let k = 1; k < lato; k++) {
+    const t = d1(k * pxCm);
+    d += `M${d1(x0 + t)} ${y0}V${d1(y0 + L)}M${x0} ${d1(y0 + t)}H${d1(x0 + L)}`;
+  }
+  prims.push({ t: 'path', d, bordo: 'tenue', spessore: 1 });
+  prims.push(segmento(P(x0, y0 + L + 12), P(x0 + L, y0 + L + 12), 'base', 1.2));
+  prims.push(segmento(P(x0, y0 + L + 7), P(x0, y0 + L + 17), 'base', 1.2));
+  prims.push(segmento(P(x0 + L, y0 + L + 7), P(x0 + L, y0 + L + 17), 'base', 1.2));
+  prims.push(scritta(x0 + L / 2, y0 + L + 26, '1 dm = 10 cm', { corpo: 12, peso: 'normale' }));
+  prims.push({ t: 'freccia', da: P(236, y0 + pxCm / 2), a: P(x0 + L + 5, y0 + pxCm / 2), tinta: 'verde', spessore: 1.4 });
+  prims.push(scritta(262, y0 + pxCm / 2, '1 cm²', { corpo: 13, tinta: 'verde' }));
+  prims.push(scritta(290, 90, '1 dm² =', { corpo: 15, tinta: 'blu' }));
+  prims.push(scritta(290, 116, '10 · 10 cm² =', { corpo: 15, tinta: 'base' }));
+  prims.push(scritta(290, 142, '100 cm²', { corpo: 17, tinta: 'rosso' }));
+  registra('fis-p1-quadrato', fig(400, 214, prims, 'fis.p1.quadratoDid'));
+}
+
+// Lezione 10: le potenze di 10, il numero che scrivono e il prefisso che le dice.
+{
+  const prims: Prim[] = [];
+  const colonne = [70, 200, 320];
+  const y0 = 30;
+  const alt = 28;
+  prims.push(rettangolo(14, y0 - 14, 372, 28, 'pieno', 'tenue', 1));
+  prims.push(scritta(colonne[0], y0, '', { chiave: 'fis.p1.cPotenza', corpo: 12 }));
+  prims.push(scritta(colonne[1], y0, '', { chiave: 'fis.p1.cNumero', corpo: 12 }));
+  prims.push(scritta(colonne[2], y0, '', { chiave: 'fis.p1.cPrefisso', corpo: 12 }));
+  DATI_P1B.potenze.forEach(([e, numero, prefisso], i) => {
+    const y = y0 + alt * (i + 1);
+    if (e === 0) prims.push(rettangolo(14, y - 14, 372, 28, 'pienoVerde', 'pienoVerde', 0.5));
+    // « 10 » e, a destra in alto, l'esponente più piccolo (il segno meno è quello vero, −).
+    const tinta: Tinta = e >= 0 ? 'blu' : 'rosso';
+    prims.push(scritta(colonne[0] - 6, y + 2, '10', { corpo: 15, tinta }));
+    prims.push(scritta(colonne[0] + 3, y - 6, String(e).replace('-', '−'), { corpo: 11, tinta, ancora: 'inizio' }));
+    prims.push(scritta(colonne[1], y, numero.startsWith('fis.') ? '' : numero, { chiave: numero.startsWith('fis.') ? numero : undefined, corpo: 14, peso: 'normale' }));
+    if (prefisso) prims.push(scritta(colonne[2], y, '', { chiave: prefisso, corpo: 13, peso: 'normale' }));
+    else prims.push(scritta(colonne[2], y, '—', { corpo: 13, peso: 'normale' }));
+  });
+  prims.push(segmento(P(14, y0 + alt * 7 + 14), P(386, y0 + alt * 7 + 14), 'tenue', 1));
+  registra('fis-p1-potenze', fig(400, 254, prims, 'fis.p1.potenzeDid'));
+}
+
+// Esercizio della lezione 7: quanti millilitri d'acqua ci sono nel cilindro graduato?
+{
+  const { x, larghezza, y0, pxMl, max, passo, acqua } = DATI_P1B.cilindro;
+  const prims: Prim[] = [];
+  const cima = y0 - max * pxMl;
+  // L'acqua, fino al livello giusto (il fondo del menisco).
+  const ya = y0 - acqua * pxMl;
+  prims.push({ t: 'path', d: `M${x} ${ya - 4}Q${x + larghezza / 2} ${ya + 4} ${x + larghezza} ${ya - 4}V${y0}H${x}Z`, riempi: 'pieno', bordo: 'celeste', spessore: 1.4 });
+  // Il cilindro: due lati, il fondo e il piede.
+  prims.push(segmento(P(x, cima - 10), P(x, y0), 'base', 2));
+  prims.push(segmento(P(x + larghezza, cima - 10), P(x + larghezza, y0), 'base', 2));
+  prims.push(segmento(P(x - 16, y0 + 2), P(x + larghezza + 16, y0 + 2), 'base', 3));
+  let d = '';
+  for (let ml = passo; ml <= max; ml += passo) {
+    const yy = d1(y0 - ml * pxMl);
+    d += `M${x} ${yy}H${d1(x + (ml % 10 === 0 ? 18 : 9))}`;
+  }
+  prims.push({ t: 'path', d, bordo: 'base', spessore: 1 });
+  for (let ml = 10; ml <= max; ml += 10) prims.push(scritta(x - 12, y0 - ml * pxMl, String(ml), { corpo: 14, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(x + larghezza + 30, cima, 'mL', { corpo: 15 }));
+  registra('es-fis-p1-cilindro', fig(300, 356, prims));
+}
+
+// Lezione 10: dall'atomo alla distanza Terra–Sole, ogni tacca è una potenza di 10.
+{
+  const { x, yMin, pxPotenza, da, a } = DATI_P1B.scalaOrdini;
+  const y = (e: number): number => yMin - (e - da) * pxPotenza;
+  const prims: Prim[] = [];
+  prims.push({ t: 'freccia', da: P(x, yMin + 14), a: P(x, y(a) - 18), tinta: 'base', spessore: 2 });
+  let d = '';
+  for (let e = da; e <= a; e++) d += `M${x - 5} ${y(e)}H${x + 5}`;
+  prims.push({ t: 'path', d, bordo: 'base', spessore: 1.4 });
+  prims.push(scritta(x, y(a) - 30, '', { chiave: 'fis.p1.lunghezzaM', corpo: 12, tinta: 'blu' }));
+  for (const [e, chiave] of DATI_P1B.ordini) {
+    const tinta: Tinta = e < 0 ? 'rosso' : 'blu';
+    prims.push(puntino(P(x, y(e)), tinta, 4.5));
+    // « 10 » e l'esponente, a sinistra dell'asse.
+    prims.push(scritta(x - 46, y(e) + 2, '10', { corpo: 14, tinta }));
+    prims.push(scritta(x - 37, y(e) - 5, String(e).replace('-', '−'), { corpo: 10, tinta, ancora: 'inizio' }));
+    prims.push(scritta(x + 18, y(e), '', { chiave, corpo: 12, peso: 'normale', ancora: 'inizio' }));
+  }
+  prims.push(scritta(390, 384, '', { chiave: 'fis.p1.ognaTacca', corpo: 11, peso: 'normale', corsivo: true, ancora: 'fine', tinta: 'tenue' }));
+  registra('fis-p1-ordini', fig(400, 396, prims, 'fis.p1.ordiniDid'));
+}
