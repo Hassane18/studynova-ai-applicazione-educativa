@@ -8,7 +8,7 @@ così una sessione nuova riparte esattamente da qui.
 
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
-| 1 – Le fondamenta della fisica | 20 | 20 di 21 (argomenti 1–20) | 700 | 29 + 1 riusata | it fr de en | in corso |
+| 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
@@ -21,8 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 1, lezione di ripasso e test finale della parte (posizione 190: riassunto,
-formulario, unità, glossario, mappa, almeno 30 domande). Poi la parte 2.
+**Prossimo punto da sviluppare:** Parte 2 « La materia e le sue proprietà » (posizioni 201–215 e ripasso 290).
+La parte 1 è completa (21 lezioni, ripasso compreso).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -48,12 +48,19 @@ formulario, unità, glossario, mappa, almeno 30 domande). Poi la parte 2.
 | 118 | fis-p1-18-tabelle | Tabelle e grafici | 35 | 8 | fis-p1-grafico-tabella |
 | 119 | fis-p1-19-leggere-grafico | Leggere un grafico | 35 | 9 | fis-p1-grafico-moto; esercizio es-fis-p1-grafico-te |
 | 120 | fis-p1-20-metodo | Il metodo scientifico | 35 | 10 | fis-p1-metodo, fis-p1-pendolo |
+| 190 | fis-p1-90-ripasso | Ripasso e test finale della parte 1 | 35 | 33 | fis-p1-mappa (nuova); riusate fis-unita-si, fis-p1-potenze, fis-p1-triangolo; negli esercizi riusate es-fis-p1-righello, -cilindro, -termometro, -grafico-te |
 
-Totale: 700 attività per lingua (2800 nelle quattro lingue), 328 errori tipici per lingua.
+Totale: 735 attività per lingua (2940 nelle quattro lingue), 361 errori tipici per lingua.
 
-### Ordine degli argomenti della parte 1 (da scrivere)
+La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
+in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
+blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
+quattro blocchi insieme (velocità di una biglia con valore medio, errore, formula e cifre significative) e un test di
+35 domande che toccano tutte le venti lezioni; ogni suggerimento dice quale lezione rileggere.
 
-190 Ripasso e test finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
+### Ordine degli argomenti della parte 1
+
+Tutti scritti e caricati (101–120 e il ripasso 190).
 Nota: « Potenze di 10 » viene **prima** di « Notazione scientifica » (nella richiesta erano 11 e 10), perché la
 notazione scientifica si scrive con le potenze di 10: senza, la lezione darebbe per scontato un simbolo nuovo.
 
@@ -99,6 +106,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   Spiegazione (con analogie); figura SVG; Nella vita di ogni giorno; Formule, simboli, unità e formule
   inverse (dove la lezione ne ha); Esempi svolti passo per passo; Errori comuni; Riassunto; Da ricordare.
   Esercizi guidati, individuali, correzioni e mini-test stanno negli esercizi.
+- **Lunghezza:** il corpo di una lezione italiana (`lessons.body`) può avere al massimo 8000 caratteri (vincolo
+  `lessons_body_check` del database); il costruttore lo controlla in tutte e quattro le lingue. Le lezioni di ripasso,
+  che riassumono una parte intera, vanno scritte corte fin dall'inizio.
 - **35 attività per lezione**, nell'ordine: 5 guidate, 10 facili, 10 intermedie, 5 avanzate, 5 di verifica
   finale; l'etichetta del livello (« (Guidato) », « (Facile) » …) la aggiunge il costruttore in ogni lingua.
   Ogni attività ha suggerimento e **procedimento** (campo `explanation`); molte hanno gli **errori tipici**
@@ -197,6 +207,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   1,0 s, 1 m → circa 2,0 s, 2,25 m → circa 3,0 s, conti rifatti con g = 9,81 m/s²). L'acqua che si scalda di 10 °C al
   minuto, la passeggiata, il tè che si raffredda, la candela e l'auto giocattolo sono esempi costruiti per le lezioni e
   sono presentati come tali.
+- Lezione di ripasso 190 (24.12.2026): non porta fatti nuovi. Riprende le lezioni 101–120 con le loro stesse parole e
+  gli stessi numeri (luce 300 000 km/s e Sole a 150 000 000 km dalla lezione 6, i 7 nomi delle grandezze della lezione 5,
+  le unità che non fanno parte del SI della lezione 7, le definizioni delle lezioni 1, 3, 4, 13, 14, 15). Le sue fonti in
+  `lesson_meta` sono le 13 delle lezioni da cui vengono i fatti ripresi, copiate dalle loro righe: il Piano di studio,
+  BIPM (Convenzione del Metro, unità SI, prefissi, opuscolo SI aggiornato del 4.6.2026), NIST SP 811, OpenStax
+  (Prealgebra 10.5, College Physics 1.3, Elementary Algebra 8.9, Physics 2.3 e 1.2, College Physics 16.4), Zanichelli.
 
 ## Test effettuati
 
@@ -244,6 +260,16 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fisica_p1d_import_temporaneo` / `_pulizia`; dopo: 836 lezioni, 2508 traduzioni, 836 righe di curriculum, 349
   lesson_meta); browser: 80/80 pagine di lezione (20 lezioni × 4 lingue) e scheda Esercizi delle lezioni 16, 17, 19 e 20,
   con il grafico del tè nella domanda (schermate guardate).
+- 24.12.2026, ripasso 190: `npm run test:math` 1152/1152 (1 test nuovo sulla mappa: i sei blocchi nei loro riquadri e
+  numerati, le lezioni scritte sotto ogni blocco uguali in tutte e quattro le lingue, le venti lezioni ognuna in un solo
+  blocco, sei raggi dall'ellisse a sei riquadri diversi); controllo dei tipi senza errori; costruttore: nessun problema
+  (ora segnala anche un testo oltre 8000 caratteri); prova delle risposte: 19 428 prove, 0 errori; database: il primo
+  inserimento è stato rifiutato dal vincolo `lessons_body_check` (corpo italiano al massimo 8000 caratteri; il ripasso ne
+  aveva 8944) senza scrivere niente; il testo è stato accorciato a 7557 (fr 7967, de 7929, en 7299) e ricaricato; righe
+  vecchie con le stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (migrazioni
+  `fisica_p1e_import_temporaneo` / `_pulizia`; dopo: 837 lezioni, 2511 traduzioni, 837 righe di curriculum, 350
+  lesson_meta); browser: 84/84 pagine di lezione (21 lezioni × 4 lingue) e scheda Esercizi del ripasso in 4 lingue,
+  con il righello e il cilindro nelle domande (schermate guardate).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

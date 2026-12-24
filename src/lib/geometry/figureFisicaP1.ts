@@ -976,3 +976,41 @@ export const METODO = {
   });
   registra('fis-p1-pendolo', fig(400, 300, prims, 'fis.p1.pendoloDid'));
 }
+
+// Ripasso della parte 1: la mappa. Sei blocchi intorno alla parte, ognuno con il suo
+// nome e le lezioni che contiene; un raggio va dal centro a ogni blocco.
+export const MAPPA = {
+  blocchi: [
+    { chiave: 'fis.p1.bFisica', lezioni: 'fis.p1.lezFisica', numeri: [1, 2, 3], riempi: 'pienoVerde', bordo: 'verde' },
+    { chiave: 'fis.p1.bGrandezze', lezioni: 'fis.p1.lezGrandezze', numeri: [4, 5, 6, 7, 8, 9], riempi: 'pieno', bordo: 'blu' },
+    { chiave: 'fis.p1.bNumeri', lezioni: 'fis.p1.lezNumeri', numeri: [10, 11, 16], riempi: 'pienoOcra', bordo: 'ocra' },
+    { chiave: 'fis.p1.bFormule', lezioni: 'fis.p1.lezFormule', numeri: [12, 13, 17], riempi: 'pienoViola', bordo: 'viola' },
+    { chiave: 'fis.p1.bMisure', lezioni: 'fis.p1.lezMisure', numeri: [14, 15], riempi: 'pienoRosso', bordo: 'rosso' },
+    { chiave: 'fis.p1.bGrafici', lezioni: 'fis.p1.lezGrafici', numeri: [18, 19, 20], riempi: 'pieno', bordo: 'celeste' },
+  ] as { chiave: string; lezioni: string; numeri: number[]; riempi: Tinta; bordo: Tinta }[],
+  centri: [[200, 32], [316, 110], [316, 230], [200, 308], [84, 230], [84, 110]] as [number, number][],
+  largo: 164,
+  alto: 44,
+  centro: { x: 200, y: 170, rx: 46, ry: 21 },
+};
+{
+  const { blocchi, centri, largo, alto, centro } = MAPPA;
+  const prims: Prim[] = [];
+  centri.forEach((c) => {
+    const l = Math.hypot(c[0] - centro.x, c[1] - centro.y);
+    const v = P((c[0] - centro.x) / l, (c[1] - centro.y) / l);
+    // Dal bordo dell'ellisse al bordo del riquadro.
+    const te = 1 / Math.hypot(v.x / centro.rx, v.y / centro.ry);
+    const tr = Math.min(largo / 2 / Math.abs(v.x || 1e-9), alto / 2 / Math.abs(v.y || 1e-9));
+    prims.push(segmento(P(centro.x + v.x * te, centro.y + v.y * te), P(c[0] - v.x * tr, c[1] - v.y * tr), 'tenue', 1.6));
+  });
+  prims.push({ t: 'ellisse', c: P(centro.x, centro.y), rx: centro.rx, ry: centro.ry, riempi: 'pieno', bordo: 'base', spessore: 1.8 });
+  prims.push(scritta(centro.x, centro.y, '', { chiave: 'fis.p1.mappaCentro', corpo: 15 }));
+  blocchi.forEach((b, i) => {
+    const [x, y] = centri[i];
+    prims.push(rettangolo(x - largo / 2, y - alto / 2, largo, alto, b.riempi, b.bordo, 1.6));
+    prims.push(scritta(x, y - 8, String(i + 1), { chiave: b.chiave, corpo: 12 }));
+    prims.push(scritta(x, y + 10, '', { chiave: b.lezioni, corpo: 11, peso: 'normale' }));
+  });
+  registra('fis-p1-mappa', fig(400, 340, prims, 'fis.p1.mappaDid'));
+}

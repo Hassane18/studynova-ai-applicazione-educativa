@@ -862,6 +862,14 @@ anything that must survive lives here instead.
   tea exercise figure `es-fis-p1-grafico-te` keeps the grid. The scratchpad builder `costruisci_fis.py` now accepts a
   typical mistake with the same value as the answer but a different number of decimals (« 9 » for « 9,0 »), since
   `isCorrect` compares strings. Pendulum numbers in the lesson are recomputed: 25 cm ≈ 1.0 s, 1 m ≈ 2.0 s, 2.25 m ≈ 3.0 s.
+  The part 1 review `fis-p1-90-ripasso` (position 190) was loaded the same day with `fisica_p1e_import_temporaneo` /
+  `_pulizia`: map of six blocks (new figure `fis-p1-mappa`, data `MAPPA`, keys `fis.p1.b*`, `fis.p1.lez*`), a summary per
+  block, formula sheet, units, a two-line glossary, a worked example using four blocks and a 35-question test that reuses
+  the exercise figures of lessons 4, 7, 14 and 19; it brings no new facts, and its 13 sources are copied from the lessons
+  it restates. IMPORTANT: `lessons.body` has a CHECK of at most 8000 characters (`lessons_body_check`; the translations
+  table has none). The first insert of the review (8944 characters) was refused and wrote nothing; the builder
+  `costruisci_fis.py` now refuses any body over 8000 in every language. After `apply_migration` creates the temporary
+  function, PostgREST may answer 404 PGRST202 for a few seconds until its schema cache reloads: wait and send again.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
