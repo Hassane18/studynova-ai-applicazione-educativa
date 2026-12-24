@@ -37,7 +37,7 @@ const scritta = (q, lang = 'it') => {
 // La figura della velocità di reazione è nata dopo la regola del centro, e
 // passa dagli stessi controlli (le altre figure di chimica no: vedi CLAUDE.md).
 // Lo stesso vale per le figure degli elementi (chi-el-…), nate con la regola.
-const controllata = (n) => n.startsWith('mat-') || n.startsWith('gfa-') || n.startsWith('sto-') || n.startsWith('inf-') || n.startsWith('sci-') || n.startsWith('eco-') || n.startsWith('civ-') || n.startsWith('mus-') || n.startsWith('chi-el-') || n.startsWith('es-chi-el-') || n === 'chi-velocita' || n.startsWith('fis-p1-') || n.startsWith('es-fis-p1-');
+const controllata = (n) => n.startsWith('mat-') || n.startsWith('gfa-') || n.startsWith('sto-') || n.startsWith('inf-') || n.startsWith('sci-') || n.startsWith('eco-') || n.startsWith('civ-') || n.startsWith('mus-') || n.startsWith('chi-el-') || n.startsWith('es-chi-el-') || n === 'chi-velocita' || n.startsWith('fis-p1-') || n.startsWith('es-fis-p1-') || n.startsWith('fis-p2-') || n.startsWith('es-fis-p2-');
 
 const prims = (nome) => {
   const f = F.figura(nome);

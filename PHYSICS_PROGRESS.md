@@ -9,7 +9,7 @@ così una sessione nuova riparte esattamente da qui.
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
-| 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
+| 2 – La materia e le sue proprietà | 15 | 5 di 16 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,8 +21,9 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 2 « La materia e le sue proprietà » (posizioni 201–215 e ripasso 290).
-La parte 1 è completa (21 lezioni, ripasso compreso).
+**Prossimo punto da sviluppare:** Parte 2, argomenti 6–10 (posizioni 206–210: stati della materia, solidi liquidi e
+gas, cambiamenti di stato, temperatura e calore, pressione), poi 11–15 (211–215) e il ripasso 290.
+La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–5 (201–205).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -51,6 +52,29 @@ La parte 1 è completa (21 lezioni, ripasso compreso).
 | 190 | fis-p1-90-ripasso | Ripasso e test finale della parte 1 | 35 | 33 | fis-p1-mappa (nuova); riusate fis-unita-si, fis-p1-potenze, fis-p1-triangolo; negli esercizi riusate es-fis-p1-righello, -cilindro, -termometro, -grafico-te |
 
 Totale: 735 attività per lingua (2940 nelle quattro lingue), 361 errori tipici per lingua.
+
+Parte 2 – La materia e le sue proprietà (capitolo « 9. Parte 2 – La materia e le sue proprietà », fr « Partie 2 – La
+matière et ses propriétés », de « Teil 2 – Die Materie und ihre Eigenschaften », en « Part 2 – Matter and its
+properties »; curriculum ciclo 3, anno scolastico 9, come la vecchia lezione sulla densità):
+
+| Pos. | Id | Titolo (it) | Attività | Errori tipici | Figure |
+|---|---|---|---|---|---|
+| 201 | fis-p2-01-materia | Che cos'è la materia? | 35 | 20 | fis-p2-particelle |
+| 202 | fis-p2-02-massa | La massa | 35 | 16 | fis-p2-bilancia |
+| 203 | fis-p2-03-volume | Il volume | 35 | 16 | fis-p2-immersione; esercizio es-fis-p2-immersione |
+| 204 | fis-p2-04-densita | La densità | 35 | 11 | fis-p2-densita |
+| 205 | fis-p2-05-massa-peso | Differenza tra massa e peso | 35 | 15 | fis-p2-terra-luna |
+
+Totale parte 2 finora: 175 attività per lingua (700 nelle quattro lingue), 78 errori tipici per lingua.
+Titoli: fr « Qu'est-ce que la matière ? », « La masse », « Le volume », « La masse volumique » (il francese dice masse
+volumique, come la vecchia lezione; la lezione spiega che « densité » è il rapporto con l'acqua, senza unità),
+« La différence entre masse et poids »; de « Was ist Materie? », « Die Masse », « Das Volumen », « Die Dichte », « Der
+Unterschied zwischen Masse und Gewichtskraft » (simbolo G, come la vecchia lezione « Die Gewichtskraft »); en « What is
+matter? », « Mass », « Volume », « Density », « The difference between mass and weight » (simbolo W). Il peso usa
+g = 9,81 N/kg e dice che nei conti rapidi basta 10 N/kg, come la lezione vecchia « La forza peso » (posizione 7), che
+viene citata con il suo titolo in ogni lingua (« La force de pesanteur », « Die Gewichtskraft », « The force of weight »).
+Il prototipo del chilogrammo è descritto solo come « campione di metallo custodito al BIPM, 1889–2019 », senza
+nominarne il materiale (non verificato).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -147,8 +171,30 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   lezioni 1–5, 39 con le lezioni 6–10).
 - `figureFisicaP1.ts`, `tests/fisicaP1.test.cjs`, liste in `package.json`, `figureSvg.ts`, `Figura.tsx`,
   `tests/misure.test.cjs` (solo aggiunte alle liste).
+- Parte 2: `src/lib/geometry/figureFisicaP2.ts` (nuovo: dati `DATI_P2` con le fonti nei commenti, figure `fis-p2-*` ed
+  `es-fis-p2-*`, costanti esportate `LENTE`, `BILANCIA_P2`, `IMMERSIONE`, `IMMERSIONE_ES`, `BARRE`, `DINAMOMETRO` che il
+  test usa per rileggere il disegno), `tests/fisicaP2.test.cjs` (nuovo), 32 chiavi `fis.p2.*` nelle quattro lingue in
+  `dict.ts` (solo aggiunte; il tedesco dice « Spinnenfaden », i numeri decimali delle barre stanno nelle chiavi), e
+  una riga ciascuno in `package.json`, `figureSvg.ts`, `Figura.tsx` e `tests/misure.test.cjs` (prefissi `fis-p2-`,
+  `es-fis-p2-`).
 
 ## Fonti consultate (verificate online)
+
+Parte 2, argomenti 1–5 (lette il 24.12.2026):
+- OpenStax, Chemistry 2e, 1.2 « Phases and Classification of Matter »: la materia occupa spazio e ha massa (il pallone
+  si gonfia); solido, liquido, gas; massa misurata con la bilancia contro una massa campione, peso proporzionale alla
+  massa, sulla Luna circa un sesto; Leucippo e Democrito (V secolo a.C.), Dalton (1766–1844), atomos = indivisibile;
+  filo di ragnatela circa 0,0001 cm, atomo di carbonio circa 0,000 000 015 cm, circa 7000 atomi per attraversarlo.
+- OpenStax, College Physics 2e, 11.2 « Density »: ρ = m/V, kg/m³; tabella (acqua 1,000 a 4 °C, ghiaccio 0,917, sughero
+  0,24, alluminio 2,7, ferro o acciaio 7,8, oro 19,32, granito 2,7, mercurio 13,6, alcol etilico 0,79, olio d'oliva
+  0,92, aria 1,29 · 10⁻³, in g/mL); l'oro circa 2,5 volte il ferro, il ferro circa 2,5 volte l'alluminio; il
+  chilogrammo pensato all'inizio come massa di 1000 mL d'acqua; la tonnellata di piume e di mattoni.
+- BIPM, « SI base unit: kilogram »: definizione con la costante di Planck, in vigore dal 20 maggio 2019.
+- BIPM, 3a CGPM (1901), Dichiarazione 2: il chilogrammo è l'unità di massa (prototipo sancito il 26 settembre 1889); il
+  peso è una forza, uguale alla massa per l'accelerazione di gravità; valore normale di g 980,665 cm/s².
+- NASA, « Moon Fact Sheet »: gravità alla superficie della Luna 1,62 m/s², della Terra 9,80 m/s².
+- American Chemical Society, Middle School Chemistry, lezione 3.2 « Finding Volume: The Water Displacement Method »:
+  volume = livello finale − livello iniziale, 1 mL = 1 cm³, lettura al fondo del menisco.
 
 - BIPM, « The International System of Units (SI) » (bipm.org/en/measurement-units): 7 unità di base, 7
   costanti che definiscono il SI dal 20 maggio 2019.
@@ -270,6 +316,18 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fisica_p1e_import_temporaneo` / `_pulizia`; dopo: 837 lezioni, 2511 traduzioni, 837 righe di curriculum, 350
   lesson_meta); browser: 84/84 pagine di lezione (21 lezioni × 4 lingue) e scheda Esercizi del ripasso in 4 lingue,
   con il righello e il cilindro nelle domande (schermate guardate).
+
+- 24.12.2026, parte 2 lezioni 1–5: `npm run test:math` 1163/1163 (11 test nuovi in `tests/fisicaP2.test.cjs` che
+  rileggono le figure dal disegno: la lente con circa 7000 atomi, i pesi della bilancia che sommano 175 g, i livelli dei
+  cilindri 60 → 75 mL e 46 → 58 mL letti dalle tacche, le sei barre della densità in scala, le molle di Terra e Luna
+  allungate nel rapporto 9,81 : 1,62 e i simboli P / P / G / W; più larghezza, chiavi, sovrapposizioni, contorni e fondi
+  pieni nelle quattro lingue); controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 3577 e 5430
+  caratteri); prova delle risposte: 23 972 prove sulle 26 lezioni, 0 errori; database: righe vecchie con le stesse
+  impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 312 errori tipici nelle 4
+  lingue; migrazioni `fisica_p2a_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 842 lezioni,
+  2526 traduzioni, 842 righe di curriculum, 355 lesson_meta); browser: 104/104 pagine di lezione (26 lezioni × 4 lingue)
+  e scheda Esercizi di una lezione nuova per lingua (35 schede, calcolatrice, errore tipico, procedimento), schermate
+  guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

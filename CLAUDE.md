@@ -870,6 +870,15 @@ anything that must survive lives here instead.
   table has none). The first insert of the review (8944 characters) was refused and wrote nothing; the builder
   `costruisci_fis.py` now refuses any body over 8000 in every language. After `apply_migration` creates the temporary
   function, PostgREST may answer 404 PGRST202 for a few seconds until its schema cache reloads: wait and send again.
+  Part 2 « La materia e le sue proprietà » (fr « Partie 2 – La matière et ses propriétés », de « Teil 2 – Die Materie
+  und ihre Eigenschaften », en « Part 2 – Matter and its properties »), curriculum school year 9 like the old density
+  lesson: lessons 1–5 (positions 201–205: matter and atoms, mass, volume, density, mass and weight) were loaded on
+  24 December 2026 with `fisica_p2a_import_temporaneo` / `_pulizia`; figures in `figureFisicaP2.ts` (data `DATI_P2`,
+  keys `fis.p2.*`, test `tests/fisicaP2.test.cjs`, prefixes `fis-p2-` / `es-fis-p2-` in `controllata`). French says
+  « masse volumique » (as the old lesson), German « Gewichtskraft » with symbol G, English W; the weight lesson uses
+  g = 9.81 N/kg and quotes the old lesson « La forza peso » (10 N/kg for quick sums) by its title in each language. Old
+  lesson position 14 is « La pressione nei liquidi », so topic 11 of part 2 needs a different title (curriculum has a
+  unique index on subject and lower(title_it)).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
