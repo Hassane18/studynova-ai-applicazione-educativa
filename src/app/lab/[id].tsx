@@ -14,6 +14,7 @@ import {
   type ExerciseRef,
 } from '../../components/lab/views';
 import { Calculator, CalculatorButton } from '../../components/math/Calculator';
+import { erroriTipici } from '../../lib/study/spiegazioni';
 import { Chips, ErrorText, LabHeader } from '../../components/ui';
 import { SUBJECTS } from '../../data/subjects';
 import { subjectAccent } from '../../data/subjectStyle';
@@ -140,6 +141,8 @@ export default function LabScreen() {
           question: e.question,
           answer: e.answer,
           hint: e.hint,
+          explanation: typeof e.explanation === 'string' ? e.explanation : undefined,
+          mistakes: erroriTipici(e.mistakes),
         })),
       ),
     [esercizi],
@@ -234,14 +237,14 @@ export default function LabScreen() {
       {loaded && esercizi !== null && tab === 'schede' ? <WorksheetView lessons={esercizi ?? []} subjectName={name} color={color} /> : null}
       {tab === 'strumenti' ? <ToolsView color={color} /> : null}
     </ScrollView>
-    {/* La calcolatrice vive solo in matematica, e il suo pulsante solo nella
-        scheda Esercizi. Stanno fuori dallo ScrollView: il pulsante resta fermo
+    {/* La calcolatrice vive in matematica e in fisica (dal corso completo di
+        fisica, dicembre 2026), e il suo pulsante solo nella scheda Esercizi. Stanno fuori dallo ScrollView: il pulsante resta fermo
         mentre l'esercizio scorre, e la finestra si apre sopra senza smontare
         nulla, quindi le risposte già scritte restano dove sono. */}
-    {id === 'matematica' && tab === 'esercizi' ? (
+    {(id === 'matematica' || id === 'fisica') && tab === 'esercizi' ? (
       <CalculatorButton onPress={() => setCalcOpen(true)} color={color} />
     ) : null}
-    {id === 'matematica' ? (
+    {id === 'matematica' || id === 'fisica' ? (
       <Calculator visible={calcOpen} onClose={() => setCalcOpen(false)} color={color} />
     ) : null}
     </>

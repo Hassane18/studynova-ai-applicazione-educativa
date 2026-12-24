@@ -374,6 +374,18 @@ anything that must survive lives here instead.
   mutation-tested 69/69 (scratchpad `l2/mutazioni-dg.py`; the first run missed the compass perpendicular without Pythagoras, the
   front face looked at from behind and the unflipped top view, which led to stronger tests and the L-shaped solid; « no cycle
   check in `piegaCubo` » is an equivalent mutant for 6 squares and is documented in the script).
+- Exercises may carry two OPTIONAL fields (December 2026, complete physics course): `explanation` (the worked
+  steps, shown as « Procedimento: » after a right answer or with the solution, and in the Tutor with the solution) and
+  `mistakes` ([{answer, why}]: a typical wrong answer and why it is wrong, shown as « Attenzione: » when the student's
+  wrong answer matches it with the same normalisation as `isCorrect`). Pure code in `src/lib/study/spiegazioni.ts`,
+  tests in `tests/spiegazioni.test.cjs`; `ExercisesView` and `TutorView` show the lines only when the fields exist,
+  so every older exercise looks exactly as before. Labels `lab.explanationLabel` / `lab.mistakeLabel`. The
+  calculator button (unchanged calculator) shows in `fisica` as well as `matematica`.
+- Complete physics course figures (`fis-p1-*`, `es-fis-p1-*`, one file per part `figureFisicaPN.ts`, keys
+  `fis.pN.*`, tests `tests/fisicaPN.test.cjs`): drawn after the centre rule and listed in `controllata`; at most
+  400 units wide (the app shrinks a figure to the card, about 330 px on a phone: at 480–500 units the labels fell to
+  7 px; a test enforces it). Old figures are reused when they fit (lesson 5 shows the old `fis-unita-si` table).
+  Bicycle labels are two lines (part / physics), `BICI.etichette`, each with a leader line from a red dot.
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -809,6 +821,24 @@ anything that must survive lives here instead.
   Loaded with `disegno_geometrico_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 816 lessons, 2448
   translations, 816 curriculum rows with none left `da_scrivere`, 329 lesson_meta, every other row's md5 unchanged, new texts'
   md5 equal to the local copy; browser check 48/48 pages (screenshots checked).
+- Complete physics course (request of 24 December 2026: 12 parts, 194 topics, 35 activities per lesson, four
+  languages). The state of the work, the topic list, the sources and the open questions live in
+  `PHYSICS_PROGRESS.md` at the repository root: read it first and update it after every block. The 26 old physics
+  lessons (positions 1–26) are never changed; the course follows as new chapters « Parte N – … » (fr « Partie N »,
+  de « Teil N », en « Part N »), lessons `fis-pN-kk-name` at positions 100·N + k, the part review at 100·N + 90,
+  chapter « (7+N). Parte N – … », grade « Licenza scuola media » for part 1, curriculum slot = lesson id (cycle 3,
+  year 8 for part 1, ambito = the part's topic), lesson_meta with objectives and sources. The 35 activities are 5
+  guided, 10 easy, 10 intermediate, 5 advanced, 5 final check; the scratchpad builder `fis/costruisci_fis.py` adds
+  the level label in each language and rechecks every answer in Python. Answers stay digits or accent-free words:
+  multiple choice as numbered options, yes/no as « 1 = yes, 2 = no » (an Italian « sì » with its accent would be
+  marked wrong), true/false as vero / vrai / richtig / true. Formulas with letters are written « v = d : t » in the
+  text (÷ in English) and drawn stacked in the figures; German lessons say that many books write v = s : t. Part 1
+  lessons 1–5 (positions 101–105) were loaded on 24 December 2026 with `fisica_p1a_import_temporaneo` /
+  `_aggiorna` / `_pulizia`. A first web search gave « 55,5 % of Swiss electricity from hydropower in 2025 »: no
+  official source confirmed it, so the lesson uses the SFOE release of 4 May 2026 (about 58.5 %, ten-year average;
+  Valais 28.1 %, Graubünden 21.4 %, Ticino 3485 GWh/a). Open questions for the user (in PHYSICS_PROGRESS.md): a
+  chapter filter in the Exercises tab before the course reaches thousands of exercises, a printable PDF per part,
+  real photographs and animations.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

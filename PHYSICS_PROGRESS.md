@@ -1,0 +1,177 @@
+# PHYSICS_PROGRESS.md – Corso completo di fisica
+
+Documento di avanzamento del corso completo di fisica di StudyNova AI (richiesta del 24 dicembre 2026:
+12 parti, 194 argomenti, dalle basi al livello avanzato). Si aggiorna alla fine di ogni blocco di lavoro,
+così una sessione nuova riparte esattamente da qui.
+
+## Stato in breve
+
+| Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
+|---|---|---|---|---|---|---|
+| 1 – Le fondamenta della fisica | 20 | 5 di 21 (argomenti 1–5) | 175 | 6 + 1 riusata | it fr de en | in corso |
+| 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
+| 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
+| 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
+| 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
+| 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
+| 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
+| 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
+| 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
+| 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
+| 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
+| 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
+
+**Prossimo punto da sviluppare:** Parte 1, argomento 6 « Il Sistema Internazionale (SI) » (posizione 106), poi gli
+argomenti 7–20 e la lezione di ripasso della parte (posizione 190).
+
+### Lezioni caricate (database, 4 lingue)
+
+| Pos. | Id | Titolo (it) | Attività | Errori tipici | Figure |
+|---|---|---|---|---|---|
+| 101 | fis-p1-01-fisica | Che cos'è la fisica? | 35 | 4 | fis-p1-rami |
+| 102 | fis-p1-02-quotidiano | A cosa serve la fisica nella vita quotidiana? | 35 | 5 | fis-p1-bicicletta |
+| 103 | fis-p1-03-materia | La materia e i fenomeni fisici | 35 | 6 | fis-p1-fenomeni |
+| 104 | fis-p1-04-grandezze | Le grandezze fisiche | 35 | 8 | fis-p1-misura; esercizio es-fis-p1-righello |
+| 105 | fis-p1-05-derivate | Grandezze fondamentali e derivate | 35 | 10 | fis-unita-si (vecchia, riusata), fis-p1-derivate |
+
+Totale: 175 attività per lingua (700 nelle quattro lingue), 33 errori tipici per lingua.
+
+### Ordine degli argomenti della parte 1 (da scrivere)
+
+106 Il Sistema Internazionale (SI) · 107 Le unità di misura · 108 Multipli e sottomultipli · 109 Conversioni ·
+110 Le potenze di 10 · 111 La notazione scientifica · 112 Le formule in fisica · 113 Isolare un'incognita ·
+114 Gli strumenti di misura · 115 Gli errori di misura · 116 Le cifre significative · 117 Proporzionalità diretta
+e inversa · 118 Tabelle e grafici · 119 Leggere un grafico · 120 Il metodo scientifico · 190 Ripasso e test
+finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
+Nota: « Potenze di 10 » viene **prima** di « Notazione scientifica » (nella richiesta erano 11 e 10), perché la
+notazione scientifica si scrive con le potenze di 10: senza, la lezione darebbe per scontato un simbolo nuovo.
+
+## Fase 1 – Che cosa c'era già (analisi del 24 dicembre 2026)
+
+La materia `fisica` aveva 26 lezioni di scuola media (posizioni 1–26, capitoli « 1. Grandezze e misure » …
+« 7. Elettricità e magnetismo »), brevi (500–1600 caratteri) e con 2 esercizi ciascuna, tradotte in fr/de/en,
+ognuna con una figura (`figureFisica.ts`). **Restano tutte come sono**: nessun testo, esercizio o figura
+vecchia viene cambiato. Gli argomenti del corso che esse toccano già, in breve:
+
+| Lezione esistente | Argomenti del corso che tocca |
+|---|---|
+| fis-grandezze-si | P1: 4–9 (grandezze, SI, unità, multipli, conversioni) |
+| fis-misura-errori | P1: 14–15 (strumenti, errori) |
+| fis-velocita-media, fis-moto-uniforme, fis-accelerazione | P3: 8–9, 13–17 |
+| fis-forze-vettori, fis-forza-peso, fis-attrito | P4: 2–6, 9 |
+| fis-seconda-legge-newton, fis-prima-terza-newton | P4: 12–15 |
+| fis-leve | P5: 12–13 |
+| fis-densita, fis-pressione, fis-pressione-liquidi, fis-archimede | P2: 4, 10–15 |
+| fis-energia-cinetica-potenziale, fis-conservazione-energia, fis-lavoro-potenza | P5: 1–5, 7–10 |
+| fis-calore-temperatura, fis-propagazione-calore | P2: 9; P6: 1, 8–10 |
+| fis-luce-riflessione, fis-luce-rifrazione | P8: 5–9 |
+| fis-suono | P7: 10 |
+| fis-circuito, fis-ohm | P9: 7–14 |
+| fis-magnetismo | P10: 1–3, 7 |
+| (nessuna) | P11 e P12 interamente; gran parte delle altre parti |
+
+Scelta: il corso è un percorso nuovo e completo, in 12 capitoli dopo i 7 esistenti. Le lezioni vecchie
+restano come sintesi brevi; le lezioni del corso hanno titoli diversi (l'indice unico del curriculum lo
+richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene viene riusata, non rifatta
+(esempio: la tabella delle sette unità SI `fis-unita-si` nella lezione 5 della parte 1).
+
+## Organizzazione tecnica (per riprendere senza errori)
+
+- **Posizioni:** parte N → lezioni alle posizioni `100·N + k` (k = 1…20), ripasso finale della parte a
+  `100·N + 90`. Il capitolo si ordina dalla posizione più bassa, quindi le parti stanno dopo i 7 capitoli
+  vecchi e in ordine fra loro, senza mai rinumerare niente.
+- **Id e curriculum:** lezioni `fis-pN-kk-nome`; la riga del curriculum ha slot_id = id della lezione,
+  status `tradotta`, lesson_id, ambito = nome della parte. `lesson_meta` con obiettivi (prima riga) e fonti.
+- **Argomento (topic) per lingua:** it « Parte N – … », fr « Partie N – … », de « Teil N – … »,
+  en « Part N – … »; capitolo « (7+N). Parte N – … ».
+- **Struttura di ogni lezione** (le 20 voci richieste): titolo; Obiettivi; Ripasso; Definizione semplice;
+  Spiegazione (con analogie); figura SVG; Nella vita di ogni giorno; Formule, simboli, unità e formule
+  inverse (dove la lezione ne ha); Esempi svolti passo per passo; Errori comuni; Riassunto; Da ricordare.
+  Esercizi guidati, individuali, correzioni e mini-test stanno negli esercizi.
+- **35 attività per lezione**, nell'ordine: 5 guidate, 10 facili, 10 intermedie, 5 avanzate, 5 di verifica
+  finale; l'etichetta del livello (« (Guidato) », « (Facile) » …) la aggiunge il costruttore in ogni lingua.
+  Ogni attività ha suggerimento e **procedimento** (campo `explanation`); molte hanno gli **errori tipici**
+  (campo `mistakes`: una risposta sbagliata prevista e la frase che spiega l'errore).
+- **Tipi di attività senza codice nuovo:** risposta numerica; scelta multipla con le opzioni numerate
+  (« 1 = …, 2 = … », risposta = la cifra, uguale in tutte le lingue); vero/falso (vero/vrai/richtig/true);
+  sì/no come scelta numerata (« Scrivi 1 per sì, 2 per no »: chi scrive « sì » con l'accento verrebbe segnato
+  sbagliato, perché il controllo non toglie gli accenti); lettura di figure (`[fig:…]` nella domanda); problemi a più passaggi; conversioni.
+  Le risposte non hanno accenti né barre (il controllo le confronta lettera per lettera).
+- **Formule:** nel testo con le barre spaziate o i due punti (v = d : t); i numeri si impilano da soli
+  (120/2 diventa una frazione verticale); le formule con le lettere sono disegnate impilate nelle figure
+  (esempio `fis-p1-derivate`). In tedesco si avvisa che molti libri scrivono la distanza s (v = s : t).
+- **Figure:** larghe al massimo 400 punti (sul telefono l'app le stringe a circa 330: a 480–500 punti le scritte
+  scendevano a 7 pixel; un test lo controlla). `src/lib/geometry/figureFisicaP1.ts` (una per parte: `figureFisicaPN.ts`), chiavi `fis.pN.*`,
+  controlli in `tests/fisicaPN.test.cjs`; i prefissi `fis-pN-` ed `es-fis-pN-` sono nelle figure
+  controllate da `tests/misure.test.cjs`.
+- **Strumenti di lavoro (nella cartella temporanea della sessione, `scratchpad/fis/`):**
+  `costruisci_fis.py` (controlla le 35 attività, rifà ogni conto in Python, controlla gli errori tipici,
+  le virgole decimali per lingua, gli spazi francesi), `lezioni_pN_kk.py` (i testi), `figure.json`.
+  Caricamento come per gli altri capitoli: tabella temporanea + funzione protetta da gettone, md5 delle
+  righe vecchie prima e dopo, pulizia. Se la cartella temporanea non c'è più, i testi si rileggono dal
+  database (lessons / lesson_translations, id `fis-p%`).
+
+## Modifiche al codice (solo aggiunte, il 24 dicembre 2026)
+
+- `src/lib/study/spiegazioni.ts` (nuovo) e `tests/spiegazioni.test.cjs` (nuovo): riconosce un errore tipico
+  con le stesse regole del controllo delle risposte.
+- `src/lib/lessons.ts`: il tipo `Exercise` ha due campi **facoltativi**, `explanation` e `mistakes`.
+- `src/components/lab/views.tsx`: nella scheda Esercizi, solo se l'esercizio li ha, compaiono
+  « Attenzione: … » (errore tipico riconosciuto dopo una risposta sbagliata) e « Procedimento: … » (dopo una
+  risposta giusta o quando si chiede la soluzione); nel Tutor il procedimento compare con la soluzione.
+  Gli esercizi delle altre materie non hanno questi campi, quindi restano identici.
+- `src/app/lab/[id].tsx`: passa i due campi e mostra la **calcolatrice anche in fisica** (prima solo in
+  matematica); la calcolatrice non è cambiata.
+- `src/lib/i18n/dict.ts`: 2 etichette (`lab.explanationLabel`, `lab.mistakeLabel`) e 36 parole `fis.p1.*`.
+- `figureFisicaP1.ts`, `tests/fisicaP1.test.cjs`, liste in `package.json`, `figureSvg.ts`, `Figura.tsx`,
+  `tests/misure.test.cjs` (solo aggiunte alle liste).
+
+## Fonti consultate (verificate online)
+
+- BIPM, « The International System of Units (SI) » (bipm.org/en/measurement-units): 7 unità di base, 7
+  costanti che definiscono il SI dal 20 maggio 2019.
+- OpenStax, College Physics 2e, 1.1 « Physics: An Introduction »: definizione di fisica; legge, teoria,
+  modello; applicazioni (GPS, microonde, risonanza magnetica, tetto chiaro).
+- METAS (sem.admin.ch/metas): istituto federale di metrologia, Berna-Wabern, realizza e diffonde il SI in Svizzera.
+- CERN (home.cern, « The LHC in numbers »): anello di 26 659 m (circa 27 km), 11 245 giri al secondo.
+- Ufficio federale dell'energia, comunicato « Energia idroelettrica in Svizzera: statistica 2025 » del 4.5.2026
+  (admin.ch): circa 58,5 % dell'elettricità nazionale dalla forza idrica (media decennale); produzione attesa
+  Vallese 10 469 GWh/a (28,1 %), Grigioni 7919 GWh/a (21,4 %), Ticino 3485 GWh/a (9,4 %). Una prima ricerca
+  aveva dato « 55,5 % nel 2025 »: non trovato in nessuna fonte ufficiale, quindi **non usato**.
+- OpenStax, Chemistry 2e, cap. 1 (termini chiave): materia = ciò che occupa spazio e ha massa; cambiamento
+  chimico = produce un altro tipo di materia.
+- Woods Hole Oceanographic Institution / NOAA: acqua di mare, in media circa 35 g di sali per kg.
+- FIFA, Stadium Guidelines 5.3: campo raccomandato 105 m × 68 m.
+- Piano di studio della scuola dell'obbligo ticinese, capitolo 18 Scienze naturali (processi chiave:
+  esplorare e misurare, raccogliere e rappresentare dati, modellizzare, valutare, comunicare).
+- Galileo Galilei, Il Saggiatore (1623), la frase sul libro della natura « scritto in lingua matematica ».
+
+## Test effettuati
+
+- 24.12.2026: `npm run test:math` 1128/1128 (compresi i 4 test nuovi delle spiegazioni e i 13 delle figure
+  della parte 1), controllo dei tipi TypeScript su tutto il progetto senza errori.
+- Costruttore delle lezioni: 35 attività per lezione, ogni risposta rifatta in Python, risposte uguali nelle
+  quattro lingue, virgola/punto decimale per lingua, spazi francesi, errori tipici uguali nelle quattro lingue e
+  mai uguali alla risposta giusta: nessun problema.
+- Prova delle risposte con il vero controllo dell'app (`isCorrect`, `erroreRiconosciuto`): 3932 prove, 0 errori.
+- Database: impronte md5 di tutte le righe vecchie (lezioni, traduzioni, curriculum, lesson_meta) uguali prima e
+  dopo; impronte dei testi nuovi uguali alla copia locale; appoggio temporaneo tolto (migrazioni
+  `fisica_p1a_import_temporaneo`, `_aggiorna`, `_pulizia`). Dopo: 821 lezioni, 2463 traduzioni, 821 righe di
+  curriculum, 334 lesson_meta.
+- Browser (versione web, telefono di 420 punti): 20/20 pagine di lezione (figure presenti, nessun segnaposto a
+  vista, tutte le righe), scheda Esercizi in 4 lingue: 35 schede, pulsante della calcolatrice, errore tipico
+  mostrato dopo la risposta sbagliata, procedimento nascosto prima e mostrato dopo la risposta giusta.
+
+## Problemi aperti e decisioni da chiedere all'utente
+
+1. **Scheda Esercizi con migliaia di attività.** Oggi la scheda Esercizi mostra in una sola lista tutti gli
+   esercizi della materia (la matematica ne ha 2000). Con il corso completo la fisica ne avrà circa 6800:
+   sul telefono diventerebbe lenta. Servirà, prima della parte 3, un filtro per capitolo nella scheda
+   Esercizi (una modifica alla navigazione di quella scheda): da chiedere all'utente.
+2. **PDF stampabile per ogni parte.** La scheda « Schede PDF » stampa oggi solo gli esercizi. Un PDF con
+   lezioni, formule e figure di una parte è una funzione nuova: da chiedere all'utente.
+3. **Fotografie reali e animazioni.** L'app mostra solo figure SVG disegnate dal codice; le foto (con
+   licenza da verificare) e le animazioni richiedono un modo nuovo di mostrare le immagini: per ora non
+   usate, da chiedere all'utente.
+4. **Riassunto, formulario, glossario, mappa e test di 30 domande** di fine parte: previsti come lezione di
+   ripasso alla posizione `100·N + 90` di ogni parte.

@@ -8,6 +8,7 @@ import { Btn, Card, ErrorText, Muted, ProgressBar, ProgressRing, usePalette } fr
 import { MathText } from '../Fraction';
 import { loadLessonDetail, type Chapter, type LessonExercises } from '../../lib/lessons';
 import { isCorrect } from '../../lib/study/answers';
+import { erroreRiconosciuto, type ErroreTipico } from '../../lib/study/spiegazioni';
 import { fill, isSingular, useLang, useT } from '../../lib/i18n';
 import { makeQuiz, type QuizQuestion } from '../../lib/study/quiz';
 import { buildWorksheetHtml, type WorksheetSection } from '../../lib/study/worksheet';
@@ -21,6 +22,9 @@ export type ExerciseRef = {
   question: string;
   answer: string;
   hint: string;
+  // Facoltativi: il procedimento e gli errori tipici (vedi study/spiegazioni.ts).
+  explanation?: string;
+  mistakes?: ErroreTipico[];
 };
 
 export type AnswerState = { value: string; status: 'ok' | 'no' | null; hint: boolean; solution: boolean };
@@ -235,6 +239,10 @@ export function ExercisesView({
       {exercises.map((e, i) => {
         const a = answers[e.key] ?? EMPTY_ANSWER;
         const free = isFreeText(e);
+        // Solo per gli esercizi che li hanno: l'errore tipico riconosciuto nella
+        // risposta sbagliata, e il procedimento dopo una risposta giusta o con la soluzione.
+        const errore = a.status === 'no' ? erroreRiconosciuto(a.value, e.mistakes) : null;
+        const procedimento = e.explanation && (a.status === 'ok' || a.solution) ? e.explanation : null;
         return (
           <Card key={e.key}>
             <Text style={styles.lessonLabel}>{e.lessonTitle}</Text>
@@ -265,11 +273,15 @@ export function ExercisesView({
             {free ? <Muted>{t('lab.freeText')}</Muted> : null}
             {a.status === 'ok' ? <Text style={styles.ok}>{t('common.correct')}</Text> : null}
             {a.status === 'no' ? <Text style={styles.no}>{t('common.wrong')}</Text> : null}
+            {errore ? <MathText style={styles.hintText}>{`${t('lab.mistakeLabel')} ${errore}`}</MathText> : null}
             {a.hint ? (
               <MathText style={styles.hintText}>{`${t('lab.hintLabel')} ${e.hint}`}</MathText>
             ) : null}
             {a.solution ? (
               <MathText style={styles.solution}>{`${t('lab.solutionLabel')} ${e.answer}`}</MathText>
+            ) : null}
+            {procedimento ? (
+              <MathText style={styles.body}>{`${t('lab.explanationLabel')} ${procedimento}`}</MathText>
             ) : null}
           </Card>
         );
@@ -425,6 +437,9 @@ export function TutorView({ exercises, color }: { exercises: ExerciseRef[]; colo
           ) : null}
           {level >= 2 ? (
             <MathText style={styles.solution}>{`${t('lab.solutionLabel')} ${current.answer}`}</MathText>
+          ) : null}
+          {level >= 2 && current.explanation ? (
+            <MathText style={styles.body}>{`${t('lab.explanationLabel')} ${current.explanation}`}</MathText>
           ) : null}
           <View style={styles.row}>
             {level < 1 ? <Btn label={t('lab.giveHint')} primary color={color} onPress={() => setLevel(1)} /> : null}

@@ -1,7 +1,15 @@
 import type { Lang } from './i18n/dict';
 import { supabase } from './supabase';
 
-export type Exercise = { question: string; answer: string; hint: string };
+// explanation e mistakes sono facoltativi (corso completo di fisica): il
+// procedimento passo per passo e gli errori tipici, vedi study/spiegazioni.ts.
+export type Exercise = {
+  question: string;
+  answer: string;
+  hint: string;
+  explanation?: string;
+  mistakes?: { answer: string; why: string }[];
+};
 
 // Una riga dell'elenco delle lezioni: solo quello che serve per disegnarla.
 // Il testo della lezione NON sta qui, ed è il punto: con 10 000 lezioni,
