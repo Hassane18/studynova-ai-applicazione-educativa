@@ -323,11 +323,181 @@ test('cinque misure: ogni puntino sul suo valore, la media 2,4 s, l’errore ass
   assert.ok(vicino(numeriEn('fis.p1.dispMaxMin')[0], hi - lo, 1e-9));
   const e = numeriEn('fis.p1.errAss');
   assert.ok(vicino(e[0], hi - lo, 1e-9) && e[1] === 2 && vicino(e[2], (hi - lo) / 2, 1e-9));
-  assert.deepEqual(numeriEn('fis.p1.risultatoT'), [media, (hi - lo) / 2].map((v) => Math.round(v * 10) / 10));
+  assert.deepEqual(numeriEn('fis.p1.risultatoT'), [media, (hi - lo) / 2].map((v) => Math.round(v * 10) / 10 + 0));
   for (const [k, v] of [['fis.p1.d20', 2.0], ['fis.p1.d22', 2.2], ['fis.p1.d24', 2.4], ['fis.p1.d26', 2.6], ['fis.p1.d28', 2.8]]) {
     for (const l of LINGUE) assert.equal(Number(DICT[l][k].replace(',', '.')), v, `${k} ${l}`);
     assert.ok(testi('fis-p1-dispersione').some((q) => q.chiave === k && vicino(q.p.x, X(v), 0.06)), `${k} sotto la sua tacca`);
   }
+});
+
+
+// ---------------------------------------------------------------------------
+// Le figure delle lezioni 16–20
+// ---------------------------------------------------------------------------
+const Dd = FP.DATI_P1D;
+// La scala di un grafico riletta dai numeri dei suoi assi (corpo 11): sotto l'asse x
+// centrati sulla tacca, a sinistra dell'asse y quattro punti sotto la tacca.
+function scalaAssi(nome) {
+  const n = testi(nome).filter((q) => q.corpo === 11 && /^\d+$/.test(q.testo));
+  const retta = (arr, k, sp) => {
+    const o = arr.slice().sort((a, b) => Number(a.testo) - Number(b.testo));
+    const v0 = Number(o[0].testo), v1 = Number(o[o.length - 1].testo);
+    const b = (o[o.length - 1].p[k] - o[0].p[k]) / (v1 - v0);
+    const a = o[0].p[k] - sp - b * v0;
+    for (const q of o) assert.ok(vicino(a + b * Number(q.testo) + sp, q.p[k], 0.2), `${nome}: numero ${q.testo} fuori scala`);
+    return { a, b };
+  };
+  const x = retta(n.filter((q) => q.ancora === 'mezzo'), 'x', 0);
+  const y = retta(n.filter((q) => q.ancora === 'fine'), 'y', 4);
+  return { X: (v) => x.a + x.b * v, Y: (v) => y.a + y.b * v, x: (px) => (px - x.a) / x.b, y: (px) => (px - y.a) / y.b };
+}
+const puntiDi = (nome, tinta) => grezze(nome).filter((q) => q.t === 'cerchio' && q.riempi === tinta && q.r >= 4).map((q) => q.c);
+// Le righe di una tabella: coppie di numeri (corpo 12) alla stessa altezza, da sinistra a destra.
+function righeTabella(nome, daX) {
+  const n = testi(nome).filter((q) => q.corpo === 12 && /^\d+$/.test(q.testo) && q.p.x > daX);
+  const ys = [...new Set(n.map((q) => q.p.y))].sort((a, b) => a - b);
+  return ys.map((y) => n.filter((q) => q.p.y === y).sort((a, b) => a.p.x - b.p.x).map((q) => Number(q.testo)));
+}
+
+test('le cifre significative: verdi e sottolineate quelle che contano, grigi gli zeri davanti, e il numero nel cerchio torna', () => {
+  // Contate in un altro modo: si toglie il segno dei decimali e poi gli zeri davanti.
+  const conta = (n) => n.replace(',', '').replace(/^0+/, '').length;
+  for (const c of Dd.cifre) assert.equal(FP.cifreSignificative(c.numero).filter(Boolean).length, conta(c.numero), c.numero);
+  const t = testi('fis-p1-cifre');
+  const cifre = t.filter((q) => q.corpo === 26 && /^\d$/.test(q.testo));
+  const righe = [...new Set(cifre.map((q) => q.p.y))].sort((a, b) => a - b);
+  assert.equal(righe.length, Dd.cifre.length);
+  righe.forEach((y, i) => {
+    const c = Dd.cifre[i];
+    const r = cifre.filter((q) => q.p.y === y).sort((a, b) => a.p.x - b.p.x);
+    assert.equal(r.map((q) => q.testo).join(''), c.numero.replace(',', ''));
+    const davanti = c.numero.replace(',', '').match(/^0*/)[0].length;
+    r.forEach((q, j) => assert.equal(q.tinta, j < davanti ? 'tenue' : 'verde', `${c.numero}: cifra ${j}`));
+    const verdi = r.filter((q) => q.tinta === 'verde');
+    const cerchio = t.find((q) => q.corpo === 16 && q.p.y === y && q.p.x > 300);
+    assert.equal(Number(cerchio.testo), verdi.length, `${c.numero}: il numero nel cerchio`);
+    const riga = grezze('fis-p1-cifre').find((q) => q.t === 'linea' && q.tinta === 'verde' && vicino(q.da.y, y + 18));
+    assert.ok(vicino(riga.da.x, verdi[0].p.x - 8) && vicino(riga.a.x, verdi[verdi.length - 1].p.x + 8), `${c.numero}: la riga sotto le cifre che contano`);
+    // Il segno dei decimali sta fra le due cifre giuste ed è quello della lingua.
+    const sep = t.find((q) => q.chiave === 'fis.p1.virgola' && q.p.y === y);
+    const k = c.numero.indexOf(',');
+    assert.ok(sep.p.x > r[k - 1].p.x && sep.p.x < r[k].p.x, `${c.numero}: il segno dei decimali`);
+    assert.ok(t.some((q) => q.testo === c.unita && q.p.y === y && q.p.x > r[r.length - 1].p.x), `${c.numero}: l'unità dopo il numero`);
+  });
+});
+
+test('la molla: punti e tabella sulla stessa retta per 0, Δl = 2 · F', () => {
+  const nome = 'fis-p1-grafico-diretta';
+  const S = scalaAssi(nome);
+  const { k, forze } = Dd.molla;
+  const pt = puntiDi(nome, 'blu').map((c) => [Math.round(S.x(c.x) * 10) / 10 + 0, Math.round(S.y(c.y) * 10) / 10 + 0]);
+  assert.deepEqual(pt, forze.map((f) => [f, k * f]));
+  const retta = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'blu');
+  assert.ok(vicino(S.x(retta.punti[0].x), 0, 0.02) && vicino(S.y(retta.punti[0].y), 0, 0.02), 'la retta parte da 0');
+  for (const q of retta.punti) assert.ok(vicino(S.y(q.y), k * S.x(q.x), 0.05), 'la retta è Δl = 2 · F');
+  const righe = righeTabella(nome, 270);
+  assert.deepEqual(righe, forze.map((f) => [f, k * f]));
+  for (const [f, l] of righe) assert.equal(l / f, k, 'il rapporto è sempre lo stesso');
+  assert.ok(testi(nome).some((q) => q.testo === 'Δl : F = ' + k));
+});
+
+test('il viaggio di 12 km: v · t = 12 in ogni punto, sulla curva e nella tabella', () => {
+  const nome = 'fis-p1-grafico-inversa';
+  const S = scalaAssi(nome);
+  const { d, velocita } = Dd.viaggio;
+  const pt = puntiDi(nome, 'rosso').map((c) => [Math.round(S.x(c.x) * 10) / 10 + 0, Math.round(S.y(c.y) * 10) / 10 + 0]);
+  assert.deepEqual(pt, velocita.map((v) => [v, d / v]));
+  for (const [v, t] of pt) assert.equal(v * t, d);
+  const curva = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'rosso');
+  for (const q of curva.punti) assert.ok(Math.abs(q.y - S.Y(d / S.x(q.x))) <= 1, 'la curva è t = 12 : v');
+  assert.deepEqual(righeTabella(nome, 270), velocita.map((v) => [v, d / v]));
+  assert.ok(testi(nome).some((q) => q.testo === 'v · t = ' + d));
+});
+
+test('dalla tabella al grafico: ogni riga è un punto, e la riga rossa è il punto rosso con le sue guide', () => {
+  const nome = 'fis-p1-grafico-tabella';
+  const S = scalaAssi(nome);
+  const { t0, aumento, minuti, evidenziato } = Dd.acqua;
+  const T = (t) => t0 + aumento * t;
+  const blu = puntiDi(nome, 'blu').map((c) => [Math.round(S.x(c.x) * 10) / 10 + 0, Math.round(S.y(c.y) * 10) / 10 + 0]);
+  assert.deepEqual(blu, minuti.filter((t) => t !== evidenziato).map((t) => [t, T(t)]));
+  const [r] = puntiDi(nome, 'rosso');
+  assert.deepEqual([Math.round(S.x(r.x) * 10) / 10, Math.round(S.y(r.y) * 10) / 10], [evidenziato, T(evidenziato)]);
+  const guide = grezze(nome).filter((q) => q.t === 'linea' && q.tratteggio && q.tinta === 'rosso');
+  assert.equal(guide.length, 2);
+  assert.ok(guide.some((q) => vicino(S.x(q.da.x), evidenziato, 0.02) && vicino(S.y(q.da.y), 0, 0.02)), 'la guida scende sull’asse t');
+  assert.ok(guide.some((q) => vicino(S.x(q.da.x), 0, 0.02) && vicino(S.y(q.da.y), T(evidenziato), 0.02)), 'la guida va sull’asse T');
+  assert.deepEqual(righeTabella(nome, 270), minuti.map((t) => [t, T(t)]));
+  const rossa = grezze(nome).find((q) => q.t === 'poly' && q.riempi === 'pienoRosso');
+  const dentro = testi(nome).filter((q) => q.p.x > rossa.punti[0].x && q.p.y > rossa.punti[0].y && q.p.y < rossa.punti[2].y && /^\d+$/.test(q.testo)).map((q) => Number(q.testo));
+  assert.deepEqual(dentro.sort((a, b) => a - b), [evidenziato, T(evidenziato)]);
+});
+
+test('la passeggiata: la pendenza di ogni tratto è la velocità scritta accanto', () => {
+  const nome = 'fis-p1-grafico-moto';
+  const S = scalaAssi(nome);
+  const m = Dd.moto;
+  for (const tr of FP.TRATTI_MOTO) {
+    const l = grezze(nome).find((q) => q.t === 'linea' && q.tinta === tr.tinta && q.spessore === 3);
+    const a = [S.x(l.da.x), S.y(l.da.y)].map((v) => Math.round(v * 10) / 10 + 0);
+    const b = [S.x(l.a.x), S.y(l.a.y)].map((v) => Math.round(v * 10) / 10 + 0);
+    assert.deepEqual([a, b], [m[tr.da], m[tr.da + 1]], tr.chiave);
+    const kmh = ((b[1] - a[1]) / (b[0] - a[0])) * 60;
+    for (const lang of LINGUE) assert.ok(DICT[lang][tr.chiave].includes(String(kmh) + ' km/h'), `${tr.chiave} ${lang}: ${kmh} km/h`);
+    assert.ok(testi(nome).some((q) => q.chiave === tr.chiave && q.tinta === tr.tinta), `${tr.chiave}: scritta del colore del suo tratto`);
+  }
+  const ultimo = [m[m.length - 2], m[m.length - 1]];
+  assert.ok(testi(nome).some((q) => q.testo === (ultimo[1][0] - ultimo[0][0]) + ' min'));
+  assert.ok(testi(nome).some((q) => q.testo === (ultimo[1][1] - ultimo[0][1]) + ' km'));
+});
+
+test('il tè che si raffredda: punti sul reticolo dei valori dati, e si raffredda sempre più piano', () => {
+  const nome = 'es-fis-p1-grafico-te';
+  const S = scalaAssi(nome);
+  const pt = puntiDi(nome, 'rosso').map((c) => [Math.round(S.x(c.x) * 10) / 10 + 0, Math.round(S.y(c.y) * 10) / 10 + 0]);
+  assert.deepEqual(pt, Dd.te);
+  const verticali = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'tenue' && vicino(q.da.x, q.a.x)).map((q) => Math.round(S.x(q.da.x) * 10) / 10);
+  assert.deepEqual(verticali, [0, 5, 10, 15, 20, 25, 30], 'una riga del reticolo ogni 5 minuti');
+  const calo = Dd.te.slice(1).map((p, i) => (Dd.te[i][1] - p[1]) / (p[0] - Dd.te[i][0]));
+  calo.slice(1).forEach((c, i) => assert.ok(c < calo[i], 'il calo al minuto diminuisce'));
+});
+
+test('il metodo scientifico: sei passi numerati in ordine, e ogni freccia va da un passo al successivo', () => {
+  const nome = 'fis-p1-metodo';
+  const { passi, centri } = FP.METODO;
+  const t = testi(nome);
+  passi.forEach((k, i) => {
+    const q = t.find((x) => x.chiave === k);
+    assert.equal(q.testo, String(i + 1));
+    assert.ok(vicino(q.p.x, centri[i][0]) && vicino(q.p.y, centri[i][1]), `${k}: nel suo riquadro`);
+  });
+  const frecce = grezze(nome).filter((q) => q.t === 'freccia');
+  assert.equal(frecce.length, passi.length);
+  const vicinoA = (p) => centri.map((c, i) => [Math.hypot(c[0] - p.x, c[1] - p.y), i]).sort((a, b) => a[0] - b[0])[0][1];
+  const coppie = frecce.map((f) => [vicinoA(f.da), vicinoA(f.a)]).sort((a, b) => a[0] - b[0]);
+  assert.deepEqual(coppie, passi.map((_, i) => [i, (i + 1) % passi.length]));
+});
+
+test('i tre pendoli: fili in scala, e il periodo cambia con la lunghezza, non con la massa', () => {
+  const nome = 'fis-p1-pendolo';
+  const { pendoli, pxCmPendolo, g } = Dd;
+  // Il periodo rifatto a mano: per l = 1 m, T = 2π · √(1 : 9,81) ≈ 2,006 s; per 25 cm la metà.
+  assert.ok(vicino(FP.periodoPendolo(1), 2 * Math.PI / Math.sqrt(g), 1e-12));
+  assert.ok(vicino(FP.periodoPendolo(0.25) * 2, FP.periodoPendolo(1), 1e-12), 'quattro volte più lungo, periodo doppio');
+  const palline = grezze(nome).filter((q) => q.t === 'cerchio' && q.riempi === 'pienoOcra');
+  const fili = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'base' && vicino(q.da.x, q.a.x));
+  pendoli.forEach((p, i) => {
+    const b = palline.find((q) => vicino(q.c.x, p.x));
+    const f = fili.find((q) => vicino(q.da.x, p.x));
+    assert.ok(vicino(b.c.y - f.da.y, p.l * pxCmPendolo), `${i}: il filo è lungo ${p.l} cm in scala`);
+    assert.ok(vicino(f.a.y, b.c.y - b.r), `${i}: il filo arriva alla pallina`);
+    assert.ok(testi(nome).some((q) => q.testo === p.l + ' cm') && testi(nome).some((q) => q.testo === p.m + ' g'));
+    const T = Math.round(FP.periodoPendolo(p.l / 100));
+    assert.ok(testi(nome).some((q) => q.testo === String.fromCharCode(65 + i) + ': T ≈ ' + T + ' s'), `${i}: il periodo`);
+  });
+  // A e B: stessa lunghezza, massa diversa; A e C: stessa massa, lunghezza diversa.
+  assert.ok(pendoli[0].l === pendoli[1].l && pendoli[0].m !== pendoli[1].m);
+  assert.ok(pendoli[0].m === pendoli[2].m && pendoli[0].l !== pendoli[2].l);
 });
 
 test('la velocità del suono che le lezioni usano è 340 m/s', () => {
@@ -473,7 +643,7 @@ test('il cilindro graduato: una tacca ogni 2 mL, i numeri sulle tacche lunghe e 
 
 test('le parole: tutte le chiavi fis.p1.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p1.'));
-  assert.equal(chiavi.length, 107);
+  assert.equal(chiavi.length, 131);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
   // I nomi che le lezioni usano.
@@ -502,5 +672,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p1-cilindro', 'es-fis-p1-righello', 'es-fis-p1-termometro', 'fis-p1-bersagli', 'fis-p1-bicicletta', 'fis-p1-bilancia', 'fis-p1-derivate', 'fis-p1-dispersione', 'fis-p1-fenomeni', 'fis-p1-formula', 'fis-p1-litro', 'fis-p1-misura', 'fis-p1-notazione', 'fis-p1-ordini', 'fis-p1-portata', 'fis-p1-potenze', 'fis-p1-quadrato', 'fis-p1-rami', 'fis-p1-scala', 'fis-p1-storia-si', 'fis-p1-triangolo']);
+  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p1-cilindro', 'es-fis-p1-grafico-te', 'es-fis-p1-righello', 'es-fis-p1-termometro', 'fis-p1-bersagli', 'fis-p1-bicicletta', 'fis-p1-bilancia', 'fis-p1-cifre', 'fis-p1-derivate', 'fis-p1-dispersione', 'fis-p1-fenomeni', 'fis-p1-formula', 'fis-p1-grafico-diretta', 'fis-p1-grafico-inversa', 'fis-p1-grafico-moto', 'fis-p1-grafico-tabella', 'fis-p1-litro', 'fis-p1-metodo', 'fis-p1-misura', 'fis-p1-notazione', 'fis-p1-ordini', 'fis-p1-pendolo', 'fis-p1-portata', 'fis-p1-potenze', 'fis-p1-quadrato', 'fis-p1-rami', 'fis-p1-scala', 'fis-p1-storia-si', 'fis-p1-triangolo']);
 });

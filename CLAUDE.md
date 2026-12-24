@@ -853,6 +853,15 @@ anything that must survive lives here instead.
   errore assoluto = (max − min) : 2 (fr incertitude absolue, de absoluter Fehler, en absolute uncertainty);
   precise / accurate (fr précises / justes, de präzise / richtig). The italic-quantity / upright-unit rule is cited
   from NIST SP 811 (2008, § 10.1), NOT from the NIST page « Writing with SI Units », which does not state it.
+  Lessons 16–20 (positions 116–120: significant figures, direct and inverse proportion, tables and graphs, reading a
+  graph, the scientific method) were loaded the same day with `fisica_p1d_import_temporaneo` / `_pulizia`; their figure
+  data are `DATI_P1D`, `TRATTI_MOTO` and `METODO` in `figureFisicaP1.ts`, with the helpers `cifreSignificative`,
+  `periodoPendolo` (2π · √(l : g), g = 9.81) and `tabella`. The graph figures use `piano` (corpo-11 axis numbers, so
+  integer ticks only) with margins set BY HAND (`margine: { sx, dx }`): with the default margins the axis names flipped
+  over the arrows; `griglia: false` where labels sit inside the plot, because the outline test counts grid lines. Only the
+  tea exercise figure `es-fis-p1-grafico-te` keeps the grid. The scratchpad builder `costruisci_fis.py` now accepts a
+  typical mistake with the same value as the answer but a different number of decimals (« 9 » for « 9,0 »), since
+  `isCorrect` compares strings. Pendulum numbers in the lesson are recomputed: 25 cm ≈ 1.0 s, 1 m ≈ 2.0 s, 2.25 m ≈ 3.0 s.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

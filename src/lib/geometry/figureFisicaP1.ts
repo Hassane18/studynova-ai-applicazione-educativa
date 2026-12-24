@@ -13,6 +13,7 @@
 // scheda (circa 330 punti), e in una figura più larga le scritte diventerebbero troppo piccole.
 import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
 import { onda } from './fisica';
+import { piano } from './piano';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -729,4 +730,249 @@ export const BILANCIA = { giogo: 150, piatti: 130, centri: [90, 310], lato: 16 }
   prims.push(scritta(200, yq + 46, '', { chiave: 'fis.p1.errAss', corpo: 12 }));
   prims.push(scritta(200, yq + 72, '', { chiave: 'fis.p1.risultatoT', corpo: 16, tinta: 'blu' }));
   registra('fis-p1-dispersione', fig(400, 250, prims, 'fis.p1.dispersioneDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 16–20: cifre significative, proporzionalità, tabelle e grafici,
+// leggere un grafico, il metodo scientifico.
+// I grafici usano lo stesso piano dei grafici di matematica (piano.ts), senza
+// reticolo quando dentro ci sono scritte (le righe del reticolo le taglierebbero)
+// e con numeri interi sugli assi (i numeri del piano non seguono la lingua).
+// ---------------------------------------------------------------------------
+
+// Le cifre significative di un numero scritto con la virgola: contano tutte
+// le cifre tranne gli zeri che stanno davanti alla prima cifra diversa da zero.
+// (Con la virgola gli zeri in fondo contano: dicono che lo strumento li ha misurati.)
+export function cifreSignificative(numero: string): boolean[] {
+  const out: boolean[] = [];
+  let iniziato = false;
+  for (const c of numero) {
+    if (!/\d/.test(c)) continue;
+    if (c !== '0') iniziato = true;
+    out.push(iniziato);
+  }
+  return out;
+}
+
+export const DATI_P1D = {
+  // Tre misure scritte con la virgola: le cifre, l'unità e quante sono significative.
+  cifre: [
+    { numero: '12,7', unita: 'cm' },
+    { numero: '1,005', unita: 'kg' },
+    { numero: '0,0450', unita: 'm' },
+  ],
+  // La molla: allungamento (cm) per forza (N), Δl = 2 · F.
+  molla: { k: 2, forze: [1, 2, 3, 4, 5] },
+  // Il viaggio di 12 km: t = 12 : v.
+  viaggio: { d: 12, velocita: [2, 3, 4, 6, 12] },
+  // L'acqua scaldata: T = 20 + 10 · t, con il punto evidenziato a t = 3.
+  acqua: { t0: 20, aumento: 10, minuti: [0, 1, 2, 3, 4, 5], evidenziato: 3 },
+  // La passeggiata: (minuti, km).
+  moto: [[0, 0], [10, 1], [15, 1], [25, 3]] as [number, number][],
+  // Il tè che si raffredda: (minuti, °C).
+  te: [[0, 80], [5, 60], [10, 45], [15, 35], [20, 30], [30, 25]] as [number, number][],
+  // I tre pendoli: lunghezza in cm, massa in g; 2 px per cm.
+  pendoli: [{ x: 80, l: 25, m: 50 }, { x: 190, l: 25, m: 100 }, { x: 310, l: 100, m: 50 }],
+  pxCmPendolo: 2,
+  g: 9.81,
+};
+
+// Il periodo di un pendolo semplice per piccole oscillazioni: T = 2π · √(l : g).
+export const periodoPendolo = (lMetri: number, g = DATI_P1D.g): number => 2 * Math.PI * Math.sqrt(lMetri / g);
+
+// Lezione 16: le cifre significative di tre misure.
+{
+  const prims: Prim[] = [];
+  // Una cifra occupa 20 punti, il segno dei decimali altri 10.
+  const passo = 20;
+  const x0 = 64;
+  const righe = [58, 116, 174];
+  prims.push(scritta(396, 22, '', { chiave: 'fis.p1.cifreSign', corpo: 11, ancora: 'fine' }));
+  DATI_P1D.cifre.forEach((c, i) => {
+    const y = righe[i];
+    const sig = cifreSignificative(c.numero);
+    let k = 0;
+    let primo = -1;
+    let ultimo = -1;
+    let x = x0;
+    [...c.numero].forEach((ch) => {
+      if (ch === ',') {
+        // Il segno dei decimali della lingua: virgola in italiano e francese, punto in tedesco e inglese.
+        prims.push(scritta(x - 5, y, '', { chiave: 'fis.p1.virgola', corpo: 26 }));
+        x += 10;
+        return;
+      }
+      const conta = sig[k++];
+      if (conta && primo < 0) primo = x;
+      if (conta) ultimo = x;
+      prims.push(scritta(x, y, ch, { corpo: 26, tinta: conta ? 'verde' : 'tenue' }));
+      x += passo;
+    });
+    // Le cifre che contano hanno anche la riga verde sotto: non solo il colore.
+    prims.push(segmento(P(primo - 8, y + 18), P(ultimo + 8, y + 18), 'verde', 2.4));
+    prims.push(scritta(x + 2, y, c.unita, { corpo: 18, ancora: 'inizio', peso: 'normale' }));
+    prims.push({ t: 'cerchio', c: P(345, y), r: 16, riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6 });
+    prims.push(scritta(345, y, String(sig.filter(Boolean).length), { corpo: 16, tinta: 'verde' }));
+  });
+  // La legenda.
+  prims.push(scritta(70, 218, '7', { corpo: 16, tinta: 'verde' }));
+  prims.push(segmento(P(62, 230), P(78, 230), 'verde', 2.4));
+  prims.push(scritta(94, 218, '', { chiave: 'fis.p1.contano', corpo: 12, ancora: 'inizio', tinta: 'verde' }));
+  prims.push(scritta(250, 218, '0', { corpo: 16, tinta: 'tenue' }));
+  prims.push(scritta(266, 218, '', { chiave: 'fis.p1.nonContano', corpo: 12, ancora: 'inizio', tinta: 'tenue' }));
+  registra('fis-p1-cifre', fig(400, 244, prims, 'fis.p1.cifreDid'));
+}
+
+// Una tabella a due colonne: intestazioni (simboli con l'unità) e righe di numeri interi.
+function tabella(x: number, y: number, larghe: [number, number], alta: number, testa: [string, string], righe: [number, number][], evidenzia?: number): Prim[] {
+  const out: Prim[] = [];
+  const w = larghe[0] + larghe[1];
+  const n = righe.length + 1;
+  out.push(rettangolo(x, y, w, alta, 'pieno', 'blu', 1.4));
+  righe.forEach((r, i) => {
+    const yy = y + alta * (i + 1);
+    out.push(rettangolo(x, yy, w, alta, i === evidenzia ? 'pienoRosso' : 'sfondo', i === evidenzia ? 'rosso' : 'tenue', i === evidenzia ? 1.6 : 1));
+    out.push(scritta(x + larghe[0] / 2, yy + alta / 2, String(r[0]), { corpo: 12, peso: 'normale', tinta: i === evidenzia ? 'rosso' : undefined }));
+    out.push(scritta(x + larghe[0] + larghe[1] / 2, yy + alta / 2, String(r[1]), { corpo: 12, peso: 'normale', tinta: i === evidenzia ? 'rosso' : undefined }));
+  });
+  out.push(segmento(P(x + larghe[0], y), P(x + larghe[0], y + alta * n), 'tenue', 1));
+  out.push(scritta(x + larghe[0] / 2, y + alta / 2, testa[0], { corpo: 12, tinta: 'blu' }));
+  out.push(scritta(x + larghe[0] + larghe[1] / 2, y + alta / 2, testa[1], { corpo: 12, tinta: 'blu' }));
+  return out;
+}
+
+// Lezione 17: proporzionalità diretta, la molla (Δl = 2 · F).
+{
+  const { k, forze } = DATI_P1D.molla;
+  const g = piano(262, 262, { xmin: 0, xmax: 5, ymin: 0, ymax: 10, passoX: 1, passoY: 2, nomeX: 'F (N)', nomeY: 'Δl (cm)', griglia: false, margine: { sx: 66, dx: 56 } });
+  g.retta(k, 0, { tinta: 'blu', spessore: 2 });
+  for (const f of forze) g.punto(f, k * f, { tinta: 'blu' });
+  const prims: Prim[] = [...g.prims];
+  prims.push(...tabella(276, 34, [56, 64], 24, ['F (N)', 'Δl (cm)'], forze.map((f) => [f, k * f])));
+  prims.push(scritta(336, 196, 'Δl : F = ' + k, { corpo: 14, tinta: 'blu', corsivo: true }));
+  prims.push(scritta(200, 284, '', { chiave: 'fis.p1.propDiretta', corpo: 13 }));
+  registra('fis-p1-grafico-diretta', fig(400, 298, prims, 'fis.p1.direttaDid'));
+}
+
+// Lezione 17: proporzionalità inversa, il viaggio di 12 km (t = 12 : v).
+{
+  const { d, velocita } = DATI_P1D.viaggio;
+  const g = piano(262, 262, { xmin: 0, xmax: 12, ymin: 0, ymax: 6, passoX: 2, passoY: 1, nomeX: 'v (km/h)', nomeY: 't (h)', griglia: false, margine: { sx: 50, dx: 78 } });
+  g.curva((v) => d / v, { da: 2, a: 12, tinta: 'rosso', spessore: 2 });
+  for (const v of velocita) g.punto(v, d / v, { tinta: 'rosso' });
+  const prims: Prim[] = [...g.prims];
+  prims.push(...tabella(276, 34, [60, 60], 24, ['v (km/h)', 't (h)'], velocita.map((v) => [v, d / v])));
+  prims.push(scritta(336, 196, 'v · t = ' + d, { corpo: 14, tinta: 'rosso', corsivo: true }));
+  prims.push(scritta(200, 284, '', { chiave: 'fis.p1.propInversa', corpo: 13 }));
+  registra('fis-p1-grafico-inversa', fig(400, 298, prims, 'fis.p1.inversaDid'));
+}
+
+// Lezione 18: dalla tabella al grafico, l'acqua che si scalda (T = 20 + 10 · t).
+{
+  const { t0, aumento, minuti, evidenziato } = DATI_P1D.acqua;
+  const T = (t: number): number => t0 + aumento * t;
+  const g = piano(262, 280, { xmin: 0, xmax: 5, ymin: 0, ymax: 80, passoX: 1, passoY: 10, nomeX: 't (min)', nomeY: 'T (°C)', griglia: false, margine: { sx: 62, dx: 70 } });
+  g.spezzata(minuti.map((t) => [t, T(t)] as [number, number]), { tinta: 'blu', spessore: 1.6 });
+  for (const t of minuti) if (t !== evidenziato) g.punto(t, T(t), { tinta: 'blu' });
+  g.punto(evidenziato, T(evidenziato), { tinta: 'rosso', guide: true, r: 5.5 });
+  const prims: Prim[] = [...g.prims];
+  prims.push(scritta(336, 24, '', { chiave: 'fis.p1.tabella', corpo: 12 }));
+  prims.push(...tabella(280, 40, [56, 56], 24, ['t (min)', 'T (°C)'], minuti.map((t) => [t, T(t)]), minuti.indexOf(evidenziato)));
+  registra('fis-p1-grafico-tabella', fig(400, 280, prims, 'fis.p1.tabellaDid'));
+}
+
+// Lezione 19: leggere un grafico distanza–tempo. La pendenza è la velocità.
+export const TRATTI_MOTO = [
+  { da: 0, chiave: 'fis.p1.motoA', tinta: 'blu' as Tinta, scritta: [5.4, 1.75] as [number, number] },
+  { da: 1, chiave: 'fis.p1.motoB', tinta: 'ocra' as Tinta, scritta: [12.5, 0.55] as [number, number] },
+  { da: 2, chiave: 'fis.p1.motoC', tinta: 'verde' as Tinta, scritta: [17.2, 2.75] as [number, number] },
+];
+{
+  const m = DATI_P1D.moto;
+  const g = piano(400, 262, { xmin: 0, xmax: 25, ymin: 0, ymax: 3, passoX: 5, passoY: 1, nomeX: 't (min)', nomeY: 'd (km)', griglia: false, margine: { sx: 62, dx: 74 } });
+  // Il triangolo della pendenza sull'ultimo tratto: 2 km in 10 min.
+  g.segmento(m[2][0], m[2][1], m[3][0], m[2][1], { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  g.segmento(m[3][0], m[2][1], m[3][0], m[3][1], { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  for (const tr of TRATTI_MOTO) {
+    g.segmento(m[tr.da][0], m[tr.da][1], m[tr.da + 1][0], m[tr.da + 1][1], { tinta: tr.tinta, spessore: 3 });
+  }
+  for (const pt of m) g.punto(pt[0], pt[1], { tinta: 'base', r: 3.5 });
+  const prims: Prim[] = [...g.prims];
+  for (const tr of TRATTI_MOTO) {
+    const p = g.P(tr.scritta[0], tr.scritta[1]);
+    prims.push(scritta(p.x, p.y, '', { chiave: tr.chiave, corpo: 12, tinta: tr.tinta }));
+  }
+  const base = g.P((m[2][0] + m[3][0]) / 2, m[2][1]);
+  prims.push(scritta(base.x, base.y + 13, (m[3][0] - m[2][0]) + ' min', { corpo: 11, tinta: 'tenue', peso: 'normale' }));
+  const lato = g.P(m[3][0], (m[2][1] + m[3][1]) / 2);
+  prims.push(scritta(lato.x + 8, lato.y, (m[3][1] - m[2][1]) + ' km', { corpo: 11, tinta: 'tenue', peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p1-grafico-moto', fig(400, 262, prims, 'fis.p1.motoDid'));
+}
+
+// Esercizio della lezione 19: il tè che si raffredda, con il reticolo per leggere i valori.
+{
+  const g = piano(400, 300, { xmin: 0, xmax: 30, ymin: 0, ymax: 80, passoX: 5, passoY: 10, nomeX: 't (min)', nomeY: 'T (°C)', margine: { sx: 62, dx: 74 } });
+  g.spezzata(DATI_P1D.te, { tinta: 'rosso', spessore: 2 });
+  for (const [t, T] of DATI_P1D.te) g.punto(t, T, { tinta: 'rosso' });
+  registra('es-fis-p1-grafico-te', g.fine({ chiave: 'fis.p1.teDid' }));
+}
+
+// Lezione 20: il ciclo del metodo scientifico. Ogni passo è un riquadro con il suo
+// numero; le frecce vanno da un riquadro al successivo, e dall'ultimo di nuovo al primo.
+export const METODO = {
+  passi: ['fis.p1.mOsservazione', 'fis.p1.mDomanda', 'fis.p1.mIpotesi', 'fis.p1.mEsperimento', 'fis.p1.mAnalisi', 'fis.p1.mConclusione'],
+  centri: [[200, 36], [320, 104], [320, 196], [200, 264], [80, 196], [80, 104]] as [number, number][],
+  largo: 152,
+  alto: 32,
+};
+{
+  const { passi, centri, largo, alto } = METODO;
+  const prims: Prim[] = [];
+  // Dove la retta fra due centri esce dal riquadro (largo × alto) centrato in c.
+  const bordo = (c: Punto, verso: Punto): Punto => {
+    const t = Math.min(largo / 2 / Math.abs(verso.x || 1e-9), alto / 2 / Math.abs(verso.y || 1e-9));
+    return P(c.x + verso.x * t, c.y + verso.y * t);
+  };
+  centri.forEach((c, i) => {
+    const a = P(c[0], c[1]);
+    const n = centri[(i + 1) % centri.length];
+    const b = P(n[0], n[1]);
+    const l = Math.hypot(b.x - a.x, b.y - a.y);
+    const v = P((b.x - a.x) / l, (b.y - a.y) / l);
+    const da = bordo(a, v);
+    const al = bordo(b, P(-v.x, -v.y));
+    prims.push({ t: 'freccia', da: P(d1(da.x + v.x * 4), d1(da.y + v.y * 4)), a: P(d1(al.x - v.x * 4), d1(al.y - v.y * 4)), tinta: i === centri.length - 1 ? 'viola' : 'base', spessore: 1.8 });
+  });
+  centri.forEach((c, i) => {
+    prims.push(rettangolo(c[0] - largo / 2, c[1] - alto / 2, largo, alto, i === 0 ? 'pienoVerde' : 'pieno', i === 0 ? 'verde' : 'blu', 1.6));
+    prims.push(scritta(c[0], c[1], String(i + 1), { chiave: passi[i], corpo: 12 }));
+  });
+  prims.push(scritta(200, 150, '', { chiave: 'fis.p1.metodoCentro', corpo: 14, tinta: 'viola' }));
+  registra('fis-p1-metodo', fig(400, 300, prims, 'fis.p1.metodoDid'));
+}
+
+// Lezione 20: tre pendoli. A e B cambiano solo la massa, A e C solo la lunghezza
+// (disegnata in scala, 2 px per cm). Il periodo dipende dalla lunghezza, non dalla massa.
+{
+  const { pendoli, pxCmPendolo } = DATI_P1D;
+  const prims: Prim[] = [];
+  const y0 = 24;
+  prims.push(rettangolo(30, y0 - 8, 340, 8, 'pienoOcra', 'ocra', 1.4));
+  pendoli.forEach((p, i) => {
+    const yb = y0 + p.l * pxCmPendolo;
+    const r = p.m === 100 ? 11 : 8;
+    // L'oscillazione: un arco tratteggiato all'altezza della pallina, ±15°.
+    const a = (15 * Math.PI) / 180;
+    const L = p.l * pxCmPendolo;
+    const s = P(d1(p.x - L * Math.sin(a)), d1(y0 + L * Math.cos(a)));
+    const e = P(d1(p.x + L * Math.sin(a)), d1(y0 + L * Math.cos(a)));
+    prims.push({ t: 'path', d: `M${s.x} ${s.y}A${L} ${L} 0 0 0 ${e.x} ${e.y}`, bordo: 'tenue', spessore: 1.2, tratteggio: true });
+    prims.push(segmento(P(p.x, y0), P(p.x, yb - r), 'base', 1.6));
+    prims.push({ t: 'cerchio', c: P(p.x, yb), r, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6 });
+    prims.push(scritta(p.x - 7, y0 + L / 2, p.l + ' cm', { corpo: 11, ancora: 'fine', peso: 'normale', tinta: 'blu' }));
+    prims.push(scritta(p.x, yb + r + 12, p.m + ' g', { corpo: 11, peso: 'normale', tinta: 'ocra' }));
+    const T = Math.round(periodoPendolo(p.l / 100));
+    prims.push(scritta(p.x, 282, String.fromCharCode(65 + i) + ': T ≈ ' + T + ' s', { corpo: 13, tinta: T > 1 ? 'rosso' : 'verde' }));
+  });
+  registra('fis-p1-pendolo', fig(400, 300, prims, 'fis.p1.pendoloDid'));
 }

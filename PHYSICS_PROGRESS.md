@@ -8,7 +8,7 @@ così una sessione nuova riparte esattamente da qui.
 
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
-| 1 – Le fondamenta della fisica | 20 | 15 di 21 (argomenti 1–15) | 525 | 21 + 1 riusata | it fr de en | in corso |
+| 1 – Le fondamenta della fisica | 20 | 20 di 21 (argomenti 1–20) | 700 | 29 + 1 riusata | it fr de en | in corso |
 | 2 – La materia e le sue proprietà | 15 | 0 | 0 | 0 | – | da fare |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
@@ -21,8 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 1, argomento 16 « Le cifre significative » (posizione 116), poi gli
-argomenti 17–20 e la lezione di ripasso della parte (posizione 190).
+**Prossimo punto da sviluppare:** Parte 1, lezione di ripasso e test finale della parte (posizione 190: riassunto,
+formulario, unità, glossario, mappa, almeno 30 domande). Poi la parte 2.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -43,14 +43,17 @@ argomenti 17–20 e la lezione di ripasso della parte (posizione 190).
 | 113 | fis-p1-13-incognita | Isolare un'incognita | 35 | 20 | fis-p1-bilancia, fis-p1-triangolo |
 | 114 | fis-p1-14-strumenti | Gli strumenti di misura | 35 | 21 | fis-p1-portata; esercizio es-fis-p1-termometro |
 | 115 | fis-p1-15-errori | Gli errori di misura | 35 | 19 | fis-p1-bersagli, fis-p1-dispersione |
+| 116 | fis-p1-16-cifre | Le cifre significative | 35 | 21 | fis-p1-cifre |
+| 117 | fis-p1-17-proporzionalita | Proporzionalità diretta e inversa | 35 | 12 | fis-p1-grafico-diretta, fis-p1-grafico-inversa |
+| 118 | fis-p1-18-tabelle | Tabelle e grafici | 35 | 8 | fis-p1-grafico-tabella |
+| 119 | fis-p1-19-leggere-grafico | Leggere un grafico | 35 | 9 | fis-p1-grafico-moto; esercizio es-fis-p1-grafico-te |
+| 120 | fis-p1-20-metodo | Il metodo scientifico | 35 | 10 | fis-p1-metodo, fis-p1-pendolo |
 
-Totale: 525 attività per lingua (2100 nelle quattro lingue), 268 errori tipici per lingua.
+Totale: 700 attività per lingua (2800 nelle quattro lingue), 328 errori tipici per lingua.
 
 ### Ordine degli argomenti della parte 1 (da scrivere)
 
-116 Le cifre significative · 117 Proporzionalità diretta
-e inversa · 118 Tabelle e grafici · 119 Leggere un grafico · 120 Il metodo scientifico · 190 Ripasso e test
-finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
+190 Ripasso e test finale della parte 1 (riassunto, formulario, unità, glossario, mappa, almeno 30 domande).
 Nota: « Potenze di 10 » viene **prima** di « Notazione scientifica » (nella richiesta erano 11 e 10), perché la
 notazione scientifica si scrive con le potenze di 10: senza, la lezione darebbe per scontato un simbolo nuovo.
 
@@ -182,6 +185,18 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   absoluter und relativer Fehler / präzise und richtig; en range / resolution / absolute and percentage uncertainty /
   precise and accurate. Una frase tedesca su un altro nome della risoluzione (non verificato) è stata tolta prima del
   caricamento.
+- Lezioni 16–20 (lette online il 24.12.2026): OpenStax, College Physics 2e, 1.3 (regole delle cifre significative: gli zeri
+  iniziali non contano, quelli fra due cifre e quelli finali dopo la virgola sì; il risultato di una moltiplicazione ha
+  tante cifre significative quante il dato che ne ha meno); OpenStax, Elementary Algebra 2e, 8.9 « Use Direct and Inverse
+  Variation » (y = k · x, y = k : x); OpenStax, College Physics 2e, 5.3 « Elasticity: Stress and Strain » (l'allungamento
+  è proporzionale alla forza: legge di Hooke); OpenStax, Physics, 2.3 « Position vs. Time Graphs » (variabile indipendente
+  e dipendente, la pendenza di un grafico posizione–tempo è la velocità media); OpenStax, College Physics 2e, 2.8
+  « Graphical Analysis of One-Dimensional Motion » (variabile indipendente sull'asse orizzontale); OpenStax, Physics, 1.2
+  « The Scientific Methods » (osservazione, ipotesi verificabile, esperimento, legge e teoria); OpenStax, College Physics
+  2e, 16.4 « The Simple Pendulum » (per piccole oscillazioni T = 2π · √(L : g), indipendente dalla massa: 25 cm → circa
+  1,0 s, 1 m → circa 2,0 s, 2,25 m → circa 3,0 s, conti rifatti con g = 9,81 m/s²). L'acqua che si scalda di 10 °C al
+  minuto, la passeggiata, il tè che si raffredda, la candela e l'auto giocattolo sono esempi costruiti per le lezioni e
+  sono presentati come tali.
 
 ## Test effettuati
 
@@ -217,6 +232,18 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   esercizi, 416 errori tipici nelle 4 lingue; migrazioni `fisica_p1c_import_temporaneo` / `_pulizia`; dopo: 831
   lezioni, 2493 traduzioni, 831 righe di curriculum, 344 lesson_meta); browser: 60/60 pagine di lezione (15 lezioni ×
   4 lingue) e scheda Esercizi della lezione 14 in 4 lingue, con il termometro nella domanda.
+- 24.12.2026, lezioni 16–20: `npm run test:math` 1151/1151 (8 test nuovi che rileggono le figure dal disegno: le cifre
+  verdi e grigie di 12,7 / 1,005 / 0,0450 contate come la regola e il numero nel cerchio; i punti della molla su
+  Δl = 2 · F e la tabella uguale ai punti; i punti del viaggio su v · t = 12; il punto rosso (3; 50) e la riga evidenziata
+  della tabella; le tre pendenze della passeggiata, 6, 0 e 12 km/h; i sei punti del tè; i sei passi del metodo nell'ordine
+  con le frecce; i tre pendoli con lunghezze e masse e i periodi scritti uguali a 2π · √(l : g)); controllo dei tipi senza
+  errori; costruttore: nessun problema (ora accetta un errore tipico con lo stesso valore della risposta ma con un altro
+  numero di decimali, come « 9 » per « 9,0 », perché `isCorrect` confronta le scritte); prova delle risposte con
+  `isCorrect` / `erroreRiconosciuto`: 18 308 prove, 0 errori; database: righe vecchie con le stesse impronte md5 prima e
+  dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 240 errori tipici nelle 4 lingue; migrazioni
+  `fisica_p1d_import_temporaneo` / `_pulizia`; dopo: 836 lezioni, 2508 traduzioni, 836 righe di curriculum, 349
+  lesson_meta); browser: 80/80 pagine di lezione (20 lezioni × 4 lingue) e scheda Esercizi delle lezioni 16, 17, 19 e 20,
+  con il grafico del tè nella domanda (schermate guardate).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
