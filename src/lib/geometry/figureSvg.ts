@@ -43,6 +43,7 @@ import './figureSpazio';
 import './figureDerivate';
 import './figureIntegrali';
 import './figureNormale';
+import './figureDisegno';
 import './figureCantoni';
 
 const COLORI: Record<Tinta, string> = {

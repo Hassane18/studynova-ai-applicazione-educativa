@@ -351,6 +351,29 @@ anything that must survive lives here instead.
   figure read back from the drawing (zones by the shoelace formula against Φ, the triangle's centroid at 4/3, curves within 1 px,
   dashed verticals, dimension-line spans, bar heights against the binomial), numbers equal in four languages; mutation-tested
   50/50 at the first run (scratchpad `l2/mutazioni-no.py`).
+- Middle-school chapter 11 figures (geometric drawing, `mat-dg-*`): tools in `disegno.ts` (the set-square angles; `dallaParte`,
+  which picks one of two intersections by the sign of a cross product, so « above » works in y-up and in SVG y-down axes; the
+  parallel and the perpendicular through a point, and the perpendicular with compasses only; copying an angle (Euclid I.23); the
+  bisector (I.9; with equal openings VDFE is a rhombus); the perpendicular bisector (I.10); the triangle from three sides (I.22,
+  reusing `triangoloEsiste` of geometriaEuclidea.ts); the inscribed hexagon stepped round with the compasses (IV.15); dividing a
+  segment (VI.9); the tangents from an outside point with the circle on OP; scales « drawing : reality » with areas × k²; the
+  views of a solid made of unit cubes (front [x, z], top [x, y], left [y, z]), its visible faces and a painter's order for a
+  cavalier view rising to the left; nets: `piegaCubo` rolls a die over the squares, `esaminiESviluppi` finds the 35 free hexominoes
+  and the 11 cube nets). Every intersection comes from vec.ts (`circleCircle`, `intersectLines`), the geometry lab's own code.
+  12 figures in `figureDisegno.ts`: compass arcs are `arcoPath` pieces centred where the compass point goes; angle labels are
+  placed by `segnoAngolo` on the bisector beyond the arc (the built-in 'angolo' text at r + 11 touched its own arc); the solid has
+  9 cubes and misses the back-right one, so the top view is an L that cannot be flipped unnoticed (with 10 cubes the top view was
+  a full rectangle and a mutant that flipped it escaped); the three views follow the European method, each filled like the faces
+  it shows (front `pieno`, top `pienoVerde`, left `pienoOcra`). Keys `mat.dg.*`, 29 of them (asse / médiatrice / Mittelsenkrechte
+  / perpendicular bisector, as in the lab; pianta, prospetto, fianco / vue de dessus, de face, de gauche / Grundriss, Aufriss,
+  Seitenriss / top, front, side view; German « Zeichendreiecke » for the set squares). Not in `PIANI_CON_RETICOLO`. Checks in
+  `tests/disegno.test.cjs` (30 tests): constructions re-derived another way (angles by the dot product, cosine-rule coordinates,
+  distances, views by scanning a 3-D grid, visible faces cube by cube, the 11 cube nets written by hand after MathWorld), every
+  figure read back from the drawing (ruler ticks every 25 px, set-square angles, arcs centred where the construction says, red
+  lines parallel / perpendicular / tangent, views cell by cell, nets that fold and their areas), labels in four languages;
+  mutation-tested 69/69 (scratchpad `l2/mutazioni-dg.py`; the first run missed the compass perpendicular without Pythagoras, the
+  front face looked at from behind and the unflipped top view, which led to stronger tests and the L-shaped solid; « no cycle
+  check in `piegaCubo` » is an equivalent mutant for 6 squares and is documented in the script).
 - Canton maps (geography, December 2026, request « Geografia 26 cantoni »): the borders are NOT drawn by hand.
   `scripts/genera-cantoni.py` turns the BFS GEOSTAT / swisstopo generalized boundaries of 2026 (npm package
   swiss-maps 4.7.0, TopoJSON, kept outside the repo) into `src/lib/geometry/cantoniGeo.ts`: shared border pieces
@@ -764,6 +787,28 @@ anything that must survive lives here instead.
   them. Loaded with `liceo_normale_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 804 lessons, 2412
   translations, 816 curriculum rows, 317 lesson_meta, old rows' md5 unchanged, new texts' md5 equal to the local copy; browser
   check 40/40 pages (screenshots checked). With this every field of the 4th-year Piano list (normal course) has lessons.
+- Middle-school maths, chapter « 11. Disegno geometrico » (24 December 2026, request « Disegno geometrico »): its 12 curriculum
+  rows `mat-dg-01..12` were the last ones still `da_scrivere` in the whole backlog. Their planned positions 78–89 had gone stale
+  after the maths reorder (those numbers now belong to « Piano cartesiano e funzioni » and « Statistica e probabilità »), so the
+  lessons sit at positions 65–76: chapter order is the lowest position, so the chapter comes right after « Geometria solida »
+  (61–65; position 65 is shared, which is allowed) and before « Piano cartesiano e funzioni » (66), and no lesson was renumbered.
+  The 12 rows got status `tradotta`, their lesson_id and the new position (title_it, chapter « 11. Disegno geometrico », topic
+  and school years 8–11 unchanged; the liceo chapter « 11. Liceo, 1º anno – … » also starts with 11, but the app shows topics,
+  not chapter strings). Lessons: the instruments; parallels and perpendiculars with set squares; constructing and copying an
+  angle; the bisector; the perpendicular bisector (« asse », also « mediatrice » as the lab says); the triangle from three sides
+  and the triangle inequality; the inscribed regular hexagon; dividing a segment with Thales (fr Thalès, de Strahlensatz, en
+  intercept theorem); tangents from a point (Pythagoras, √91 ≈ 9.5); drawing to scale (1:100, 5:1, areas × 4, the swisstopo
+  1:25 000 map in 247 sheets, linking the geography lesson `geo-carte-scale` by its title in each language); orthographic views
+  (Monge, Géométrie descriptive 1799, European method); nets (11 cube nets, Euler F + V − S = 2, Dürer 1525). Three lessons point
+  to the geometry lab (Strumenti → Geometria → Costruzioni), whose constructions use the same steps. Topic strings: it « Disegno
+  geometrico », fr « Dessin géométrique », de « Geometrisches Zeichnen », en « Geometric drawing »; grade « Licenza scuola media »;
+  lesson_meta cycle 3, school year from the curriculum row, ambito « Geometria », sources: the Ticino Piano (MAT.III.14, III.6,
+  III.17) and the CDPE basic competences, plus Euclid (D. E. Joyce, Clark University), MacTutor « Monge », en.wikipedia
+  « Multiview orthographic projection », MathWorld « Net » and swisstopo « National Maps » where a lesson quotes them. 72
+  exercises per language (6 per lesson), every answer re-computed by `costruisci.py` and accepted by `isCorrect` (1756 trials).
+  Loaded with `disegno_geometrico_import_temporaneo` / `_pulizia` (cleanup passed first time); after it: 816 lessons, 2448
+  translations, 816 curriculum rows with none left `da_scrivere`, 329 lesson_meta, every other row's md5 unchanged, new texts'
+  md5 equal to the local copy; browser check 48/48 pages (screenshots checked).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
