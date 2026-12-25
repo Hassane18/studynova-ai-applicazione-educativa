@@ -11,7 +11,7 @@ così una sessione nuova riparte esattamente da qui.
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
+| 4 – Dinamica | 20 | 5 di 21 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,12 +21,14 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 4, « Dinamica » (20 argomenti, posizioni 401–420, ripasso 490), dopo
-aver letto le fonti ufficiali; il primo blocco sono le posizioni 401–405. Le lezioni vecchie « Che cos'è una forza », « La forza
-peso », « Seconda legge di Newton » e « Prima e terza legge di Newton » hanno già i titoli più naturali: le lezioni nuove
-devono averne di diversi (indice unico del curriculum sui titoli) e citarle con il loro titolo. Il filtro per capitolo nella
+**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco B: posizioni 406–410 (la massa e il peso, la forza
+elastica, la legge di Hooke, la forza di attrito, la forza normale), dopo aver letto le fonti ufficiali. La parte 2 ha già
+« Differenza tra massa e peso » (205) e la parte 4 ha già il peso (405): la lezione 406 deve portare qualcosa di nuovo (per
+esempio la massa come misura dell'inerzia) e citarle. Le lezioni vecchie « Seconda legge di Newton », « Prima e terza legge di
+Newton » e « L'attrito » hanno già i titoli più naturali: le lezioni nuove devono averne di diversi (indice unico del curriculum
+sui titoli) e citarle con il loro titolo. Il filtro per capitolo nella
 scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi.
+Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–405.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -104,6 +106,16 @@ Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori
 | 390 | fis-p3-90-ripasso | Ripasso e test finale della parte 3 | 35 | 28 | fis-p3-mappa (+ 3 riusate nel testo, 10 negli esercizi) |
 
 Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 errori tipici per lingua.
+
+| Pos. | Id | Titolo (it) | Attività | Errori tipici | Figura |
+|---|---|---|---|---|---|
+| 401 | fis-p4-01-dinamica | Che cos'è la dinamica? | 35 | 20 | fis-p4-dinamica |
+| 402 | fis-p4-02-forza | Le forze: spinte e trazioni | 35 | 15 | fis-p4-scala |
+| 403 | fis-p4-03-effetti | Gli effetti delle forze | 35 | 27 | fis-p4-effetti |
+| 404 | fis-p4-04-contatto-distanza | Forze di contatto e forze a distanza | 35 | 24 | fis-p4-contatto |
+| 405 | fis-p4-05-peso | Il peso, una forza verso il centro della Terra | 35 | 18 | fis-p4-peso |
+
+Parte 4 finora: 175 attività per lingua (700 nelle quattro lingue), 104 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -213,6 +225,25 @@ grafico velocità-tempo) e un test di 35 domande su tutte le venti lezioni. Le d
 più di quello che è già scritto nella figura (il passeggero che cammina verso la coda, 75 km/h; la pausa di 60 min, 7,2 km/h;
 il ritorno alla partenza, 10 m di spazio e spostamento 0). Non porta fatti nuovi: le sue 27 fonti sono le pagine distinte delle
 lezioni 301–320, ognuna con la descrizione della prima lezione che la cita.
+Parte 4, lezioni 1–5 (25 dicembre 2026): capitolo « 11. Parte 4 – Dinamica: le forze e il movimento » (fr « Partie 4 –
+Dynamique : les forces et le mouvement », de « Teil 4 – Dynamik: die Kräfte und die Bewegung », en « Part 4 – Dynamics: forces
+and motion »), curriculum anno 9 come le lezioni vecchie sulle leggi di Newton. Titoli fr « Qu'est-ce que la dynamique ? », « Les
+forces : poussées et tractions », « Les effets des forces », « Forces de contact et forces à distance », « Le poids, une force
+vers le centre de la Terre »; de « Was ist Dynamik? », « Kräfte: Stossen und Ziehen », « Die Wirkungen von Kräften »,
+« Kontaktkräfte und Fernkräfte », « Die Gewichtskraft: eine Kraft zum Erdmittelpunkt »; en « What is dynamics? », « Forces:
+pushes and pulls », « The effects of forces », « Contact forces and forces at a distance », « Weight, a force towards the centre
+of the Earth ». Gli argomenti 2 e 5 hanno titoli diversi da quelli dell'elenco (« Che cos'è una forza? », « La forza peso »)
+perché le lezioni vecchie in posizione 6 e 7 si chiamano così; tutte e cinque citano le lezioni vecchie con il loro titolo in
+ogni lingua. Parole: direzione e verso (fr direction et sens, de Wirkungslinie und Richtung, en line of action and direction),
+punto di applicazione (point d'application, Angriffspunkt, point of application), dinamometro (dynamomètre, Kraftmesser, spring
+balance o newton meter), diagramma del corpo libero (diagramme du corps isolé, Freikörperbild, free-body diagram), deformazione
+elastica / plastica, forze di contatto / a distanza (Kontaktkräfte / Fernkräfte), forze fondamentali e derivate (LEIFIphysik).
+Simboli del peso come nella parte 2: P (it, fr), G (de), W (en); la lezione tedesca dice che nel linguaggio di ogni giorno si
+dice spesso « Gewicht ». La lezione 401 anticipa a = F : m (lezione 13) con il carrello della figura (20 N su 10 kg, la stessa
+accelerazione di 2 m/s² che la cinematica legge nelle foto). La lezione 405 aggiunge alle lezioni già esistenti sul peso: la
+direzione verso il centro della Terra (figura con Polo Nord, Lugano a 46° — swisstopo dà 46,008° —, un punto dell'equatore e Polo
+Sud), « giù » come direzione del peso, P = m · g ricavato dalla caduta libera, 1 N/kg = 1 m/s², g fra 9,78 e 9,83 N/kg, Luna 1,62
+e Giove 24,79 N/kg, e l'« assenza di peso » degli astronauti come caduta libera (OpenStax).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -349,6 +380,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   disposizione delle parti 1 e 2, riquadri larghi 176), 14 chiavi `fis.p3.*` nuove (81 in tutto; in tedesco la didascalia dice
   « Die Übersicht über Teil 3 », come le parti 1 e 2) e 1 test nuovo (27 in tutto) che controlla anche che il nome di ogni blocco
   stia nel suo riquadro in tutte e quattro le lingue.
+- Parte 4 (25 dicembre 2026), solo aggiunte: `src/lib/geometry/figureFisicaP4.ts` (nuovo: dati `DATI_P4A` con le fonti nei
+  commenti; figure `fis-p4-dinamica`, `fis-p4-scala`, `fis-p4-effetti`, `fis-p4-contatto`, `fis-p4-peso`, con le costanti
+  esportate `DINAMICA`, `SCALA`, `EFFETTI`, `CONTATTO`, `TERRA`, `angoloLuogo` e l'aiuto `molla`), registrato in
+  `src/components/geometry/Figura.tsx` e `src/lib/geometry/figureSvg.ts` (una riga ciascuno); 24 chiavi `fis.p4.*` in
+  `src/lib/i18n/dict.ts`; `tests/fisicaP4.test.cjs` (nuovo, 11 test: ogni figura riletta dal disegno, le parole nelle quattro
+  lingue, le scritte che non si toccano); `package.json` (le due voci nuove nell'elenco di `test:math`) e `tests/misure.test.cjs`
+  (i prefissi `fis-p4-` ed `es-fis-p4-` in `controllata`). Il magnete è disegnato nel file, non con l'aiuto `magnete` di
+  `fisica.ts`, perché quello mette le lettere N e S con la vecchia regola della linea di base e toccherebbero il bordo.
 
 ## Fonti consultate (verificate online)
 
@@ -526,6 +565,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   BIPM, 3ª CGPM 1901, dichiarazione 2 (g normale 980,665 cm/s², fonte già nel database); per il francese « mouvement
   rectiligne uniformément accéléré (MRUA) », detto anche « uniformément varié », dagli estratti del motore di ricerca.
 - Ripasso della parte 3: nessuna fonte nuova; le 27 fonti sono quelle delle lezioni 301–320 (una volta ciascuna).
+- Parte 4, lezioni 1–5 (lette online il 25.12.2026): OpenStax, Physics (high school), 4.1 « Force » (cinematica e dinamica, le
+  leggi di Newton universali, « dinamica » dal greco potenza, forza = spinta o trazione, diagramma del corpo libero, versi positivi
+  destra e alto, −3 N = 3 N verso sinistra, forze senza contatto come il magnete e la gravità); OpenStax, College Physics 2e, 4.1
+  « Development of Force Concept » (forza vettore, frecce, molla come forza campione, dinamometro, prova a casa con un elastico),
+  4.3 « Newton's Second Law of Motion » (1 N = 1 kg · m/s², w = m · g dalla caduta libera, « giù » = direzione della gravità,
+  « assenza di peso » = caduta libera) e 4.8 « The Four Basic Forces » (quattro forze fondamentali, forze relative e portate,
+  attrito e tensione elettromagnetici, il campo di forza); LEIFIphysik « Wirkungen von Kräften » (tre effetti), « Kraft und
+  Kraftarten » (intensità, direzione, punto di applicazione; la coda della freccia), « Fundamentale und abgeleitete Kräfte » e
+  « Gewichtskraft » (F = m · g, 9,81 N/kg, fra 9,78 e 9,83, stessa unità dell'accelerazione, verso il centro della Terra, Luna
+  1,62 e Giove 24,79 N/kg); swisstopo, ricerca swissNAMES3D (Lugano 46,008° N, fonte già nel database). Il Piano di studio
+  ticinese resta la prima fonte di ogni lezione.
 
 ## Test effettuati
 
@@ -695,6 +745,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   `_pulizia`, pulizia riuscita al primo colpo; dopo: 874 lezioni, 2622 traduzioni, 874 righe di curriculum, 387 lesson_meta);
   browser: 232/232 pagine di lezione (58 lezioni × 4 lingue) e scheda Esercizi del ripasso in tutte e quattro le lingue (35
   schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermata guardata.
+- 25.12.2026, parte 4, lezioni 401–405: `npm run test:math` 1212/1212 (11 test nuovi in `tests/fisicaP4.test.cjs`: il carrello
+  nella posizione ½ · a · t² con le frecce della velocità in proporzione e la forza di 20 N lunga forza · scala, F : m uguale
+  all'accelerazione letta sopra; le forze sulla carta a quadretti lette in quadretti, con il pallino del punto di applicazione
+  sulla coda; le foto della palla con le distanze che crescono sempre della stessa quantità, le foto della curva alla stessa
+  distanza lungo il percorso e la forza che punta al centro, la molla tirata più lunga di quella a riposo; le forze di contatto
+  che partono dove c'è il contatto e quelle a distanza con l'aria in mezzo; le quattro frecce del peso uguali e allineate con il
+  centro della Terra; le parole nelle quattro lingue; le scritte che non si toccano); figure guardate in italiano, francese e
+  tedesco; controllo dei tipi senza errori; costruttore: nessun problema (corpo fra 4830 e 5838 caratteri); prova delle risposte:
+  56 652 prove sulle 63 lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi
+  nuovi uguali alla copia locale (700 esercizi, 416 errori tipici nelle 4 lingue; migrazioni `fisica_p4a_import_temporaneo` /
+  `_pulizia`, pulizia riuscita al primo colpo; dopo: 879 lezioni, 2637 traduzioni, 879 righe di curriculum, 392 lesson_meta);
+  browser: 252/252 pagine di lezione (63 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (401 it, 402 fr,
+  403 de, 404 en, 405 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore
+  JavaScript), schermate guardate (la Terra con le frecce del peso, i pedici F₁ e F₂, il carrello negli esercizi).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

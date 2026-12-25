@@ -943,6 +943,20 @@ anything that must survive lives here instead.
   URL, first description kept). Part 3 is complete. Next: part 4 « Dinamica » (positions 401–420, review 490); the old lessons
   « Che cos'è una forza », « La forza peso », « Seconda legge di Newton », « Prima e terza legge di Newton » hold the natural
   titles, so new lessons need different ones.
+  Part 4 « Dinamica: le forze e il movimento » (fr « Partie 4 – Dynamique : les forces et le mouvement », de « Teil 4 – Dynamik:
+  die Kräfte und die Bewegung », en « Part 4 – Dynamics: forces and motion »), curriculum school year 9 like the old Newton
+  lessons: lessons 1–5 (positions 401–405: « Che cos'è la dinamica? », « Le forze: spinte e trazioni », « Gli effetti delle
+  forze », « Forze di contatto e forze a distanza », « Il peso, una forza verso il centro della Terra ») were loaded on 25 December
+  2026 with `fisica_p4a_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 879 lessons, 2637 translations, 879
+  curriculum rows, 392 lesson_meta); figures in `figureFisicaP4.ts` (data `DATI_P4A`, keys `fis.p4.*`, test
+  `tests/fisicaP4.test.cjs`, prefixes `fis-p4-` / `es-fis-p4-` in `controllata`; the magnet is drawn in the file because the old
+  `magnete` helper of `fisica.ts` places N and S by the baseline rule). Topics 2 and 5 have new titles because the old lessons at
+  positions 6 and 7 hold « Che cos'è una forza » and « La forza peso »; every new lesson quotes the old ones by title in each
+  language. Terms: direzione / verso = direction / sens = Wirkungslinie / Richtung = line of action / direction; punto di
+  applicazione = point d'application = Angriffspunkt = point of application; dinamometro = dynamomètre = Kraftmesser = spring
+  balance (newton meter); weight symbol P (it, fr), G (de), W (en), as in part 2. The weight lesson's figure puts Lugano at 46°
+  (swisstopo 46.008°) on a cross-section of the Earth with every weight arrow aimed at the centre. Lesson 406 must add something
+  to part 2's « Differenza tra massa e peso » and to lesson 405, and topic 9 cannot be titled « L'attrito » (old lesson 10).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
