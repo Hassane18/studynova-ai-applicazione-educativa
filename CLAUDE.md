@@ -934,7 +934,15 @@ anything that must survive lives here instead.
   does (a = −g). Negative answers are written with their sign (« −6 ») and the question says so. The velocity-time graph
   `fis-p3-vt` uses `piano` with `margine: { sx: 74 }`: with 62 the y-axis name « v (m/s) » crossed the axis (piano.ts not
   changed). The value of g on the Moon is not given anywhere (not verified). The circle figure has v = π m/s exactly, so the
-  lesson writes a = π² : 4 ≈ 2.47 m/s² (3.14² : 4 would give 2.46). Next: the part 3 review at position 390.
+  lesson writes a = π² : 4 ≈ 2.47 m/s² (3.14² : 4 would give 2.46).
+  The part 3 review `fis-p3-90-ripasso` (position 390, 25 December 2026, migrations `fisica_p3e_import_temporaneo` / `_pulizia`,
+  cleanup passed first time; after it: 874 lessons, 2622 translations, 874 curriculum rows, 387 lesson_meta) mirrors the part 1
+  and 2 reviews: map `fis-p3-mappa` (`MAPPA_P3`, six blocks: 1–5, 6–10, 11–15, 16–17, 18–19, 20), a summary per block, formula
+  sheet, units, glossary, a worked example joining four blocks and a 35-question test; questions on reused figures ask one step
+  beyond what the figure already writes. No new facts: its 27 sources are the distinct pages cited by lessons 301–320 (distinct by
+  URL, first description kept). Part 3 is complete. Next: part 4 « Dinamica » (positions 401–420, review 490); the old lessons
+  « Che cos'è una forza », « La forza peso », « Seconda legge di Newton », « Prima e terza legge di Newton » hold the natural
+  titles, so new lessons need different ones.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

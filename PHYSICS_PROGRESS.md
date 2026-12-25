@@ -10,7 +10,7 @@ così una sessione nuova riparte esattamente da qui.
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
-| 3 – Cinematica | 20 | 20 di 21 (argomenti 1–20) | 700 | 20 | it fr de en | in corso |
+| 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,12 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 3, `fis-p3-90-ripasso` alla posizione 390, come i ripassi delle
-parti 1 e 2: mappa dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio che unisce più blocchi e un
-test di 35 domande, senza fatti nuovi e con le fonti delle lezioni 301–320. Il filtro per capitolo nella scheda Esercizi
-(problema aperto 1) resta da decidere con l'utente.
-Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati tutti i 20 argomenti; manca il ripasso.
+**Prossimo punto da sviluppare:** la parte 4, « Dinamica » (20 argomenti, posizioni 401–420, ripasso 490), dopo
+aver letto le fonti ufficiali; il primo blocco sono le posizioni 401–405. Le lezioni vecchie « Che cos'è una forza », « La forza
+peso », « Seconda legge di Newton » e « Prima e terza legge di Newton » hanno già i titoli più naturali: le lezioni nuove
+devono averne di diversi (indice unico del curriculum sui titoli) e citarle con il loro titolo. Il filtro per capitolo nella
+scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -100,8 +101,9 @@ Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori
 | 318 | fis-p3-18-caduta-libera | La caduta libera | 35 | 18 | fis-p3-caduta |
 | 319 | fis-p3-19-moto-verticale | Il moto verticale: lancio verso l'alto | 35 | 17 | fis-p3-lancio |
 | 320 | fis-p3-20-moto-circolare | Il moto circolare uniforme | 35 | 13 | fis-p3-circolare |
+| 390 | fis-p3-90-ripasso | Ripasso e test finale della parte 3 | 35 | 28 | fis-p3-mappa (+ 3 riusate nel testo, 10 negli esercizi) |
 
-Parte 3 finora: 700 attività per lingua (2800 nelle quattro lingue), 251 errori tipici per lingua.
+Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -201,6 +203,16 @@ Moto circolare: periodo T, frequenza f = 1 : T in hertz, v = 2 · π · r : T, a
 figura v = π m/s esatto, quindi a = π² : 4 ≈ 2,47 m/s² (con 3,14 arrotondato verrebbe 2,46: la lezione scrive π² : 4). In
 tedesco Umlaufzeit, Zentripetalbeschleunigung, Kreisel; in francese giratoire, centripète. Le forze sono rinviate alla
 parte 4 (Dinamica).
+Il ripasso della parte 3 (posizione 390, 25 dicembre 2026; fr « Révision et test final de la partie 3 », de « Repetition und
+Schlusstest von Teil 3 », en « Review and final test of part 3 ») segue i ripassi delle parti 1 e 2: la mappa dei sei blocchi
+(nuova figura `fis-p3-mappa`: descrivere il moto 1–5, tempo e velocità 6–10, moto uniforme 11–15, moto accelerato 16 e 17, caduta
+e lancio 18 e 19, moto circolare 20), un riassunto per blocco con le figure riusate `fis-p3-spostamento`, `fis-p3-grafico` e
+`fis-p3-vt`, il formulario, le unità, un glossario in due righe, un esempio svolto che unisce quattro blocchi (un'auto che parte
+con 2 m/s² per 10 s, va a 20 m/s per 30 s e frena in 5 s: 750 m in 45 s, velocità media 60 km/h, controllata con il trapezio del
+grafico velocità-tempo) e un test di 35 domande su tutte le venti lezioni. Le domande sulle figure riusate chiedono un passo in
+più di quello che è già scritto nella figura (il passeggero che cammina verso la coda, 75 km/h; la pausa di 60 min, 7,2 km/h;
+il ritorno alla partenza, 10 m di spazio e spostamento 0). Non porta fatti nuovi: le sue 27 fonti sono le pagine distinte delle
+lezioni 301–320, ognuna con la descrizione della prima lezione che la cita.
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -333,6 +345,10 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   (le scritte delle palle a terra stanno 13 unità più in alto, per non toccare il suolo) e `fis-p3-circolare`, con le
   costanti esportate `ACCEL`, `xAcc`, `TRATTI_VT`, `CADUTA`, `yCaduta`, `LANCIO`, `yLancio`, `CIRCOLARE`; 13 chiavi
   `fis.p3.*` nuove (67 in tutto); 5 test nuovi (26 in tutto) che rileggono le figure dal disegno. `piano.ts` non è cambiato.
+  Per il ripasso 390 (25 dicembre 2026), solo aggiunte: la mappa `fis-p3-mappa` con la costante esportata `MAPPA_P3` (stessa
+  disposizione delle parti 1 e 2, riquadri larghi 176), 14 chiavi `fis.p3.*` nuove (81 in tutto; in tedesco la didascalia dice
+  « Die Übersicht über Teil 3 », come le parti 1 e 2) e 1 test nuovo (27 in tutto) che controlla anche che il nome di ogni blocco
+  stia nel suo riquadro in tutte e quattro le lingue.
 
 ## Fonti consultate (verificate online)
 
@@ -509,6 +525,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Bewegungen » (x(t) = ½ · a · t² + v0 · t + x0, v(t) = a · t + v0; letta per intero il 25.12.2026, non solo nell'estratto);
   BIPM, 3ª CGPM 1901, dichiarazione 2 (g normale 980,665 cm/s², fonte già nel database); per il francese « mouvement
   rectiligne uniformément accéléré (MRUA) », detto anche « uniformément varié », dagli estratti del motore di ricerca.
+- Ripasso della parte 3: nessuna fonte nuova; le 27 fonti sono quelle delle lezioni 301–320 (una volta ciascuna).
 
 ## Test effettuati
 
