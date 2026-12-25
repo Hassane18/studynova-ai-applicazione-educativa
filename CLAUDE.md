@@ -957,6 +957,16 @@ anything that must survive lives here instead.
   balance (newton meter); weight symbol P (it, fr), G (de), W (en), as in part 2. The weight lesson's figure puts Lugano at 46°
   (swisstopo 46.008°) on a cross-section of the Earth with every weight arrow aimed at the centre. Lesson 406 must add something
   to part 2's « Differenza tra massa e peso » and to lesson 405, and topic 9 cannot be titled « L'attrito » (old lesson 10).
+  Part 4 lessons 6–10 (positions 406–410: « Massa e peso: l'inerzia e l'attrazione della Terra », « La forza elastica », « La legge
+  di Hooke », « La forza di attrito », « La forza normale ») were loaded on 25 December 2026 with `fisica_p4b_import_temporaneo`
+  (after it: 884 lessons, 2652 translations, 884 curriculum rows, 397 lesson_meta, old rows' md5 unchanged); the cleanup migration
+  `fisica_p4b_import_pulizia` timed out waiting for the user's confirmation, so the temporary table and function are still there
+  (harmless: RLS without policies, token file deleted) until the user confirms. Figures `fis-p4-inerzia` (no normal force: it comes
+  in lesson 410), `-elastica`, `-hooke`, `-attrito`, `-normale` (data `DATI_P4B`, helper `legenda`; the graphs use `piano`, and
+  their test reads the scale back from the axis numbers at a tenth of a unit). Symbols: spring constant k, D in German (LEIFIphysik);
+  normal force Fₙ in all four languages, because OpenStax warns that N (normal force) and N (newton) get confused; coefficients
+  μs/μd (it, fr), μH/μG (de), μs/μk (en). Lesson 408 says that part 1 (lesson 17) computed Δl : F = 2 cm per newton, while Hooke's
+  constant is F : Δl. The old lesson « L'attrito » is cited by title in each language (Le frottement, Die Reibung, Friction).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

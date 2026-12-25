@@ -12,6 +12,7 @@
 // I dati che le lezioni citano stanno in DATI_P4A, così i test li rileggono.
 import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
 import { suolo } from './fisica';
+import { piano } from './piano';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -243,4 +244,195 @@ export const angoloLuogo = (lat: number, lato: number): number => (lato > 0 ? la
   prims.push(scritta(c.x + 10, c.y + 16, '', { chiave: 'fis.p4.centro', corpo: 11, peso: 'normale', ancora: 'inizio' }));
   prims.push(scritta(200, 296, '', { chiave: 'fis.p4.giuCentro', corpo: 11, tinta: 'rosso' }));
   registra('fis-p4-peso', fig(400, 308, prims, 'fis.p4.pesoDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 della parte 4: massa e peso, forza elastica, legge di Hooke, attrito, forza normale.
+// ---------------------------------------------------------------------------
+
+export const DATI_P4B = {
+  // Lezione 6: lo stesso blocco di 10 kg, spinto con 50 N su una superficie senza attrito, sulla Terra e sulla Luna.
+  // Peso m · g con g = 9,81 N/kg (Terra) e 1,62 N/kg (Luna), come nella parte 2, lezione 5; la spinta
+  // dà a = 50 : 10 = 5 m/s² in tutti e due i luoghi, perché la massa (l'inerzia) è la stessa (OpenStax 4.2).
+  inerzia: { massa: 10, forza: 50, gTerra: 9.81, gLuna: 1.62, pxN: 1.2 },
+  // Lezione 7: una molla con k = 2 N/cm, tirata di 3 cm e compressa di 2 cm; la forza elastica è opposta alla
+  // deformazione e vale 6 N e 4 N; la mano, in equilibrio, spinge o tira con la stessa forza.
+  elastica: { k: 2, tirata: 3, compressa: 2 },
+  // Lezione 8: due molle misurate con 2, 4, 6, 8 cm di allungamento: A con k = 1 N/cm, B con k = 0,5 N/cm.
+  hooke: { molle: [{ nome: 'A', k: 1, tinta: 'blu' as Tinta }, { nome: 'B', k: 0.5, tinta: 'rosso' as Tinta }], misure: [2, 4, 6, 8] },
+  // Lezione 9: una cassa di legno di 5 kg su un pavimento di legno, g ≈ 10 N/kg: forza normale 50 N; coefficienti
+  // legno su legno 0,5 (statico) e 0,3 (dinamico), OpenStax, tabella 5.1: attrito massimo 25 N, poi 15 N.
+  attrito: { massa: 5, g: 10, muS: 0.5, muD: 0.3, fMax: 40 },
+  // Lezione 10: lo stesso blocco di 2 kg (peso 20 N con g ≈ 10 N/kg) fermo sul tavolo, spinto in giù con 10 N,
+  // tirato in su con 10 N: la forza normale vale 20, 30 e 10 N.
+  normale: { massa: 2, g: 10, extra: 10, casi: [0, 1, -1] },
+};
+
+// Una legenda in fondo alle figure delle forze: un trattino colorato e il nome della forza.
+function legenda(y: number, voci: [Tinta, string][], x0 = 20, passo = 128): Prim[] {
+  const out: Prim[] = [];
+  voci.forEach(([tinta, chiave], i) => {
+    const x = x0 + i * passo;
+    out.push(freccia(P(x, y), P(x + 22, y), tinta, 2.4));
+    out.push(scritta(x + 30, y, '', { chiave, corpo: 11, peso: 'normale', ancora: 'inizio' }));
+  });
+  return out;
+}
+
+// Lezione 6: massa e peso. Lo stesso blocco sulla Terra e sulla Luna, su una superficie senza attrito: il peso (blu)
+// cambia, la spinta di 50 N (rosso) dà la stessa accelerazione, perché la massa (l'inerzia) è la stessa. Le frecce sono
+// in scala, 1,2 punti per newton; il peso parte dal centro del blocco. La forza normale non c'è: arriva nella lezione 10.
+export const INERZIA = { centri: [100, 300], y: 80, largo: 36, alto: 14, divisore: 200 };
+{
+  const { massa, forza, gTerra, gLuna, pxN } = DATI_P4B.inerzia;
+  const { centri, y, largo, alto, divisore } = INERZIA;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(divisore, 8), P(divisore, 236), 'tenue', 1.2, true));
+  [[gTerra, 'fis.p2.terra'], [gLuna, 'fis.p2.luna']].forEach(([g, nome], i) => {
+    const x = centri[i];
+    const peso = (g as number) * massa;
+    const sx = x - largo / 2;
+    prims.push(scritta(x, 18, '', { chiave: nome as string, corpo: 13 }));
+    prims.push(segmento(P(x - 84, y + alto / 2), P(x + 84, y + alto / 2), 'tenue', 2.4));
+    prims.push(rettangolo(sx, y - alto / 2, largo, alto, 'pienoOcra', 'ocra', 1.6));
+    prims.push(scritta(x, y - alto / 2 - 10, `${massa} kg`, { corpo: 11 }));
+    prims.push(freccia(P(x, y), P(x, y + peso * pxN), 'blu', 2.6));
+    prims.push(scritta(x + 8, y + peso * pxN, `≈ ${Math.round(peso)} N`, { corpo: 11, tinta: 'blu', ancora: 'inizio' }));
+    prims.push(freccia(P(sx - forza * pxN, y), P(sx, y), 'rosso', 2.6));
+    prims.push(scritta(sx - (forza * pxN) / 2, y - 12, `${forza} N`, { corpo: 11, tinta: 'rosso' }));
+    prims.push(scritta(x, 226, '', { chiave: 'fis.p4.aInerzia', corpo: 11, tinta: 'rosso' }));
+  });
+  prims.push(...legenda(254, [['blu', 'fis.p4.legPeso'], ['rosso', 'fis.p4.legSpinta']], 60, 170));
+  registra('fis-p4-inerzia', fig(400, 270, prims, 'fis.p4.inerziaDid'));
+}
+
+// Lezione 7: la forza elastica. La stessa molla a riposo, tirata di 3 cm e compressa di 2 cm: la forza elastica (blu)
+// è sempre opposta alla deformazione e grande in proporzione; la mano (rosso) la equilibra. Il nome di ogni riga sta
+// sopra a sinistra; un trattino tratteggiato segna in ogni riga dove sta il blocco a riposo.
+export const ELASTICA = { muro: 40, riposo: 200, righe: [58, 144, 230], pxCm: 20, lato: 24, pxN: 8 };
+{
+  const { k, tirata, compressa } = DATI_P4B.elastica;
+  const { muro, riposo, righe, pxCm, lato, pxN } = ELASTICA;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(muro, righe[0] - 26), P(muro, righe[2] + 26), 'base', 2.4));
+  for (let y = righe[0] - 22; y < righe[2] + 22; y += 11) prims.push(segmento(P(muro, y), P(muro - 6, y + 6), 'tenue', 1.2));
+  const casi: [number, string][] = [[0, 'fis.p4.aRiposo'], [tirata, 'fis.p4.tirata'], [-compressa, 'fis.p4.compressa']];
+  casi.forEach(([cm, chiave], i) => {
+    const y = righe[i];
+    const x = riposo + cm * pxCm;
+    prims.push(scritta(muro + 12, y - 38, '', { chiave, corpo: 11, peso: 'normale', ancora: 'inizio' }));
+    prims.push(segmento(P(riposo, y - 18), P(riposo, y + 18), 'tenue', 1.2, true));
+    prims.push(molla(muro, x, y, 12, 7));
+    prims.push(rettangolo(x, y - lato / 2, lato, lato, 'pieno', 'blu', 1.6));
+    if (cm === 0) return;
+    const forza = Math.abs(cm) * k;
+    const verso = cm > 0 ? 1 : -1;
+    // La mano tira (verso destra) o spinge (verso sinistra) sulla faccia destra del blocco.
+    const faccia = x + lato;
+    const lontano = faccia + forza * pxN;
+    if (verso > 0) prims.push(freccia(P(faccia, y), P(lontano, y), 'rosso', 2.6));
+    else prims.push(freccia(P(lontano, y), P(faccia, y), 'rosso', 2.6));
+    prims.push(scritta(lontano + 6, y, `${forza} N`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+    // La forza elastica sul blocco, sopra la molla: verso il muro se tirata, via dal muro se compressa.
+    const c = x + lato / 2;
+    const yf = y - lato / 2 - 8;
+    prims.push(freccia(P(c, yf), P(c - verso * forza * pxN, yf), 'blu', 2.6));
+    prims.push(scritta(c - (verso * forza * pxN) / 2, yf - 12, `${forza} N`, { corpo: 11, tinta: 'blu' }));
+    // La quota va sempre da sinistra a destra, così il numero sta sotto la riga e non dentro il blocco.
+    const [q0, q1] = [Math.min(riposo, x), Math.max(riposo, x)];
+    prims.push({ t: 'quota', da: P(q0, y + lato / 2 + 4), a: P(q1, y + lato / 2 + 4), testo: `${Math.abs(cm)} cm`, tinta: 'tenue', scarto: 10, corpo: 10 });
+  });
+  prims.push(...legenda(280, [['blu', 'fis.p4.legElastica'], ['rosso', 'fis.p4.legMano']], 40, 170));
+  registra('fis-p4-elastica', fig(400, 294, prims, 'fis.p4.elasticaDid'));
+}
+
+// Lezione 8: la legge di Hooke. Le misure di due molle: forza in funzione dell'allungamento, due rette per l'origine.
+// La pendenza è la costante elastica: A è più rigida di B. Le lettere stanno a destra della fine di ogni retta.
+export const HOOKE_SCRITTE = [{ lettera: 'A', chiave: 'fis.p4.kA', posK: [3.2, 5.6] as [number, number], ancora: 'fine' as const }, { lettera: 'B', chiave: 'fis.p4.kB', posK: [6.6, 1.9] as [number, number], ancora: 'inizio' as const }];
+{
+  const { molle, misure } = DATI_P4B.hooke;
+  const g = piano(400, 290, { xmin: 0, xmax: 10, ymin: 0, ymax: 10, passoX: 2, passoY: 2, nomeX: 'Δl (cm)', nomeY: 'F (N)', griglia: false, margine: { sx: 62, dx: 80 } });
+  // Il triangolo della pendenza sulla molla A: 2 N in 2 cm.
+  g.segmento(4, 4, 6, 4, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  g.segmento(6, 4, 6, 6, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  const fini: [number, number][] = [];
+  for (const m of molle) {
+    const fine = Math.min(10, 10 / m.k);
+    fini.push([fine, m.k * fine]);
+    g.segmento(0, 0, fine, m.k * fine, { tinta: m.tinta, spessore: 3 });
+    for (const x of misure) g.punto(x, m.k * x, { tinta: m.tinta, r: 3.5 });
+  }
+  const prims: Prim[] = [...g.prims];
+  HOOKE_SCRITTE.forEach((h, i) => {
+    const p = g.P(fini[i][0], fini[i][1]);
+    prims.push(scritta(p.x + 12, p.y, h.lettera, { corpo: 14, tinta: molle[i].tinta, ancora: 'inizio' }));
+    const q = g.P(h.posK[0], h.posK[1]);
+    prims.push(scritta(q.x, q.y, '', { chiave: h.chiave, corpo: 12, tinta: molle[i].tinta, ancora: h.ancora }));
+  });
+  const base = g.P(5, 4);
+  prims.push(scritta(base.x, base.y + 12, '2 cm', { corpo: 11, tinta: 'tenue', peso: 'normale' }));
+  const latoP = g.P(6, 5);
+  prims.push(scritta(latoP.x + 8, latoP.y, '2 N', { corpo: 11, tinta: 'tenue', peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p4-hooke', fig(400, 290, prims, 'fis.p4.hookeDid'));
+}
+
+// Lezione 9: la forza di attrito. Si spinge una cassa ferma con una forza F che cresce: finché la cassa resta ferma
+// l'attrito statico f è uguale a F, fino a 25 N (μs · N); poi la cassa parte e l'attrito dinamico resta 15 N (μd · N).
+export const ATTRITO_SCRITTE = { statico: [2, 22] as [number, number], dinamico: [40, 11.5] as [number, number] };
+{
+  const { massa, g: gg, muS, muD, fMax } = DATI_P4B.attrito;
+  const normale = massa * gg;
+  const sMax = muS * normale;
+  const din = muD * normale;
+  const g = piano(400, 290, { xmin: 0, xmax: fMax, ymin: 0, ymax: 30, passoX: 10, passoY: 5, nomeX: 'F (N)', nomeY: 'f (N)', griglia: false, margine: { sx: 56, dx: 70 } });
+  g.segmento(0, 0, sMax, sMax, { tinta: 'blu', spessore: 3 });
+  g.segmento(sMax, sMax, sMax, din, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  g.segmento(sMax, din, fMax, din, { tinta: 'rosso', spessore: 3 });
+  g.punto(sMax, sMax, { tinta: 'blu', r: 4 });
+  const prims: Prim[] = [...g.prims];
+  const st = g.P(ATTRITO_SCRITTE.statico[0], ATTRITO_SCRITTE.statico[1]);
+  prims.push(scritta(st.x, st.y, '', { chiave: 'fis.p4.statico', corpo: 12, tinta: 'blu', ancora: 'inizio' }));
+  const di = g.P(ATTRITO_SCRITTE.dinamico[0], ATTRITO_SCRITTE.dinamico[1]);
+  prims.push(scritta(di.x, di.y, '', { chiave: 'fis.p4.dinamico', corpo: 12, tinta: 'rosso', ancora: 'fine' }));
+  const cima = g.P(sMax, sMax);
+  prims.push(scritta(cima.x + 10, cima.y - 10, `${sMax} N`, { corpo: 11, tinta: 'blu', ancora: 'inizio' }));
+  const fondo = g.P(fMax, din);
+  prims.push(scritta(fondo.x - 2, fondo.y - 12, `${din} N`, { corpo: 11, tinta: 'rosso', ancora: 'fine' }));
+  registra('fis-p4-attrito', fig(400, 290, prims, 'fis.p4.attritoDid'));
+}
+
+// Lezione 10: la forza normale. Lo stesso blocco di 2 kg in tre casi: fermo sul tavolo, spinto in giù, tirato in su.
+// La forza normale (verde) cambia: 20, 30 e 10 N; le frecce sono in scala (2,5 punti per newton).
+export const NORMALE = { centri: [67, 200, 333], y: 130, largo: 30, alto: 20, pxN: 2.5, divisori: [133, 267], scarto: 9 };
+{
+  const { massa, g: gg, extra, casi } = DATI_P4B.normale;
+  const { centri, y, largo, alto, pxN, divisori, scarto } = NORMALE;
+  const peso = massa * gg;
+  const prims: Prim[] = [];
+  for (const x of divisori) prims.push(segmento(P(x, 8), P(x, 232), 'tenue', 1.2, true));
+  const titoli = ['fis.p4.sulTavolo', 'fis.p4.spinto', 'fis.p4.tirato'];
+  casi.forEach((c, i) => {
+    const x = centri[i];
+    const n = peso + c * extra;
+    prims.push(scritta(x, 18, '', { chiave: titoli[i], corpo: 11 }));
+    prims.push(segmento(P(x - 50, y + alto / 2), P(x + 50, y + alto / 2), 'ocra', 3));
+    prims.push(rettangolo(x - largo / 2, y - alto / 2, largo, alto, 'pienoOcra', 'ocra', 1.6));
+    prims.push(freccia(P(x, y), P(x, y + peso * pxN), 'blu', 2.6));
+    prims.push(freccia(P(x, y), P(x, y - n * pxN), 'verde', 2.6));
+    prims.push(scritta(x - 8, y + peso * pxN - 4, `${peso} N`, { corpo: 11, tinta: 'blu', ancora: 'fine' }));
+    prims.push(scritta(x - 8, y - n * pxN + 4, `${n} N`, { corpo: 11, tinta: 'verde', ancora: 'fine' }));
+    if (c !== 0) {
+      // La mano spinge in giù sulla faccia di sopra, oppure il filo tira in su: la freccia rossa tocca la faccia di sopra.
+      const xr = x + scarto;
+      const top = y - alto / 2;
+      if (c > 0) prims.push(freccia(P(xr, top - extra * pxN), P(xr, top), 'rosso', 2.6));
+      else {
+        prims.push(segmento(P(xr, top), P(xr, top - extra * pxN - 18), 'base', 1.4));
+        prims.push(freccia(P(xr, top), P(xr, top - extra * pxN), 'rosso', 2.6));
+      }
+      prims.push(scritta(xr + 8, top - extra * pxN / 2 - (c > 0 ? 0 : 0), `${extra} N`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+    }
+  });
+  prims.push(...legenda(254, [['blu', 'fis.p4.legPeso'], ['verde', 'fis.p4.legNormale'], ['rosso', 'fis.p4.legManoFilo']]));
+  registra('fis-p4-normale', fig(400, 270, prims, 'fis.p4.normaleDid'));
 }

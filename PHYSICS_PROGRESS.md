@@ -11,7 +11,7 @@ così una sessione nuova riparte esattamente da qui.
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 4 – Dinamica | 20 | 5 di 21 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
+| 4 – Dinamica | 20 | 10 di 21 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,14 +21,15 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco B: posizioni 406–410 (la massa e il peso, la forza
-elastica, la legge di Hooke, la forza di attrito, la forza normale), dopo aver letto le fonti ufficiali. La parte 2 ha già
-« Differenza tra massa e peso » (205) e la parte 4 ha già il peso (405): la lezione 406 deve portare qualcosa di nuovo (per
-esempio la massa come misura dell'inerzia) e citarle. Le lezioni vecchie « Seconda legge di Newton », « Prima e terza legge di
-Newton » e « L'attrito » hanno già i titoli più naturali: le lezioni nuove devono averne di diversi (indice unico del curriculum
-sui titoli) e citarle con il loro titolo. Il filtro per capitolo nella
-scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–405.
+**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco C: posizioni 411–415 (le forze equilibrate, il primo
+principio di Newton, il secondo principio di Newton, il terzo principio di Newton, le tre leggi della dinamica), dopo aver letto
+le fonti ufficiali. Le lezioni vecchie « Seconda legge di Newton » e « Prima e terza legge di Newton » hanno già i titoli più
+naturali: le lezioni nuove devono averne di diversi (indice unico del curriculum sui titoli), citarle con il loro titolo e
+aggiungere qualcosa (per esempio la risultante uguale a zero, l'equilibrio, le coppie di forze del terzo principio, che non sono
+peso e forza normale). Restano da togliere la tabella e la funzione temporanee del blocco B (`fisica_p4b_import_pulizia`: la
+migrazione ha aspettato la conferma dell'utente e il tempo è scaduto). Il filtro per capitolo nella scheda Esercizi (problema
+aperto 1) resta da decidere con l'utente.
+Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–410.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -114,8 +115,13 @@ Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 erro
 | 403 | fis-p4-03-effetti | Gli effetti delle forze | 35 | 27 | fis-p4-effetti |
 | 404 | fis-p4-04-contatto-distanza | Forze di contatto e forze a distanza | 35 | 24 | fis-p4-contatto |
 | 405 | fis-p4-05-peso | Il peso, una forza verso il centro della Terra | 35 | 18 | fis-p4-peso |
+| 406 | fis-p4-06-massa-inerzia | Massa e peso: l'inerzia e l'attrazione della Terra | 35 | 34 | fis-p4-inerzia |
+| 407 | fis-p4-07-forza-elastica | La forza elastica | 35 | 33 | fis-p4-elastica |
+| 408 | fis-p4-08-hooke | La legge di Hooke | 35 | 34 | fis-p4-hooke |
+| 409 | fis-p4-09-attrito | La forza di attrito | 35 | 35 | fis-p4-attrito |
+| 410 | fis-p4-10-normale | La forza normale | 35 | 35 | fis-p4-normale |
 
-Parte 4 finora: 175 attività per lingua (700 nelle quattro lingue), 104 errori tipici per lingua.
+Parte 4 finora: 350 attività per lingua (1400 nelle quattro lingue), 275 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -244,6 +250,22 @@ accelerazione di 2 m/s² che la cinematica legge nelle foto). La lezione 405 agg
 direzione verso il centro della Terra (figura con Polo Nord, Lugano a 46° — swisstopo dà 46,008° —, un punto dell'equatore e Polo
 Sud), « giù » come direzione del peso, P = m · g ricavato dalla caduta libera, 1 N/kg = 1 m/s², g fra 9,78 e 9,83 N/kg, Luna 1,62
 e Giove 24,79 N/kg, e l'« assenza di peso » degli astronauti come caduta libera (OpenStax).
+Parte 4, lezioni 6–10 (25 dicembre 2026): titoli fr « Masse et poids : l'inertie et l'attraction de la Terre », « La force
+élastique », « La loi de Hooke », « La force de frottement », « La force normale »; de « Masse und Gewichtskraft: Trägheit und
+Anziehung der Erde », « Die Federkraft », « Das Hookesche Gesetz », « Die Reibungskraft », « Die Normalkraft »; en « Mass and
+weight: inertia and the pull of the Earth », « The elastic force », « Hooke's law », « The friction force », « The normal force ».
+L'argomento 6 si chiama « Massa e peso: l'inerzia e l'attrazione della Terra » perché la parte 2 ha già « Differenza tra massa e
+peso » (205): la lezione aggiunge la massa come misura dell'inerzia (OpenStax 4.2), i due compiti della massa e lo stesso blocco
+sulla Terra e sulla Luna che con la stessa spinta prende la stessa accelerazione (a = F : m anticipata come nella lezione 401);
+la sua figura non ha la forza normale, che arriva nella lezione 10. L'argomento 9 si chiama « La forza di attrito » perché la
+lezione vecchia in posizione 10 è « L'attrito »: la lezione nuova la cita e aggiunge l'attrito statico che « risponde » alla
+spinta, μs · Fₙ e μd · Fₙ, la tabella 5.1 di OpenStax e la cassa di 100 kg (441 e 294 N; OpenStax arrotonda a 440 e 290).
+Simboli: costante elastica k (de D, Federkonstante, come LEIFIphysik), forza normale Fₙ in tutte e quattro le lingue (OpenStax
+avverte di non confondere N forza normale con N newton), coefficienti μs/μd (it, fr), μH/μG (de, Haft- e Gleitreibung), μs/μk
+(en). La lezione 408 spiega che la parte 1 (lezione 17) aveva calcolato Δl : F = 2 cm per newton, mentre la costante di Hooke è il
+rapporto inverso F : Δl; usa l'esercizio di LEIFIphysik (molla di 15 cm, 0,60 N, 25 cm: k = 0,06 N/cm) e l'auto di OpenStax
+(784 N, 1,2 cm). La storia: Hooke trovò un primo caso nel 1660 lavorando alle molle degli orologi e annunciò la legge generale
+nella lezione « Of Spring » del 1678 (MacTutor).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -388,6 +410,10 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   lingue, le scritte che non si toccano); `package.json` (le due voci nuove nell'elenco di `test:math`) e `tests/misure.test.cjs`
   (i prefissi `fis-p4-` ed `es-fis-p4-` in `controllata`). Il magnete è disegnato nel file, non con l'aiuto `magnete` di
   `fisica.ts`, perché quello mette le lettere N e S con la vecchia regola della linea di base e toccherebbero il bordo.
+- Parte 4, lezioni 6–10 (25 dicembre 2026), solo aggiunte nello stesso file `figureFisicaP4.ts`: dati `DATI_P4B` con le fonti
+  nei commenti, l'aiuto `legenda`, l'import di `piano` e le figure `fis-p4-inerzia`, `fis-p4-elastica`, `fis-p4-hooke`,
+  `fis-p4-attrito`, `fis-p4-normale` (costanti esportate `INERZIA`, `ELASTICA`, `HOOKE_SCRITTE`, `ATTRITO_SCRITTE`, `NORMALE`);
+  22 chiavi `fis.p4.*` nuove (46 in tutto); 5 test nuovi in `tests/fisicaP4.test.cjs` (16 in tutto). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -576,6 +602,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   « Gewichtskraft » (F = m · g, 9,81 N/kg, fra 9,78 e 9,83, stessa unità dell'accelerazione, verso il centro della Terra, Luna
   1,62 e Giove 24,79 N/kg); swisstopo, ricerca swissNAMES3D (Lugano 46,008° N, fonte già nel database). Il Piano di studio
   ticinese resta la prima fonte di ogni lezione.
+- Parte 4, lezioni 6–10 (lette online il 25.12.2026): OpenStax, College Physics 2e, 4.2 « Newton's First Law of Motion: Inertia »
+  (l'inerzia misurata dalla massa, masso e pallone, la massa uguale sulla Terra, in orbita e sulla Luna, cotone e oro, l'attrito
+  come causa del rallentamento, talco, olio e tavolo ad aria, Galileo e Newton), 4.5 « Normal, Tension, and Other Examples of
+  Forces » (il tavolo che si abbassa come un trampolino rigido, la forza normale perpendicolare, N forza normale e N newton, minore
+  del peso su un pendio e maggiore quando si salta, la sciatrice di 60 kg, N = 532 N), 5.1 « Friction » (statico e dinamico,
+  la cassa sul cemento, superfici ruvide e adesione, μs · N e μk · N, tabella 5.1, la cassa di 100 kg, le articolazioni), 5.3
+  « Elasticity: Stress and Strain » (deformazione elastica e proporzionale per piccole forze, poi deformazione permanente e
+  rottura; fonte già nel database) e 16.1 « Hooke's Law: Stress and Strain Revisited » (la riga di plastica, F = −k · x, k in N/m,
+  pendenza del grafico, l'auto che si abbassa di 1,20 cm); LEIFIphysik « Gesetz von HOOKE » (corpi elastici, F = D · Δx,
+  quoziente costante, validità limitata con 4000 N, l'esercizio della molla di 15 cm) e « Haft-, Gleit- und Rollreibung »
+  (spinta in equilibrio con l'attrito radente a velocità costante, statico più grande, rulli); MacTutor « Robert Hooke » (1660
+  e 1678, « Of Spring »; fonte già nel database). La pagina LEIFIphysik « Gewichtskraft » della lezione 5 è citata anche dalla 6.
 
 ## Test effettuati
 
@@ -759,6 +797,22 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   browser: 252/252 pagine di lezione (63 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (401 it, 402 fr,
   403 de, 404 en, 405 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore
   JavaScript), schermate guardate (la Terra con le frecce del peso, i pedici F₁ e F₂, il carrello negli esercizi).
+- 25.12.2026, parte 4, lezioni 406–410: `npm run test:math` 1217/1217 (5 test nuovi in `tests/fisicaP4.test.cjs`: il peso sulla
+  Terra e sulla Luna in scala dal centro del blocco, circa 6 volte più lungo sulla Terra, la spinta uguale nei due posti e
+  nessuna forza normale; la molla a riposo, tirata di 3 cm e compressa di 2 cm, con la forza elastica opposta allo spostamento e
+  lunga 2 N per cm, la mano opposta, la quota uguale allo spostamento; le due rette di Hooke per l'origine con pendenze 1 e 0,5
+  lette dagli assi e i punti di misura; l'attrito statico uguale alla spinta fino a 25 N e il dinamico costante a 15 N; la forza
+  normale uguale a peso + spinta − tiro nei tre casi; le parole nelle quattro lingue; le scritte che non si toccano: il primo giro
+  ne trovò 11 sulle linee, spostate); figure guardate in italiano, francese, tedesco e inglese; controllo dei tipi senza errori;
+  costruttore: nessun problema (corpo fra 5203 e 6646 caratteri); prova delle risposte: 62 256 prove sulle 68 lezioni, 0 errori;
+  database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia locale (700
+  esercizi, 684 errori tipici nelle 4 lingue; migrazione `fisica_p4b_import_temporaneo`; dopo: 884 lezioni, 2652 traduzioni, 884
+  righe di curriculum, 397 lesson_meta); la migrazione di pulizia `fisica_p4b_import_pulizia` ha aspettato la conferma
+  dell'utente e il tempo è scaduto: tabella e funzione temporanee restano (innocue: RLS senza regole, funzione protetta
+  dall'impronta di un gettone già cancellato), da togliere alla prossima conferma; browser: 272/272 pagine di lezione (68
+  lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (406 it, 407 fr, 408 de, 409 en, 410 it: 35 schede,
+  calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (il pedice di Fₙ
+  si vede, il grafico dell'attrito nella lezione e negli esercizi).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

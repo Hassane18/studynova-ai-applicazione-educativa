@@ -206,6 +206,198 @@ test('il peso: quattro frecce uguali, ognuna prolungata passa per il centro dell
   assert.ok(g.some((q) => q.t === 'cerchio' && q.r === r && vicino(q.c.x, c.x) && vicino(q.c.y, c.y)));
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 6–10: massa e peso, forza elastica, legge di Hooke, attrito, forza normale
+// ---------------------------------------------------------------------------
+
+const DB = FP.DATI_P4B;
+
+// La scala di un grafico fatto con « piano », riletta dai numeri sugli assi (corpo 11, solo cifre):
+// quelli dell'asse x sono centrati sotto la tacca, quelli dell'asse y finiscono a sinistra, 4 punti sotto la tacca.
+function scalaAssi(nome) {
+  const n = testi(nome).filter((q) => q.corpo === 11 && /^\d+$/.test(q.testo));
+  const retta = (arr, k, sp) => {
+    const o = arr.slice().sort((a, b) => Number(a.testo) - Number(b.testo));
+    const v0 = Number(o[0].testo), v1 = Number(o[o.length - 1].testo);
+    const b = (o[o.length - 1].p[k] - o[0].p[k]) / (v1 - v0);
+    const a = o[0].p[k] - sp - b * v0;
+    for (const q of o) assert.ok(vicino(a + b * Number(q.testo) + sp, q.p[k], 0.2), `${nome}: numero ${q.testo} fuori scala`);
+    return { a, b };
+  };
+  const x = retta(n.filter((q) => q.ancora === 'mezzo'), 'x', 0);
+  const y = retta(n.filter((q) => q.ancora === 'fine'), 'y', 4);
+  return { x: (px) => (px - x.a) / x.b, y: (px) => (px - y.a) / y.b };
+}
+// I numeri degli assi sono scritti al decimo di punto: la scala riletta è giusta al decimo di unità.
+const arrotonda = (v) => Math.round(v * 10) / 10 + 0;
+const leggi = (S, q) => [arrotonda(S.x(q.x)), arrotonda(S.y(q.y))];
+
+test('massa e peso: sulla Luna il peso è circa un sesto, ma la stessa spinta dà la stessa accelerazione', () => {
+  const nome = 'fis-p4-inerzia';
+  const { massa, forza, gTerra, gLuna, pxN } = DB.inerzia;
+  const { centri, y, largo, alto } = FP.INERZIA;
+  const g = grezze(nome);
+  const t = testi(nome);
+  const blocchi = g.filter((q) => q.t === 'poly' && q.riempi === 'pienoOcra');
+  assert.equal(blocchi.length, 2);
+  [gTerra, gLuna].forEach((gg, i) => {
+    const x = centri[i];
+    const b = blocchi.find((q) => vicino(Math.min(...q.punti.map((p) => p.x)), x - largo / 2));
+    assert.ok(b && vicino(Math.max(...b.punti.map((p) => p.y)) - Math.min(...b.punti.map((p) => p.y)), alto), `blocco ${i}`);
+    // Il peso: blu, verticale verso il basso, dal centro del blocco, lungo m · g in scala.
+    const peso = frecce(nome, 'blu').find((f) => vicino(f.da.x, x) && vicino(f.da.y, y));
+    assert.ok(peso && vicino(peso.a.x, x) && peso.a.y > peso.da.y, `peso ${i}`);
+    assert.ok(vicino(lunghezza(peso) / pxN, massa * gg, 0.1), `peso ${i} in scala`);
+    assert.ok(t.some((s) => s.testo === `≈ ${Math.round(massa * gg)} N` && s.tinta === 'blu' && vicino(s.p.y, peso.a.y)));
+    // La spinta: rossa, orizzontale verso destra, finisce sulla faccia sinistra del blocco; uguale nei due luoghi.
+    const spinta = frecce(nome, 'rosso').find((f) => vicino(f.a.x, x - largo / 2) && vicino(f.a.y, y));
+    assert.ok(spinta && vicino(spinta.da.y, y) && vicino(spinta.a.y, y) && spinta.da.x < spinta.a.x, `spinta ${i}`);
+    assert.ok(vicino(lunghezza(spinta) / pxN, forza, 0.05), `spinta ${i} in scala`);
+    assert.ok(t.some((s) => s.testo === `${forza} N` && s.tinta === 'rosso' && vicino(s.p.x, x - largo / 2 - (forza * pxN) / 2)));
+    assert.ok(t.some((s) => s.testo === `${massa} kg` && vicino(s.p.x, x) && s.p.y < y - alto / 2));
+  });
+  // Il peso sulla Terra è circa 6 volte quello sulla Luna; la massa (10 kg) è scritta uguale nei due posti.
+  assert.equal(Math.round(gTerra / gLuna), 6);
+  const lung = frecce(nome, 'blu').filter((f) => vicino(f.da.y, y)).map(lunghezza).sort((a, b) => b - a);
+  assert.equal(lung.length, 2);
+  assert.equal(Math.round(lung[0] / lung[1]), 6);
+  // Nessuna forza normale qui: arriva nella lezione 10.
+  assert.equal(frecce(nome, 'verde').length, 0);
+  // a = F : m nelle quattro lingue, e la divisione col simbolo ÷ solo in inglese.
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.aInerzia'], l), [forza, massa, forza / massa], l);
+    assert.equal(DICT[l]['fis.p4.aInerzia'].includes('÷'), l === 'en', l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.inerziaDid'], l), [massa], l);
+  }
+  assert.equal(t.filter((s) => s.chiave === 'fis.p4.aInerzia').length, 2);
+});
+
+test('la forza elastica: opposta alla deformazione, 2 N per ogni cm; la mano la equilibra', () => {
+  const nome = 'fis-p4-elastica';
+  const { k, tirata, compressa } = DB.elastica;
+  const { muro, riposo, righe, pxCm, lato, pxN } = FP.ELASTICA;
+  const g = grezze(nome);
+  const t = testi(nome);
+  const molle = g.filter((q) => q.t === 'poly' && q.chiusa === false);
+  const blocchi = g.filter((q) => q.t === 'poly' && q.riempi === 'pieno');
+  [0, tirata, -compressa].forEach((cm, i) => {
+    const y = righe[i];
+    const x = riposo + cm * pxCm;
+    // La molla va dal muro al blocco, e il blocco sta spostato di cm centimetri dal trattino del riposo.
+    const m = molle.find((q) => vicino(q.punti[0].y, y));
+    assert.ok(vicino(m.punti[0].x, muro) && vicino(m.punti[m.punti.length - 1].x, x), `molla ${i}`);
+    const b = blocchi.find((q) => vicino(Math.min(...q.punti.map((p) => p.x)), x) && vicino(Math.min(...q.punti.map((p) => p.y)), y - lato / 2));
+    assert.ok(b, `blocco ${i}`);
+    assert.ok(g.some((q) => q.t === 'linea' && q.tratteggio && vicino(q.da.x, riposo) && q.da.y < y && q.a.y > y), `riposo ${i}`);
+    const rosse = frecce(nome, 'rosso').filter((f) => vicino(f.da.y, y));
+    const blu = frecce(nome, 'blu').filter((f) => f.da.y < y && f.da.y > y - lato);
+    if (cm === 0) { assert.equal(rosse.length + blu.length, 0); return; }
+    const forza = Math.abs(cm) * k;
+    const el = blu[0];
+    const mano = rosse[0];
+    // La forza elastica ha il verso opposto allo spostamento del blocco; la mano ha il verso dello spostamento.
+    assert.equal(Math.sign(el.a.x - el.da.x), -Math.sign(cm), `verso della forza elastica ${i}`);
+    assert.equal(Math.sign(mano.a.x - mano.da.x), Math.sign(cm), `verso della mano ${i}`);
+    assert.ok(vicino(lunghezza(el) / pxN, forza) && vicino(lunghezza(mano) / pxN, forza), `forze ${i} in scala`);
+    assert.ok(vicino(Math.min(mano.da.x, mano.a.x), x + lato), 'la mano agisce sulla faccia destra');
+    assert.ok(t.some((s) => s.testo === `${forza} N` && s.tinta === 'blu' && vicino(s.p.x, (el.da.x + el.a.x) / 2)));
+    assert.ok(t.some((s) => s.testo === `${forza} N` && s.tinta === 'rosso' && vicino(s.p.y, y)));
+    // La quota misura proprio lo spostamento, da sinistra a destra.
+    const q = g.find((z) => z.t === 'quota' && z.testo === `${Math.abs(cm)} cm`);
+    assert.ok(q && vicino(q.da.x, Math.min(riposo, x)) && vicino(q.a.x, Math.max(riposo, x)) && q.da.y > y, `quota ${i}`);
+    assert.ok(t.some((s) => s.chiave === ['fis.p4.aRiposo', 'fis.p4.tirata', 'fis.p4.compressa'][i] && s.p.y < y - lato));
+  });
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.elasticaDid'], l), [k * tirata, tirata, k * compressa, compressa], l);
+});
+
+test('la legge di Hooke: rette per l’origine, la pendenza è la costante elastica, A più rigida di B', () => {
+  const nome = 'fis-p4-hooke';
+  const { molle, misure } = DB.hooke;
+  const S = scalaAssi(nome);
+  const g = grezze(nome);
+  const t = testi(nome);
+  for (const m of molle) {
+    const l = g.find((q) => q.t === 'linea' && q.tinta === m.tinta && q.spessore === 3);
+    const da = leggi(S, l.da);
+    const a = leggi(S, l.a);
+    assert.deepEqual(da, [0, 0], `${m.nome} passa per l’origine`);
+    assert.equal(arrotonda((a[1] - da[1]) / (a[0] - da[0])), m.k, `pendenza di ${m.nome}`);
+    const punti = g.filter((q) => q.t === 'cerchio' && q.riempi === m.tinta).map((q) => leggi(S, q.c)).sort((p, q) => p[0] - q[0]);
+    assert.deepEqual(punti, misure.map((x) => [x, arrotonda(m.k * x)]), `misure di ${m.nome}`);
+    const lettera = t.find((s) => s.testo === m.nome);
+    assert.ok(lettera && lettera.tinta === m.tinta && vicino(lettera.p.y, l.a.y) && lettera.p.x > l.a.x, `lettera ${m.nome}`);
+  }
+  assert.ok(molle[0].k > molle[1].k, 'A è più rigida');
+  // Il triangolo della pendenza: 2 cm in orizzontale, 2 N in verticale, cioè k di A.
+  const tr = g.filter((q) => q.t === 'linea' && q.tratteggio && q.tinta === 'tenue');
+  const orizz = tr.find((q) => vicino(q.da.y, q.a.y));
+  const vert = tr.find((q) => vicino(q.da.x, q.a.x));
+  const dx = arrotonda(Math.abs(S.x(orizz.a.x) - S.x(orizz.da.x)));
+  const dy = arrotonda(Math.abs(S.y(vert.a.y) - S.y(vert.da.y)));
+  assert.ok(dx === 2 && dy === 2 && dy / dx === molle[0].k);
+  assert.ok(t.some((s) => s.testo === `${dx} cm`) && t.some((s) => s.testo === `${dy} N`));
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.kA'], l), [molle[0].k], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.kB'], l), [molle[1].k], l);
+    // La costante si chiama D nei libri di lingua tedesca (LEIFIphysik), k nelle altre lingue.
+    assert.equal(DICT[l]['fis.p4.kA'][0], l === 'de' ? 'D' : 'k', l);
+  }
+});
+
+test('l’attrito: lo statico cresce con la spinta fino a μs · N = 25 N, poi resta il dinamico μd · N = 15 N', () => {
+  const nome = 'fis-p4-attrito';
+  const { massa, g: gg, muS, muD, fMax } = DB.attrito;
+  const N = massa * gg;
+  const S = scalaAssi(nome);
+  const g = grezze(nome);
+  const t = testi(nome);
+  assert.equal(N, 50);
+  const blu = g.find((q) => q.t === 'linea' && q.tinta === 'blu' && q.spessore === 3);
+  const rossa = g.find((q) => q.t === 'linea' && q.tinta === 'rosso' && q.spessore === 3);
+  // Finché la cassa è ferma l'attrito è uguale alla spinta: la retta blu ha pendenza 1 e arriva a μs · N.
+  assert.deepEqual([leggi(S, blu.da), leggi(S, blu.a)], [[0, 0], [muS * N, muS * N]]);
+  // Dopo, l'attrito dinamico non dipende dalla spinta: la retta rossa è orizzontale a μd · N.
+  assert.deepEqual([leggi(S, rossa.da), leggi(S, rossa.a)], [[muS * N, muD * N], [fMax, muD * N]]);
+  assert.ok(muD < muS, 'il dinamico è minore dello statico (OpenStax, tabella 5.1: legno su legno 0,5 e 0,3)');
+  const salto = g.find((q) => q.t === 'linea' && q.tratteggio);
+  assert.deepEqual([leggi(S, salto.da), leggi(S, salto.a)], [[muS * N, muS * N], [muS * N, muD * N]]);
+  assert.ok(g.some((q) => q.t === 'cerchio' && q.riempi === 'blu' && vicino(q.c.x, blu.a.x) && vicino(q.c.y, blu.a.y)));
+  assert.ok(t.some((s) => s.testo === `${muS * N} N` && s.tinta === 'blu'));
+  assert.ok(t.some((s) => s.testo === `${muD * N} N` && s.tinta === 'rosso' && s.p.y < rossa.a.y));
+  assert.ok(t.some((s) => s.chiave === 'fis.p4.statico' && s.tinta === 'blu') && t.some((s) => s.chiave === 'fis.p4.dinamico' && s.tinta === 'rosso'));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.attritoDid'], l), [massa, muS * N, muD * N], l);
+});
+
+test('la forza normale: 20 N sul tavolo, 30 N se spingi in giù con 10 N, 10 N se tiri in su con 10 N', () => {
+  const nome = 'fis-p4-normale';
+  const { massa, g: gg, extra, casi } = DB.normale;
+  const { centri, y, alto, pxN, scarto } = FP.NORMALE;
+  const peso = massa * gg;
+  const g = grezze(nome);
+  const t = testi(nome);
+  casi.forEach((c, i) => {
+    const x = centri[i];
+    const P_ = frecce(nome, 'blu').find((f) => vicino(f.da.x, x) && vicino(f.da.y, y));
+    const N_ = frecce(nome, 'verde').find((f) => vicino(f.da.x, x) && vicino(f.da.y, y));
+    assert.ok(P_ && P_.a.y > P_.da.y && vicino(lunghezza(P_) / pxN, peso), `peso ${i}`);
+    assert.ok(N_ && N_.a.y < N_.da.y, `normale ${i} verso l’alto`);
+    const n = lunghezza(N_) / pxN;
+    // Il blocco è fermo: le forze in su uguagliano le forze in giù.
+    assert.ok(vicino(n, peso + c * extra), `normale ${i} = ${n}`);
+    assert.ok(t.some((s) => s.testo === `${peso} N` && s.tinta === 'blu' && s.p.x < x));
+    assert.ok(t.some((s) => s.testo === `${peso + c * extra} N` && s.tinta === 'verde' && s.p.x < x));
+    const rosse = frecce(nome, 'rosso').filter((f) => vicino(f.da.x, x + scarto));
+    if (c === 0) { assert.equal(rosse.length, 0); return; }
+    const r = rosse[0];
+    assert.ok(vicino(lunghezza(r) / pxN, extra), `forza in più ${i}`);
+    assert.equal(Math.sign(r.a.y - r.da.y), c, `verso della forza in più ${i}`);
+    const top = y - alto / 2;
+    assert.ok(vicino(c > 0 ? r.a.y : r.da.y, top), 'la forza in più tocca la faccia di sopra');
+    if (c < 0) assert.ok(g.some((q) => q.t === 'linea' && vicino(q.da.x, x + scarto) && vicino(q.da.y, top) && q.a.y < r.a.y), 'il filo');
+  });
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.normaleDid'], l), [massa, peso, peso + extra, peso - extra], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -216,7 +408,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p4.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p4.'));
-  assert.equal(chiavi.length, 24);
+  assert.equal(chiavi.length, 46);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -242,5 +434,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-peso', 'fis-p4-scala']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-attrito', 'fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-elastica', 'fis-p4-hooke', 'fis-p4-inerzia', 'fis-p4-normale', 'fis-p4-peso', 'fis-p4-scala']);
 });
