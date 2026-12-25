@@ -686,6 +686,15 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   scheda Esercizi di tutte e cinque le lezioni nuove (316 it, 317 fr, 318 de, 319 en, 320 it: 35 schede, calcolatrice,
   errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (½, v₀, t² e π si vedono
   bene).
+- 25.12.2026, ripasso della parte 3: `npm run test:math` 1201/1201 (1 test nuovo: la mappa riletta dal disegno, ogni
+  lezione 1–20 in un solo blocco, i numeri delle lezioni uguali nelle quattro lingue, i sei raggi dall'ellisse ai riquadri e il
+  nome di ogni blocco dentro il suo riquadro in ogni lingua); mappa guardata in tedesco e francese; controllo dei tipi senza
+  errori; costruttore: nessun problema (corpo fra 7088 e 7783 caratteri, sotto il limite di 8000); prova delle risposte: 51 848
+  prove sulle 58 lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi
+  uguali alla copia locale (140 esercizi, 112 errori tipici nelle 4 lingue; migrazioni `fisica_p3e_import_temporaneo` /
+  `_pulizia`, pulizia riuscita al primo colpo; dopo: 874 lezioni, 2622 traduzioni, 874 righe di curriculum, 387 lesson_meta);
+  browser: 232/232 pagine di lezione (58 lezioni × 4 lingue) e scheda Esercizi del ripasso in tutte e quattro le lingue (35
+  schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermata guardata.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
