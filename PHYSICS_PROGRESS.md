@@ -26,9 +26,7 @@ principio di Newton, il secondo principio di Newton, il terzo principio di Newto
 le fonti ufficiali. Le lezioni vecchie « Seconda legge di Newton » e « Prima e terza legge di Newton » hanno già i titoli più
 naturali: le lezioni nuove devono averne di diversi (indice unico del curriculum sui titoli), citarle con il loro titolo e
 aggiungere qualcosa (per esempio la risultante uguale a zero, l'equilibrio, le coppie di forze del terzo principio, che non sono
-peso e forza normale). Restano da togliere la tabella e la funzione temporanee del blocco B (`fisica_p4b_import_pulizia`: la
-migrazione ha aspettato la conferma dell'utente e il tempo è scaduto). Il filtro per capitolo nella scheda Esercizi (problema
-aperto 1) resta da decidere con l'utente.
+peso e forza normale). Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
 Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–410.
 
 ### Lezioni caricate (database, 4 lingue)
@@ -807,9 +805,9 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   costruttore: nessun problema (corpo fra 5203 e 6646 caratteri); prova delle risposte: 62 256 prove sulle 68 lezioni, 0 errori;
   database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia locale (700
   esercizi, 684 errori tipici nelle 4 lingue; migrazione `fisica_p4b_import_temporaneo`; dopo: 884 lezioni, 2652 traduzioni, 884
-  righe di curriculum, 397 lesson_meta); la migrazione di pulizia `fisica_p4b_import_pulizia` ha aspettato la conferma
-  dell'utente e il tempo è scaduto: tabella e funzione temporanee restano (innocue: RLS senza regole, funzione protetta
-  dall'impronta di un gettone già cancellato), da togliere alla prossima conferma; browser: 272/272 pagine di lezione (68
+  righe di curriculum, 397 lesson_meta); la migrazione di pulizia `fisica_p4b_import_pulizia` la prima volta ha aspettato la
+  conferma dell'utente e il tempo è scaduto; è stata applicata più tardi lo stesso giorno, su sua richiesta (to_regclass
+  nullo, 0 funzioni); browser: 272/272 pagine di lezione (68
   lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (406 it, 407 fr, 408 de, 409 en, 410 it: 35 schede,
   calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (il pedice di Fₙ
   si vede, il grafico dell'attrito nella lezione e negli esercizi).

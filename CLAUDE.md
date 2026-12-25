@@ -960,8 +960,8 @@ anything that must survive lives here instead.
   Part 4 lessons 6–10 (positions 406–410: « Massa e peso: l'inerzia e l'attrazione della Terra », « La forza elastica », « La legge
   di Hooke », « La forza di attrito », « La forza normale ») were loaded on 25 December 2026 with `fisica_p4b_import_temporaneo`
   (after it: 884 lessons, 2652 translations, 884 curriculum rows, 397 lesson_meta, old rows' md5 unchanged); the cleanup migration
-  `fisica_p4b_import_pulizia` timed out waiting for the user's confirmation, so the temporary table and function are still there
-  (harmless: RLS without policies, token file deleted) until the user confirms. Figures `fis-p4-inerzia` (no normal force: it comes
+  `fisica_p4b_import_pulizia` timed out waiting for the user's confirmation and was applied later the same day at the user's
+  request (to_regclass null, 0 functions). Figures `fis-p4-inerzia` (no normal force: it comes
   in lesson 410), `-elastica`, `-hooke`, `-attrito`, `-normale` (data `DATI_P4B`, helper `legenda`; the graphs use `piano`, and
   their test reads the scale back from the axis numbers at a tenth of a unit). Symbols: spring constant k, D in German (LEIFIphysik);
   normal force Fₙ in all four languages, because OpenStax warns that N (normal force) and N (newton) get confused; coefficients
