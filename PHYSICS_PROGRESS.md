@@ -11,7 +11,7 @@ così una sessione nuova riparte esattamente da qui.
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 4 – Dinamica | 20 | 15 di 21 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
+| 4 – Dinamica | 20 | 20 di 21 (argomenti 1–20) | 700 | 20 | it fr de en | in corso (manca il ripasso) |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,13 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco D: posizioni 416–420 (la risultante delle forze,
-l'equilibrio dei corpi, il piano inclinato, la forza centripeta, applicazioni delle leggi di Newton), poi il ripasso 490, dopo aver
-letto le fonti ufficiali. Prima di scrivere, controllare nel curriculum che i titoli non esistano già (indice unico sui titoli
-italiani) e rileggere le lezioni vecchie « Che cos'è una forza » (la risultante) e la 320 sul moto circolare uniforme: le lezioni
-nuove le citano e aggiungono qualcosa. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con
-l'utente.
-Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–415.
+**Prossimo punto da sviluppare:** il ripasso della parte 4, « Dinamica », posizione 490 (`fis-p4-90-ripasso`), come i ripassi
+delle parti 1–3: una mappa a blocchi (figura nuova), un riassunto per blocco, formulario, unità, glossario, un esempio svolto che
+unisce più blocchi e un test di 35 domande, senza fatti nuovi e con le fonti distinte delle lezioni 401–420. Poi la parte 5. Il
+filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–420; manca il ripasso 490.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -123,8 +121,13 @@ Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 erro
 | 413 | fis-p4-13-secondo-principio | Il secondo principio della dinamica | 35 | 37 | fis-p4-secondo |
 | 414 | fis-p4-14-terzo-principio | Il terzo principio della dinamica: azione e reazione | 35 | 37 | fis-p4-terzo |
 | 415 | fis-p4-15-tre-leggi | Le tre leggi della dinamica | 35 | 35 | fis-p4-leggi |
+| 416 | fis-p4-16-risultante | La risultante di più forze | 35 | 35 | fis-p4-risultante |
+| 417 | fis-p4-17-stabilita | L'equilibrio dei corpi: baricentro e stabilità | 35 | 35 | fis-p4-stabilita |
+| 418 | fis-p4-18-piano-inclinato | Il piano inclinato | 35 | 35 | fis-p4-piano |
+| 419 | fis-p4-19-centripeta | La forza centripeta | 35 | 35 | fis-p4-centripeta |
+| 420 | fis-p4-20-applicazioni | Applicazioni delle leggi di Newton | 35 | 35 | fis-p4-ascensore |
 
-Parte 4 finora: 525 attività per lingua (2100 nelle quattro lingue), 457 errori tipici per lingua.
+Parte 4 finora: 700 attività per lingua (2800 nelle quattro lingue), 632 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -290,6 +293,26 @@ sono scritti così perché il costruttore rifiuta « 4.1 » con il punto in ital
 « principe fondamental de la dynamique », la terza il « principe des actions réciproques »; in italiano la seconda è detta anche
 « legge fondamentale della dinamica ».
 
+Parte 4, lezioni 16–20 (25 dicembre 2026): titoli fr « La résultante de plusieurs forces », « L'équilibre des corps : centre de
+gravité et stabilité », « Le plan incliné », « La force centripète », « Applications des lois de Newton »; de « Die Addition von
+Kräften », « Das Gleichgewicht der Körper: Schwerpunkt und Stabilität », « Die schiefe Ebene », « Die Zentripetalkraft »,
+« Anwendungen der Newtonschen Gesetze »; en « The resultant of several forces », « Balance of objects: centre of gravity and
+stability », « The inclined plane », « Centripetal force », « Applying Newton's laws ». La 416 riprende « Che cos'è una forza »
+(forze sulla stessa retta) e aggiunge parallelogramma, metodo punta-coda (de Kräftedreieck) e Pitagora per forze perpendicolari,
+con la chiatta di OpenStax; la scomposizione è solo annunciata. La 417 cita « Le leve » e porta i tre tipi di equilibrio di
+OpenStax 9.3 (stabile, instabile, indifferente; de stabil, labil, indifferent; en stable, unstable, neutral) e la regola della
+verticale del baricentro dentro la base d'appoggio (de Standfläche, en base of support). La 418 usa F∥ = P · h : l e
+F⊥ = Fₙ = P · b : l di LEIFIphysik (de Hangabtriebskraft e Normalkomponente) e mantiene la promessa della lezione 410 con la
+sciatrice di OpenStax; « F∥ · l = P · h » è mostrato solo con i numeri, senza nominare una regola. La 419 cita la parte 3, lezione
+20, per a = v² : r e la forza « centrifuga », e aggiunge F = m · v² : r, la forza centripeta come ruolo e non come tipo di forza
+(LEIFIphysik), l'auto di OpenStax (1125 N, coefficiente 0,13) e le curve sopraelevate. La 420 applica le tre leggi e il metodo della
+415: la bilancia in ascensore (la forza normale, non il peso; conta il verso dell'accelerazione; zero in caduta libera), due corpi
+legati da una fune (la fune come forza interna del sistema) e il calciatore di OpenStax. Prima del caricamento le fonti citate
+sono state rilette per intero: la pagina LEIFIphysik sul piano inclinato era stata letta solo come estratto di una ricerca, e
+rileggendola è emerso che a pesare 50 N è la slitta di Julia e che la pagina non scrive i 25 N (è un esercizio); OpenStax 9.3
+appoggia al muro talloni, schiena e testa e chiede se ci si riesce senza cadere; OpenStax 4.7 dà la massa del calciatore (70,0 kg).
+Le frasi sono state corrette nelle quattro lingue prima di copiare le righe nelle tabelle.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -443,6 +466,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fis-p4-terzo` (A di 40 kg e B di 80 kg, due forze di 120 N dal punto di contatto) e `fis-p4-leggi` (un riquadro per legge);
   costanti esportate `EQUILIBRIO`, `GHIACCIO`, `TERZO`, `LEGGI`; 27 chiavi `fis.p4.*` nuove (73 in tutto); 5 test nuovi in
   `tests/fisicaP4.test.cjs` (21 in tutto). Nessun altro file cambiato.
+- Parte 4, lezioni 16–20 (25 dicembre 2026), solo aggiunte nello stesso file `figureFisicaP4.ts`: dati `DATI_P4D` con le fonti
+  nei commenti e le figure `fis-p4-risultante` (30 N e 40 N perpendicolari con il parallelogramma e con il metodo punta-coda),
+  `fis-p4-stabilita` (lo stesso armadio 40 × 80 inclinato di 15°, all'angolo limite e di 40°, con la verticale del baricentro),
+  `fis-p4-piano` (piano 4-3-5 m, blocco di 100 N: componenti 60 N e 80 N, forza normale 80 N), `fis-p4-centripeta` (pallina di
+  0,5 kg a 4 m/s su r = 2 m, forza 4 N verso il centro, velocità tangente, filo rotto) e `fis-p4-ascensore` (ragazza di 50 kg in
+  tre ascensori: 600, 500 e 400 N); costanti esportate `RISULTANTE`, `STABILITA`, `PIANO`, `GIRO`, `ASCENSORE` e la funzione
+  `ruotaAttorno`; 21 chiavi `fis.p4.*` nuove (94 in tutto); 5 test nuovi in `tests/fisicaP4.test.cjs` (26 in tutto). Nessun altro
+  file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -656,6 +687,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Principles of Natural Philosophy (1846) », « Axioms, or Laws of Motion » (le tre leggi, il dito e la pietra, il cavallo e la
   pietra, « a double force will generate double the motion »); MacTutor « Isaac Newton » (i Principia del 1687, scritti su invito
   di Halley).
+- Parte 4, lezioni 16–20 (lette online il 25.12.2026, e di nuovo per intero prima del caricamento): LEIFIphysik « Kräfteaddition »
+  (forza risultante o sostitutiva, stessa retta, parallelogramma e triangolo delle forze anche per più di due forze, il calcolo con
+  la trigonometria più avanti), « Zerlegung einer Kraft in zwei Komponenten » (servono la forza e le direzioni delle componenti),
+  « Kräfte an der schiefen Ebene (rechnerisch) » (G · h : l, G · b : l, triangoli simili, l'esercizio di Julia) e
+  « Zentripetalkraft » (« Hast du Kreisbahn, brauchst du Zentripetalkraft », F = m · v² : r, la tangente, il ruolo di fune e
+  attrito, raggio che cresce o diminuisce); OpenStax, College Physics 2e, 4.5 (già nel database: la sciatrice), 4.6 (già nel
+  database), 4.7 « Further Applications of Newton's Laws of Motion » (la chiatta, la bilancia in ascensore 825 / 735 N e zero in
+  caduta libera, il calciatore di 70,0 kg), 6.3 « Centripetal Force » (corda e palo, Luna, pattini, l'auto di 900 kg, le curve
+  sopraelevate) e 9.3 « Stability » (tre tipi di equilibrio, la bambola sulla mano, il punto critico, piedi e ginocchia, bastone,
+  stampelle e deambulatore, il baricentro dell'adulto, dei bambini e della gallina, gli edifici, l'esperimento al muro); OpenStax,
+  Physics (high school), 6.2 (già nel database, per la parte 3, lezione 20).
 
 ## Test effettuati
 
@@ -871,6 +913,22 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   413 de, 414 en, 415 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript),
   schermate guardate. Guardando la 412 in francese, la frase sul tavolo da air hockey suonava male: corretta nella copia locale e
   nel database con una sola sostituzione (impronta md5 uguale alla copia locale, traduzioni vecchie invariate).
+- 25.12.2026, parte 4, lezioni 416–420: `npm run test:math` 1227/1227 (5 test nuovi in `tests/fisicaP4.test.cjs`: la somma
+  vettoriale e Pitagora in ognuno dei due riquadri della risultante; tan dell'angolo limite = 40 : 80, baricentro come media dei
+  vertici, la verticale e il lato giusto dello spigolo in ogni riquadro della stabilità; i rapporti 4 : 3 : 5 del piano letti dal
+  disegno, le componenti con direzione, lunghezza e somma uguale al peso; le forze centripete verso il centro lunghe 4 N, le
+  velocità tangenti in senso orario e la tangente del filo rotto; peso 500 N e Fₙ − P = m · a in ogni ascensore, con i numeri
+  della didascalia nelle quattro lingue); il primo giro della revisione visiva trovò i titoli francesi degli ascensori troppo larghi,
+  « 0,5 kg » sulla circonferenza e « 100 N » su una linea: spostati; controllo dei tipi senza errori; costruttore: nessun problema
+  (corpi fra 5669 e 7019 caratteri); segnaposto delle figure solo nelle domande guidate; prova delle risposte: 73 604 prove sulle 78
+  lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia
+  locale (700 esercizi, 700 errori tipici nelle 4 lingue; migrazioni `fisica_p4d_import_temporaneo` e `_pulizia`, la pulizia al
+  primo tentativo: to_regclass nullo, 0 funzioni; dopo: 894 lezioni, 2682 traduzioni, 894 righe di curriculum, 407 lesson_meta).
+  Le righe sono state inviate due volte alla tabella temporanea: la seconda dopo la correzione delle tre frasi trovate rileggendo
+  le fonti, con lo stesso gettone; solo la seconda versione è stata copiata nelle tabelle.
+  Browser: 312/312 pagine di lezione (78 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (416 it, 417 fr,
+  418 de, 419 en, 420 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript);
+  schermate guardate (F∥ e F⊥ si vedono bene nel testo, le cinque figure al loro posto).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

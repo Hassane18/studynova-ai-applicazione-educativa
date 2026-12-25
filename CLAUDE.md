@@ -982,6 +982,20 @@ anything that must survive lives here instead.
   « Freikörperbild »). Section numbers such as « 4.1 » are refused by the builder in it/fr (decimal point), so lessons write
   « capitolo 4, esempio 1 ». After loading, one awkward French sentence of 412 (air hockey) was corrected in the database with a
   single replace, checked by md5 against the local copy.
+  Part 4 lessons 16–20 (positions 416–420: « La risultante di più forze », « L'equilibrio dei corpi: baricentro e stabilità », « Il
+  piano inclinato », « La forza centripeta », « Applicazioni delle leggi di Newton »; de « Die Addition von Kräften », « Das Gleichgewicht
+  der Körper: Schwerpunkt und Stabilität », « Die schiefe Ebene », « Die Zentripetalkraft », « Anwendungen der Newtonschen Gesetze »; en
+  « The resultant of several forces », « Balance of objects: centre of gravity and stability », « The inclined plane », « Centripetal
+  force », « Applying Newton's laws ») were loaded on 25 December 2026 with `fisica_p4d_import_temporaneo` / `_pulizia` (cleanup passed
+  first time; after it: 894 lessons, 2682 translations, 894 curriculum rows, 407 lesson_meta, old rows' md5 unchanged). Figures
+  `fis-p4-risultante`, `-stabilita`, `-piano`, `-centripeta`, `-ascensore` (data `DATI_P4D`). Inclined-plane components are written
+  F∥ = P · h : l and F⊥ = Fₙ = P · b : l (G in German, W and ÷ in English), German Hangabtriebskraft / Normalkomponente as LEIFIphysik.
+  The three equilibria are stabile / instabile / indifferente (fr stable / instable / indifférent, de stabil / labil / indifferent, en
+  stable / unstable / neutral). Lesson 419 cites part 3 lesson 20 by title and calls the centripetal force a ROLE of a real force
+  (string, friction, gravity), never an extra arrow. Lesson 420's scale in a lift reads the normal force; what counts is the direction
+  of the acceleration, not of the motion. RULE learned here: before loading, re-read in full every page a lesson attributes a fact to;
+  a page seen only as a search excerpt is not a read source. Doing so changed three sentences (Julia's SLEDGE weighs 50 N and LEIFI does
+  not print the 25 N; OpenStax's wall experiment uses heels, back and head and asks a question; OpenStax gives the footballer's mass).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

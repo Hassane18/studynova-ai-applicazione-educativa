@@ -627,3 +627,204 @@ export const LEGGI = { centri: [68, 200, 332], divisori: [134, 266], y: 86, larg
   prims.push(scritta(c3, 139, '', { chiave: 'fis.p4.coppia', corpo: 10, peso: 'normale' }));
   registra('fis-p4-leggi', fig(400, 166, prims, 'fis.p4.leggiDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 16–20 della parte 4: la risultante, l'equilibrio dei corpi, il piano inclinato, la forza centripeta, le applicazioni.
+// ---------------------------------------------------------------------------
+
+export const DATI_P4D = {
+  // Lezione 16: due forze perpendicolari di 30 N e 40 N danno 50 N (30² + 40² = 50²), con il parallelogramma e punta-coda
+  // (LEIFIphysik « Kräfteaddition »; OpenStax 4.7, la chiatta spinta da due rimorchiatori).
+  risultante: { f1: 30, f2: 40, pxN: 3 },
+  // Lezione 17: un armadio alto il doppio della sua base si ribalta quando la verticale del baricentro esce dal punto di appoggio:
+  // con base 40 e altezza 80 l'angolo limite è quello con tangente 40 : 80 (OpenStax 9.3).
+  stabilita: { largo: 40, alto: 80, angoli: [15, (Math.atan(40 / 80) * 180) / Math.PI, 40] },
+  // Lezione 18: un blocco di 10 kg su un piano lungo 5 m e alto 3 m (base 4 m): P = 100 N, componente parallela P · h : l = 60 N,
+  // componente perpendicolare P · b : l = 80 N, uguale alla forza normale (LEIFIphysik « Kräfte an der schiefen Ebene »).
+  piano: { massa: 10, g: 10, h: 3, b: 4, l: 5, pxMetro: 50, pxN: 0.8, t: 0.55 },
+  // Lezione 19: una pallina di 0,5 kg gira a 4 m/s su una circonferenza di 2 m: F = m · v² : r = 4 N verso il centro
+  // (LEIFIphysik « Zentripetalkraft », OpenStax 6.3).
+  centripeta: { massa: 0.5, v: 4, r: 2, pxMetro: 50, pxN: 10, pxV: 12 },
+  // Lezione 20: una ragazza di 50 kg su una bilancia in ascensore: Fₙ = m · (g + a) con a = +2, 0, −2 m/s² (OpenStax 4.7,
+  // esempio della bilancia in ascensore, con g ≈ 10 N/kg).
+  ascensore: { massa: 50, g: 10, a: 2, casi: [1, 0, -1], pxN: 0.07 },
+};
+
+// Lezione 16: la risultante di due forze perpendicolari, con la regola del parallelogramma e con il metodo punta-coda.
+export const RISULTANTE = { origini: [P(40, 200), P(230, 200)], divisore: 200 };
+{
+  const { f1, f2, pxN } = DATI_P4D.risultante;
+  const [o1, o2] = RISULTANTE.origini;
+  const l1 = f1 * pxN;
+  const l2 = f2 * pxN;
+  const ris = Math.round(Math.hypot(f1, f2));
+  const prims: Prim[] = [];
+  prims.push(segmento(P(RISULTANTE.divisore, 8), P(RISULTANTE.divisore, 222), 'tenue', 1.2, true));
+  prims.push(scritta(100, 16, '', { chiave: 'fis.p4.parallelogramma', corpo: 12 }));
+  prims.push(scritta(300, 16, '', { chiave: 'fis.p4.puntaCoda', corpo: 12 }));
+  // Il parallelogramma: le due forze partono dallo stesso punto, la diagonale è la risultante.
+  prims.push(segmento(P(o1.x + l1, o1.y), P(o1.x + l1, o1.y - l2), 'tenue', 1.2, true));
+  prims.push(segmento(P(o1.x, o1.y - l2), P(o1.x + l1, o1.y - l2), 'tenue', 1.2, true));
+  prims.push(freccia(o1, P(o1.x + l1, o1.y), 'blu', 2.6));
+  prims.push(freccia(o1, P(o1.x, o1.y - l2), 'verde', 2.6));
+  prims.push(freccia(o1, P(o1.x + l1, o1.y - l2), 'rosso', 3));
+  prims.push({ t: 'cerchio', c: o1, r: 3.5, riempi: 'base', bordo: 'base', spessore: 1 });
+  prims.push(scritta(o1.x + l1 / 2, o1.y + 14, `${f1} N`, { corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(o1.x - 8, o1.y - l2 / 2, `${f2} N`, { corpo: 11, tinta: 'verde', ancora: 'fine' }));
+  prims.push(scritta(o1.x + 30, o1.y - 72, `${ris} N`, { corpo: 11, tinta: 'rosso' }));
+  // Punta-coda: la seconda forza parte dalla punta della prima; la risultante va dall'inizio della prima alla punta della seconda.
+  const coda = P(o2.x + l1, o2.y);
+  prims.push(freccia(o2, coda, 'blu', 2.6));
+  prims.push(freccia(coda, P(coda.x, coda.y - l2), 'verde', 2.6));
+  prims.push(freccia(o2, P(coda.x, coda.y - l2), 'rosso', 3));
+  prims.push({ t: 'cerchio', c: o2, r: 3.5, riempi: 'base', bordo: 'base', spessore: 1 });
+  prims.push(scritta(o2.x + l1 / 2, o2.y + 14, `${f1} N`, { corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(coda.x + 8, coda.y - l2 / 2, `${f2} N`, { corpo: 11, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(o2.x + 30, o2.y - 72, `${ris} N`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(200, 236, `${f1}² + ${f2}² = ${ris}²`, { corpo: 12 }));
+  registra('fis-p4-risultante', fig(400, 250, prims, 'fis.p4.risultanteDid'));
+}
+
+// Lezione 17: lo stesso armadio inclinato di 15°, all'angolo limite e di 40°, attorno al suo spigolo in basso a destra.
+// La verticale del baricentro (tratteggiata) cade a sinistra dello spigolo (torna diritto), sullo spigolo (al limite) o a destra
+// (si ribalta).
+export const STABILITA = { perni: [P(73, 140), P(206, 140), P(339, 140)], suolo: 140, divisori: [133, 267] };
+export function ruotaAttorno(perno: Punto, dx: number, dy: number, gradi: number): Punto {
+  const t = (gradi * Math.PI) / 180;
+  return P(perno.x + dx * Math.cos(t) - dy * Math.sin(t), perno.y + dx * Math.sin(t) + dy * Math.cos(t));
+}
+{
+  const { largo, alto, angoli } = DATI_P4D.stabilita;
+  const { perni, suolo, divisori } = STABILITA;
+  const prims: Prim[] = [];
+  for (const x of divisori) prims.push(segmento(P(x, 8), P(x, suolo + 30), 'tenue', 1.2, true));
+  prims.push(segmento(P(10, suolo), P(390, suolo), 'base', 2.4));
+  const chiavi = ['fis.p4.torna', 'fis.p4.limite', 'fis.p4.cade'];
+  angoli.forEach((gradi, i) => {
+    const perno = perni[i];
+    const angoli4 = [[-largo, 0], [0, 0], [0, -alto], [-largo, -alto]].map(([dx, dy]) => ruotaAttorno(perno, dx, dy, gradi));
+    prims.push({ t: 'poly', punti: angoli4.map((p) => P(d1(p.x), d1(p.y))), riempi: 'pieno', bordo: 'blu', spessore: 1.6, chiusa: true });
+    const g = ruotaAttorno(perno, -largo / 2, -alto / 2, gradi);
+    const gg = P(d1(g.x), d1(g.y));
+    prims.push(segmento(gg, P(gg.x, suolo), 'rosso', 1.4, true));
+    prims.push({ t: 'cerchio', c: gg, r: 4, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+    prims.push({ t: 'cerchio', c: perno, r: 3, riempi: 'base', bordo: 'base', spessore: 1 });
+    prims.push(scritta(perni[i].x - 6, suolo + 16, '', { chiave: chiavi[i], corpo: 11, tinta: i === 2 ? 'rosso' : 'base' }));
+  });
+  prims.push({ t: 'cerchio', c: P(150, suolo + 42), r: 4, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+  prims.push(scritta(160, suolo + 42, '', { chiave: 'fis.p4.baricentro', corpo: 11, peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p4-stabilita', fig(400, 196, prims, 'fis.p4.stabilitaDid'));
+}
+
+// Lezione 18: il piano inclinato con base 4 m, altezza 3 m e lunghezza 5 m. Il peso del blocco (blu) si scompone in una componente
+// parallela al piano (rossa) e una perpendicolare (viola); la forza normale (verde) è uguale e opposta a quest'ultima.
+export const PIANO = { a: P(40, 230) };
+{
+  const { massa, g, h, b, l, pxMetro, pxN, t } = DATI_P4D.piano;
+  const A = PIANO.a;
+  const B = P(A.x + b * pxMetro, A.y);
+  const C = P(B.x, A.y - h * pxMetro);
+  const peso = massa * g;
+  const par = (peso * h) / l;
+  const perp = (peso * b) / l;
+  const us = { x: b / l, y: -h / l };
+  const n = { x: -h / l, y: -b / l };
+  const prims: Prim[] = [];
+  prims.push({ t: 'poly', punti: [A, B, C], bordo: 'ocra', spessore: 2, chiusa: true });
+  prims.push({ t: 'angoloRetto', v: B, a: A, b: C, lato: 10, tinta: 'ocra' });
+  const sul = P(A.x + t * (C.x - A.x), A.y + t * (C.y - A.y));
+  const lato = 36;
+  const Q = P(d1(sul.x + (n.x * lato) / 2), d1(sul.y + (n.y * lato) / 2));
+  const v = (k1: number, k2: number) => P(d1(sul.x + us.x * k1 + n.x * k2), d1(sul.y + us.y * k1 + n.y * k2));
+  prims.push({ t: 'poly', punti: [v(-lato / 2, 0), v(lato / 2, 0), v(lato / 2, lato), v(-lato / 2, lato)], riempi: 'pieno', bordo: 'blu', spessore: 1.6, chiusa: true });
+  const tipP = P(Q.x, d1(Q.y + peso * pxN));
+  const tipPar = P(d1(Q.x - us.x * par * pxN), d1(Q.y - us.y * par * pxN));
+  const tipPerp = P(d1(Q.x - n.x * perp * pxN), d1(Q.y - n.y * perp * pxN));
+  const tipN = P(d1(Q.x + n.x * perp * pxN), d1(Q.y + n.y * perp * pxN));
+  prims.push(segmento(tipPar, tipP, 'tenue', 1.2, true));
+  prims.push(segmento(tipPerp, tipP, 'tenue', 1.2, true));
+  prims.push(freccia(Q, tipP, 'blu', 2.6));
+  prims.push(freccia(Q, tipPar, 'rosso', 2.6));
+  prims.push(freccia(Q, tipPerp, 'viola', 2.6));
+  prims.push(freccia(Q, tipN, 'verde', 2.6));
+  prims.push(scritta(tipP.x - 10, tipP.y + 6, `${peso} N`, { corpo: 11, tinta: 'blu', ancora: 'fine' }));
+  prims.push(scritta(tipPar.x - 8, tipPar.y, `${par} N`, { corpo: 11, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta(tipPerp.x + 8, tipPerp.y + 2, `${perp} N`, { corpo: 11, tinta: 'viola', ancora: 'inizio' }));
+  prims.push(scritta(tipN.x - 8, tipN.y + 2, `${perp} N`, { corpo: 11, tinta: 'verde', ancora: 'fine' }));
+  const lq = P(A.x + 0.8 * (C.x - A.x) + n.x * 24, A.y + 0.8 * (C.y - A.y) + n.y * 24);
+  prims.push(scritta(lq.x, lq.y, `l = ${l} m`, { corpo: 11, tinta: 'ocra' }));
+  prims.push(scritta(B.x + 8, (B.y + C.y) / 2, `h = ${h} m`, { corpo: 11, tinta: 'ocra', ancora: 'inizio' }));
+  prims.push(scritta((A.x + B.x) / 2, A.y + 14, `b = ${b} m`, { corpo: 11, tinta: 'ocra' }));
+  prims.push(...legenda(268, [['blu', 'fis.p4.legPeso'], ['rosso', 'fis.p4.legParallela']], 20, 190));
+  prims.push(...legenda(288, [['verde', 'fis.p4.legNormale'], ['viola', 'fis.p4.legPerpendicolare']], 20, 190));
+  registra('fis-p4-piano', fig(400, 300, prims, 'fis.p4.pianoDid'));
+}
+
+// Lezione 19: la forza centripeta. Vista dall'alto: la pallina gira in senso orario legata a un filo; in alto e a destra il filo
+// la tira verso il centro (rosso) e la velocità è tangente (verde); a sinistra il filo è rotto e la pallina parte dritta.
+export const GIRO = { centro: P(150, 150) };
+{
+  const { massa, v, r, pxMetro, pxN, pxV } = DATI_P4D.centripeta;
+  const O = GIRO.centro;
+  const R = r * pxMetro;
+  const F = (massa * v * v) / r;
+  const prims: Prim[] = [];
+  prims.push({ t: 'cerchio', c: O, r: R, bordo: 'tenue', spessore: 1.2, tratteggio: true });
+  prims.push({ t: 'cerchio', c: O, r: 3, riempi: 'base', bordo: 'base', spessore: 1 });
+  const posti: [Punto, { x: number; y: number }][] = [
+    [P(O.x, O.y - R), { x: 1, y: 0 }],
+    [P(O.x + R, O.y), { x: 0, y: 1 }],
+  ];
+  for (const [p, dir] of posti) {
+    prims.push(segmento(O, p, 'base', 1.2));
+    const verso = { x: (O.x - p.x) / R, y: (O.y - p.y) / R };
+    prims.push(freccia(p, P(d1(p.x + verso.x * F * pxN), d1(p.y + verso.y * F * pxN)), 'rosso', 2.6));
+    prims.push(freccia(p, P(d1(p.x + dir.x * v * pxV), d1(p.y + dir.y * v * pxV)), 'verde', 2.4));
+    prims.push({ t: 'cerchio', c: p, r: 7, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4 });
+  }
+  const sx = P(O.x - R, O.y);
+  prims.push(segmento(sx, P(sx.x, 22), 'verde', 1.4, true));
+  prims.push(freccia(P(sx.x, 60), P(sx.x, 40), 'verde', 2));
+  prims.push({ t: 'cerchio', c: sx, r: 7, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4 });
+  prims.push(scritta(sx.x + 10, 30, '', { chiave: 'fis.p4.filoRotto', corpo: 11, ancora: 'inizio', peso: 'normale' }));
+  const top = posti[0][0];
+  prims.push(scritta(top.x + 10, top.y + 26, `${F} N`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(top.x + v * pxV + 6, top.y, `${v} m/s`, { corpo: 11, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(top.x + 12, top.y - 16, '', { chiave: 'fis.p4.massa05', corpo: 11, ancora: 'inizio', peso: 'normale' }));
+  prims.push(scritta((O.x + posti[1][0].x) / 2 + 10, O.y - 10, `r = ${r} m`, { corpo: 11 }));
+  prims.push(scritta(330, 120, '', { chiave: 'fis.p4.calcoloCentripeta', corpo: 11, tinta: 'rosso' }));
+  prims.push(...legenda(276, [['rosso', 'fis.p4.legForzaCentripeta'], ['verde', 'fis.p4.legVelocita']], 30, 190));
+  registra('fis-p4-centripeta', fig(400, 290, prims, 'fis.p4.centripetaDid'));
+}
+
+// Lezione 20: una ragazza di 50 kg su una bilancia in ascensore. Il peso (blu) è sempre 500 N; la forza della bilancia (verde) vale
+// 600 N quando l'ascensore accelera in su, 500 N a velocità costante e 400 N quando accelera in giù.
+export const ASCENSORE = { centri: [67, 200, 333], divisori: [133, 267], cima: 42, fondo: 208, largo: 80, persona: { largo: 26, alto: 56 } };
+{
+  const { massa, g, a, casi, pxN } = DATI_P4D.ascensore;
+  const { centri, divisori, cima, fondo, largo, persona } = ASCENSORE;
+  const prims: Prim[] = [];
+  for (const x of divisori) prims.push(segmento(P(x, 8), P(x, fondo + 34), 'tenue', 1.2, true));
+  const titoli = ['fis.p4.accSu', 'fis.p4.vCostante', 'fis.p4.accGiu'];
+  casi.forEach((c, i) => {
+    const x = centri[i];
+    prims.push(scritta(x, 12, '', { chiave: titoli[i], corpo: 10, tinta: c === 0 ? 'base' : 'ocra' }));
+    prims.push(scritta(x, 27, c === 0 ? 'a = 0' : `a = ${a} m/s²`, { corpo: 10, tinta: c === 0 ? 'base' : 'ocra', peso: 'normale' }));
+    prims.push(rettangolo(x - largo / 2, cima, largo, fondo - cima, undefined, 'base', 2));
+    prims.push(rettangolo(x - 20, fondo - 8, 40, 8, 'pienoVerde', 'verde', 1.4));
+    const yP = fondo - 8 - persona.alto / 2;
+    prims.push(rettangolo(x - persona.largo / 2, fondo - 8 - persona.alto, persona.largo, persona.alto, 'pieno', 'blu', 1.6));
+    const peso = massa * g;
+    const n = massa * (g + c * a);
+    prims.push(freccia(P(x - 6, yP), P(x - 6, d1(yP + peso * pxN)), 'blu', 2.4));
+    prims.push(freccia(P(x + 6, yP), P(x + 6, d1(yP - n * pxN)), 'verde', 2.4));
+    if (c !== 0) {
+      const ya = c > 0 ? 140 : 100;
+      prims.push(freccia(P(x + largo / 2 + 8, ya), P(x + largo / 2 + 8, ya - c * 40), 'ocra', 2));
+    }
+    prims.push(scritta(x, fondo + 14, '', { chiave: 'fis.p4.bilancia', corpo: 10, peso: 'normale' }));
+    prims.push(scritta(x, fondo + 28, `${n} N`, { corpo: 11, tinta: 'verde' }));
+  });
+  prims.push(...legenda(fondo + 50, [['blu', 'fis.p4.legPeso'], ['verde', 'fis.p4.legBilancia']], 40, 170));
+  registra('fis-p4-ascensore', fig(400, fondo + 62, prims, 'fis.p4.ascensoreDid'));
+}

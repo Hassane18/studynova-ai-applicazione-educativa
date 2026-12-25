@@ -558,6 +558,146 @@ test('le tre leggi: risultante zero, forza e accelerazione nello stesso verso, c
   }
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 16–20: risultante, equilibrio dei corpi, piano inclinato, forza centripeta, ascensore.
+// ---------------------------------------------------------------------------
+const DD = FP.DATI_P4D;
+
+test('la risultante: 30 N e 40 N perpendicolari danno 50 N, uguale con il parallelogramma e con il metodo punta-coda', () => {
+  const nome = 'fis-p4-risultante';
+  const { f1, f2, pxN } = DD.risultante;
+  const t = testi(nome);
+  // Pitagora calcolato qui, non letto dalla figura.
+  assert.equal(Math.sqrt(f1 * f1 + f2 * f2), 50);
+  for (const o of FP.RISULTANTE.origini) {
+    const vicine = frecce(nome).filter((f) => Math.abs(f.da.x - o.x) < 120 && Math.abs(f.a.x - o.x) < 120);
+    const blu = vicine.find((f) => f.tinta === 'blu');
+    const verde = vicine.find((f) => f.tinta === 'verde');
+    const rossa = vicine.find((f) => f.tinta === 'rosso');
+    assert.ok(vicino(blu.da.x, o.x) && vicino(blu.da.y, o.y) && vicino(lunghezza(blu) / pxN, f1) && vicino(blu.a.y, blu.da.y), 'blu orizzontale di 30 N');
+    assert.ok(vicino(lunghezza(verde) / pxN, f2) && vicino(verde.a.x, verde.da.x) && verde.a.y < verde.da.y, 'verde verticale di 40 N');
+    assert.ok(vicino(rossa.da.x, o.x) && vicino(rossa.da.y, o.y) && vicino(lunghezza(rossa) / pxN, 50, 0.05), 'rossa di 50 N dall’origine');
+    // La punta della risultante è la somma dei due vettori.
+    const somma = { x: o.x + vettore(blu).x + vettore(verde).x, y: o.y + vettore(blu).y + vettore(verde).y };
+    assert.ok(vicino(rossa.a.x, somma.x, 0.15) && vicino(rossa.a.y, somma.y, 0.15), 'punta = somma');
+    const parallelogramma = vicino(verde.da.x, o.x) && vicino(verde.da.y, o.y);
+    const puntaCoda = vicino(verde.da.x, blu.a.x) && vicino(verde.da.y, blu.a.y);
+    assert.ok(o === FP.RISULTANTE.origini[0] ? parallelogramma : puntaCoda, 'metodo giusto nel riquadro giusto');
+  }
+  for (const n of [f1, f2, 50]) assert.equal(t.filter((q) => q.testo === `${n} N`).length, 2, `${n} N due volte`);
+  assert.ok(t.some((q) => q.testo === `${f1}² + ${f2}² = 50²`));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.risultanteDid'], l), [f1, f2, 50], l);
+});
+
+test('l’equilibrio dei corpi: l’armadio torna diritto, è al limite o si ribalta secondo dove cade la verticale del baricentro', () => {
+  const nome = 'fis-p4-stabilita';
+  const { largo, alto, angoli } = DD.stabilita;
+  const { perni, suolo } = FP.STABILITA;
+  const g = grezze(nome);
+  const t = testi(nome);
+  // L'angolo limite: la tangente è largo : alto, cioè il baricentro sta proprio sopra lo spigolo.
+  assert.ok(vicino(Math.tan((angoli[1] * Math.PI) / 180), largo / alto, 1e-9));
+  const armadi = g.filter((q) => q.t === 'poly' && q.bordo === 'blu');
+  assert.equal(armadi.length, 3);
+  const chiavi = ['fis.p4.torna', 'fis.p4.limite', 'fis.p4.cade'];
+  perni.forEach((perno, i) => {
+    const a = armadi.find((q) => q.punti.some((p) => vicino(p.x, perno.x, 0.06) && vicino(p.y, perno.y, 0.06)));
+    assert.ok(a, `armadio ${i} appoggiato sul perno`);
+    const lati = a.punti.map((p, k) => Math.hypot(a.punti[(k + 1) % 4].x - p.x, a.punti[(k + 1) % 4].y - p.y)).sort((x, y) => x - y);
+    assert.ok(vicino(lati[0], largo, 0.2) && vicino(lati[3], alto, 0.2), `lati ${lati}`);
+    // Il baricentro, calcolato qui come media dei quattro vertici, è il pallino rosso.
+    const G = { x: a.punti.reduce((s, p) => s + p.x, 0) / 4, y: a.punti.reduce((s, p) => s + p.y, 0) / 4 };
+    const pallino = g.find((q) => q.t === 'cerchio' && q.riempi === 'rosso' && vicino(q.c.x, G.x, 0.15) && vicino(q.c.y, G.y, 0.15));
+    assert.ok(pallino, `baricentro ${i}`);
+    const verticale = g.find((q) => q.t === 'linea' && q.tratteggio && q.tinta === 'rosso' && vicino(q.da.x, pallino.c.x) && vicino(q.a.x, pallino.c.x));
+    assert.ok(verticale && vicino(verticale.a.y, suolo), `verticale ${i} fino al suolo`);
+    const scarto = G.x - perno.x;
+    const atteso = scarto < -0.5 ? 0 : scarto > 0.5 ? 2 : 1;
+    assert.equal(atteso, i, `armadio ${i}: scarto ${scarto}`);
+    assert.ok(t.some((q) => q.chiave === chiavi[i] && Math.abs(q.p.x - perno.x) < 40), `scritta ${chiavi[i]}`);
+  });
+});
+
+test('il piano inclinato: base 4, altezza 3, lunghezza 5; 100 N si scompongono in 60 N lungo il piano e 80 N contro il piano', () => {
+  const nome = 'fis-p4-piano';
+  const { massa, g: gg, h, b, l, pxN } = DD.piano;
+  const peso = massa * gg;
+  const t = testi(nome);
+  const rampa = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'ocra');
+  const xs = rampa.punti.map((p) => p.x), ys = rampa.punti.map((p) => p.y);
+  const base = Math.max(...xs) - Math.min(...xs), alt = Math.max(...ys) - Math.min(...ys);
+  const ipo = Math.hypot(base, alt);
+  // Le proporzioni del disegno sono quelle del piano: 4 : 3 : 5.
+  assert.ok(vicino(base / alt, b / h, 1e-9) && vicino(ipo / alt, l / h, 1e-9));
+  const par = peso * (alt / ipo), perp = peso * (base / ipo);
+  assert.deepEqual([par, perp], [60, 80]);
+  const f = (tinta) => frecce(nome, tinta).find((q) => q.spessore === 2.6);
+  const P_ = f('blu'), R = f('rosso'), V = f('viola'), N = f('verde');
+  assert.ok(vicino(vettore(P_).x, 0) && vicino(lunghezza(P_) / pxN, peso, 0.15), 'peso verticale di 100 N');
+  // La componente parallela va lungo l'ipotenusa, verso il basso; la perpendicolare entra nel piano.
+  const giu = { x: -base / ipo, y: alt / ipo };
+  const dentro = { x: alt / ipo, y: base / ipo };
+  const dir = (q) => ({ x: vettore(q).x / lunghezza(q), y: vettore(q).y / lunghezza(q) });
+  assert.ok(vicino(dir(R).x, giu.x, 0.01) && vicino(dir(R).y, giu.y, 0.01) && vicino(lunghezza(R) / pxN, par, 0.15), 'parallela');
+  assert.ok(vicino(dir(V).x, dentro.x, 0.01) && vicino(dir(V).y, dentro.y, 0.01) && vicino(lunghezza(V) / pxN, perp, 0.15), 'perpendicolare');
+  assert.ok(vicino(vettore(N).x, -vettore(V).x, 0.15) && vicino(vettore(N).y, -vettore(V).y, 0.15), 'normale opposta alla perpendicolare');
+  assert.ok(vicino(vettore(R).x + vettore(V).x, vettore(P_).x, 0.2) && vicino(vettore(R).y + vettore(V).y, vettore(P_).y, 0.2), 'le due componenti danno il peso');
+  for (const [n, tinta] of [[peso, 'blu'], [par, 'rosso'], [perp, 'viola'], [perp, 'verde']]) assert.ok(t.some((q) => q.testo === `${n} N` && q.tinta === tinta), `${n} N ${tinta}`);
+  for (const l2 of LINGUE) assert.deepEqual(A.numeriIn(DICT[l2]['fis.p4.pianoDid'], l2), [peso, par, perp, perp], l2);
+});
+
+test('la forza centripeta: verso il centro, F = m · v² : r = 4 N; la velocità è tangente; con il filo rotto la pallina va dritta', () => {
+  const nome = 'fis-p4-centripeta';
+  const { massa, v, r, pxN, pxV, pxMetro } = DD.centripeta;
+  const O = FP.GIRO.centro;
+  const F = (massa * v * v) / r;
+  assert.equal(F, 4);
+  const g = grezze(nome);
+  const rosse = frecce(nome, 'rosso').filter((q) => q.spessore === 2.6);
+  assert.equal(rosse.length, 2);
+  for (const q of rosse) {
+    assert.ok(vicino(Math.hypot(q.da.x - O.x, q.da.y - O.y), r * pxMetro), 'parte dalla pallina sulla circonferenza');
+    const rad = { x: O.x - q.da.x, y: O.y - q.da.y };
+    const u = vettore(q);
+    assert.ok(vicino(u.x * rad.y - u.y * rad.x, 0, 1e-6) && u.x * rad.x + u.y * rad.y > 0, 'punta verso il centro');
+    assert.ok(vicino(lunghezza(q) / pxN, F, 0.02), 'lunga 4 N');
+    const verde = frecce(nome, 'verde').find((w) => vicino(w.da.x, q.da.x) && vicino(w.da.y, q.da.y));
+    const w = vettore(verde);
+    assert.ok(vicino(w.x * rad.x + w.y * rad.y, 0, 1e-6) && vicino(lunghezza(verde) / pxV, v, 0.02), 'velocità tangente');
+    // Senso orario sullo schermo: velocità = raggio verso l'esterno ruotato di 90°.
+    assert.ok(vicino(w.x, (rad.y / Math.hypot(rad.x, rad.y)) * lunghezza(verde), 0.1) && vicino(w.y, (-rad.x / Math.hypot(rad.x, rad.y)) * lunghezza(verde), 0.1), 'senso orario');
+  }
+  const tangente = g.find((q) => q.t === 'linea' && q.tratteggio && q.tinta === 'verde');
+  assert.ok(vicino(tangente.da.x, O.x - r * pxMetro) && vicino(tangente.da.y, O.y) && vicino(tangente.a.x, tangente.da.x), 'filo rotto: dritto lungo la tangente');
+  assert.ok(!g.some((q) => q.t === 'linea' && !q.tratteggio && vicino(q.da.x, O.x) && vicino(q.a.x, O.x - r * pxMetro)), 'a sinistra il filo non c’è');
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.calcoloCentripeta'], l), [massa, v, r, F], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.massa05'], l), [massa], l);
+  }
+});
+
+test('l’ascensore: il peso resta 500 N, la bilancia segna m · (g + a): 600, 500 e 400 N', () => {
+  const nome = 'fis-p4-ascensore';
+  const { massa, g: gg, a, casi, pxN } = DD.ascensore;
+  const { centri } = FP.ASCENSORE;
+  const t = testi(nome);
+  const peso = massa * gg;
+  casi.forEach((c, i) => {
+    const x = centri[i];
+    const blu = frecce(nome, 'blu').find((q) => Math.abs(q.da.x - x) < 10 && q.spessore === 2.4 && q.a.y > q.da.y);
+    const verde = frecce(nome, 'verde').find((q) => Math.abs(q.da.x - x) < 10 && q.a.y < q.da.y);
+    assert.ok(blu && vicino(lunghezza(blu) / pxN, peso, 0.15), `peso ${i}`);
+    const n = lunghezza(verde) / pxN;
+    // Secondo principio sulla ragazza: Fₙ − peso = m · a, con a positiva in su.
+    assert.ok(vicino(n - peso, massa * c * a, 0.15), `bilancia ${i}: ${n}`);
+    assert.ok(t.some((q) => q.testo === `${Math.round(n)} N` && vicino(q.p.x, x)), `scritta ${Math.round(n)} N`);
+    const ocra = frecce(nome, 'ocra').filter((q) => Math.abs(q.da.x - x) < 60);
+    if (c === 0) assert.equal(ocra.length, 0);
+    else assert.equal(Math.sign(ocra[0].da.y - ocra[0].a.y), c, `verso dell’accelerazione ${i}`);
+  });
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.ascensoreDid'], l), [massa, peso, 600, 500, 400], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -568,7 +708,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p4.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p4.'));
-  assert.equal(chiavi.length, 73);
+  assert.equal(chiavi.length, 94);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -594,5 +734,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-attrito', 'fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-elastica', 'fis-p4-equilibrio', 'fis-p4-ghiaccio', 'fis-p4-hooke', 'fis-p4-inerzia', 'fis-p4-leggi', 'fis-p4-normale', 'fis-p4-peso', 'fis-p4-scala', 'fis-p4-secondo', 'fis-p4-terzo']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-ascensore', 'fis-p4-attrito', 'fis-p4-centripeta', 'fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-elastica', 'fis-p4-equilibrio', 'fis-p4-ghiaccio', 'fis-p4-hooke', 'fis-p4-inerzia', 'fis-p4-leggi', 'fis-p4-normale', 'fis-p4-peso', 'fis-p4-piano', 'fis-p4-risultante', 'fis-p4-scala', 'fis-p4-secondo', 'fis-p4-stabilita', 'fis-p4-terzo']);
 });
