@@ -462,9 +462,9 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   problema (corpi fra 5971 e 6559 caratteri); prova delle risposte: 33 552 prove sulle 37 lezioni, 0 errori; database:
   righe vecchie con le stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (140 esercizi,
   92 errori tipici nelle 4 lingue; dopo: 853 lezioni, 2559 traduzioni, 853 righe di curriculum, 366 lesson_meta; 4
-  obiettivi e 23 fonti); la migrazione di pulizia `fisica_p2d_import_pulizia` è andata in timeout aspettando la conferma
-  dell'utente (il server chiede prima di un DROP): tabella `import_fisica` e funzione `carica_import_fisica` restano
-  finché l'utente non dice sì (innocue: RLS senza regole, gettone già cancellato); browser: 148/148 pagine di lezione
+  obiettivi e 23 fonti); la migrazione di pulizia `fisica_p2d_import_pulizia` è andata in timeout la prima volta aspettando
+  la conferma dell'utente (il server chiede prima di un DROP) ed è stata applicata più tardi lo stesso giorno, quando
+  l'utente ha detto sì (to_regclass null, 0 funzioni); browser: 148/148 pagine di lezione
   (37 lezioni × 4 lingue) e scheda Esercizi del ripasso nelle quattro lingue, schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente

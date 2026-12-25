@@ -896,8 +896,8 @@ anything that must survive lives here instead.
   part 1 review: map `fis-p2-mappa` (`MAPPA_P2`, side boxes 176 wide because the French and German block names are long), a
   summary per block, formula sheet, units, glossary, a worked example joining four blocks and a 35-question test; no new facts,
   its 23 sources are the distinct sources of lessons 201–215. Its cleanup migration `fisica_p2d_import_pulizia` timed out
-  waiting for the user's confirmation: `import_fisica` and `carica_import_fisica` stay until the user says yes (harmless:
-  RLS without policies, token deleted); drop both and check with to_regclass. Part 2 is complete.
+  the first time waiting for the user's confirmation and was applied later the same day at the user's request (to_regclass
+  null, 0 functions). Part 2 is complete.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
