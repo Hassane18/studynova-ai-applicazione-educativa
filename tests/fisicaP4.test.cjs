@@ -398,6 +398,166 @@ test('la forza normale: 20 N sul tavolo, 30 N se spingi in giù con 10 N, 10 N s
   for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.normaleDid'], l), [massa, peso, peso + extra, peso - extra], l);
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 11–15: forze equilibrate, principio d'inerzia, secondo e terzo principio, le tre leggi.
+// ---------------------------------------------------------------------------
+const DC = FP.DATI_P4C;
+const vettore = (f) => ({ x: f.a.x - f.da.x, y: f.a.y - f.da.y });
+
+test('le forze equilibrate: in ogni riquadro due forze sullo stesso corpo, lunghe quanto dicono e con somma zero', () => {
+  const nome = 'fis-p4-equilibrio';
+  const { fune, pxFune, lampada, pxLampada, auto, pxAuto } = DC.equilibrio;
+  const { nodo, lampada: L, auto: AU, separa } = FP.EQUILIBRIO;
+  const tutte = frecce(nome);
+  const riquadri = [
+    { dove: (f) => f.da.x < 200 && f.da.y < separa, forza: fune, px: pxFune, tinte: ['rosso', 'blu'] },
+    { dove: (f) => f.da.x > 200 && f.da.y < separa, forza: lampada, px: pxLampada, tinte: ['verde', 'blu'] },
+    { dove: (f) => f.da.y > separa, forza: auto, px: pxAuto, tinte: ['rosso', 'ocra'] },
+  ];
+  for (const r of riquadri) {
+    const due = tutte.filter(r.dove);
+    assert.equal(due.length, 2, `${r.forza} N: due frecce`);
+    assert.deepEqual(due.map((f) => f.tinta).sort(), r.tinte.slice().sort());
+    for (const f of due) assert.ok(vicino(lunghezza(f) / r.px, r.forza, 0.15), `${f.tinta} lunga ${r.forza} N`);
+    const [u, v] = due.map(vettore);
+    // Risultante zero: la somma dei due vettori è nulla.
+    assert.ok(vicino(u.x + v.x, 0, 0.15) && vicino(u.y + v.y, 0, 0.15), `${r.forza} N: somma zero`);
+  }
+  // Le due forze della fune partono dal nodo, il corpo su cui agiscono.
+  assert.ok(tutte.filter((f) => vicino(f.da.x, nodo.x) && vicino(f.da.y, nodo.y)).length === 2);
+  // La lampada: il filo tira in su (verde), il peso tira in giù (blu).
+  const su = tutte.find((f) => f.tinta === 'verde');
+  const giu = tutte.find((f) => f.tinta === 'blu' && f.da.x > 200);
+  assert.ok(su.a.y < L.y && giu.a.y > L.y);
+  // L'auto: la forza motrice in avanti parte dal muso, attrito e aria indietro dalla coda.
+  const motrice = tutte.find((f) => f.tinta === 'rosso' && f.da.y > separa);
+  const resist = tutte.find((f) => f.tinta === 'ocra');
+  assert.ok(vicino(motrice.da.x, AU.x + AU.largo) && motrice.a.x > motrice.da.x);
+  assert.ok(vicino(resist.da.x, AU.x) && resist.a.x < resist.da.x);
+  const t = testi(nome);
+  assert.equal(t.filter((s) => s.chiave === 'fis.p4.risZero').length, 3);
+  for (const n of [fune, lampada, auto]) assert.ok(t.filter((s) => s.testo === `${n} N`).length === 2, `${n} N scritto due volte`);
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.risZero'], l), [0], l);
+});
+
+test('il principio d’inerzia: sul ghiaccio tratti uguali e velocità costante, sul tappeto l’attrito frena fino a fermare', () => {
+  const nome = 'fis-p4-ghiaccio';
+  const { v0, frenata, tempi, pxMetro, pxV, pxAttrito } = DC.inerzia;
+  const { x0, righe, r } = FP.GHIACCIO;
+  const g = grezze(nome);
+  const t = testi(nome);
+  // La posizione e la velocità calcolate qui, passo per passo, con tanti piccoli intervalli (non con la formula).
+  const simula = (a, tFin) => { let x = 0, v = v0; const dt = 1e-4; for (let k = 0; k < Math.round(tFin / dt); k++) { const vn = Math.max(0, v - a * dt); x += ((v + vn) / 2) * dt; v = vn; } return { x, v }; };
+  [0, frenata].forEach((a, i) => {
+    const y = righe[i];
+    const dischi = g.filter((q) => q.t === 'cerchio' && q.r === r && vicino(q.c.y, y)).map((q) => q.c.x).sort((p, q) => p - q);
+    assert.equal(dischi.length, tempi.length);
+    const metri = dischi.map((cx) => (cx - x0) / pxMetro);
+    tempi.forEach((tt, k) => {
+      const s = simula(a, tt);
+      assert.ok(vicino(metri[k], s.x, 0.01), `riga ${i}, ${tt} s: ${metri[k]} m`);
+      const verde = frecce(nome, 'verde').find((f) => vicino(f.da.y, y) && vicino(f.da.x, dischi[k] + r));
+      const rossa = frecce(nome, 'rosso').find((f) => vicino(f.da.y, y) && vicino(f.da.x, dischi[k] - r));
+      if (s.v < 1e-6) {
+        assert.ok(!verde && !rossa, 'fermo: nessuna freccia');
+        assert.ok(t.some((q) => q.chiave === 'fis.p4.fermo' && vicino(q.p.y, y) && q.p.x > dischi[k]));
+        return;
+      }
+      assert.ok(verde && vicino(lunghezza(verde) / pxV, s.v, 0.01) && verde.a.x > verde.da.x, `velocità a ${tt} s`);
+      // L'attrito c'è solo sul tappeto, è opposto al moto e resta uguale mentre il disco scivola.
+      if (a === 0) assert.ok(!rossa, 'sul ghiaccio nessun attrito');
+      else assert.ok(rossa && vicino(lunghezza(rossa), pxAttrito) && rossa.a.x < rossa.da.x, `attrito a ${tt} s`);
+    });
+    const tratti = metri.slice(1).map((m, k) => Math.round((m - metri[k]) * 10) / 10);
+    for (const d of tratti) assert.ok(t.some((q) => q.testo === `${d} m`), `${d} m scritto`);
+    if (a === 0) assert.ok(tratti.every((d) => d === tratti[0]), 'tratti uguali in tempi uguali');
+    else assert.ok(tratti[1] < tratti[0], 'tratti sempre più corti');
+  });
+});
+
+test('il secondo principio: a = F : m, rette per l’origine; con 12 N la massa doppia prende metà accelerazione', () => {
+  const nome = 'fis-p4-secondo';
+  const { masse, forze, confronto } = DC.secondo;
+  const S = scalaAssi(nome);
+  const g = grezze(nome);
+  const t = testi(nome);
+  const acc = [];
+  for (const { m, tinta } of masse) {
+    const l = g.find((q) => q.t === 'linea' && q.tinta === tinta && q.spessore === 3);
+    const da = leggi(S, l.da), a = leggi(S, l.a);
+    assert.deepEqual(da, [0, 0], `${m} kg passa per l’origine`);
+    // La pendenza della retta a–F è 1 : m.
+    assert.equal(arrotonda((a[1] - da[1]) / (a[0] - da[0])), arrotonda(1 / m), `pendenza ${m} kg`);
+    const punti = g.filter((q) => q.t === 'cerchio' && q.riempi === tinta).map((q) => leggi(S, q.c)).sort((p, q) => p[0] - q[0]);
+    assert.deepEqual(punti, forze.map((f) => [f, arrotonda(f / m)]), `punti ${m} kg`);
+    assert.ok(t.some((s) => s.testo === `${m} kg` && s.tinta === tinta && s.p.x > l.a.x));
+    acc.push(confronto / m);
+    assert.ok(t.some((s) => s.testo === `${confronto / m} m/s²` && s.tinta === tinta), `${confronto / m} m/s²`);
+  }
+  assert.equal(masse[1].m, 2 * masse[0].m);
+  assert.equal(acc[1] * 2, acc[0], 'massa doppia, metà accelerazione');
+  const tr = g.find((q) => q.t === 'linea' && q.tratteggio);
+  assert.deepEqual([leggi(S, tr.da), leggi(S, tr.a)], [[confronto, acc[1]], [confronto, acc[0]]]);
+});
+
+test('il terzo principio: due forze di 120 N uguali e opposte, ognuna sul suo corpo, e accelerazioni 3 e 1,5 m/s²', () => {
+  const nome = 'fis-p4-terzo';
+  const { mA, mB, forza, pxN } = DC.terzo;
+  const { contatto, yF } = FP.TERZO;
+  const g = grezze(nome);
+  const t = testi(nome);
+  const rossa = frecce(nome, 'rosso')[0];
+  const blu = frecce(nome, 'blu')[0];
+  assert.equal(frecce(nome).length, 2);
+  for (const f of [rossa, blu]) {
+    assert.ok(vicino(f.da.x, contatto) && vicino(f.da.y, yF), 'parte dal punto di contatto');
+    assert.ok(vicino(lunghezza(f) / pxN, forza, 0.15), 'lunga 120 N');
+  }
+  const [u, v] = [rossa, blu].map(vettore);
+  assert.ok(vicino(u.x + v.x, 0, 0.15) && vicino(u.y + v.y, 0, 0.15), 'uguali e opposte');
+  // Ogni forza agisce sul corpo del suo colore: la rossa (B su A) su A, a sinistra del contatto; la blu (A su B) su B.
+  const corpi = g.filter((q) => q.t === 'poly');
+  const cA = corpi.find((q) => q.bordo === 'rosso');
+  const cB = corpi.find((q) => q.bordo === 'blu');
+  assert.ok(Math.max(...cA.punti.map((p) => p.x)) === contatto && rossa.a.x < contatto);
+  assert.ok(Math.min(...cB.punti.map((p) => p.x)) === contatto && blu.a.x > contatto);
+  const dentro = (c, s) => s.p.x > Math.min(...c.punti.map((p) => p.x)) && s.p.x < Math.max(...c.punti.map((p) => p.x)) && s.p.y > Math.min(...c.punti.map((p) => p.y)) && s.p.y < Math.max(...c.punti.map((p) => p.y));
+  assert.ok(t.some((s) => s.testo === `${mA} kg` && dentro(cA, s)) && t.some((s) => s.testo === `${mB} kg` && dentro(cB, s)));
+  assert.ok(t.some((s) => s.chiave === 'fis.p4.bSuA' && s.tinta === 'rosso') && t.some((s) => s.chiave === 'fis.p4.aSuB' && s.tinta === 'blu'));
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.accA'], l), [forza, mA, forza / mA], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.accB'], l), [forza, mB, forza / mB], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p4.terzoDid'], l), [forza], l);
+  }
+  assert.equal(forza / mA, 3);
+  assert.equal(forza / mB, 1.5);
+});
+
+test('le tre leggi: risultante zero, forza e accelerazione nello stesso verso, coppia uguale e opposta su due corpi', () => {
+  const nome = 'fis-p4-leggi';
+  const { centri, divisori } = FP.LEGGI;
+  const t = testi(nome);
+  const nel = (i) => (f) => f.da.x > (i ? divisori[i - 1] : 0) && f.da.x < (i < 2 ? divisori[i] : 400);
+  const [p1, p2, p3] = [0, 1, 2].map((i) => frecce(nome).filter(nel(i)));
+  // 1: due forze rosse uguali e opposte sullo stesso blocco.
+  assert.equal(p1.length, 2);
+  assert.ok(p1.every((f) => f.tinta === 'rosso') && vicino(lunghezza(p1[0]), lunghezza(p1[1])));
+  assert.ok(vicino(vettore(p1[0]).x + vettore(p1[1]).x, 0) && vicino(vettore(p1[0]).y + vettore(p1[1]).y, 0));
+  // 2: la forza (rossa) e l'accelerazione (verde) puntano dalla stessa parte.
+  const F_ = p2.find((f) => f.tinta === 'rosso');
+  const a_ = p2.find((f) => f.tinta === 'verde');
+  assert.ok(F_ && a_ && Math.sign(vettore(F_).x) === Math.sign(vettore(a_).x) && vicino(vettore(F_).y, 0) && vicino(vettore(a_).y, 0));
+  // 3: due frecce di colore diverso dallo stesso punto, uguali e opposte.
+  assert.equal(p3.length, 2);
+  assert.ok(vicino(p3[0].da.x, p3[1].da.x) && vicino(p3[0].da.y, p3[1].da.y) && p3[0].tinta !== p3[1].tinta);
+  assert.ok(vicino(vettore(p3[0]).x + vettore(p3[1]).x, 0) && vicino(lunghezza(p3[0]), lunghezza(p3[1])));
+  ['fis.p4.legge1', 'fis.p4.legge2', 'fis.p4.legge3'].forEach((k, i) => assert.ok(t.some((s) => s.chiave === k && vicino(s.p.x, centri[i]))));
+  for (const l of LINGUE) {
+    assert.deepEqual([1, 2, 3].map((n) => A.numeriIn(DICT[l][`fis.p4.legge${n}`], l)), [[1], [2], [3]], l);
+    assert.equal(DICT[l]['fis.p4.aFm'], l === 'en' ? 'a = F ÷ m' : 'a = F : m', l);
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -408,7 +568,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p4.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p4.'));
-  assert.equal(chiavi.length, 46);
+  assert.equal(chiavi.length, 73);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -434,5 +594,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-attrito', 'fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-elastica', 'fis-p4-hooke', 'fis-p4-inerzia', 'fis-p4-normale', 'fis-p4-peso', 'fis-p4-scala']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p4-attrito', 'fis-p4-contatto', 'fis-p4-dinamica', 'fis-p4-effetti', 'fis-p4-elastica', 'fis-p4-equilibrio', 'fis-p4-ghiaccio', 'fis-p4-hooke', 'fis-p4-inerzia', 'fis-p4-leggi', 'fis-p4-normale', 'fis-p4-peso', 'fis-p4-scala', 'fis-p4-secondo', 'fis-p4-terzo']);
 });

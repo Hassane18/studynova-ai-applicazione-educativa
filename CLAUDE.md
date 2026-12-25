@@ -967,6 +967,21 @@ anything that must survive lives here instead.
   normal force Fₙ in all four languages, because OpenStax warns that N (normal force) and N (newton) get confused; coefficients
   μs/μd (it, fr), μH/μG (de), μs/μk (en). Lesson 408 says that part 1 (lesson 17) computed Δl : F = 2 cm per newton, while Hooke's
   constant is F : Δl. The old lesson « L'attrito » is cited by title in each language (Le frottement, Die Reibung, Friction).
+  Part 4 lessons 11–15 (positions 411–415: « Le forze equilibrate », « Il primo principio della dinamica », « Il secondo principio
+  della dinamica », « Il terzo principio della dinamica: azione e reazione », « Le tre leggi della dinamica »; fr « Les forces
+  équilibrées », « Le principe d'inertie », « Le principe fondamental de la dynamique », « Le principe des actions réciproques », « Les
+  trois lois de Newton »; de « Das Kräftegleichgewicht », « Das Trägheitsprinzip », « Das Aktionsprinzip », « Das
+  Wechselwirkungsprinzip », « Die drei Newtonschen Gesetze »; en « Balanced forces », « The first law of motion: inertia », « The second
+  law of motion », « The third law of motion: action and reaction », « Newton's three laws of motion ») were loaded on 25 December 2026
+  with `fisica_p4c_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 889 lessons, 2667 translations, 889 curriculum
+  rows, 402 lesson_meta, old rows' md5 unchanged). Figures `fis-p4-equilibrio`, `-ghiaccio`, `-secondo`, `-terzo`, `-leggi` (data
+  `DATI_P4C`). They quote the old « Seconda legge di Newton » and « Prima e terza legge di Newton » by title and add: Newton's laws as
+  printed in the Principia (1687, MacTutor; quoted word for word in English from the 1846 translation on Wikisource, translated by us
+  in it/fr/de), LEIFIphysik's « Reactio muss, Gleichgewicht kann sein » (weight and normal force are balanced, not an action-reaction
+  pair) and OpenStax 4.6's four-step method with the free-body diagram (« diagramma di corpo libero », « diagramme du corps isolé »,
+  « Freikörperbild »). Section numbers such as « 4.1 » are refused by the builder in it/fr (decimal point), so lessons write
+  « capitolo 4, esempio 1 ». After loading, one awkward French sentence of 412 (air hockey) was corrected in the database with a
+  single replace, checked by md5 against the local copy.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

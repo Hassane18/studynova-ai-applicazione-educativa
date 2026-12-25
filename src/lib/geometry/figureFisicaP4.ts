@@ -436,3 +436,194 @@ export const NORMALE = { centri: [67, 200, 333], y: 130, largo: 30, alto: 20, px
   prims.push(...legenda(254, [['blu', 'fis.p4.legPeso'], ['verde', 'fis.p4.legNormale'], ['rosso', 'fis.p4.legManoFilo']]));
   registra('fis-p4-normale', fig(400, 270, prims, 'fis.p4.normaleDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–15 della parte 4: forze equilibrate, principio d'inerzia, secondo e terzo principio, le tre leggi.
+// ---------------------------------------------------------------------------
+
+export const DATI_P4C = {
+  // Lezione 11: tre corpi con risultante zero, ognuno con la sua scala (punti per newton): due squadre che tirano la fune
+  // con 300 N, una lampada di 20 N appesa a un filo, un'auto a velocità costante con forza motrice e resistenze di 500 N.
+  equilibrio: { fune: 300, pxFune: 0.25, lampada: 20, pxLampada: 2, auto: 500, pxAuto: 0.12 },
+  // Lezione 12: lo stesso disco lanciato a 4 m/s, fotografato a 0, 2 e 4 s. Sul ghiaccio liscio nessuna forza in
+  // orizzontale: velocità costante, 8 m ogni 2 s. Sul tappeto l'attrito lo frena di 1 m/s²: x = 4t − t²/2, cioè 0, 6, 8 m,
+  // e a 4 s è fermo (v = 4 − 4 = 0). Il principio d'inerzia: LEIFIphysik, OpenStax 4.2.
+  inerzia: { v0: 4, frenata: 1, tempi: [0, 2, 4], pxMetro: 20, pxV: 6, pxAttrito: 24 },
+  // Lezione 13: l'accelerazione in funzione della forza risultante per due masse, a = F : m (OpenStax 4.3, LEIFIphysik).
+  secondo: { masse: [{ m: 2, tinta: 'blu' as Tinta }, { m: 4, tinta: 'rosso' as Tinta }], forze: [4, 8, 12, 16, 20], confronto: 12 },
+  // Lezione 14: due pattinatori si spingono, A di 40 kg e B di 80 kg: forze di 120 N uguali e opposte, su corpi diversi
+  // (LEIFIphysik, OpenStax 4.4); accelerazioni 120 : 40 = 3 m/s² e 120 : 80 = 1,5 m/s².
+  terzo: { mA: 40, mB: 80, forza: 120, pxN: 0.8 },
+};
+
+// Lezione 11: le forze equilibrate. In ogni riquadro due forze uguali e opposte sullo stesso corpo: risultante zero.
+export const EQUILIBRIO = { nodo: P(100, 80), lampada: P(300, 82), rLampada: 10, soffitto: 32, auto: { x: 150, y: 222, largo: 100, alto: 22 }, strada: 250, separa: 160 };
+{
+  const { fune, pxFune, lampada, pxLampada, auto, pxAuto } = DATI_P4C.equilibrio;
+  const { nodo, lampada: L, rLampada, soffitto, auto: A, strada, separa } = EQUILIBRIO;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(200, 8), P(200, separa - 8), 'tenue', 1.2, true));
+  prims.push(segmento(P(10, separa), P(390, separa), 'tenue', 1.2, true));
+  // Il tiro alla fune: la fune, il nodo e due forze di 300 N.
+  prims.push(scritta(100, 16, '', { chiave: 'fis.p4.fune', corpo: 12 }));
+  prims.push(segmento(P(14, nodo.y), P(186, nodo.y), 'ocra', 2));
+  const sx = nodo.x - fune * pxFune;
+  const dx = nodo.x + fune * pxFune;
+  prims.push(freccia(nodo, P(sx, nodo.y), 'rosso', 2.6));
+  prims.push(freccia(nodo, P(dx, nodo.y), 'blu', 2.6));
+  prims.push({ t: 'cerchio', c: nodo, r: 4, riempi: 'base', bordo: 'base', spessore: 1 });
+  prims.push(scritta((sx + nodo.x) / 2, nodo.y - 16, `${fune} N`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta((dx + nodo.x) / 2, nodo.y - 16, `${fune} N`, { corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(100, 128, '', { chiave: 'fis.p4.risZero', corpo: 11, tinta: 'verde' }));
+  // La lampada appesa: il filo tira in su, il peso tira in giù.
+  prims.push(scritta(300, 16, '', { chiave: 'fis.p4.lampada', corpo: 12 }));
+  prims.push(segmento(P(262, soffitto), P(338, soffitto), 'base', 2.4));
+  for (let x = 266; x < 338; x += 9) prims.push(segmento(P(x, soffitto), P(x + 6, soffitto - 6), 'tenue', 1.2));
+  prims.push(segmento(P(L.x, soffitto), P(L.x, L.y - rLampada), 'base', 1.4));
+  prims.push({ t: 'cerchio', c: L, r: rLampada, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6 });
+  const su = L.y - lampada * pxLampada;
+  const giu = L.y + lampada * pxLampada;
+  prims.push(freccia(P(L.x + 4, L.y), P(L.x + 4, su), 'verde', 2.6));
+  prims.push(freccia(P(L.x - 4, L.y), P(L.x - 4, giu), 'blu', 2.6));
+  prims.push(scritta(L.x + 14, su + 8, '', { chiave: 'fis.p4.filo', corpo: 11, tinta: 'verde', ancora: 'inizio', peso: 'normale' }));
+  prims.push(scritta(L.x + 14, su + 22, `${lampada} N`, { corpo: 11, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(L.x - 14, giu - 22, '', { chiave: 'fis.p4.legPeso', corpo: 11, tinta: 'blu', ancora: 'fine', peso: 'normale' }));
+  prims.push(scritta(L.x - 14, giu - 8, `${lampada} N`, { corpo: 11, tinta: 'blu', ancora: 'fine' }));
+  prims.push(scritta(300, 142, '', { chiave: 'fis.p4.risZero', corpo: 11, tinta: 'verde' }));
+  // L'auto a velocità costante: forza motrice in avanti, attrito e aria indietro.
+  prims.push(scritta(200, 178, '', { chiave: 'fis.p4.autoCostante', corpo: 12 }));
+  prims.push(segmento(P(30, strada), P(370, strada), 'base', 2.4));
+  prims.push(rettangolo(A.x, A.y, A.largo, A.alto, 'pieno', 'blu', 1.6));
+  prims.push(rettangolo(A.x + 22, A.y - 16, 56, 16, 'pieno', 'blu', 1.6));
+  for (const x of [A.x + 22, A.x + A.largo - 22]) prims.push({ t: 'cerchio', c: P(x, strada - 6), r: 6, riempi: 'grigio', bordo: 'base', spessore: 1.2 });
+  const yA = A.y + A.alto / 2;
+  const avanti = A.x + A.largo + auto * pxAuto;
+  const indietro = A.x - auto * pxAuto;
+  prims.push(freccia(P(A.x + A.largo, yA), P(avanti, yA), 'rosso', 2.6));
+  prims.push(freccia(P(A.x, yA), P(indietro, yA), 'ocra', 2.6));
+  prims.push(scritta((A.x + A.largo + avanti) / 2, yA - 14, `${auto} N`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta((A.x + indietro) / 2, yA - 14, `${auto} N`, { corpo: 11, tinta: 'ocra' }));
+  prims.push(scritta((A.x + A.largo + avanti) / 2, strada + 14, '', { chiave: 'fis.p4.forzaMotrice', corpo: 11, tinta: 'rosso', peso: 'normale' }));
+  prims.push(scritta((A.x + indietro) / 2, strada + 14, '', { chiave: 'fis.p4.attritoAria', corpo: 11, tinta: 'ocra', peso: 'normale' }));
+  prims.push(scritta(200, 290, '', { chiave: 'fis.p4.risZero', corpo: 11, tinta: 'verde' }));
+  registra('fis-p4-equilibrio', fig(400, 304, prims, 'fis.p4.equilibrioDid'));
+}
+
+// Lezione 12: il principio d'inerzia. Lo stesso disco a 0, 2 e 4 s: sul ghiaccio tratti uguali (velocità costante),
+// sul tappeto tratti sempre più corti finché si ferma. Velocità in verde, attrito in rosso.
+export const GHIACCIO = { x0: 40, righe: [72, 182], r: 9, superficie: 11 };
+{
+  const { v0, frenata, tempi, pxMetro, pxV, pxAttrito } = DATI_P4C.inerzia;
+  const { x0, righe, r, superficie } = GHIACCIO;
+  const prims: Prim[] = [];
+  const casi: [string, (t: number) => number, (t: number) => number, Tinta, Tinta][] = [
+    ['fis.p4.ghiaccio', (t) => v0 * t, () => v0, 'pieno', 'blu'],
+    ['fis.p4.tappeto', (t) => v0 * t - (frenata * t * t) / 2, (t) => v0 - frenata * t, 'pienoOcra', 'ocra'],
+  ];
+  casi.forEach(([chiave, x, v, riempi, bordo], i) => {
+    const y = righe[i];
+    prims.push(scritta(200, y - 54, '', { chiave, corpo: 12 }));
+    prims.push(segmento(P(20, y + superficie), P(380, y + superficie), bordo, i === 0 ? 1.6 : 3));
+    tempi.forEach((t, k) => {
+      const cx = x0 + x(t) * pxMetro;
+      prims.push(scritta(cx, y - 24, `${t} s`, { corpo: 11 }));
+      prims.push({ t: 'cerchio', c: P(cx, y), r, riempi, bordo, spessore: 1.6 });
+      const vel = v(t);
+      if (vel > 0) prims.push(freccia(P(cx + r, y), P(cx + r + vel * pxV, y), 'verde', 2.2));
+      if (i === 1 && vel > 0) prims.push(freccia(P(cx - r, y), P(cx - r - pxAttrito, y), 'rosso', 2.2));
+      if (i === 1 && vel === 0) prims.push(scritta(cx + r + 6, y, '', { chiave: 'fis.p4.fermo', corpo: 11, ancora: 'inizio', peso: 'normale' }));
+      if (k > 0) {
+        const prima = x0 + x(tempi[k - 1]) * pxMetro;
+        prims.push(scritta((prima + cx) / 2, y + superficie + 14, `${x(t) - x(tempi[k - 1])} m`, { corpo: 11, tinta: 'tenue', peso: 'normale' }));
+      }
+    });
+  });
+  prims.push(...legenda(242, [['verde', 'fis.p4.legVelocita'], ['rosso', 'fis.p4.legAttrito']], 60, 170));
+  registra('fis-p4-ghiaccio', fig(400, 258, prims, 'fis.p4.ghiaccioDid'));
+}
+
+// Lezione 13: il secondo principio. a = F : m per 2 kg e 4 kg: rette per l'origine; con la stessa forza di 12 N la massa
+// doppia prende metà accelerazione (6 e 3 m/s²).
+{
+  const { masse, forze, confronto } = DATI_P4C.secondo;
+  const g = piano(400, 290, { xmin: 0, xmax: 20, ymin: 0, ymax: 10, passoX: 4, passoY: 2, nomeX: 'F (N)', nomeY: 'a (m/s²)', griglia: false, margine: { sx: 76, dx: 70 } });
+  const alto = confronto / masse[0].m;
+  const basso = confronto / masse[1].m;
+  g.segmento(confronto, basso, confronto, alto, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  for (const { m, tinta } of masse) {
+    g.segmento(0, 0, 20, 20 / m, { tinta, spessore: 3 });
+    for (const f of forze) g.punto(f, f / m, { tinta, r: 3.5 });
+  }
+  const prims: Prim[] = [...g.prims];
+  for (const { m, tinta } of masse) {
+    const fine = g.P(20, 20 / m);
+    prims.push(scritta(fine.x + 10, fine.y, `${m} kg`, { corpo: 12, tinta, ancora: 'inizio' }));
+    const p = g.P(confronto, confronto / m);
+    prims.push(scritta(p.x + 8, p.y + 11, `${confronto / m} m/s²`, { corpo: 11, tinta, ancora: 'inizio' }));
+  }
+  registra('fis-p4-secondo', fig(400, 290, prims, 'fis.p4.secondoDid'));
+}
+
+// Lezione 14: il terzo principio. A spinge B e B spinge A: due forze di 120 N uguali e opposte, ognuna su un corpo diverso,
+// disegnate dal punto di contatto. Con masse diverse, accelerazioni diverse.
+export const TERZO = { contatto: 160, suolo: 124, A: { largo: 50, alto: 60 }, B: { largo: 70, alto: 80 }, yF: 109 };
+{
+  const { mA, mB, forza, pxN } = DATI_P4C.terzo;
+  const { contatto, suolo, A, B, yF } = TERZO;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(20, suolo), P(380, suolo), 'tenue', 2.4));
+  prims.push(rettangolo(contatto - A.largo, suolo - A.alto, A.largo, A.alto, undefined, 'rosso', 1.8));
+  prims.push(rettangolo(contatto, suolo - B.alto, B.largo, B.alto, undefined, 'blu', 1.8));
+  prims.push(scritta(contatto - A.largo / 2, suolo - A.alto + 14, 'A', { corpo: 13, tinta: 'rosso' }));
+  prims.push(scritta(contatto - A.largo / 2, suolo - A.alto + 30, `${mA} kg`, { corpo: 11, peso: 'normale' }));
+  prims.push(scritta(contatto + B.largo / 2, suolo - B.alto + 14, 'B', { corpo: 13, tinta: 'blu' }));
+  prims.push(scritta(contatto + B.largo / 2, suolo - B.alto + 30, `${mB} kg`, { corpo: 11, peso: 'normale' }));
+  const sx = contatto - forza * pxN;
+  const dx = contatto + forza * pxN;
+  // La forza di B su A agisce su A (rossa, verso sinistra); quella di A su B agisce su B (blu, verso destra).
+  prims.push(freccia(P(contatto, yF), P(sx, yF), 'rosso', 2.6));
+  prims.push(freccia(P(contatto, yF), P(dx, yF), 'blu', 2.6));
+  prims.push(scritta(sx - 6, yF - 14, '', { chiave: 'fis.p4.bSuA', corpo: 11, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta(sx - 6, yF + 1, `${forza} N`, { corpo: 11, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta(dx + 6, yF - 14, '', { chiave: 'fis.p4.aSuB', corpo: 11, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(dx + 6, yF + 1, `${forza} N`, { corpo: 11, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(100, suolo + 26, '', { chiave: 'fis.p4.accA', corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(300, suolo + 26, '', { chiave: 'fis.p4.accB', corpo: 11, tinta: 'blu' }));
+  registra('fis-p4-terzo', fig(400, 168, prims, 'fis.p4.terzoDid'));
+}
+
+// Lezione 15: le tre leggi in tre riquadri: risultante zero e velocità costante; una forza e un'accelerazione nello stesso
+// verso; due forze uguali e opposte su due corpi che si toccano.
+export const LEGGI = { centri: [68, 200, 332], divisori: [134, 266], y: 86, largo: 34, alto: 24, lung: 30 };
+{
+  const { centri, divisori, y, largo, alto, lung } = LEGGI;
+  const prims: Prim[] = [];
+  for (const x of divisori) prims.push(segmento(P(x, 8), P(x, 158), 'tenue', 1.2, true));
+  ['fis.p4.legge1', 'fis.p4.legge2', 'fis.p4.legge3'].forEach((k, i) => prims.push(scritta(centri[i], 18, '', { chiave: k, corpo: 12 })));
+  // 1: due forze uguali e opposte sullo stesso corpo.
+  const c1 = centri[0];
+  prims.push(rettangolo(c1 - largo / 2, y - alto / 2, largo, alto, 'pieno', 'blu', 1.6));
+  prims.push(freccia(P(c1 - largo / 2, y), P(c1 - largo / 2 - lung, y), 'rosso', 2.4));
+  prims.push(freccia(P(c1 + largo / 2, y), P(c1 + largo / 2 + lung, y), 'rosso', 2.4));
+  prims.push(scritta(c1, 130, '', { chiave: 'fis.p4.risZero', corpo: 10, tinta: 'verde' }));
+  prims.push(scritta(c1, 148, '', { chiave: 'fis.p4.vCostante', corpo: 10, peso: 'normale' }));
+  // 2: una forza e l'accelerazione nello stesso verso.
+  const c2 = centri[1];
+  prims.push(rettangolo(c2 - largo / 2, y - alto / 2, largo, alto, 'pieno', 'blu', 1.6));
+  prims.push(freccia(P(c2 + largo / 2, y), P(c2 + largo / 2 + lung + 10, y), 'rosso', 2.4));
+  prims.push(freccia(P(c2 - 14, y - alto / 2 - 12), P(c2 + 18, y - alto / 2 - 12), 'verde', 1.8));
+  prims.push(scritta(c2 + 32, y - alto / 2 - 12, 'a', { corpo: 12, tinta: 'verde', ancora: 'inizio', corsivo: true }));
+  prims.push(scritta(c2 + largo / 2 + lung / 2 + 5, y + 14, 'F', { corpo: 12, tinta: 'rosso', corsivo: true }));
+  prims.push(scritta(c2, 139, '', { chiave: 'fis.p4.aFm', corpo: 11, tinta: 'rosso' }));
+  // 3: A e B si toccano; le due forze partono dal contatto, ognuna sul suo corpo.
+  const c3 = centri[2];
+  const yF = y + 6;
+  prims.push(rettangolo(c3 - largo, y - alto / 2, largo, alto, undefined, 'rosso', 1.6));
+  prims.push(rettangolo(c3, y - alto / 2, largo, alto, undefined, 'blu', 1.6));
+  prims.push(scritta(c3 - largo / 2, y - 5, 'A', { corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(c3 + largo / 2, y - 5, 'B', { corpo: 10, tinta: 'blu' }));
+  prims.push(freccia(P(c3, yF), P(c3 - largo - 10, yF), 'rosso', 2.4));
+  prims.push(freccia(P(c3, yF), P(c3 + largo + 10, yF), 'blu', 2.4));
+  prims.push(scritta(c3, 139, '', { chiave: 'fis.p4.coppia', corpo: 10, peso: 'normale' }));
+  registra('fis-p4-leggi', fig(400, 166, prims, 'fis.p4.leggiDid'));
+}

@@ -11,7 +11,7 @@ così una sessione nuova riparte esattamente da qui.
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 4 – Dinamica | 20 | 10 di 21 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
+| 4 – Dinamica | 20 | 15 di 21 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,13 +21,13 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco C: posizioni 411–415 (le forze equilibrate, il primo
-principio di Newton, il secondo principio di Newton, il terzo principio di Newton, le tre leggi della dinamica), dopo aver letto
-le fonti ufficiali. Le lezioni vecchie « Seconda legge di Newton » e « Prima e terza legge di Newton » hanno già i titoli più
-naturali: le lezioni nuove devono averne di diversi (indice unico del curriculum sui titoli), citarle con il loro titolo e
-aggiungere qualcosa (per esempio la risultante uguale a zero, l'equilibrio, le coppie di forze del terzo principio, che non sono
-peso e forza normale). Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–410.
+**Prossimo punto da sviluppare:** la parte 4, « Dinamica », blocco D: posizioni 416–420 (la risultante delle forze,
+l'equilibrio dei corpi, il piano inclinato, la forza centripeta, applicazioni delle leggi di Newton), poi il ripasso 490, dopo aver
+letto le fonti ufficiali. Prima di scrivere, controllare nel curriculum che i titoli non esistano già (indice unico sui titoli
+italiani) e rileggere le lezioni vecchie « Che cos'è una forza » (la risultante) e la 320 sul moto circolare uniforme: le lezioni
+nuove le citano e aggiungono qualcosa. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con
+l'utente.
+Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–415.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -118,8 +118,13 @@ Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 erro
 | 408 | fis-p4-08-hooke | La legge di Hooke | 35 | 34 | fis-p4-hooke |
 | 409 | fis-p4-09-attrito | La forza di attrito | 35 | 35 | fis-p4-attrito |
 | 410 | fis-p4-10-normale | La forza normale | 35 | 35 | fis-p4-normale |
+| 411 | fis-p4-11-equilibrio | Le forze equilibrate | 35 | 36 | fis-p4-equilibrio |
+| 412 | fis-p4-12-inerzia | Il primo principio della dinamica | 35 | 37 | fis-p4-ghiaccio |
+| 413 | fis-p4-13-secondo-principio | Il secondo principio della dinamica | 35 | 37 | fis-p4-secondo |
+| 414 | fis-p4-14-terzo-principio | Il terzo principio della dinamica: azione e reazione | 35 | 37 | fis-p4-terzo |
+| 415 | fis-p4-15-tre-leggi | Le tre leggi della dinamica | 35 | 35 | fis-p4-leggi |
 
-Parte 4 finora: 350 attività per lingua (1400 nelle quattro lingue), 275 errori tipici per lingua.
+Parte 4 finora: 525 attività per lingua (2100 nelle quattro lingue), 457 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -264,6 +269,26 @@ avverte di non confondere N forza normale con N newton), coefficienti μs/μd (i
 rapporto inverso F : Δl; usa l'esercizio di LEIFIphysik (molla di 15 cm, 0,60 N, 25 cm: k = 0,06 N/cm) e l'auto di OpenStax
 (784 N, 1,2 cm). La storia: Hooke trovò un primo caso nel 1660 lavorando alle molle degli orologi e annunciò la legge generale
 nella lezione « Of Spring » del 1678 (MacTutor).
+
+Parte 4, lezioni 11–15 (25 dicembre 2026): titoli fr « Les forces équilibrées », « Le principe d'inertie », « Le principe
+fondamental de la dynamique », « Le principe des actions réciproques », « Les trois lois de Newton »; de « Das Kräftegleichgewicht »,
+« Das Trägheitsprinzip », « Das Aktionsprinzip », « Das Wechselwirkungsprinzip », « Die drei Newtonschen Gesetze » (i nomi di
+LEIFIphysik); en « Balanced forces », « The first law of motion: inertia », « The second law of motion », « The third law of motion:
+action and reaction », « Newton's three laws of motion ». Le lezioni vecchie « Seconda legge di Newton » e « Prima e terza legge di
+Newton » tengono i titoli più naturali: le nuove si chiamano « primo / secondo / terzo principio della dinamica », le citano con il
+loro titolo in ogni lingua e aggiungono: la risultante zero anche in moto (il ciclista di LEIFIphysik, l'auto e il rimorchio a
+velocità costante), la forza che manca per l'equilibrio, l'enunciato dei Principia (1687, MacTutor; in inglese citato alla lettera
+dalla traduzione del 1846 su Wikisource, nelle altre lingue tradotto da noi), il talco, l'olio e il tavolo ad aria di OpenStax,
+Galileo che ebbe l'idea e Newton che la chiarì, la velocità come valore e direzione (in curva serve una forza), a ∝ F e a ∝ 1 : m,
+1 N = 1 kg · m/s², la direzione dell'accelerazione che non è sempre quella del moto (la macchinina che cade dal tavolo), il dito e la
+pietra e il cavallo di Newton, la calamita e il ferro sui carrelli e la fune sugli skateboard di LEIFIphysik, il velocista e la
+Terra, il razzo che funziona meglio nel vuoto, la differenza fra coppia di azione e reazione e forze equilibrate (« Reactio muss,
+Gleichgewicht kann sein », LEIFIphysik; peso e forza normale del libro non sono una coppia), e nella 415 il metodo in quattro passi
+di OpenStax 4.6 con il diagramma di corpo libero (fr « diagramme du corps isolé », de « Freikörperbild », en « free-body diagram »).
+Gli esempi « capitolo 4, esempio 1 » e « esempio 3 » di OpenStax (il tosaerba, 2,1 m/s²; il professore e il carrello, 1,5 m/s²)
+sono scritti così perché il costruttore rifiuta « 4.1 » con il punto in italiano e francese. In francese la seconda legge è il
+« principe fondamental de la dynamique », la terza il « principe des actions réciproques »; in italiano la seconda è detta anche
+« legge fondamentale della dinamica ».
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -412,6 +437,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   nei commenti, l'aiuto `legenda`, l'import di `piano` e le figure `fis-p4-inerzia`, `fis-p4-elastica`, `fis-p4-hooke`,
   `fis-p4-attrito`, `fis-p4-normale` (costanti esportate `INERZIA`, `ELASTICA`, `HOOKE_SCRITTE`, `ATTRITO_SCRITTE`, `NORMALE`);
   22 chiavi `fis.p4.*` nuove (46 in tutto); 5 test nuovi in `tests/fisicaP4.test.cjs` (16 in tutto). Nessun altro file cambiato.
+- Parte 4, lezioni 11–15 (25 dicembre 2026), solo aggiunte nello stesso file `figureFisicaP4.ts`: dati `DATI_P4C` con le fonti
+  nei commenti e le figure `fis-p4-equilibrio` (tre corpi con risultante zero, ognuno con la sua scala), `fis-p4-ghiaccio` (lo
+  stesso disco sul ghiaccio e sul tappeto a 0, 2 e 4 s), `fis-p4-secondo` (a in funzione di F per 2 e 4 kg, con `piano`),
+  `fis-p4-terzo` (A di 40 kg e B di 80 kg, due forze di 120 N dal punto di contatto) e `fis-p4-leggi` (un riquadro per legge);
+  costanti esportate `EQUILIBRIO`, `GHIACCIO`, `TERZO`, `LEGGI`; 27 chiavi `fis.p4.*` nuove (73 in tutto); 5 test nuovi in
+  `tests/fisicaP4.test.cjs` (21 in tutto). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -612,6 +643,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   quoziente costante, validità limitata con 4000 N, l'esercizio della molla di 15 cm) e « Haft-, Gleit- und Rollreibung »
   (spinta in equilibrio con l'attrito radente a velocità costante, statico più grande, rulli); MacTutor « Robert Hooke » (1660
   e 1678, « Of Spring »; fonte già nel database). La pagina LEIFIphysik « Gewichtskraft » della lezione 5 è citata anche dalla 6.
+- Parte 4, lezioni 11–15 (lette online il 25.12.2026): LEIFIphysik « 1. NEWTON'sches Gesetz (Trägheitsgesetz) » (il moto
+  uniforme come stato « normale » per Galilei e Newton, il ciclista che pedala per equilibrare l'attrito, la frenata, la palla nel
+  treno), « 2. NEWTON'sches Gesetz (Aktionsprinzip) » (a ∝ F, a ∝ 1 : m, F = m · a, 1 N = 1 kg · m/s², il corpo che non va per
+  forza nella direzione della forza, il primo principio come caso particolare), « 3. NEWTON'sches Gesetz (Wechselwirkungsprinzip) »
+  (coppie su due corpi diversi, calamita e ferro, skateboard, velocista e blocchi, remi, eliche, razzi) e « Wechselwirkung
+  ungleich Gleichgewicht » (« Reactio muss, Gleichgewicht kann sein », le due auto e il blocco, il sollevatore di pesi);
+  OpenStax, College Physics 2e, 4.2 (già nel database), 4.3 « Newton's Second Law of Motion: Concept of a System » (enunciato,
+  forze esterne e interne, auto e pallone, il tosaerba), 4.4 « Newton's Third Law of Motion: Symmetry in Forces » (il nuotatore,
+  camminare, la ghiaia, il razzo nel vuoto, elicotteri, uccelli, polpi, il professore e il carrello) e 4.6 « Problem-Solving
+  Strategies » (i quattro passi, il diagramma di corpo libero, il controllo delle unità); Wikisource, Newton, « The Mathematical
+  Principles of Natural Philosophy (1846) », « Axioms, or Laws of Motion » (le tre leggi, il dito e la pietra, il cavallo e la
+  pietra, « a double force will generate double the motion »); MacTutor « Isaac Newton » (i Principia del 1687, scritti su invito
+  di Halley).
 
 ## Test effettuati
 
@@ -811,6 +855,22 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (406 it, 407 fr, 408 de, 409 en, 410 it: 35 schede,
   calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (il pedice di Fₙ
   si vede, il grafico dell'attrito nella lezione e negli esercizi).
+- 25.12.2026, parte 4, lezioni 411–415: `npm run test:math` 1222/1222 (5 test nuovi in `tests/fisicaP4.test.cjs`: in ogni
+  riquadro delle forze equilibrate due frecce sullo stesso corpo, lunghe quanto la loro forza e con somma zero; il disco sul
+  ghiaccio e sul tappeto confrontato con una simulazione passo per passo, tratti uguali sul ghiaccio, attrito costante e opposto al
+  moto solo sul tappeto; le rette a–F per l'origine con pendenza 1 : m lette dagli assi, massa doppia e metà accelerazione; le due
+  forze di 120 N dal punto di contatto, ognuna sul corpo del suo colore, e le accelerazioni 3 e 1,5 nelle quattro lingue; i tre
+  riquadri delle leggi; il primo giro trovò etichette che uscivano dal riquadro in francese e tedesco e « a » e « F » sovrapposte,
+  spostate); figure guardate in tedesco e francese; controllo dei tipi senza errori; costruttore: nessun problema (corpo fra 5591
+  e 7032 caratteri; ha trovato « 4.1 » con il punto in italiano e francese, riscritto); un segnaposto di figura finito nel
+  suggerimento di un esercizio guidato della 414 è stato spostato nella domanda; prova delle risposte: 67 968 prove sulle 73
+  lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia
+  locale (700 esercizi, 728 errori tipici nelle 4 lingue; migrazioni `fisica_p4c_import_temporaneo` e `_pulizia`, la pulizia al
+  primo tentativo: to_regclass nullo, 0 funzioni; dopo: 889 lezioni, 2667 traduzioni, 889 righe di curriculum, 402 lesson_meta);
+  browser: 292/292 pagine di lezione (73 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (411 it, 412 fr,
+  413 de, 414 en, 415 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript),
+  schermate guardate. Guardando la 412 in francese, la frase sul tavolo da air hockey suonava male: corretta nella copia locale e
+  nel database con una sola sostituzione (impronta md5 uguale alla copia locale, traduzioni vecchie invariate).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
