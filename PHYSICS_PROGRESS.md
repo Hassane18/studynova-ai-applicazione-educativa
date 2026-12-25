@@ -654,6 +654,21 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   scheda Esercizi di tutte e cinque le lezioni nuove (311 it, 312 fr, 313 de, 314 en, 315 it: 35 schede, calcolatrice,
   errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (x₀ e il pedice si
   vedono bene).
+- 25.12.2026, parte 3 lezioni 16–20: `npm run test:math` 1198/1200 al primo giro: due scritte toccavano una linea (le
+  velocità delle palle a terra nel lancio toccavano il suolo; il nome « v (m/s) » del grafico velocità-tempo attraversava
+  l'asse, perché `piano` lo metteva a destra con il margine 62): scritte delle palle a terra alzate di 13 unità e margine
+  sinistro 74, poi 1200/1200 (5 test nuovi che rileggono le figure dal disegno: i punti del carrello a 0, 1, 4, 9, 16 m con
+  1, 3, 5, 7 m scritti fra loro e la tabella delle velocità; le pendenze 3, 0 e −6 m/s² e il triangolo 2 s / 6 m/s; le palle
+  della caduta a 0, 5, 20, 45 m sul righello con frecce lunghe come v; le palle del lancio a 15 e 20 m con le velocità
+  ±10 e ±20; il cerchio di raggio 4 m con la velocità tangente e l'accelerazione verso il centro); fogli di prova in
+  francese e tedesco guardati; controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 4587 e 5995
+  caratteri); prova delle risposte: 50 804 prove sulle 57 lezioni, 0 errori; database: righe vecchie con le stesse impronte
+  md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 368 errori tipici nelle 4 lingue;
+  migrazioni `fisica_p3d_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 873 lezioni, 2619
+  traduzioni, 873 righe di curriculum, 386 lesson_meta); browser: 228/228 pagine di lezione (57 lezioni × 4 lingue) e
+  scheda Esercizi di tutte e cinque le lezioni nuove (316 it, 317 fr, 318 de, 319 en, 320 it: 35 schede, calcolatrice,
+  errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (½, v₀, t² e π si vedono
+  bene).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
