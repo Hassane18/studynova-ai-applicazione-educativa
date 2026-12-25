@@ -156,6 +156,121 @@ test('lo spazio percorso: 300 m verso est più 400 m verso nord, in scala; la li
   }
 });
 
+test('lo spostamento: andata da 1 a 6 m e ritorno a 3 m, in scala; spazio percorso 8 m, spostamento +2 m', () => {
+  const D2 = FP.DATI_P3B.spostamento;
+  const { o, px, asse } = FP.SPOSTAMENTO;
+  const g = grezze('fis-p3-spostamento');
+  const m = (x) => (x - o) / px;
+  const rosse = g.filter((q) => q.t === 'freccia' && q.tinta === 'rosso');
+  assert.equal(rosse.length, 2);
+  const [andata, ritorno] = rosse;
+  assert.ok(vicino(m(andata.da.x), D2.partenza) && vicino(m(andata.a.x), D2.svolta), 'andata da 1 a 6 m');
+  assert.ok(vicino(m(ritorno.da.x), D2.svolta) && vicino(m(ritorno.a.x), D2.arrivo), 'ritorno da 6 a 3 m');
+  assert.ok(andata.a.x > andata.da.x && ritorno.a.x < ritorno.da.x, 'prima avanti, poi indietro');
+  const percorso = Math.abs(m(andata.a.x) - m(andata.da.x)) + Math.abs(m(ritorno.a.x) - m(ritorno.da.x));
+  const blu = g.find((q) => q.t === 'freccia' && q.tinta === 'blu');
+  const spost = m(blu.a.x) - m(blu.da.x);
+  assert.ok(vicino(percorso, 8) && vicino(spost, 2), `${percorso} m e ${spost} m`);
+  // La freccia blu parte dove parte la strada e finisce dove finisce.
+  assert.ok(vicino(blu.da.x, andata.da.x) && vicino(blu.a.x, ritorno.a.x));
+  // I pallini sull'asse: verde alla partenza, blu all'arrivo; le tacche da 0 a 8 m.
+  const pallino = (tinta) => g.find((q) => q.t === 'cerchio' && q.riempi === tinta);
+  assert.ok(vicino(m(pallino('verde').c.x), D2.partenza) && vicino(pallino('verde').c.y, asse));
+  assert.ok(vicino(m(pallino('blu').c.x), D2.arrivo) && vicino(pallino('blu').c.y, asse));
+  const t = testi('fis-p3-spostamento');
+  for (let k = 0; k <= 8; k++) assert.ok(t.some((s) => s.testo === String(k) && vicino(m(s.p.x), k) && s.p.y > asse), `tacca ${k}`);
+  assert.ok(t.some((s) => s.testo === `Δx = +${D2.arrivo - D2.partenza} m`));
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.somma8'], l), [5, 3, 8], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.delta2'], l), [D2.arrivo, D2.partenza, D2.arrivo - D2.partenza], l);
+  }
+});
+
+test('il tempo: gli istanti 4 s e 16 s sui loro punti della linea del tempo, il tratto blu fra loro è Δt = 12 s', () => {
+  const D2 = FP.DATI_P3B.tempo;
+  const { o, px, asse } = FP.TEMPO;
+  const g = grezze('fis-p3-tempo');
+  const s = (x) => (x - o) / px;
+  const verde = g.find((q) => q.t === 'cerchio' && q.riempi === 'verde');
+  const rosso = g.find((q) => q.t === 'cerchio' && q.riempi === 'rosso');
+  assert.ok(vicino(s(verde.c.x), D2.inizio) && vicino(s(rosso.c.x), D2.fine));
+  assert.ok(vicino(verde.c.y, asse) && vicino(rosso.c.y, asse));
+  // Il tratto blu spesso sull'asse è proprio l'intervallo fra i due istanti.
+  const tratto = g.find((q) => q.t === 'linea' && q.tinta === 'blu' && q.spessore >= 4);
+  assert.ok(vicino(s(tratto.da.x), D2.inizio) && vicino(s(tratto.a.x), D2.fine) && vicino(tratto.da.y, asse));
+  const t = testi('fis-p3-tempo');
+  assert.ok(t.some((x) => x.testo === `Δt = ${D2.fine} s − ${D2.inizio} s = ${D2.fine - D2.inizio} s`));
+  assert.ok(t.some((x) => x.testo === `t₀ = ${D2.inizio} s` && vicino(x.p.x, verde.c.x)));
+  assert.ok(t.some((x) => x.testo === `t₁ = ${D2.fine} s` && vicino(x.p.x, rosso.c.x)));
+  for (let k = 0; k <= D2.max; k += 2) assert.ok(t.some((x) => x.testo === String(k) && vicino(s(x.p.x), k)), `secondo ${k}`);
+});
+
+test('la velocità: nello stesso tempo A fa 50 m e B 80 m, in scala sul righello; v = d : t in ogni lingua', () => {
+  const D2 = FP.DATI_P3B.velocita;
+  const { o, px } = FP.VELOCITA;
+  const g = grezze('fis-p3-velocita');
+  const m = (x) => (x - o) / px;
+  const blu = g.find((q) => q.t === 'freccia' && q.tinta === 'blu');
+  const rossa = g.find((q) => q.t === 'freccia' && q.tinta === 'rosso');
+  assert.ok(vicino(m(blu.da.x), 0) && vicino(m(blu.a.x), D2.a));
+  assert.ok(vicino(m(rossa.da.x), 0) && vicino(m(rossa.a.x), D2.b));
+  assert.ok(rossa.a.x > blu.a.x, 'B arriva più lontano');
+  const t = testi('fis-p3-velocita');
+  for (let k = 0; k <= 100; k += 20) assert.ok(t.some((x) => x.testo === String(k) && vicino(m(x.p.x), k)), `${k} m`);
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.velA'], l), [D2.a, D2.tempo, D2.a / D2.tempo], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.velB'], l), [D2.b, D2.tempo, D2.b / D2.tempo], l);
+  }
+});
+
+test('la velocità media: i tre tratti della gita in scala sulla barra del tempo, 18 km in 2 h = 9 km/h', () => {
+  const { tratti } = FP.DATI_P3B.media;
+  const { o, pxMin, barra } = FP.MEDIA;
+  const g = grezze('fis-p3-media');
+  const blocchi = g.filter((q) => q.t === 'poly' && vicino(q.punti[0].y, barra[0]) && vicino(q.punti[2].y, barra[1])).sort((a, b) => a.punti[0].x - b.punti[0].x);
+  assert.equal(blocchi.length, tratti.length);
+  let t = 0;
+  blocchi.forEach((q, i) => {
+    assert.ok(vicino((q.punti[0].x - o) / pxMin, t) && vicino((q.punti[1].x - q.punti[0].x) / pxMin, tratti[i].min), `tratto ${i + 1}`);
+    assert.equal(q.riempi, tratti[i].km === 0 ? 'pienoOcra' : 'pieno');
+    t += tratti[i].min;
+  });
+  const km = tratti.reduce((a, b) => a + b.km, 0);
+  assert.ok(km === 18 && t === 120 && km / (t / 60) === 9);
+  const tx = testi('fis-p3-media');
+  for (const tr of tratti.filter((x) => x.km > 0)) assert.ok(tx.some((x) => x.testo === `${tr.km} km`));
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.media18'], l), [12, 6, km], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.media2h'], l), [t, t / 60], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.media9'], l), [km, t / 60, km / (t / 60)], l);
+  }
+});
+
+test('il tachimetro: le tacche da 0 a 140 km/h sull’arco, la lancetta su 50 km/h', () => {
+  const { v, max } = FP.DATI_P3B.tachimetro;
+  const { c, r, inizio, ampiezza } = FP.TACHIMETRO;
+  const g = grezze('fis-p3-tachimetro');
+  // Rilegge il valore di un punto dal suo angolo attorno al centro.
+  const valore = (p) => {
+    let a = (Math.atan2(c.y - p.y, p.x - c.x) * 180) / Math.PI;
+    // Le tacche vanno da inizio (225°) a inizio − ampiezza (−45°): gli angoli si portano fra −90° e 270°.
+    if (a <= inizio - ampiezza - 45) a += 360;
+    return ((inizio - a) / ampiezza) * max;
+  };
+  const lancetta = g.find((q) => q.t === 'linea' && q.tinta === 'rosso');
+  assert.ok(vicino(lancetta.da.x, c.x) && vicino(lancetta.da.y, c.y));
+  assert.ok(Math.abs(valore(lancetta.a) - v) < 0.2, `la lancetta segna ${valore(lancetta.a)}`);
+  const t = testi('fis-p3-tachimetro');
+  for (let k = 0; k <= max; k += 20) {
+    const s = t.find((x) => x.testo === String(k));
+    assert.ok(s && Math.abs(valore(s.p) - k) < 0.3, `numero ${k}`);
+  }
+  const tacche = g.filter((q) => q.t === 'linea' && q.tinta === 'base');
+  assert.equal(tacche.length, max / 10 + 1);
+  for (const q of tacche) assert.ok(Math.hypot(q.a.x - c.x, q.a.y - c.y) <= r + 0.1, 'la tacca resta dentro il quadrante');
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.istantanea50'], l), [v], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -166,7 +281,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p3.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p3.'));
-  assert.equal(chiavi.length, 20);
+  assert.equal(chiavi.length, 39);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
 });
@@ -188,5 +303,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p3-asse', 'fis-p3-moto', 'fis-p3-percorso', 'fis-p3-traiettorie', 'fis-p3-treno']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p3-asse', 'fis-p3-media', 'fis-p3-moto', 'fis-p3-percorso', 'fis-p3-spostamento', 'fis-p3-tachimetro', 'fis-p3-tempo', 'fis-p3-traiettorie', 'fis-p3-treno', 'fis-p3-velocita']);
 });

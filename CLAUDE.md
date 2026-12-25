@@ -908,6 +908,15 @@ anything that must survive lives here instead.
   distance travelled is d in all four languages (v = d : t); it and de say many books write s. Earth speeds (about
   1674 km/h at the equator, 1160 km/h in Lugano) are computed from the NASA Earth Fact Sheet and the lesson says so. The
   scratchpad builder now compares true/false typical mistakes across languages (vero = vrai = richtig = true).
+  Part 3 lessons 6–10 (positions 306–310: displacement, time, speed and velocity, the average speed of a journey,
+  instantaneous speed) were loaded on 25 December 2026 with `fisica_p3b_import_temporaneo` / `_pulizia` (cleanup passed
+  first time); figures `fis-p3-spostamento`, `-tempo`, `-velocita`, `-media`, `-tachimetro` (data `DATI_P3B`). Topic 9 is
+  titled « La velocità media di un viaggio » (fr « La vitesse moyenne d'un trajet », de « Die mittlere Geschwindigkeit
+  einer Fahrt », en « The average speed of a journey ») because the old lesson at position 3 is « Velocità media »; topics
+  13 and 17 need new titles too (old « Moto rettilineo uniforme e grafici », « L'accelerazione »). Velocity is « velocità
+  vettoriale » / « vecteur vitesse » / « Geschwindigkeitsvektor » / « velocity », speed « velocità scalare » / « Betrag » /
+  « speed ». The Swiss limits 120 / 100 / 80 / 50 km/h come from ch.ch. Times of day in questions: 9:40 (it, en), 9 h 40
+  (fr), 9.40 Uhr (de).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

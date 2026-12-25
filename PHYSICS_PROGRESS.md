@@ -10,7 +10,7 @@ così una sessione nuova riparte esattamente da qui.
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
-| 3 – Cinematica | 20 | 5 di 21 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
+| 3 – Cinematica | 20 | 10 di 21 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,10 +21,12 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 3, argomenti 6–10 (lo spostamento, il tempo, la velocità, la velocità media,
-la velocità istantanea), posizioni 306–310, dopo aver letto le fonti ufficiali; poi 311–320 e il ripasso 390. Il filtro
+**Prossimo punto da sviluppare:** Parte 3, argomenti 11–15 (da km/h a m/s, da m/s a km/h, il moto rettilineo uniforme,
+la legge oraria, i grafici spazio-tempo), posizioni 311–315, dopo aver letto le fonti ufficiali; poi 316–320 e il ripasso
+390. Gli argomenti 13 e 17 hanno già una lezione vecchia con il titolo « naturale » (« Moto rettilineo uniforme e grafici »,
+« L'accelerazione »): le lezioni nuove devono avere un titolo diverso (indice unico del curriculum sui titoli). Il filtro
 per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–5.
+Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–10.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -84,8 +86,13 @@ Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori
 | 303 | fis-p3-03-posizione | La posizione di un corpo | 35 | 12 | fis-p3-asse |
 | 304 | fis-p3-04-traiettoria | La traiettoria | 35 | 9 | fis-p3-traiettorie |
 | 305 | fis-p3-05-spazio-percorso | Lo spazio percorso | 35 | 9 | fis-p3-percorso |
+| 306 | fis-p3-06-spostamento | Lo spostamento | 35 | 15 | fis-p3-spostamento |
+| 307 | fis-p3-07-tempo | Il tempo | 35 | 8 | fis-p3-tempo |
+| 308 | fis-p3-08-velocita | La velocità | 35 | 8 | fis-p3-velocita |
+| 309 | fis-p3-09-velocita-media | La velocità media di un viaggio | 35 | 13 | fis-p3-media |
+| 310 | fis-p3-10-velocita-istantanea | La velocità istantanea | 35 | 8 | fis-p3-tachimetro |
 
-Parte 3 finora: 175 attività per lingua (700 nelle quattro lingue), 54 errori tipici per lingua.
+Parte 3 finora: 350 attività per lingua (1400 nelle quattro lingue), 106 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -141,6 +148,17 @@ giorni ». Lo spazio percorso si scrive d in tutte e quattro le lingue, come la 
 italiano e quello tedesco dicono che molti libri scrivono s. Nel piano le posizioni si scrivono (x; y), in francese
 (x ; y), in inglese (x, y). Gli esercizi sono scritti con `fis/esercizi_comuni.py`; il costruttore ora confronta anche gli
 errori tipici vero/falso nelle quattro lingue (vero = vrai = richtig = true).
+Parte 3, lezioni 6–10 (25 dicembre 2026): titoli fr « Le déplacement », « Le temps », « La vitesse », « La vitesse moyenne
+d'un trajet », « La vitesse instantanée »; de « Die Verschiebung », « Die Zeit », « Die Geschwindigkeit », « Die mittlere
+Geschwindigkeit einer Fahrt », « Die Momentangeschwindigkeit »; en « Displacement », « Time », « Speed and velocity », « The
+average speed of a journey », « Instantaneous speed ». L'argomento 9 « Velocità media » ha già una lezione vecchia (posizione
+3) con quel titolo: la lezione nuova si chiama « La velocità media di un viaggio » e la cita con il suo titolo in ogni lingua
+(« Vitesse moyenne », « Mittlere Geschwindigkeit », « Average speed »). Lo spostamento si scrive Δx = x finale − x iniziale;
+la velocità vettoriale (fr vecteur vitesse / vitesse vectorielle, de Geschwindigkeitsvektor / vektorielle Geschwindigkeit,
+en velocity) è distinta dalla velocità scalare (en speed, de Betrag). I limiti svizzeri 120 / 100 / 80 / 50 km/h vengono da
+ch.ch e la lezione 310 dice che sono limiti di velocità istantanea. Il sasso che cade usa d ≈ 5 · t² (g arrotondato a
+10 m/s², come la lezione di matematica sulla derivata): le medie 25, 20,5, 20,05 m/s dopo 2 s sono rifatte in Python nei
+controlli. Gli orari nelle domande si scrivono 9:40 in italiano e in inglese, 9 h 40 in francese, 9.40 Uhr in tedesco.
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -259,6 +277,10 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   (nuovo, 11 test), 20 chiavi `fis.p3.*` nelle quattro lingue in `dict.ts` (solo aggiunte), e una riga ciascuno in
   `package.json` (le due liste di test:math), `figureSvg.ts`, `Figura.tsx` e `tests/misure.test.cjs` (prefissi `fis-p3-`,
   `es-fis-p3-`). Nessun altro file del codice è cambiato.
+  Per le lezioni 306–310 (25 dicembre 2026), solo aggiunte agli stessi file: dati `DATI_P3B`, figure `fis-p3-spostamento`,
+  `fis-p3-tempo`, `fis-p3-velocita`, `fis-p3-media`, `fis-p3-tachimetro` con le costanti esportate `SPOSTAMENTO`,
+  `xSpost`, `TEMPO`, `xTempo`, `VELOCITA`, `xVel`, `MEDIA`, `xMin`, `TACHIMETRO`, `angoloTachimetro`, `puntoTachimetro`;
+  19 chiavi `fis.p3.*` nuove (39 in tutto); 5 test nuovi in `tests/fisicaP3.test.cjs` (16 in tutto).
 
 ## Fonti consultate (verificate online)
 
@@ -399,6 +421,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   orbitale media 29,78 km/s); Wikipedia in italiano « Traiettoria » (luogo delle posizioni, nessuna informazione sulla
   velocità) e « Punto materiale » (voce segnalata come povera di fonti, usata solo per la definizione). L'etimologia di
   « cinematica » è presa da OpenStax e detta solo così (« un termine greco che vuol dire movimento »).
+- Parte 3, lezioni 6–10 (lette online il 24–25.12.2026): OpenStax, College Physics 2e, 2.1 « Displacement » (Δx = x_f − x_0,
+  il professore da 1,5 m a 3,5 m, il passeggero −4,0 m, 150 m percorsi e 2,0 m di spostamento), 2.2 (vettori e scalari) e
+  2.3 « Time, Velocity, and Speed » (il tempo è cambiamento; il pendolo 0,75 s; la lezione dalle 11:00 alle 11:50; Δt;
+  velocità vettoriale media −4 m in 5 s = −0,8 m/s; la media non dice che cosa succede in mezzo; la velocità istantanea come
+  media su un intervallo piccolissimo; il tachimetro mostra il valore, non la direzione; multe sulla velocità istantanea,
+  durata del viaggio con la media; il negozio a 6 km in 30 min: 12 km/h e velocità vettoriale media zero; −3,0 m/s → 3,0
+  m/s); OpenStax, Physics (high school), 2.1 (il ciclista) e 2.2 « Speed and Velocity » (150 km in 3,2 h ≈ 47 km/h, la
+  biglia 5,2 m in 1,8 s ≈ 2,9 m/s, ricontrollati il 25.12.2026); BIPM « SI defining constants » (il secondo e il cesio 133,
+  9 192 631 770 Hz); METAS « Realizzazione e diffusione dell'ora svizzera » (UTC(CH) a Berna-Wabern con orologi al cesio e
+  maser all'idrogeno, NTP con precisione di alcune decine di millisecondi); ch.ch « Driving over the speed limit » (120,
+  100, 80, 50 km/h).
 
 ## Test effettuati
 
@@ -520,6 +553,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   traduzioni, 858 righe di curriculum, 371 lesson_meta); browser: 168/168 pagine di lezione (42 lezioni × 4 lingue) e
   scheda Esercizi di tutte e cinque le lezioni nuove (301 it, 302 fr, 303 de, 304 en, 305 it: 35 schede, calcolatrice,
   errore tipico, procedimento, etichetta del livello), schermate guardate.
+- 25.12.2026, parte 3 lezioni 6–10: `npm run test:math` 1190/1190 (5 test nuovi che rileggono le figure dal disegno: le
+  frecce dello spostamento 1 → 6 → 3 m e lo spostamento +2 m; l'intervallo da 4 s a 16 s, Δt = 12 s; nello stesso tempo A
+  fa 50 m e B 80 m, in scala sul righello; i tratti della gita 12 km in 60 min, pausa di 30 min, 6 km in 30 min, media 9 km/h; la scala
+  del tachimetro da 0 a 140 con la lancetta a 50); un primo errore era nel test, non nella figura (l'angolo 225° letto come
+  −135°): corretto riportando gli angoli fra −90° e 270°; controllo dei tipi senza errori; costruttore: nessun problema
+  (corpi fra 3807 e 4970 caratteri); prova delle risposte: 41 896 prove sulle 47 lezioni, 0 errori; database: righe vecchie
+  con le stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 208 errori tipici
+  nelle 4 lingue; migrazioni `fisica_p3b_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 863
+  lezioni, 2589 traduzioni, 863 righe di curriculum, 376 lesson_meta); browser: 188/188 pagine di lezione (47 lezioni × 4 lingue) e
+  scheda Esercizi di tutte e cinque le lezioni nuove (306 it, 307 fr, 308 de, 309 en, 310 it: 35 schede, calcolatrice,
+  errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

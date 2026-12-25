@@ -175,3 +175,154 @@ export const PERCORSO = { k: 0.4, partenza: [80, 210] as [number, number] };
   prims.push(scritta(200, 248, '', { chiave: 'fis.p3.somma700', corpo: 12, tinta: 'rosso' }));
   registra('fis-p3-percorso', fig(400, 262, prims, 'fis.p3.percorsoDid'));
 }
+
+// I dati delle figure delle lezioni 6–10, riletti dai test.
+export const DATI_P3B = {
+  // Lezione 6: si parte da x = 1 m, si va fino a 6 m e si torna a 3 m (andata e ritorno, come il professore di OpenStax).
+  spostamento: { partenza: 1, svolta: 6, arrivo: 3 },
+  // Lezione 7: un cronometro; la gara comincia all'istante 4 s e finisce all'istante 16 s.
+  tempo: { inizio: 4, fine: 16, max: 20 },
+  // Lezione 8: due corridori nello stesso tempo, 10 s: A fa 50 m, B ne fa 80.
+  velocita: { tempo: 10, a: 50, b: 80 },
+  // Lezione 9: una gita in bicicletta: 12 km in 60 min, una pausa di 30 min, 6 km in 30 min.
+  media: { tratti: [{ km: 12, min: 60 }, { km: 0, min: 30 }, { km: 6, min: 30 }] },
+  // Lezione 10: il tachimetro segna 50 km/h, il limite generale nelle località (ch.ch).
+  tachimetro: { v: 50, max: 140 },
+};
+
+// Lezione 6: lo spostamento. Andata da 1 m a 6 m (5 m) e ritorno a 3 m (3 m): spazio percorso 8 m, spostamento +2 m.
+export const SPOSTAMENTO = { o: 40, px: 40, asse: 152, andata: 58, ritorno: 84, delta: 120 };
+export const xSpost = (m: number): number => SPOSTAMENTO.o + m * SPOSTAMENTO.px;
+{
+  const { asse, andata, ritorno, delta } = SPOSTAMENTO;
+  const { partenza, svolta, arrivo } = DATI_P3B.spostamento;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 24, '', { chiave: 'fis.p3.somma8', corpo: 12, tinta: 'rosso' }));
+  // La strada fatta, in rosso: andata e ritorno.
+  prims.push({ t: 'freccia', da: P(xSpost(partenza), andata), a: P(xSpost(svolta), andata), tinta: 'rosso', spessore: 2.4 });
+  prims.push(scritta((xSpost(partenza) + xSpost(svolta)) / 2, andata - 12, `${svolta - partenza} m`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(segmento(P(xSpost(svolta), andata), P(xSpost(svolta), ritorno), 'rosso', 1.4, true));
+  prims.push({ t: 'freccia', da: P(xSpost(svolta), ritorno), a: P(xSpost(arrivo), ritorno), tinta: 'rosso', spessore: 2.4 });
+  prims.push(scritta((xSpost(svolta) + xSpost(arrivo)) / 2, ritorno + 12, `${svolta - arrivo} m`, { corpo: 11, tinta: 'rosso' }));
+  // Lo spostamento, in blu: dalla partenza all'arrivo.
+  prims.push({ t: 'freccia', da: P(xSpost(partenza), delta), a: P(xSpost(arrivo), delta), tinta: 'blu', spessore: 2.8 });
+  prims.push(scritta(xSpost(arrivo) + 10, delta, `Δx = +${arrivo - partenza} m`, { corpo: 12, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(segmento(P(xSpost(partenza), andata + 6), P(xSpost(partenza), asse - 6), 'tenue', 1, true));
+  prims.push(segmento(P(xSpost(arrivo), ritorno + 6), P(xSpost(arrivo), asse - 6), 'tenue', 1, true));
+  // L'asse delle posizioni.
+  prims.push({ t: 'freccia', da: P(xSpost(-0.5), asse), a: P(xSpost(8.6), asse), tinta: 'base', spessore: 2 });
+  for (let m = 0; m <= 8; m++) {
+    prims.push(segmento(P(xSpost(m), asse - 5), P(xSpost(m), asse + 5), 'base', 1.6));
+    prims.push(scritta(xSpost(m), asse + 17, String(m), { corpo: 11, peso: 'normale' }));
+  }
+  prims.push(scritta(xSpost(8.6), asse - 16, 'x (m)', { corpo: 11, ancora: 'fine' }));
+  prims.push({ t: 'cerchio', c: P(xSpost(partenza), asse), r: 5, riempi: 'verde', bordo: 'verde', spessore: 1 });
+  prims.push({ t: 'cerchio', c: P(xSpost(arrivo), asse), r: 5, riempi: 'blu', bordo: 'blu', spessore: 1 });
+  prims.push(scritta(xSpost(partenza), asse + 33, '', { chiave: 'fis.p3.partenza', corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(xSpost(arrivo), asse + 33, '', { chiave: 'fis.p3.arrivo', corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(200, 212, '', { chiave: 'fis.p3.delta2', corpo: 12, tinta: 'blu' }));
+  registra('fis-p3-spostamento', fig(400, 228, prims, 'fis.p3.spostamentoDid'));
+}
+
+// Lezione 7: il tempo. Gli istanti sono punti della linea del tempo; l'intervallo Δt è il tratto fra due istanti.
+export const TEMPO = { o: 40, px: 16, asse: 92, quota: 50 };
+export const xTempo = (s: number): number => TEMPO.o + s * TEMPO.px;
+{
+  const { asse, quota } = TEMPO;
+  const { inizio, fine, max } = DATI_P3B.tempo;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 30, `Δt = ${fine} s − ${inizio} s = ${fine - inizio} s`, { corpo: 13, tinta: 'blu' }));
+  prims.push(segmento(P(xTempo(inizio), quota), P(xTempo(fine), quota), 'blu', 1.6));
+  for (const s of [inizio, fine]) prims.push(segmento(P(xTempo(s), quota - 6), P(xTempo(s), quota + 6), 'blu', 1.6));
+  prims.push({ t: 'freccia', da: P(xTempo(-0.6), asse), a: P(xTempo(max + 0.9), asse), tinta: 'base', spessore: 2 });
+  prims.push(segmento(P(xTempo(inizio), asse), P(xTempo(fine), asse), 'blu', 5));
+  for (let s = 0; s <= max; s++) {
+    const lunga = s % 2 === 0;
+    prims.push(segmento(P(xTempo(s), asse - (lunga ? 5 : 3)), P(xTempo(s), asse + (lunga ? 5 : 3)), 'base', lunga ? 1.6 : 1));
+    if (lunga) prims.push(scritta(xTempo(s), asse + 17, String(s), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xTempo(max + 0.9), asse - 16, 't (s)', { corpo: 11, ancora: 'fine' }));
+  prims.push({ t: 'cerchio', c: P(xTempo(inizio), asse), r: 5, riempi: 'verde', bordo: 'verde', spessore: 1 });
+  prims.push({ t: 'cerchio', c: P(xTempo(fine), asse), r: 5, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+  prims.push(scritta(xTempo(inizio), 72, `t₀ = ${inizio} s`, { corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(xTempo(fine), 72, `t₁ = ${fine} s`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(200, 134, '', { chiave: 'fis.p3.istante', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(200, 154, '', { chiave: 'fis.p3.intervallo', corpo: 11, peso: 'normale', tinta: 'blu' }));
+  registra('fis-p3-tempo', fig(400, 170, prims, 'fis.p3.tempoDid'));
+}
+
+// Lezione 8: la velocità. Nello stesso tempo, 10 s, A fa 50 m e B fa 80 m: B è più veloce.
+export const VELOCITA = { o: 40, px: 3, corsie: [62, 112], righello: 142 };
+export const xVel = (m: number): number => VELOCITA.o + m * VELOCITA.px;
+{
+  const { corsie, righello } = VELOCITA;
+  const { a, b } = DATI_P3B.velocita;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(xVel(0), 30), P(xVel(0), righello), 'tenue', 1.4, true));
+  [a, b].forEach((m, i) => {
+    const y = corsie[i];
+    prims.push(segmento(P(xVel(0), y + 14), P(xVel(100), y + 14), 'tenue', 1));
+    prims.push({ t: 'freccia', da: P(xVel(0), y), a: P(xVel(m), y), tinta: i === 0 ? 'blu' : 'rosso', spessore: 3 });
+    prims.push({ t: 'cerchio', c: P(xVel(m), y), r: 5, riempi: i === 0 ? 'pieno' : 'pienoRosso', bordo: i === 0 ? 'blu' : 'rosso', spessore: 1.4 });
+    prims.push(scritta(xVel(0) + 4, y - 16, '', { chiave: i === 0 ? 'fis.p3.velA' : 'fis.p3.velB', corpo: 11, tinta: i === 0 ? 'blu' : 'rosso', ancora: 'inizio' }));
+  });
+  prims.push(segmento(P(xVel(0), righello), P(xVel(100), righello), 'base', 1.6));
+  for (let m = 0; m <= 100; m += 10) {
+    prims.push(segmento(P(xVel(m), righello - 4), P(xVel(m), righello + 4), 'base', 1.4));
+    if (m % 20 === 0) prims.push(scritta(xVel(m), righello + 16, String(m), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xVel(100) + 12, righello, 'm', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(200, 184, '', { chiave: 'fis.p3.stessoTempo', corpo: 11 }));
+  registra('fis-p3-velocita', fig(400, 200, prims, 'fis.p3.velocitaDid'));
+}
+
+// Lezione 9: la velocità media di una gita in bicicletta: tutto lo spazio diviso tutto il tempo, pausa compresa.
+export const MEDIA = { o: 40, pxMin: 160 / 60, barra: [50, 84] as [number, number] };
+export const xMin = (min: number): number => MEDIA.o + min * MEDIA.pxMin;
+{
+  const { barra } = MEDIA;
+  const [y0, y1] = barra;
+  const { tratti } = DATI_P3B.media;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 26, '', { chiave: 'fis.p3.media18', corpo: 12, tinta: 'rosso' }));
+  let t = 0;
+  for (const tr of tratti) {
+    const fermo = tr.km === 0;
+    prims.push(rettangolo(xMin(t), y0, tr.min * MEDIA.pxMin, y1 - y0, fermo ? 'pienoOcra' : 'pieno', fermo ? 'ocra' : 'blu', 1.6));
+    const cx = xMin(t + tr.min / 2);
+    prims.push(fermo ? scritta(cx, (y0 + y1) / 2, '', { chiave: 'fis.p3.pausa', corpo: 11 }) : scritta(cx, (y0 + y1) / 2, `${tr.km} km`, { corpo: 12 }));
+    t += tr.min;
+  }
+  for (let m = 0; m <= t; m += 30) {
+    prims.push(segmento(P(xMin(m), y1), P(xMin(m), y1 + 7), 'base', 1.4));
+    prims.push(scritta(xMin(m), y1 + 18, String(m), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xMin(t) + 14, y1 + 18, 'min', { corpo: 10, ancora: 'inizio' }));
+  prims.push(scritta(200, 130, '', { chiave: 'fis.p3.media2h', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(200, 154, '', { chiave: 'fis.p3.media9', corpo: 12, tinta: 'blu' }));
+  registra('fis-p3-media', fig(400, 170, prims, 'fis.p3.mediaDid'));
+}
+
+// Lezione 10: il tachimetro mostra la velocità istantanea. Scala da 0 a 140 km/h su un arco di 270°.
+export const TACHIMETRO = { c: P(200, 118), r: 84, inizio: 225, ampiezza: 270 };
+export const angoloTachimetro = (v: number): number => TACHIMETRO.inizio - (v / DATI_P3B.tachimetro.max) * TACHIMETRO.ampiezza;
+export const puntoTachimetro = (v: number, rr: number): Punto => {
+  const a = (angoloTachimetro(v) * Math.PI) / 180;
+  return P(d1(TACHIMETRO.c.x + rr * Math.cos(a)), d1(TACHIMETRO.c.y - rr * Math.sin(a)));
+};
+{
+  const { c, r } = TACHIMETRO;
+  const { v, max } = DATI_P3B.tachimetro;
+  const prims: Prim[] = [];
+  prims.push({ t: 'cerchio', c, r, bordo: 'base', spessore: 2.2 });
+  for (let k = 0; k <= max; k += 10) {
+    const lunga = k % 20 === 0;
+    prims.push(segmento(puntoTachimetro(k, r - (lunga ? 11 : 6)), puntoTachimetro(k, r - 1), 'base', lunga ? 2 : 1.2));
+    if (lunga) prims.push(scritta(puntoTachimetro(k, r - 25).x, puntoTachimetro(k, r - 25).y, String(k), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(segmento(c, puntoTachimetro(v, r - 16), 'rosso', 3));
+  prims.push({ t: 'cerchio', c, r: 5, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+  prims.push(scritta(c.x, c.y + 34, 'km/h', { corpo: 11 }));
+  prims.push(scritta(200, 222, '', { chiave: 'fis.p3.istantanea50', corpo: 12, tinta: 'rosso' }));
+  registra('fis-p3-tachimetro', fig(400, 236, prims, 'fis.p3.tachimetroDid'));
+}
