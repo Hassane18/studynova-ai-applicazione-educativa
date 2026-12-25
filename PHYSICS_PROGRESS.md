@@ -9,7 +9,7 @@ così una sessione nuova riparte esattamente da qui.
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
-| 2 – La materia e le sue proprietà | 15 | 15 di 16 (argomenti 1–15) | 525 | 16 + 1 riusata | it fr de en | in corso |
+| 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,9 +21,9 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 2, lezione di ripasso 290 « Ripasso e test finale della parte 2 » (mappa dei
-blocchi, riassunti, formulario, glossario, test di 35 domande su tutte le quindici lezioni), poi la parte 3 (cinematica).
-La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–15 (201–215).
+**Prossimo punto da sviluppare:** Parte 3 – Cinematica (posizioni 301–320, ripasso 390), dopo aver letto le fonti
+ufficiali. Prima conviene decidere il filtro per capitolo nella scheda Esercizi (problema aperto 1).
+Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -74,8 +74,9 @@ properties »; curriculum ciclo 3, anno scolastico 9, come la vecchia lezione su
 | 213 | fis-p2-13-stevino | La legge di Stevino | 35 | 10 | fis-p2-stevino |
 | 214 | fis-p2-14-archimede | Il principio di Archimede | 35 | 9 | fis-p2-archimede |
 | 215 | fis-p2-15-galleggiamento | Il galleggiamento dei corpi | 35 | 10 | fis-p2-galleggia |
+| 290 | fis-p2-90-ripasso | Ripasso e test finale della parte 2 | 35 | 23 | fis-p2-mappa (nuova); riusate fis-p2-densita, fis-p2-passaggi, fis-p2-stevino; negli esercizi riusate es-fis-p2-immersione, fis-p2-terra-luna, -scale, -mattone, -archimede, -bilancia, -siringhe, -densita, -torchio |
 
-Totale parte 2 finora: 525 attività per lingua (2100 nelle quattro lingue), 177 errori tipici per lingua.
+Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -100,6 +101,13 @@ newton meter come nelle lezioni precedenti. Il racconto della corona di Archimed
 riporta OpenStax, MacTutor no); l'acqua di mare è detta « un po' più densa » senza numero (nessuna fonte letta lo dava).
 Gli esercizi delle lezioni 11–15 sono scritti una volta sola con la risposta comune (scratchpad `fis/esercizi_comuni.py`),
 e le quattro tuple nascono da lì: risposte ed errori tipici uguali nelle quattro lingue per costruzione.
+Ripasso 290: fr « Révision et test final de la partie 2 », de « Repetition und Schlusstest von Teil 2 », en « Review and
+final test of part 2 ». Come il ripasso della parte 1: mappa di sei blocchi (materia, massa, volume 1–3; densità e peso
+4–5; stati 6–8; temperatura e calore 9; pressione 10–13; spinta e galleggiamento 14–15), un riassunto per blocco,
+formulario, unità, glossario in due righe (lezioni 1–8 e 9–15), un esempio svolto che usa quattro blocchi (cubo di legno di
+10 cm e 600 g: densità 0,6, 60 % sott'acqua, 588,6 Pa sulla faccia di sotto, che per 0,01 m² danno 5,886 N, proprio il
+peso) e un test di 35 domande che toccano tutte e quindici le lezioni; ogni suggerimento dice quale lezione rileggere. Non
+porta fatti nuovi: le sue 23 fonti sono quelle delle lezioni 201–215, prese senza doppioni nell'ordine in cui compaiono.
 Titoli: fr « Qu'est-ce que la matière ? », « La masse », « Le volume », « La masse volumique » (il francese dice masse
 volumique, come la vecchia lezione; la lezione spiega che « densité » è il rapporto con l'acqua, senza unità),
 « La différence entre masse et poids »; de « Was ist Materie? », « Die Masse », « Das Volumen », « Die Dichte », « Der
@@ -218,6 +226,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fis-p2-torchio`, `fis-p2-stevino`, `fis-p2-archimede`, `fis-p2-galleggia` e le costanti esportate `DIREZIONI`,
   `TORCHIO`, `STEVINO`, `RECIPIENTI`, `ARCHIMEDE`, `pesoSasso`, `spintaSasso`, `GALLEGGIA`, `CORPI_GALLEGGIA`; 20 chiavi
   `fis.p2.*` nuove (88 in tutto); 5 test nuovi in `tests/fisicaP2.test.cjs`. Nessun altro file del codice è cambiato.
+  Per il ripasso 290 (25 dicembre 2026): `MAPPA_P2` e la figura `fis-p2-mappa` (come `fis-p1-mappa`, ma con i riquadri
+  laterali larghi 176 invece di 164 e spostati verso i bordi, perché « masse volumique et poids » e « Dichte und
+  Gewichtskraft » sono lunghi); 14 chiavi `fis.p2.*` nuove (102 in tutto); 1 test nuovo.
 
 ## Fonti consultate (verificate online)
 
@@ -444,6 +455,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   traduzioni, 852 righe di curriculum, 365 lesson_meta); browser: 144/144 pagine di lezione (36 lezioni × 4 lingue) e
   scheda Esercizi di tutte e cinque le lezioni nuove (211 it, 212 fr, 213 de, 214 en, 215 it: 35 schede, calcolatrice,
   errore tipico, procedimento), schermate guardate.
+
+- 25.12.2026, ripasso della parte 2: `npm run test:math` 1174/1174 (1 test nuovo che rilegge la mappa: lezioni 1–15 in
+  un solo blocco ciascuna, i numeri scritti sotto ogni blocco uguali alle sue lezioni nelle quattro lingue, un raggio
+  dall'ellisse a ogni riquadro, riquadri dentro la figura); controllo dei tipi senza errori; costruttore: nessun
+  problema (corpi fra 5971 e 6559 caratteri); prova delle risposte: 33 552 prove sulle 37 lezioni, 0 errori; database:
+  righe vecchie con le stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (140 esercizi,
+  92 errori tipici nelle 4 lingue; dopo: 853 lezioni, 2559 traduzioni, 853 righe di curriculum, 366 lesson_meta; 4
+  obiettivi e 23 fonti); la migrazione di pulizia `fisica_p2d_import_pulizia` è andata in timeout aspettando la conferma
+  dell'utente (il server chiede prima di un DROP): tabella `import_fisica` e funzione `carica_import_fisica` restano
+  finché l'utente non dice sì (innocue: RLS senza regole, gettone già cancellato); browser: 148/148 pagine di lezione
+  (37 lezioni × 4 lingue) e scheda Esercizi del ripasso nelle quattro lingue, schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
