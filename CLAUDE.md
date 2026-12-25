@@ -898,6 +898,16 @@ anything that must survive lives here instead.
   its 23 sources are the distinct sources of lessons 201–215. Its cleanup migration `fisica_p2d_import_pulizia` timed out
   the first time waiting for the user's confirmation and was applied later the same day at the user's request (to_regclass
   null, 0 functions). Part 2 is complete.
+  Part 3 « Cinematica: lo studio del movimento » (fr « Partie 3 – Cinématique : l'étude du mouvement », de « Teil 3 –
+  Kinematik: die Lehre von der Bewegung », en « Part 3 – Kinematics: the study of motion »), curriculum school year 8 like
+  the old motion lessons (« Velocità media », « Moto rettilineo uniforme e grafici », « L'accelerazione »): lessons 1–5
+  (positions 301–305: what motion is, frame of reference, position, path, distance travelled) were loaded on 25 December
+  2026 with `fisica_p3a_import_temporaneo` / `_pulizia` (cleanup passed first time); figures in `figureFisicaP3.ts` (data
+  `DATI_P3A`, keys `fis.p3.*`, test `tests/fisicaP3.test.cjs`, prefixes `fis-p3-` / `es-fis-p3-` in `controllata`).
+  French says « référentiel », German « Bezugssystem » and « Bahn », English « frame of reference » and « path ». The
+  distance travelled is d in all four languages (v = d : t); it and de say many books write s. Earth speeds (about
+  1674 km/h at the equator, 1160 km/h in Lugano) are computed from the NASA Earth Fact Sheet and the lesson says so. The
+  scratchpad builder now compares true/false typical mistakes across languages (vero = vrai = richtig = true).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

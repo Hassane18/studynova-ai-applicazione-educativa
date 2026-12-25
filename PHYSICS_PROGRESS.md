@@ -10,7 +10,7 @@ così una sessione nuova riparte esattamente da qui.
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
-| 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
+| 3 – Cinematica | 20 | 5 di 21 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,9 +21,10 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 3 – Cinematica (posizioni 301–320, ripasso 390), dopo aver letto le fonti
-ufficiali. Prima conviene decidere il filtro per capitolo nella scheda Esercizi (problema aperto 1).
-Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi.
+**Prossimo punto da sviluppare:** Parte 3, argomenti 6–10 (lo spostamento, il tempo, la velocità, la velocità media,
+la velocità istantanea), posizioni 306–310, dopo aver letto le fonti ufficiali; poi 311–320 e il ripasso 390. Il filtro
+per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–5.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -77,6 +78,14 @@ properties »; curriculum ciclo 3, anno scolastico 9, come la vecchia lezione su
 | 290 | fis-p2-90-ripasso | Ripasso e test finale della parte 2 | 35 | 23 | fis-p2-mappa (nuova); riusate fis-p2-densita, fis-p2-passaggi, fis-p2-stevino; negli esercizi riusate es-fis-p2-immersione, fis-p2-terra-luna, -scale, -mattone, -archimede, -bilancia, -siringhe, -densita, -torchio |
 
 Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori tipici per lingua.
+
+| 301 | fis-p3-01-movimento | Che cos'è il movimento? | 35 | 12 | fis-p3-moto |
+| 302 | fis-p3-02-riferimento | Il sistema di riferimento | 35 | 12 | fis-p3-treno |
+| 303 | fis-p3-03-posizione | La posizione di un corpo | 35 | 12 | fis-p3-asse |
+| 304 | fis-p3-04-traiettoria | La traiettoria | 35 | 9 | fis-p3-traiettorie |
+| 305 | fis-p3-05-spazio-percorso | Lo spazio percorso | 35 | 9 | fis-p3-percorso |
+
+Parte 3 finora: 175 attività per lingua (700 nelle quattro lingue), 54 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -117,6 +126,21 @@ g = 9,81 N/kg e dice che nei conti rapidi basta 10 N/kg, come la lezione vecchia
 viene citata con il suo titolo in ogni lingua (« La force de pesanteur », « Die Gewichtskraft », « The force of weight »).
 Il prototipo del chilogrammo è descritto solo come « campione di metallo custodito al BIPM, 1889–2019 », senza
 nominarne il materiale (non verificato).
+Parte 3, lezioni 1–5 (25 dicembre 2026): capitolo « 10. Parte 3 – Cinematica: lo studio del movimento » (fr « Partie 3 –
+Cinématique : l'étude du mouvement », de « Teil 3 – Kinematik: die Lehre von der Bewegung », en « Part 3 – Kinematics:
+the study of motion »); curriculum anno scolastico 8, come le lezioni vecchie del capitolo « Il moto » (« Velocità
+media », « Moto rettilineo uniforme e grafici », « L'accelerazione »), che sono dell'anno 8. Titoli: fr « Qu'est-ce que le
+mouvement ? », « Le référentiel », « La position d'un corps », « La trajectoire », « La distance parcourue »; de « Was ist
+Bewegung? », « Das Bezugssystem », « Die Position eines Körpers », « Die Bahn » (la lezione dice anche Bahnkurve), « Der
+zurückgelegte Weg »; en « What is motion? », « The frame of reference », « The position of an object », « The path of a
+moving object », « The distance travelled ». La lezione 301 cita la vecchia « Velocità media » con il suo titolo in ogni
+lingua (« Vitesse moyenne », « Mittlere Geschwindigkeit », « Average speed »). Le velocità della Terra (circa 1674 km/h
+all'equatore, circa 1160 km/h a Lugano, 29,78 km/s attorno al Sole) sono calcolate dai dati della NASA e la lezione lo dice.
+La somma delle velocità (stesso verso) e la differenza (verso opposto) sono presentate per « le velocità di tutti i
+giorni ». Lo spazio percorso si scrive d in tutte e quattro le lingue, come la formula v = d : t del corso; il testo
+italiano e quello tedesco dicono che molti libri scrivono s. Nel piano le posizioni si scrivono (x; y), in francese
+(x ; y), in inglese (x, y). Gli esercizi sono scritti con `fis/esercizi_comuni.py`; il costruttore ora confronta anche gli
+errori tipici vero/falso nelle quattro lingue (vero = vrai = richtig = true).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -229,6 +253,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   Per il ripasso 290 (25 dicembre 2026): `MAPPA_P2` e la figura `fis-p2-mappa` (come `fis-p1-mappa`, ma con i riquadri
   laterali larghi 176 invece di 164 e spostati verso i bordi, perché « masse volumique et poids » e « Dichte und
   Gewichtskraft » sono lunghi); 14 chiavi `fis.p2.*` nuove (102 in tutto); 1 test nuovo.
+- Parte 3 (25 dicembre 2026): `src/lib/geometry/figureFisicaP3.ts` (nuovo: dati `DATI_P3A` con le fonti nei commenti,
+  figure `fis-p3-moto`, `fis-p3-treno`, `fis-p3-asse`, `fis-p3-traiettorie`, `fis-p3-percorso`, costanti esportate `MOTO`,
+  `TRENO`, `ASSE`, `xAsse`, `TRAIETTORIE`, `PERCORSO` che il test usa per rileggere il disegno), `tests/fisicaP3.test.cjs`
+  (nuovo, 11 test), 20 chiavi `fis.p3.*` nelle quattro lingue in `dict.ts` (solo aggiunte), e una riga ciascuno in
+  `package.json` (le due liste di test:math), `figureSvg.ts`, `Figura.tsx` e `tests/misure.test.cjs` (prefissi `fis-p3-`,
+  `es-fis-p3-`). Nessun altro file del codice è cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -359,6 +389,16 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   `lesson_meta` sono le 13 delle lezioni da cui vengono i fatti ripresi, copiate dalle loro righe: il Piano di studio,
   BIPM (Convenzione del Metro, unità SI, prefissi, opuscolo SI aggiornato del 4.6.2026), NIST SP 811, OpenStax
   (Prealgebra 10.5, College Physics 1.3, Elementary Algebra 8.9, Physics 2.3 e 1.2, College Physics 16.4), Zanichelli.
+- Parte 3, lezioni 1–5 (lette online il 25.12.2026): OpenStax, College Physics 2e, capitolo 2, introduzione (la cinematica
+  è lo studio del moto senza considerarne le cause; la parola viene da un termine greco che vuol dire movimento, come
+  « cinema »); OpenStax, Physics (high school), 2.1 « Relative Motion, Distance, and Displacement » (sistema di
+  riferimento, Galileo, posizione, distanza come lunghezza del percorso, il ciclista 3 km a ovest e 2 km a est); OpenStax,
+  College Physics 2e, 2.1 « Displacement » (il passeggero in aereo, lo spazio percorso, il professore che percorre 150 m e
+  finisce a 2,0 m dalla partenza) e 2.2 « Vectors, Scalars, and Coordinate Systems » (la destra di solito positiva, il verso
+  scelto non si cambia); NASA Earth Fact Sheet (raggio equatoriale 6378,137 km, rotazione siderale 23,9345 h, velocità
+  orbitale media 29,78 km/s); Wikipedia in italiano « Traiettoria » (luogo delle posizioni, nessuna informazione sulla
+  velocità) e « Punto materiale » (voce segnalata come povera di fonti, usata solo per la definizione). L'etimologia di
+  « cinematica » è presa da OpenStax e detta solo così (« un termine greco che vuol dire movimento »).
 
 ## Test effettuati
 
@@ -466,6 +506,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   la conferma dell'utente (il server chiede prima di un DROP) ed è stata applicata più tardi lo stesso giorno, quando
   l'utente ha detto sì (to_regclass null, 0 funzioni); browser: 148/148 pagine di lezione
   (37 lezioni × 4 lingue) e scheda Esercizi del ripasso nelle quattro lingue, schermate guardate.
+
+- 25.12.2026, parte 3 lezioni 1–5: `npm run test:math` 1185/1185 (11 test nuovi in `tests/fisicaP3.test.cjs` che
+  rileggono le figure dal disegno: il carrello in quattro foto a 2, 6, 10, 14 m dall'albero, 4 m al secondo; le frecce del
+  treno e del passeggero nello stesso verso, 80 + 5 = 85 km/h in ogni lingua; le tacche da −5 a +5 m, A a +3 m e B a −2 m
+  con le scritte giuste; ogni corpo sulla sua traiettoria e la freccia lungo di essa, in cima alla parabola orizzontale; i
+  due tratti del percorso in scala, verso est e poi verso nord, la linea d'aria lunga 500 m; più i controlli generali delle
+  scritte nelle quattro lingue); un primo errore (la scritta « x (m) » usciva di 9 punti a destra) è stato corretto
+  spostandola sopra la punta dell'asse; controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 4117 e
+  5140 caratteri); prova delle risposte: 37 732 prove sulle 42 lezioni, 0 errori; database: righe vecchie con le stesse
+  impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 216 errori tipici nelle 4
+  lingue; migrazioni `fisica_p3a_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 858 lezioni, 2574
+  traduzioni, 858 righe di curriculum, 371 lesson_meta); browser: 168/168 pagine di lezione (42 lezioni × 4 lingue) e
+  scheda Esercizi di tutte e cinque le lezioni nuove (301 it, 302 fr, 303 de, 304 en, 305 it: 35 schede, calcolatrice,
+  errore tipico, procedimento, etichetta del livello), schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

@@ -1,0 +1,177 @@
+// Le figure del corso completo di fisica, parte 3 « Cinematica: lo studio del movimento »
+// (fis-p3-* nelle lezioni, es-fis-p3-* negli esercizi).
+//
+// Stesse regole delle parti 1 e 2:
+//  · una scritta ha il suo punto p al CENTRO visivo (Figura.tsx disegna la linea di base a
+//    p.y + 0,35 · corpo), quindi dentro un riquadro sta a y + h / 2;
+//  · le parole passano dal dizionario (chiavi fis.p3.*); numeri interi e simboli restano testo,
+//    i numeri con la virgola stanno nelle chiavi, scritti come li scrive ogni lingua;
+//  · le misure disegnate sono vere: le posizioni stanno sul loro punto dell'asse, i tratti del
+//    percorso sono in scala;
+//  · al massimo 400 punti di larghezza (sul telefono la figura si stringe a circa 330).
+// I dati che le lezioni citano stanno in DATI_P3A, così i test li rileggono.
+import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
+
+const P = (x: number, y: number): Punto => ({ x, y });
+const d1 = (v: number): number => Math.round(v * 10) / 10;
+
+function fig(w: number, h: number, prims: Prim[], didascaliaChiave?: string): Figura {
+  return { w, h, prims, didascaliaChiave };
+}
+
+type OpScritta = { chiave?: string; corpo?: number; tinta?: Tinta; peso?: 'normale' | 'forte'; ancora?: 'inizio' | 'mezzo' | 'fine'; corsivo?: boolean };
+function scritta(x: number, y: number, testo: string, op: OpScritta = {}): Prim {
+  return { t: 'testo', p: P(d1(x), d1(y)), testo, chiave: op.chiave, corpo: op.corpo ?? 12, tinta: op.tinta, peso: op.peso ?? 'forte', ancora: op.ancora ?? 'mezzo', corsivo: op.corsivo };
+}
+const segmento = (a: Punto, b: Punto, tinta: Tinta = 'base', spessore = 2, tratteggio = false): Prim =>
+  ({ t: 'linea', da: P(d1(a.x), d1(a.y)), a: P(d1(b.x), d1(b.y)), tinta, spessore, tratteggio: tratteggio || undefined });
+const rettangolo = (x: number, y: number, w: number, h: number, riempi?: Tinta, bordo: Tinta = 'base', spessore = 1.6): Prim =>
+  ({ t: 'poly', punti: [P(x, y), P(x + w, y), P(x + w, y + h), P(x, y + h)], riempi, bordo, spessore, chiusa: true });
+
+// I dati delle figure delle lezioni 1–5, riletti dai test.
+export const DATI_P3A = {
+  // Lezione 1: lo stesso carrello fotografato una volta al secondo; la sua distanza dall'albero cresce.
+  moto: { tempi: [0, 1, 2, 3], distanze: [2, 6, 10, 14] },
+  // Lezione 2: il treno va a 80 km/h rispetto ai binari, il passeggero cammina in avanti a 5 km/h rispetto al treno.
+  treno: { treno: 80, passeggero: 5 },
+  // Lezione 3: l'asse delle posizioni da −5 m a +5 m, con A a +3 m e B a −2 m.
+  asse: { min: -5, max: 5, a: 3, b: -2 },
+  // Lezione 5: da casa a scuola, 300 m verso est e poi 400 m verso nord; in linea d'aria 500 m.
+  percorso: { est: 300, nord: 400 },
+};
+
+// Lezione 1: che cos'è il movimento. L'albero è il riferimento; il carrello cambia posizione nel tempo.
+export const MOTO = { albero: 40, px: 20, strada: 130, largo: 30, alto: 16 };
+{
+  const { albero, px, strada, largo, alto } = MOTO;
+  const { tempi, distanze } = DATI_P3A.moto;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(14, strada), P(392, strada), 'base', 3));
+  // L'albero: tronco e chioma.
+  prims.push(segmento(P(albero, strada), P(albero, strada - 30), 'ocra', 4));
+  prims.push({ t: 'cerchio', c: P(albero, strada - 44), r: 14, riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6 });
+  prims.push(scritta(albero, strada - 72, '', { chiave: 'fis.p3.albero', corpo: 11 }));
+  // Il metro sotto la strada: una tacca ogni 2 m, da 0 a 16 m.
+  const metro = strada + 22;
+  prims.push(segmento(P(albero, metro), P(albero + 16 * px, metro), 'tenue', 1.4));
+  for (let m = 0; m <= 16; m += 2) prims.push(segmento(P(albero + m * px, metro - 4), P(albero + m * px, metro + 4), 'tenue', 1.4));
+  prims.push(scritta(albero, metro + 16, '0 m', { corpo: 10, peso: 'normale' }));
+  tempi.forEach((t, i) => {
+    const x = albero + distanze[i] * px;
+    const ultimo = i === tempi.length - 1;
+    prims.push(rettangolo(x - largo / 2, strada - 8 - alto, largo, alto, ultimo ? 'pienoRosso' : 'pieno', ultimo ? 'rosso' : 'blu', 1.6));
+    for (const dx of [-8, 8]) prims.push({ t: 'cerchio', c: P(x + dx, strada - 4), r: 4, riempi: 'grigio', bordo: 'base', spessore: 1 });
+    prims.push(scritta(x, strada - 36, `t = ${t} s`, { corpo: 11 }));
+    prims.push(segmento(P(x, metro - 6), P(x, metro + 6), 'rosso', 2));
+    prims.push(scritta(x, metro + 16, `${distanze[i]} m`, { corpo: 10, tinta: 'rosso' }));
+  });
+  registra('fis-p3-moto', fig(400, 190, prims, 'fis.p3.motoDid'));
+}
+
+// Lezione 2: il sistema di riferimento. Lo stesso passeggero va a 5 km/h rispetto al treno e a 85 km/h
+// rispetto ai binari.
+export const TRENO = { binari: 172, vagone: [40, 100, 290, 56] as [number, number, number, number], omino: 80, freccia: [92, 132] as [number, number] };
+{
+  const { binari, vagone, omino, freccia } = TRENO;
+  const [vx, vy, vw, vh] = vagone;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(10, binari), P(390, binari), 'base', 3));
+  prims.push(rettangolo(vx, vy, vw, vh, 'pieno', 'blu', 1.8));
+  for (const x of [vx + 40, vx + vw - 40]) prims.push({ t: 'cerchio', c: P(x, binari - 8), r: 8, riempi: 'grigio', bordo: 'base', spessore: 1.2 });
+  // Il passeggero: testa, corpo, gambe.
+  const testa = vy + 16;
+  prims.push({ t: 'cerchio', c: P(omino, testa), r: 6, riempi: 'pienoOcra', bordo: 'base', spessore: 1.4 });
+  prims.push(segmento(P(omino, testa + 6), P(omino, testa + 24), 'base', 1.6));
+  prims.push(segmento(P(omino, testa + 24), P(omino - 6, vy + vh - 2), 'base', 1.6));
+  prims.push(segmento(P(omino, testa + 24), P(omino + 6, vy + vh - 2), 'base', 1.6));
+  const yp = testa + 14;
+  prims.push({ t: 'freccia', da: P(freccia[0], yp), a: P(freccia[1], yp), tinta: 'verde', spessore: 2 });
+  prims.push(scritta(230, yp, '', { chiave: 'fis.p3.passeggeroV', corpo: 11, tinta: 'verde' }));
+  // Il treno rispetto ai binari.
+  prims.push({ t: 'freccia', da: P(vx + 20, vy - 16), a: P(vx + vw - 20, vy - 16), tinta: 'rosso', spessore: 2.2 });
+  prims.push(scritta(vx + vw / 2, vy - 32, '', { chiave: 'fis.p3.trenoV', corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(200, binari + 24, '', { chiave: 'fis.p3.somma85', corpo: 12, tinta: 'blu' }));
+  registra('fis-p3-treno', fig(400, 210, prims, 'fis.p3.trenoDid'));
+}
+
+// Lezione 3: la posizione su un asse orientato con l'origine O. A sta a +3 m, B a −2 m.
+export const ASSE = { o: 200, px: 32, y: 84 };
+export const xAsse = (m: number): number => ASSE.o + m * ASSE.px;
+{
+  const { o, y } = ASSE;
+  const { min, max, a, b } = DATI_P3A.asse;
+  const prims: Prim[] = [];
+  prims.push({ t: 'freccia', da: P(xAsse(min - 0.5), y), a: P(xAsse(max + 0.6), y), tinta: 'base', spessore: 2 });
+  for (let m = min; m <= max; m++) {
+    prims.push(segmento(P(xAsse(m), y - 5), P(xAsse(m), y + 5), 'base', 1.6));
+    prims.push(scritta(xAsse(m), y + 18, m < 0 ? `−${-m}` : String(m), { corpo: 11, peso: 'normale' }));
+  }
+  prims.push(scritta(xAsse(max + 0.6), y - 22, 'x (m)', { corpo: 11, ancora: 'fine' }));
+  prims.push(scritta(o, y - 22, 'O', { corpo: 13 }));
+  prims.push({ t: 'cerchio', c: P(xAsse(a), y), r: 5, riempi: 'blu', bordo: 'blu', spessore: 1 });
+  prims.push({ t: 'cerchio', c: P(xAsse(b), y), r: 5, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+  prims.push(scritta(xAsse(a), y - 22, `A: x = +${a} m`, { corpo: 12, tinta: 'blu' }));
+  prims.push(scritta(xAsse(b), y - 22, `B: x = −${-b} m`, { corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(200, y + 46, '', { chiave: 'fis.p3.versi', corpo: 11, peso: 'normale' }));
+  registra('fis-p3-asse', fig(400, 150, prims, 'fis.p3.asseDid'));
+}
+
+// Lezione 4: tre traiettorie: rettilinea, circolare, curvilinea (una palla lanciata, un arco di parabola).
+export const TRAIETTORIE = { centri: [70, 200, 330], cerchio: { cy: 96, r: 42 }, parabola: { x0: 272, x1: 388, y0: 150, controllo: 30 } };
+{
+  const { centri, cerchio, parabola } = TRAIETTORIE;
+  const prims: Prim[] = [];
+  // Rettilinea.
+  prims.push(segmento(P(18, 146), P(122, 46), 'blu', 2, true));
+  prims.push({ t: 'cerchio', c: P(70, 96), r: 7, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+  prims.push({ t: 'freccia', da: P(80, 86.4), a: P(102, 65.2), tinta: 'blu', spessore: 2 });
+  // Circolare.
+  const cx = centri[1];
+  prims.push({ t: 'cerchio', c: P(cx, cerchio.cy), r: cerchio.r, bordo: 'verde', spessore: 2, tratteggio: true });
+  prims.push({ t: 'cerchio', c: P(cx, cerchio.cy - cerchio.r), r: 7, riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6 });
+  prims.push({ t: 'freccia', da: P(cx + 10, cerchio.cy - cerchio.r), a: P(cx + 34, cerchio.cy - cerchio.r), tinta: 'verde', spessore: 2 });
+  // Curvilinea: arco di parabola, una curva quadratica con il punto di controllo dentro la figura.
+  const { x0, x1, y0, controllo } = parabola;
+  const xm = (x0 + x1) / 2;
+  const cima = (y0 + controllo) / 2;
+  prims.push({ t: 'path', d: `M${x0} ${y0}Q${xm} ${controllo} ${x1} ${y0}`, bordo: 'rosso', spessore: 2, tratteggio: true });
+  prims.push({ t: 'cerchio', c: P(xm, cima), r: 7, riempi: 'pienoRosso', bordo: 'rosso', spessore: 1.6 });
+  prims.push({ t: 'freccia', da: P(xm + 10, cima), a: P(xm + 34, cima), tinta: 'rosso', spessore: 2 });
+  const nomi = ['fis.p3.rettilinea', 'fis.p3.circolare', 'fis.p3.curvilinea'];
+  const esempi = ['fis.p3.esBinari', 'fis.p3.esGiostra', 'fis.p3.esPalla'];
+  centri.forEach((x, i) => {
+    prims.push(scritta(x, 176, '', { chiave: nomi[i], corpo: 12 }));
+    prims.push(scritta(x, 194, '', { chiave: esempi[i], corpo: 10, peso: 'normale' }));
+  });
+  registra('fis-p3-traiettorie', fig(400, 210, prims, 'fis.p3.traiettorieDid'));
+}
+
+// Lezione 5: lo spazio percorso. Da casa a scuola: 300 m verso est e 400 m verso nord, cioè 700 m di strada;
+// in linea d'aria sono 500 m (3 · 100, 4 · 100, 5 · 100: il triangolo rettangolo 3-4-5).
+export const PERCORSO = { k: 0.4, partenza: [80, 210] as [number, number] };
+{
+  const { k, partenza } = PERCORSO;
+  const { est, nord } = DATI_P3A.percorso;
+  const [x0, y0] = partenza;
+  const angolo = P(x0 + est * k, y0);
+  const arrivo = P(x0 + est * k, y0 - nord * k);
+  const prims: Prim[] = [];
+  // La casa (a sinistra della partenza) e la scuola (sopra l'arrivo).
+  prims.push(rettangolo(x0 - 34, y0 - 12, 24, 18, 'pienoOcra', 'ocra', 1.4));
+  prims.push({ t: 'poly', punti: [P(x0 - 37, y0 - 12), P(x0 - 22, y0 - 24), P(x0 - 7, y0 - 12)], riempi: 'pienoRosso', bordo: 'rosso', spessore: 1.4, chiusa: true });
+  prims.push(scritta(x0 - 22, y0 + 20, '', { chiave: 'fis.p3.casa', corpo: 11 }));
+  prims.push(rettangolo(arrivo.x - 14, arrivo.y - 32, 28, 22, 'pieno', 'blu', 1.4));
+  prims.push(scritta(arrivo.x + 22, arrivo.y - 21, '', { chiave: 'fis.p3.scuola', corpo: 11, ancora: 'inizio' }));
+  // La strada fatta, in rosso, e la linea d'aria, tratteggiata.
+  prims.push({ t: 'freccia', da: P(x0, y0), a: angolo, tinta: 'rosso', spessore: 2.4 });
+  prims.push({ t: 'freccia', da: angolo, a: arrivo, tinta: 'rosso', spessore: 2.4 });
+  prims.push(segmento(P(x0, y0), arrivo, 'blu', 1.6, true));
+  prims.push(scritta((x0 + angolo.x) / 2, y0 + 16, `${est} m`, { corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(angolo.x + 12, (y0 + arrivo.y) / 2, `${nord} m`, { corpo: 12, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(96, 70, '', { chiave: 'fis.p3.lineaAria', corpo: 11, tinta: 'blu' }));
+  // Il nord in alto: la prima parte della strada va verso est, la seconda verso nord.
+  prims.push({ t: 'freccia', da: P(352, 128), a: P(352, 92), tinta: 'tenue', spessore: 2 });
+  prims.push(scritta(352, 80, 'N', { corpo: 12 }));
+  prims.push(scritta(200, 248, '', { chiave: 'fis.p3.somma700', corpo: 12, tinta: 'rosso' }));
+  registra('fis-p3-percorso', fig(400, 262, prims, 'fis.p3.percorsoDid'));
+}
