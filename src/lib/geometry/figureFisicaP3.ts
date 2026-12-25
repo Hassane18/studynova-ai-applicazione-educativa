@@ -11,6 +11,7 @@
 //  · al massimo 400 punti di larghezza (sul telefono la figura si stringe a circa 330).
 // I dati che le lezioni citano stanno in DATI_P3A, così i test li rileggono.
 import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
+import { piano } from './piano';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -325,4 +326,158 @@ export const puntoTachimetro = (v: number, rr: number): Punto => {
   prims.push(scritta(c.x, c.y + 34, 'km/h', { corpo: 11 }));
   prims.push(scritta(200, 222, '', { chiave: 'fis.p3.istantanea50', corpo: 12, tinta: 'rosso' }));
   registra('fis-p3-tachimetro', fig(400, 236, prims, 'fis.p3.tachimetroDid'));
+}
+
+// I dati delle figure delle lezioni 11–15, riletti dai test.
+export const DATI_P3C = {
+  // Lezione 11: 1 km = 1000 m e 1 h = 3600 s, quindi 72 km/h = 72 000 m in 3600 s = 20 m/s.
+  kmh: { kmh: 72, metri: 1000, secondi: 3600 },
+  // Lezione 12: il righello doppio, da 0 a 30 m/s ogni 5 m/s; sotto gli stessi punti in km/h; in evidenza 10 m/s = 36 km/h.
+  scala: { max: 30, passo: 5, evidenza: 10 },
+  // Lezione 13: due corpi fotografati una volta al secondo per 4 s. Il primo fa 10 m ogni secondo; il secondo
+  // fa 4, 8, 12 e 16 m. Tutti e due arrivano a 40 m in 4 s.
+  uniforme: { tempi: [0, 1, 2, 3, 4], uniforme: [0, 10, 20, 30, 40], vario: [0, 4, 12, 24, 40] },
+  // Lezione 14: legge oraria x = x0 + v · t con x0 = 10 m e v = 5 m/s, letta a 0, 2, 4 e 6 s.
+  legge: { x0: 10, v: 5, tempi: [0, 2, 4, 6] },
+  // Lezione 15: il grafico spazio-tempo di una corsa a tratti: A 5 m/s, B 10 m/s, C fermo, D indietro a 10 m/s.
+  grafico: { punti: [[0, 0], [4, 20], [6, 40], [8, 40], [10, 20]] as [number, number][] },
+};
+
+// Lezione 11: da km/h a m/s. Un chilometro sono 1000 m e un'ora 3600 s: si divide per 3,6.
+export const KMH = { fatti: 14, riga: [78, 116] as [number, number], sx: [30, 140] as [number, number], dx: [260, 370] as [number, number] };
+{
+  const { fatti, riga, sx, dx } = KMH;
+  const { kmh, metri, secondi } = DATI_P3C.kmh;
+  const ms = (kmh * metri) / secondi;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(40, fatti, 150, 28, 'pieno', 'blu', 1.4));
+  prims.push(scritta(115, fatti + 14, `1 km = ${metri} m`, { corpo: 12 }));
+  prims.push(rettangolo(210, fatti, 150, 28, 'pienoOcra', 'ocra', 1.4));
+  prims.push(scritta(285, fatti + 14, `1 h = ${secondi} s`, { corpo: 12 }));
+  const [y0, y1] = riga;
+  const ym = (y0 + y1) / 2;
+  prims.push(rettangolo(sx[0], y0, sx[1] - sx[0], y1 - y0, 'pieno', 'blu', 1.8));
+  prims.push(scritta((sx[0] + sx[1]) / 2, ym, `${kmh} km/h`, { corpo: 14 }));
+  prims.push(rettangolo(dx[0], y0, dx[1] - dx[0], y1 - y0, 'pienoRosso', 'rosso', 1.8));
+  prims.push(scritta((dx[0] + dx[1]) / 2, ym, `${ms} m/s`, { corpo: 14 }));
+  prims.push({ t: 'freccia', da: P(sx[1] + 10, ym), a: P(dx[0] - 10, ym), tinta: 'rosso', spessore: 2.6 });
+  prims.push(scritta(200, ym - 14, '', { chiave: 'fis.p3.diviso36', corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(200, 146, '', { chiave: 'fis.p3.kmh72', corpo: 12 }));
+  prims.push(scritta(200, 172, '', { chiave: 'fis.p3.kmhRegola', corpo: 11, peso: 'normale' }));
+  registra('fis-p3-kmh', fig(400, 190, prims, 'fis.p3.kmhDid'));
+}
+
+// Lezione 12: da m/s a km/h. Il righello doppio: sopra i m/s, sotto gli stessi punti in km/h (× 3,6).
+export const SCALA = { o: 50, px: 10, sopra: 70, sotto: 130 };
+export const xScala = (ms: number): number => SCALA.o + ms * SCALA.px;
+{
+  const { sopra, sotto } = SCALA;
+  const { max, passo, evidenza } = DATI_P3C.scala;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 22, '', { chiave: 'fis.p3.ms1', corpo: 12 }));
+  for (const y of [sopra, sotto]) prims.push(segmento(P(xScala(0), y), P(xScala(max), y), 'base', 1.8));
+  for (let v = 0; v <= max; v += passo) {
+    const x = xScala(v);
+    for (const y of [sopra, sotto]) prims.push(segmento(P(x, y - 5), P(x, y + 5), 'base', 1.6));
+    prims.push(scritta(x, sopra - 15, String(v), { corpo: 11, peso: 'normale' }));
+    prims.push(scritta(x, sotto + 15, String(Math.round(v * 3.6)), { corpo: 11, peso: 'normale' }));
+    if (v !== evidenza) prims.push(segmento(P(x, sopra + 8), P(x, sotto - 8), 'tenue', 1, true));
+  }
+  prims.push(scritta(xScala(max) + 12, sopra, 'm/s', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(xScala(max) + 12, sotto, 'km/h', { corpo: 11, ancora: 'inizio' }));
+  prims.push({ t: 'freccia', da: P(xScala(evidenza), sopra + 8), a: P(xScala(evidenza), sotto - 8), tinta: 'rosso', spessore: 2.6 });
+  prims.push(scritta(xScala(evidenza) + 9, (sopra + sotto) / 2, '', { chiave: 'fis.p3.per36', corpo: 12, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(200, 180, '', { chiave: 'fis.p3.ms10', corpo: 12, tinta: 'rosso' }));
+  registra('fis-p3-scala', fig(400, 196, prims, 'fis.p3.scalaDid'));
+}
+
+// Lezione 13: il moto rettilineo uniforme. Due corpi fotografati ogni secondo: il primo fa spazi uguali in
+// tempi uguali, il secondo spazi sempre più grandi. Tutti e due arrivano a 40 m in 4 s.
+export const UNIFORME = { o: 46, px: 7, righe: [62, 162], r: 7 };
+export const xUnif = (m: number): number => UNIFORME.o + m * UNIFORME.px;
+{
+  const { righe, r } = UNIFORME;
+  const { tempi, uniforme, vario } = DATI_P3C.uniforme;
+  const prims: Prim[] = [];
+  const corpi = [
+    { pos: uniforme, y: righe[0], chiave: 'fis.p3.uniforme10', riempi: 'pieno' as Tinta, tinta: 'blu' as Tinta },
+    { pos: vario, y: righe[1], chiave: 'fis.p3.vario', riempi: 'pienoRosso' as Tinta, tinta: 'rosso' as Tinta },
+  ];
+  for (const c of corpi) {
+    prims.push(scritta(200, c.y - 46, '', { chiave: c.chiave, corpo: 12, tinta: c.tinta }));
+    prims.push(segmento(P(24, c.y), P(376, c.y), 'tenue', 1.2));
+    c.pos.forEach((m, i) => {
+      prims.push({ t: 'cerchio', c: P(xUnif(m), c.y), r, riempi: c.riempi, bordo: c.tinta, spessore: 1.6 });
+      prims.push(scritta(xUnif(m), c.y - 20, `${tempi[i]} s`, { corpo: 10, peso: 'normale' }));
+      if (i > 0) prims.push(scritta(xUnif((c.pos[i - 1] + m) / 2), c.y + 20, `${m - c.pos[i - 1]} m`, { corpo: 10, tinta: c.tinta }));
+    });
+  }
+  prims.push(scritta(200, 210, '', { chiave: 'fis.p3.stessa40', corpo: 11, peso: 'normale' }));
+  registra('fis-p3-uniforme', fig(400, 226, prims, 'fis.p3.uniformeDid'));
+}
+
+// Lezione 14: la legge oraria x = x0 + v · t. Si parte da x0 = 10 m e si va a 5 m/s; la tabella dà la posizione
+// a 0, 2, 4 e 6 s.
+export const LEGGE = { o: 50, px: 6, asse: 120, tabella: { x: 65, y: 160, testa: 70, col: 50, alta: 24 } };
+export const xLegge = (m: number): number => LEGGE.o + m * LEGGE.px;
+{
+  const { asse, tabella } = LEGGE;
+  const { x0, v, tempi } = DATI_P3C.legge;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 18, '', { chiave: 'fis.p3.leggeNome', corpo: 12 }));
+  prims.push(scritta(200, 42, `x = ${x0} m + ${v} m/s · t`, { corpo: 12, tinta: 'blu' }));
+  prims.push({ t: 'freccia', da: P(xLegge(-1.5), asse), a: P(xLegge(53.5), asse), tinta: 'base', spessore: 2 });
+  for (let m = 0; m <= 50; m += 5) {
+    const lunga = m % 10 === 0;
+    prims.push(segmento(P(xLegge(m), asse - (lunga ? 5 : 3)), P(xLegge(m), asse + (lunga ? 5 : 3)), 'base', lunga ? 1.6 : 1));
+    if (lunga) prims.push(scritta(xLegge(m), asse + 17, String(m), { corpo: 11, peso: 'normale' }));
+  }
+  prims.push(scritta(xLegge(53.5), asse - 16, 'x (m)', { corpo: 11, ancora: 'fine' }));
+  tempi.forEach((t, i) => {
+    const x = xLegge(x0 + v * t);
+    prims.push({ t: 'cerchio', c: P(x, asse), r: 5, riempi: i === 0 ? 'verde' : 'blu', bordo: i === 0 ? 'verde' : 'blu', spessore: 1 });
+    prims.push(scritta(x, asse - 20, `t = ${t} s`, { corpo: 10, peso: 'normale', tinta: i === 0 ? 'verde' : 'blu' }));
+  });
+  prims.push(scritta(xLegge(x0), asse - 40, `x₀ = ${x0} m`, { corpo: 11, tinta: 'verde' }));
+  // La tabella: t (s) e x (m).
+  const { x, y, testa, col, alta } = tabella;
+  const righe: [string, number[]][] = [['t (s)', tempi], ['x (m)', tempi.map((t) => x0 + v * t)]];
+  righe.forEach(([nome, valori], k) => {
+    const yy = y + k * alta;
+    prims.push(rettangolo(x, yy, testa, alta, 'pieno', 'blu', 1.2));
+    prims.push(scritta(x + testa / 2, yy + alta / 2, nome, { corpo: 12 }));
+    valori.forEach((n, j) => {
+      prims.push(rettangolo(x + testa + j * col, yy, col, alta, undefined, 'base', 1.2));
+      prims.push(scritta(x + testa + j * col + col / 2, yy + alta / 2, String(n), { corpo: 12, peso: 'normale' }));
+    });
+  });
+  registra('fis-p3-legge', fig(400, 222, prims, 'fis.p3.leggeDid'));
+}
+
+// Lezione 15: il grafico spazio-tempo. A: 20 m in 4 s; B: 20 m in 2 s (più ripido, più veloce); C: fermo;
+// D: torna indietro di 20 m in 2 s (la retta scende).
+export const TRATTI_GRAFICO = [
+  { lettera: 'A', tinta: 'blu' as Tinta, scritta: [1.3, 14] as [number, number] },
+  { lettera: 'B', tinta: 'rosso' as Tinta, scritta: [4.4, 35] as [number, number] },
+  { lettera: 'C', tinta: 'ocra' as Tinta, scritta: [7, 45] as [number, number] },
+  { lettera: 'D', tinta: 'verde' as Tinta, scritta: [9.6, 37] as [number, number] },
+];
+{
+  const pt = DATI_P3C.grafico.punti;
+  const g = piano(400, 280, { xmin: 0, xmax: 10, ymin: 0, ymax: 50, passoX: 2, passoY: 10, nomeX: 't (s)', nomeY: 'x (m)', griglia: false, margine: { sx: 62, dx: 74 } });
+  // Il triangolo della pendenza sul tratto B: 20 m in 2 s.
+  g.segmento(pt[1][0], pt[1][1], pt[2][0], pt[1][1], { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  g.segmento(pt[2][0], pt[1][1], pt[2][0], pt[2][1], { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  TRATTI_GRAFICO.forEach((tr, i) => g.segmento(pt[i][0], pt[i][1], pt[i + 1][0], pt[i + 1][1], { tinta: tr.tinta, spessore: 3 }));
+  for (const q of pt) g.punto(q[0], q[1], { tinta: 'base', r: 3.5 });
+  const prims: Prim[] = [...g.prims];
+  for (const tr of TRATTI_GRAFICO) {
+    const p = g.P(tr.scritta[0], tr.scritta[1]);
+    prims.push(scritta(p.x, p.y, tr.lettera, { corpo: 14, tinta: tr.tinta }));
+  }
+  const base = g.P((pt[1][0] + pt[2][0]) / 2, pt[1][1]);
+  prims.push(scritta(base.x, base.y + 13, `${pt[2][0] - pt[1][0]} s`, { corpo: 11, tinta: 'tenue', peso: 'normale' }));
+  const lato = g.P(pt[2][0], (pt[1][1] + pt[2][1]) / 2);
+  prims.push(scritta(lato.x + 8, lato.y, `${pt[2][1] - pt[1][1]} m`, { corpo: 11, tinta: 'tenue', peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p3-grafico', fig(400, 280, prims, 'fis.p3.graficoDid'));
 }

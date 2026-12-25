@@ -917,6 +917,13 @@ anything that must survive lives here instead.
   vettoriale » / « vecteur vitesse » / « Geschwindigkeitsvektor » / « velocity », speed « velocità scalare » / « Betrag » /
   « speed ». The Swiss limits 120 / 100 / 80 / 50 km/h come from ch.ch. Times of day in questions: 9:40 (it, en), 9 h 40
   (fr), 9.40 Uhr (de).
+  Part 3 lessons 11–15 (positions 311–315: km/h → m/s, m/s → km/h, uniform straight-line motion « Il moto rettilineo
+  uniforme », the position-time equation « La legge oraria del moto uniforme », position-time graphs « I grafici
+  spazio-tempo ») were loaded on 25 December 2026 with `fisica_p3c_import_temporaneo` / `_pulizia` (cleanup passed first
+  time); figures `fis-p3-kmh`, `-scala`, `-uniforme`, `-legge`, `-grafico` (data `DATI_P3C`; the graph uses `piano`, now
+  imported by `figureFisicaP3.ts`). The equation is x = x₀ + v · t in all four languages (legge oraria / équation horaire /
+  Zeit-Ort-Gesetz / position-time equation); German says « Zeit-Ort-Diagramm » as LEIFIphysik does. Multiplication is ·
+  in English too. Topic 17 still needs a title other than « L'accelerazione » (old lesson, position 5).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

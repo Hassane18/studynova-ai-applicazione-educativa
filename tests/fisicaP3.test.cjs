@@ -271,6 +271,120 @@ test('il tachimetro: le tacche da 0 a 140 km/h sull’arco, la lancetta su 50 km
   for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.istantanea50'], l), [v], l);
 });
 
+// La scala di un grafico disegnato con piano, letta dai numeri sugli assi (corpo 11).
+function scalaAssi(nome) {
+  const n = testi(nome).filter((q) => q.corpo === 11 && /^\d+$/.test(q.testo));
+  const retta = (arr, k, sp) => {
+    const o = arr.slice().sort((a, b) => Number(a.testo) - Number(b.testo));
+    const v0 = Number(o[0].testo), v1 = Number(o[o.length - 1].testo);
+    const b = (o[o.length - 1].p[k] - o[0].p[k]) / (v1 - v0);
+    const a = o[0].p[k] - sp - b * v0;
+    for (const q of o) assert.ok(vicino(a + b * Number(q.testo) + sp, q.p[k], 0.2), `${nome}: numero ${q.testo} fuori scala`);
+    return { a, b };
+  };
+  const x = retta(n.filter((q) => q.ancora === 'mezzo'), 'x', 0);
+  const y = retta(n.filter((q) => q.ancora === 'fine'), 'y', 4);
+  return { x: (px) => (px - x.a) / x.b, y: (px) => (px - y.a) / y.b };
+}
+
+test('da km/h a m/s: 1 km = 1000 m, 1 h = 3600 s, e 72 km/h diventano 20 m/s dividendo per 3,6', () => {
+  const { kmh, metri, secondi } = FP.DATI_P3C.kmh;
+  const { riga, sx, dx } = FP.KMH;
+  const ms = (kmh * metri) / secondi;
+  assert.ok(ms === 20 && secondi / metri === 3.6);
+  const t = testi('fis-p3-kmh');
+  for (const x of [`1 km = ${metri} m`, `1 h = ${secondi} s`]) assert.ok(t.some((q) => q.testo === x), x);
+  const dentro = (q, [x0, x1]) => q.p.x > x0 && q.p.x < x1 && q.p.y > riga[0] && q.p.y < riga[1];
+  assert.ok(t.some((q) => q.testo === `${kmh} km/h` && dentro(q, sx)), 'i km/h nel riquadro di sinistra');
+  assert.ok(t.some((q) => q.testo === `${ms} m/s` && dentro(q, dx)), 'i m/s nel riquadro di destra');
+  const f = grezze('fis-p3-kmh').find((q) => q.t === 'freccia');
+  assert.ok(f.tinta === 'rosso' && f.da.x > sx[1] && f.a.x < dx[0] && f.a.x > f.da.x, 'la freccia va dai km/h ai m/s');
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.kmh72'], l), [kmh, kmh * metri, secondi, ms], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.diviso36'], l), [secondi / metri], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.kmhRegola'], l), [secondi / metri], l);
+  }
+});
+
+test('da m/s a km/h: sul righello doppio ogni numero di sotto è quello di sopra per 3,6', () => {
+  const { max, passo, evidenza } = FP.DATI_P3C.scala;
+  const { o, px, sopra, sotto } = FP.SCALA;
+  const t = testi('fis-p3-scala').filter((q) => /^\d+$/.test(q.testo));
+  const su = t.filter((q) => q.p.y < sopra).sort((a, b) => a.p.x - b.p.x);
+  const giu = t.filter((q) => q.p.y > sotto).sort((a, b) => a.p.x - b.p.x);
+  assert.equal(su.length, max / passo + 1);
+  assert.equal(giu.length, su.length);
+  su.forEach((q, i) => {
+    const v = Number(q.testo);
+    assert.ok(vicino((q.p.x - o) / px, v), `${v} m/s al suo posto`);
+    assert.ok(vicino(giu[i].p.x, q.p.x) && Math.abs(Number(giu[i].testo) - v * 3.6) < 1e-9, `${v} m/s = ${giu[i].testo} km/h`);
+  });
+  const f = grezze('fis-p3-scala').find((q) => q.t === 'freccia');
+  assert.ok(f.tinta === 'rosso' && vicino((f.da.x - o) / px, evidenza) && vicino(f.a.x, f.da.x) && f.da.y < f.a.y, 'la freccia rossa scende da 10 m/s ai km/h');
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.ms1'], l), [1, 3.6], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.ms10'], l), [evidenza, 3.6, evidenza * 3.6], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.per36'], l), [3.6], l);
+  }
+});
+
+test('il moto uniforme: un corpo fa 10 m ogni secondo, l’altro spazi sempre più grandi; tutti e due 40 m in 4 s', () => {
+  const { tempi, uniforme, vario } = FP.DATI_P3C.uniforme;
+  const { o, px, righe } = FP.UNIFORME;
+  const g = grezze('fis-p3-uniforme');
+  const passi = (pos) => pos.slice(1).map((m, i) => m - pos[i]);
+  [[uniforme, righe[0], 'blu'], [vario, righe[1], 'rosso']].forEach(([pos, y, tinta]) => {
+    const pallini = g.filter((q) => q.t === 'cerchio' && vicino(q.c.y, y)).sort((a, b) => a.c.x - b.c.x);
+    assert.deepEqual(pallini.map((q) => Math.round(((q.c.x - o) / px) * 10) / 10), pos, `posizioni (${tinta})`);
+    assert.ok(pallini.every((q) => q.bordo === tinta));
+    const t = testi('fis-p3-uniforme');
+    pallini.forEach((q, i) => assert.ok(t.some((x) => x.testo === `${tempi[i]} s` && vicino(x.p.x, q.c.x) && x.p.y < y), `${tempi[i]} s sopra il pallino`));
+    passi(pos).forEach((d, i) => assert.ok(t.some((x) => x.testo === `${d} m` && x.tinta === tinta && x.p.x > pallini[i].c.x && x.p.x < pallini[i + 1].c.x && x.p.y > y), `${d} m fra due pallini`));
+  });
+  assert.ok(passi(uniforme).every((d) => d === passi(uniforme)[0]), 'spazi uguali in tempi uguali');
+  passi(vario).slice(1).forEach((d, i) => assert.ok(d > passi(vario)[i], 'spazi sempre più grandi'));
+  assert.ok(uniforme.at(-1) === 40 && vario.at(-1) === 40 && tempi.at(-1) === 4);
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.uniforme10'], l), [10], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p3.stessa40'], l), [40, 4, 40 / 4], l);
+  }
+});
+
+test('la legge oraria: x = 10 m + 5 m/s · t sull’asse e nella tabella', () => {
+  const { x0, v, tempi } = FP.DATI_P3C.legge;
+  const { o, px, asse, tabella } = FP.LEGGE;
+  const g = grezze('fis-p3-legge');
+  const t = testi('fis-p3-legge');
+  assert.ok(t.some((q) => q.testo === `x = ${x0} m + ${v} m/s · t`));
+  const pallini = g.filter((q) => q.t === 'cerchio' && vicino(q.c.y, asse)).sort((a, b) => a.c.x - b.c.x);
+  assert.deepEqual(pallini.map((q) => (q.c.x - o) / px), tempi.map((s) => x0 + v * s));
+  assert.equal(pallini[0].riempi, 'verde');
+  pallini.forEach((q, i) => assert.ok(t.some((x) => x.testo === `t = ${tempi[i]} s` && vicino(x.p.x, q.c.x) && x.p.y < asse), `t = ${tempi[i]} s sopra la sua posizione`));
+  assert.ok(t.some((q) => q.testo === `x₀ = ${x0} m` && vicino(q.p.x, pallini[0].c.x)));
+  for (const q of t.filter((x) => /^\d+$/.test(x.testo) && x.p.y > asse && x.p.y < tabella.y)) assert.ok(vicino((q.p.x - o) / px, Number(q.testo)), `numero ${q.testo} dell’asse`);
+  const riga = (k) => t.filter((q) => /^\d+$/.test(q.testo) && vicino(q.p.y, tabella.y + k * tabella.alta + tabella.alta / 2)).sort((a, b) => a.p.x - b.p.x).map((q) => Number(q.testo));
+  assert.deepEqual(riga(0), tempi);
+  assert.deepEqual(riga(1), tempi.map((s) => x0 + v * s));
+  for (const l of LINGUE) assert.ok(DICT[l]['fis.p3.leggeNome'].endsWith('x = x₀ + v · t'), l);
+});
+
+test('il grafico spazio-tempo: A 5 m/s, B 10 m/s (più ripido), C fermo, D indietro a 10 m/s', () => {
+  const nome = 'fis-p3-grafico';
+  const pt = FP.DATI_P3C.grafico.punti;
+  const S = scalaAssi(nome);
+  const velocita = [5, 10, 0, -10];
+  FP.TRATTI_GRAFICO.forEach((tr, i) => {
+    const l = grezze(nome).find((q) => q.t === 'linea' && q.tinta === tr.tinta && q.spessore === 3);
+    const a = [S.x(l.da.x), S.y(l.da.y)].map((v) => Math.round(v * 10) / 10 + 0);
+    const b = [S.x(l.a.x), S.y(l.a.y)].map((v) => Math.round(v * 10) / 10 + 0);
+    assert.deepEqual([a, b], [pt[i], pt[i + 1]], tr.lettera);
+    assert.equal((b[1] - a[1]) / (b[0] - a[0]), velocita[i], `pendenza del tratto ${tr.lettera}`);
+    assert.ok(testi(nome).some((q) => q.testo === tr.lettera && q.tinta === tr.tinta), `lettera ${tr.lettera} del colore del suo tratto`);
+  });
+  assert.ok(testi(nome).some((q) => q.testo === `${pt[2][0] - pt[1][0]} s`));
+  assert.ok(testi(nome).some((q) => q.testo === `${pt[2][1] - pt[1][1]} m`));
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -281,7 +395,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p3.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p3.'));
-  assert.equal(chiavi.length, 39);
+  assert.equal(chiavi.length, 54);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
 });
@@ -303,5 +417,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p3-asse', 'fis-p3-media', 'fis-p3-moto', 'fis-p3-percorso', 'fis-p3-spostamento', 'fis-p3-tachimetro', 'fis-p3-tempo', 'fis-p3-traiettorie', 'fis-p3-treno', 'fis-p3-velocita']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p3-asse', 'fis-p3-grafico', 'fis-p3-kmh', 'fis-p3-legge', 'fis-p3-media', 'fis-p3-moto', 'fis-p3-percorso', 'fis-p3-scala', 'fis-p3-spostamento', 'fis-p3-tachimetro', 'fis-p3-tempo', 'fis-p3-traiettorie', 'fis-p3-treno', 'fis-p3-uniforme', 'fis-p3-velocita']);
 });

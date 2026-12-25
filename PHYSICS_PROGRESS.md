@@ -10,7 +10,7 @@ così una sessione nuova riparte esattamente da qui.
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
-| 3 – Cinematica | 20 | 10 di 21 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
+| 3 – Cinematica | 20 | 15 di 21 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,12 +21,12 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 3, argomenti 11–15 (da km/h a m/s, da m/s a km/h, il moto rettilineo uniforme,
-la legge oraria, i grafici spazio-tempo), posizioni 311–315, dopo aver letto le fonti ufficiali; poi 316–320 e il ripasso
-390. Gli argomenti 13 e 17 hanno già una lezione vecchia con il titolo « naturale » (« Moto rettilineo uniforme e grafici »,
-« L'accelerazione »): le lezioni nuove devono avere un titolo diverso (indice unico del curriculum sui titoli). Il filtro
+**Prossimo punto da sviluppare:** Parte 3, argomenti 16–20 (il moto uniformemente accelerato, l'accelerazione, la
+caduta libera, il moto verticale, il moto circolare uniforme), posizioni 316–320, dopo aver letto le fonti ufficiali; poi
+il ripasso 390. L'argomento 17 ha già una lezione vecchia con il titolo « naturale » (« L'accelerazione », posizione 5): la
+lezione nuova deve avere un titolo diverso (indice unico del curriculum sui titoli). Il filtro
 per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–10.
+Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–15.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -91,8 +91,13 @@ Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori
 | 308 | fis-p3-08-velocita | La velocità | 35 | 8 | fis-p3-velocita |
 | 309 | fis-p3-09-velocita-media | La velocità media di un viaggio | 35 | 13 | fis-p3-media |
 | 310 | fis-p3-10-velocita-istantanea | La velocità istantanea | 35 | 8 | fis-p3-tachimetro |
+| 311 | fis-p3-11-kmh-ms | Da km/h a m/s | 35 | 8 | fis-p3-kmh |
+| 312 | fis-p3-12-ms-kmh | Da m/s a km/h | 35 | 8 | fis-p3-scala |
+| 313 | fis-p3-13-moto-uniforme | Il moto rettilineo uniforme | 35 | 13 | fis-p3-uniforme |
+| 314 | fis-p3-14-legge-oraria | La legge oraria del moto uniforme | 35 | 9 | fis-p3-legge |
+| 315 | fis-p3-15-grafici-st | I grafici spazio-tempo | 35 | 15 | fis-p3-grafico |
 
-Parte 3 finora: 350 attività per lingua (1400 nelle quattro lingue), 106 errori tipici per lingua.
+Parte 3 finora: 525 attività per lingua (2100 nelle quattro lingue), 159 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -159,6 +164,19 @@ en velocity) è distinta dalla velocità scalare (en speed, de Betrag). I limiti
 ch.ch e la lezione 310 dice che sono limiti di velocità istantanea. Il sasso che cade usa d ≈ 5 · t² (g arrotondato a
 10 m/s², come la lezione di matematica sulla derivata): le medie 25, 20,5, 20,05 m/s dopo 2 s sono rifatte in Python nei
 controlli. Gli orari nelle domande si scrivono 9:40 in italiano e in inglese, 9 h 40 in francese, 9.40 Uhr in tedesco.
+Parte 3, lezioni 11–15 (25 dicembre 2026): titoli fr « De km/h en m/s », « De m/s en km/h », « Le mouvement rectiligne
+uniforme », « L'équation horaire du mouvement uniforme », « Les graphiques position-temps »; de « Von km/h in m/s », « Von m/s
+in km/h », « Die gleichförmige geradlinige Bewegung », « Das Zeit-Ort-Gesetz der gleichförmigen Bewegung », « Das
+Zeit-Ort-Diagramm »; en « From km/h to m/s », « From m/s to km/h », « Uniform straight-line motion », « The equation of
+uniform motion », « Position-time graphs ». L'argomento 13 si chiama « Il moto rettilineo uniforme », diverso dalla lezione
+vecchia « Moto rettilineo uniforme e grafici » (posizione 4), che le lezioni 311, 313 e 315 citano con il suo titolo in ogni
+lingua (« Mouvement rectiligne uniforme et graphiques », « Gleichförmige gerade Bewegung und Diagramme », « Uniform
+straight-line motion and graphs »); la lezione vecchia scrive s = v · t e la lezione 313 lo dice. La legge oraria si scrive
+x = x₀ + v · t in tutte e quattro le lingue (nomi: legge oraria, équation horaire, Zeit-Ort-Gesetz come LEIFIphysik,
+position-time equation). In tedesco il grafico è lo « Zeit-Ort-Diagramm » di LEIFIphysik, e la lezione dice che si chiama
+anche Ort-Zeit- o t-x-Diagramm. La moltiplicazione si scrive · anche in inglese (« 10 m/s · 3.6 = 36 km/h »), come nel
+resto del corso; la divisione : in it/fr/de e ÷ in inglese. Le velocità dei limiti svizzeri in m/s (13,9, 22,2, 27,8 e
+33,3 m/s) sono calcolate dividendo per 3,6 e la lezione lo dice.
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -281,6 +299,10 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fis-p3-tempo`, `fis-p3-velocita`, `fis-p3-media`, `fis-p3-tachimetro` con le costanti esportate `SPOSTAMENTO`,
   `xSpost`, `TEMPO`, `xTempo`, `VELOCITA`, `xVel`, `MEDIA`, `xMin`, `TACHIMETRO`, `angoloTachimetro`, `puntoTachimetro`;
   19 chiavi `fis.p3.*` nuove (39 in tutto); 5 test nuovi in `tests/fisicaP3.test.cjs` (16 in tutto).
+  Per le lezioni 311–315 (25 dicembre 2026), solo aggiunte: dati `DATI_P3C`, figure `fis-p3-kmh`, `fis-p3-scala`,
+  `fis-p3-uniforme`, `fis-p3-legge` e `fis-p3-grafico` (questa con `piano`, come i grafici della parte 1, che ora il file
+  importa) con le costanti esportate `KMH`, `SCALA`, `xScala`, `UNIFORME`, `xUnif`, `LEGGE`, `xLegge`, `TRATTI_GRAFICO`;
+  15 chiavi `fis.p3.*` nuove (54 in tutto); 5 test nuovi (21 in tutto) e l'aiuto `scalaAssi` nel file di test.
 
 ## Fonti consultate (verificate online)
 
@@ -432,6 +454,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   9 192 631 770 Hz); METAS « Realizzazione e diffusione dell'ora svizzera » (UTC(CH) a Berna-Wabern con orologi al cesio e
   maser all'idrogeno, NTP con precisione di alcune decine di millisecondi); ch.ch « Driving over the speed limit » (120,
   100, 80, 50 km/h).
+- Parte 3, lezioni 11–15 (lette online il 25.12.2026): OpenStax, College Physics 2e, 1.2, esempio 1.1 « A Short Drive Home »
+  (10,0 km in 20,0 min = 30,0 km/h = 8,33 m/s con i fattori 1 h / 3600 s e 1000 m / 1 km; un fattore capovolto non semplifica
+  le unità) e 2.8 « Graphical Analysis of One-Dimensional Motion » (x = x0 + v̄t, pendenza = velocità, l'auto a reazione a
+  525 m a 0,50 s e a 2000 m a 6,40 s, 250 m/s = 900 km/h, meglio due punti lontani); OpenStax, Physics (high school), 2.3
+  « Position vs. Time Graphs » (tempo in orizzontale, pendenza = velocità media, intercetta = posizione iniziale, 5 km in 10
+  min, d = d0 + vt con 400 m a 0 s e 650 m a 1,0 s); it.wikipedia « Moto rettilineo » (velocità costante in modulo, direzione e
+  verso, spazi uguali in tempi uguali, legge oraria, il grafico posizione/tempo è una retta); fr.wikipedia « Mouvement
+  rectiligne uniforme » (voce brevissima, usata solo per la definizione e per il legame con l'assenza di forze); LEIFIphysik
+  « Zeit-Ort-Diagramm » (orizzontale = fermo, sale = avanti, scende = indietro, più ripido = più veloce, il grafico non è un
+  profilo altimetrico, cambi di moto bruschi non esistono) e « Gleichförmige Bewegungen » (Zeit-Ort-Gesetz x(t) = v · t + x0,
+  letto nell'estratto del motore di ricerca); per il francese « équation horaire » anche digischool ed éditions Ellipses
+  (estratti del motore di ricerca); ch.ch per i limiti di velocità.
 
 ## Test effettuati
 
@@ -564,6 +598,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   lezioni, 2589 traduzioni, 863 righe di curriculum, 376 lesson_meta); browser: 188/188 pagine di lezione (47 lezioni × 4 lingue) e
   scheda Esercizi di tutte e cinque le lezioni nuove (306 it, 307 fr, 308 de, 309 en, 310 it: 35 schede, calcolatrice,
   errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate.
+- 25.12.2026, parte 3 lezioni 11–15: `npm run test:math` 1195/1195 al primo colpo (5 test nuovi che rileggono le figure
+  dal disegno: 72 km/h nel riquadro di sinistra e 20 m/s in quello di destra, la freccia da sinistra a destra, 72 000 m :
+  3600 s = 20 m/s in ogni lingua; sul righello doppio ogni numero di sotto è quello di sopra per 3,6 e la freccia rossa
+  scende da 10 m/s; i pallini blu a 0, 10, 20, 30, 40 m e quelli rossi a 0, 4, 12, 24, 40 m, con gli spazi scritti fra
+  loro; la legge oraria sull'asse e nella tabella; il grafico letto dai numeri degli assi, con le pendenze 5, 10, 0 e −10
+  m/s); fogli di prova in francese e tedesco guardati; controllo dei tipi senza errori; costruttore: nessun problema (corpi
+  fra 3235 e 4818 caratteri); prova delle risposte: 46 096 prove sulle 52 lezioni, 0 errori; database: righe vecchie con le
+  stesse impronte md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 212 errori tipici nelle
+  4 lingue; migrazioni `fisica_p3c_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 868 lezioni,
+  2604 traduzioni, 868 righe di curriculum, 381 lesson_meta); browser: 208/208 pagine di lezione (52 lezioni × 4 lingue) e
+  scheda Esercizi di tutte e cinque le lezioni nuove (311 it, 312 fr, 313 de, 314 en, 315 it: 35 schede, calcolatrice,
+  errore tipico, procedimento, etichetta del livello, nessun errore JavaScript), schermate guardate (x₀ e il pedice si
+  vedono bene).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
