@@ -923,7 +923,18 @@ anything that must survive lives here instead.
   time); figures `fis-p3-kmh`, `-scala`, `-uniforme`, `-legge`, `-grafico` (data `DATI_P3C`; the graph uses `piano`, now
   imported by `figureFisicaP3.ts`). The equation is x = x₀ + v · t in all four languages (legge oraria / équation horaire /
   Zeit-Ort-Gesetz / position-time equation); German says « Zeit-Ort-Diagramm » as LEIFIphysik does. Multiplication is ·
-  in English too. Topic 17 still needs a title other than « L'accelerazione » (old lesson, position 5).
+  in English too.
+  Part 3 lessons 16–20 (positions 316–320: uniformly accelerated motion, « L'accelerazione e la frenata », free fall, the
+  vertical throw, uniform circular motion) were loaded on 25 December 2026 with `fisica_p3d_import_temporaneo` / `_pulizia`
+  (cleanup passed first time; after it: 873 lessons, 2619 translations, 873 curriculum rows, 386 lesson_meta); figures
+  `fis-p3-accelerato`, `-vt`, `-caduta`, `-lancio`, `-circolare` (data `DATI_P3D`). Topic 17 is « L'accelerazione e la
+  frenata » (fr « L'accélération et le freinage », de « Beschleunigen und Bremsen », en « Speeding up and braking ») because
+  the old lesson at position 5 is « L'accelerazione »; all five new lessons cite it by its title in each language. Free fall
+  counts downwards as positive with g ≈ 10 m/s² for quick sums; the vertical throw counts upwards as positive, as OpenStax
+  does (a = −g). Negative answers are written with their sign (« −6 ») and the question says so. The velocity-time graph
+  `fis-p3-vt` uses `piano` with `margine: { sx: 74 }`: with 62 the y-axis name « v (m/s) » crossed the axis (piano.ts not
+  changed). The value of g on the Moon is not given anywhere (not verified). The circle figure has v = π m/s exactly, so the
+  lesson writes a = π² : 4 ≈ 2.47 m/s² (3.14² : 4 would give 2.46). Next: the part 3 review at position 390.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

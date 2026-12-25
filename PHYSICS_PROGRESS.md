@@ -10,7 +10,7 @@ così una sessione nuova riparte esattamente da qui.
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
-| 3 – Cinematica | 20 | 15 di 21 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
+| 3 – Cinematica | 20 | 20 di 21 (argomenti 1–20) | 700 | 20 | it fr de en | in corso |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,12 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 3, argomenti 16–20 (il moto uniformemente accelerato, l'accelerazione, la
-caduta libera, il moto verticale, il moto circolare uniforme), posizioni 316–320, dopo aver letto le fonti ufficiali; poi
-il ripasso 390. L'argomento 17 ha già una lezione vecchia con il titolo « naturale » (« L'accelerazione », posizione 5): la
-lezione nuova deve avere un titolo diverso (indice unico del curriculum sui titoli). Il filtro
-per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati gli argomenti 1–15.
+**Prossimo punto da sviluppare:** il ripasso della parte 3, `fis-p3-90-ripasso` alla posizione 390, come i ripassi delle
+parti 1 e 2: mappa dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio che unisce più blocchi e un
+test di 35 domande, senza fatti nuovi e con le fonti delle lezioni 301–320. Il filtro per capitolo nella scheda Esercizi
+(problema aperto 1) resta da decidere con l'utente.
+Le parti 1 e 2 sono complete: 21 + 16 lezioni, ripassi compresi. Della parte 3 sono caricati tutti i 20 argomenti; manca il ripasso.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -96,8 +95,13 @@ Totale parte 2: 560 attività per lingua (2240 nelle quattro lingue), 200 errori
 | 313 | fis-p3-13-moto-uniforme | Il moto rettilineo uniforme | 35 | 13 | fis-p3-uniforme |
 | 314 | fis-p3-14-legge-oraria | La legge oraria del moto uniforme | 35 | 9 | fis-p3-legge |
 | 315 | fis-p3-15-grafici-st | I grafici spazio-tempo | 35 | 15 | fis-p3-grafico |
+| 316 | fis-p3-16-moto-accelerato | Il moto uniformemente accelerato | 35 | 24 | fis-p3-accelerato |
+| 317 | fis-p3-17-accelerazione | L'accelerazione e la frenata | 35 | 20 | fis-p3-vt |
+| 318 | fis-p3-18-caduta-libera | La caduta libera | 35 | 18 | fis-p3-caduta |
+| 319 | fis-p3-19-moto-verticale | Il moto verticale: lancio verso l'alto | 35 | 17 | fis-p3-lancio |
+| 320 | fis-p3-20-moto-circolare | Il moto circolare uniforme | 35 | 13 | fis-p3-circolare |
 
-Parte 3 finora: 525 attività per lingua (2100 nelle quattro lingue), 159 errori tipici per lingua.
+Parte 3 finora: 700 attività per lingua (2800 nelle quattro lingue), 251 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -177,6 +181,26 @@ position-time equation). In tedesco il grafico è lo « Zeit-Ort-Diagramm » di 
 anche Ort-Zeit- o t-x-Diagramm. La moltiplicazione si scrive · anche in inglese (« 10 m/s · 3.6 = 36 km/h »), come nel
 resto del corso; la divisione : in it/fr/de e ÷ in inglese. Le velocità dei limiti svizzeri in m/s (13,9, 22,2, 27,8 e
 33,3 m/s) sono calcolate dividendo per 3,6 e la lezione lo dice.
+Parte 3, lezioni 16–20 (25 dicembre 2026): titoli fr « Le mouvement rectiligne uniformément accéléré », « L'accélération et
+le freinage », « La chute libre », « Le mouvement vertical : le lancer vers le haut », « Le mouvement circulaire uniforme »;
+de « Die gleichmässig beschleunigte Bewegung », « Beschleunigen und Bremsen », « Der freie Fall », « Der senkrechte Wurf nach
+oben », « Die gleichförmige Kreisbewegung »; en « Uniformly accelerated motion », « Speeding up and braking », « Free fall »,
+« Vertical motion: throwing upwards », « Uniform circular motion ». L'argomento 17 si chiama « L'accelerazione e la frenata »,
+diverso dalla lezione vecchia « L'accelerazione » (posizione 5), che le lezioni 316–320 citano con il suo titolo in ogni lingua
+(« L'accélération », « Die Beschleunigung », « Acceleration »): quella lezione definisce a = variazione di velocità : tempo,
+in m/s², e dice che a 120 km/h costanti l'accelerazione è zero. Formule: v = v₀ + a · t, x = x₀ + v₀ · t + ½ · a · t², da
+fermo d = ½ · a · t² (il segno ½ si vede bene nella build web), velocità media = (v₀ + v) : 2 con accelerazione costante;
+nel grafico velocità-tempo (fr graphique vitesse-temps, de Zeit-Geschwindigkeit-Diagramm, en velocity-time graph) la
+pendenza è l'accelerazione e l'area sotto la linea è lo spazio, ricavato nel testo con rettangoli e triangoli. Lo spazio di
+frenata si calcola con la velocità media (64 m sull'asciutto e 90 m sul bagnato da 30 m/s, dati di OpenStax ricalcolati);
+v² = v₀² + 2 · a · d è solo citata. Nella caduta libera g ≈ 10 m/s² nei conti veloci (9,81 m/s² normale, BIPM 1901), con il
+positivo verso il basso; nel lancio verso l'alto il positivo è verso l'alto, come OpenStax (a = −g, v = v₀ − g · t). Il
+valore di g sulla Luna non è dato, perché non è stato verificato (OpenStax racconta solo il martello e la piuma di David R.
+Scott, 1971). Le risposte negative si scrivono con il segno (« −6 »), e la domanda dice « Scrivi il numero con il segno ».
+Moto circolare: periodo T, frequenza f = 1 : T in hertz, v = 2 · π · r : T, accelerazione centripeta a = v² : r; nella
+figura v = π m/s esatto, quindi a = π² : 4 ≈ 2,47 m/s² (con 3,14 arrotondato verrebbe 2,46: la lezione scrive π² : 4). In
+tedesco Umlaufzeit, Zentripetalbeschleunigung, Kreisel; in francese giratoire, centripète. Le forze sono rinviate alla
+parte 4 (Dinamica).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -303,6 +327,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fis-p3-uniforme`, `fis-p3-legge` e `fis-p3-grafico` (questa con `piano`, come i grafici della parte 1, che ora il file
   importa) con le costanti esportate `KMH`, `SCALA`, `xScala`, `UNIFORME`, `xUnif`, `LEGGE`, `xLegge`, `TRATTI_GRAFICO`;
   15 chiavi `fis.p3.*` nuove (54 in tutto); 5 test nuovi (21 in tutto) e l'aiuto `scalaAssi` nel file di test.
+  Per le lezioni 316–320 (25 dicembre 2026), solo aggiunte: dati `DATI_P3D` (a = 2 m/s²; il grafico velocità-tempo
+  0 → 12 → 12 → 0 m/s; g = 10 m/s²; lancio a 20 m/s; giro di raggio 4 m in 8 s), figure `fis-p3-accelerato`, `fis-p3-vt`
+  (con `piano`, margine sinistro 74 perché il nome « v (m/s) » stia a sinistra dell'asse), `fis-p3-caduta`, `fis-p3-lancio`
+  (le scritte delle palle a terra stanno 13 unità più in alto, per non toccare il suolo) e `fis-p3-circolare`, con le
+  costanti esportate `ACCEL`, `xAcc`, `TRATTI_VT`, `CADUTA`, `yCaduta`, `LANCIO`, `yLancio`, `CIRCOLARE`; 13 chiavi
+  `fis.p3.*` nuove (67 in tutto); 5 test nuovi (26 in tutto) che rileggono le figure dal disegno. `piano.ts` non è cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -466,6 +496,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   profilo altimetrico, cambi di moto bruschi non esistono) e « Gleichförmige Bewegungen » (Zeit-Ort-Gesetz x(t) = v · t + x0,
   letto nell'estratto del motore di ricerca); per il francese « équation horaire » anche digischool ed éditions Ellipses
   (estratti del motore di ricerca); ch.ch per i limiti di velocità.
+- Parte 3, lezioni 16–20 (lette online il 25.12.2026): OpenStax, College Physics 2e, 2.4 « Acceleration » (a = Δv/Δt in m/s²,
+  il cavallo da corsa da fermo a 15,0 m/s in 1,80 s = 8,33 m/s², decelerazione e accelerazione negativa non sempre
+  coincidono, curvare a velocità costante è un'accelerazione), 2.5 « Motion Equations for Constant Acceleration in One
+  Dimension » (v = v0 + at, x = x0 + v0t + ½at², v² = v0² + 2a(x − x0), dragster 26,0 m/s² per 5,56 s = 402 m, aereo da 70,0
+  m/s con −1,50 m/s² per 40,0 s = 10,0 m/s, auto da 30,0 m/s con 7,00 e 5,00 m/s²) e 2.7 « Falling Objects » (stessa
+  accelerazione per tutti senza aria, martello e piuma di David R. Scott sulla Luna nel 1971, g medio 9,80 m/s² fra 9,78 e
+  9,83, a = −g con il positivo in alto, sasso lanciato a 13,0 m/s a 8,10 m dopo 1,00 s); OpenStax, Physics (high school), 6.2
+  « Uniform Circular Motion » (velocità costante, direzione che cambia, centripeta = che cerca il centro, a = v²/r, 4 volte a
+  100 km/h rispetto a 50 km/h, forza centrifuga fittizia, filo rotto → tangente); en.wikipedia « Galileo's law of odd
+  numbers » (1, 3, 5, 7 e i quadrati; Galileo primo a misurare la caduta); LEIFIphysik « Gleichmäßig beschleunigte
+  Bewegungen » (x(t) = ½ · a · t² + v0 · t + x0, v(t) = a · t + v0; letta per intero il 25.12.2026, non solo nell'estratto);
+  BIPM, 3ª CGPM 1901, dichiarazione 2 (g normale 980,665 cm/s², fonte già nel database); per il francese « mouvement
+  rectiligne uniformément accéléré (MRUA) », detto anche « uniformément varié », dagli estratti del motore di ricerca.
 
 ## Test effettuati
 

@@ -481,3 +481,170 @@ export const TRATTI_GRAFICO = [
   prims.push(scritta(lato.x + 8, lato.y, `${pt[2][1] - pt[1][1]} m`, { corpo: 11, tinta: 'tenue', peso: 'normale', ancora: 'inizio' }));
   registra('fis-p3-grafico', fig(400, 280, prims, 'fis.p3.graficoDid'));
 }
+
+// I dati delle figure delle lezioni 16–20, riletti dai test.
+export const DATI_P3D = {
+  // Lezione 16: un corpo parte da fermo con a = 2 m/s²; foto ogni secondo. Posizioni a/2 · t² e velocità a · t;
+  // gli spazi di ogni secondo sono 1, 3, 5, 7 m: i numeri dispari di Galileo.
+  accelerato: { a: 2, tempi: [0, 1, 2, 3, 4] },
+  // Lezione 17: il grafico velocità-tempo di un viaggio: accelera a 3 m/s², va costante a 12 m/s, frena a −6 m/s².
+  vt: { punti: [[0, 0], [4, 12], [8, 12], [10, 0]] as [number, number][] },
+  // Lezione 18: caduta libera da fermo con g arrotondato a 10 m/s²: d = 5 · t², v = 10 · t.
+  caduta: { g: 10, tempi: [0, 1, 2, 3] },
+  // Lezione 19: lancio verso l'alto a 20 m/s con g = 10 m/s²: h = 20 · t − 5 · t², v = 20 − 10 · t.
+  lancio: { v0: 20, g: 10, tempi: [0, 1, 2, 3, 4] },
+  // Lezione 20: una giostra di raggio 4 m fa un giro in 8 s: v = 2 · π · r : T ≈ 3,14 m/s, a = v² : r ≈ 2,47 m/s².
+  circolare: { r: 4, T: 8 },
+};
+
+// Lezione 16: il moto uniformemente accelerato. Gli spazi crescono: 1, 3, 5, 7 m; la velocità cresce di 2 m/s al secondo.
+export const ACCEL = { o: 50, px: 18, pista: 72, r: 6, tabella: { x: 40, y: 134, testa: 70, col: 50, alta: 24 } };
+export const xAcc = (m: number): number => ACCEL.o + m * ACCEL.px;
+{
+  const { pista, r, tabella } = ACCEL;
+  const { a, tempi } = DATI_P3D.accelerato;
+  const pos = tempi.map((t) => (a / 2) * t * t);
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 18, '', { chiave: 'fis.p3.accTitolo', corpo: 12, tinta: 'blu' }));
+  prims.push(segmento(P(24, pista), P(376, pista), 'tenue', 1.2));
+  pos.forEach((m, i) => {
+    const x = xAcc(m);
+    prims.push({ t: 'cerchio', c: P(x, pista), r, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+    // Le prime due foto sono vicine: la prima scritta va a sinistra del suo pallino, la seconda a destra.
+    const ancora = i === 0 ? 'fine' : i === 1 ? 'inizio' : 'mezzo';
+    const dx = i === 0 ? 5 : i === 1 ? -5 : 0;
+    prims.push(scritta(x + dx, pista - 20, `${tempi[i]} s`, { corpo: 10, peso: 'normale', ancora }));
+    if (i > 0) prims.push(scritta(xAcc((pos[i - 1] + m) / 2), pista + 20, `${m - pos[i - 1]} m`, { corpo: 10, tinta: 'rosso' }));
+  });
+  const { x, y, testa, col, alta } = tabella;
+  const righe: [string, number[]][] = [['t (s)', tempi], ['v (m/s)', tempi.map((t) => a * t)]];
+  righe.forEach(([nome, valori], k) => {
+    const yy = y + k * alta;
+    prims.push(rettangolo(x, yy, testa, alta, 'pieno', 'blu', 1.2));
+    prims.push(scritta(x + testa / 2, yy + alta / 2, nome, { corpo: 12 }));
+    valori.forEach((n, j) => {
+      prims.push(rettangolo(x + testa + j * col, yy, col, alta, undefined, 'base', 1.2));
+      prims.push(scritta(x + testa + j * col + col / 2, yy + alta / 2, String(n), { corpo: 12, peso: 'normale' }));
+    });
+  });
+  prims.push(scritta(200, 210, '', { chiave: 'fis.p3.dispari', corpo: 11, tinta: 'rosso' }));
+  registra('fis-p3-accelerato', fig(400, 226, prims, 'fis.p3.acceleratoDid'));
+}
+
+// Lezione 17: il grafico velocità-tempo. A: la velocità sale (accelera); B: resta 12 m/s; C: scende (frena).
+export const TRATTI_VT = [
+  { lettera: 'A', tinta: 'blu' as Tinta, scritta: [1.2, 8] as [number, number] },
+  { lettera: 'B', tinta: 'ocra' as Tinta, scritta: [6, 13.8] as [number, number] },
+  { lettera: 'C', tinta: 'rosso' as Tinta, scritta: [9.5, 8.5] as [number, number] },
+];
+{
+  const pt = DATI_P3D.vt.punti;
+  const g = piano(400, 280, { xmin: 0, xmax: 10, ymin: 0, ymax: 15, passoX: 2, passoY: 3, nomeX: 't (s)', nomeY: 'v (m/s)', griglia: false, margine: { sx: 74, dx: 74 } });
+  // Il triangolo della pendenza sul tratto A: 6 m/s in 2 s.
+  g.segmento(2, 6, 4, 6, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  g.segmento(4, 6, 4, 12, { tinta: 'tenue', spessore: 1.4, tratteggio: true });
+  TRATTI_VT.forEach((tr, i) => g.segmento(pt[i][0], pt[i][1], pt[i + 1][0], pt[i + 1][1], { tinta: tr.tinta, spessore: 3 }));
+  for (const q of pt) g.punto(q[0], q[1], { tinta: 'base', r: 3.5 });
+  const prims: Prim[] = [...g.prims];
+  for (const tr of TRATTI_VT) {
+    const p = g.P(tr.scritta[0], tr.scritta[1]);
+    prims.push(scritta(p.x, p.y, tr.lettera, { corpo: 14, tinta: tr.tinta }));
+  }
+  const base = g.P(3, 6);
+  prims.push(scritta(base.x, base.y + 13, '2 s', { corpo: 11, tinta: 'tenue', peso: 'normale' }));
+  const lato = g.P(4, 9);
+  prims.push(scritta(lato.x + 8, lato.y, '6 m/s', { corpo: 11, tinta: 'tenue', peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p3-vt', fig(400, 280, prims, 'fis.p3.vtDid'));
+}
+
+// Lezione 18: la caduta libera. Un sasso lasciato cadere, fotografato ogni secondo: 5, 20, 45 m; 10, 20, 30 m/s.
+export const CADUTA = { x: 150, y0: 44, px: 4, r: 9, metro: 96, freccia: 1.2 };
+export const yCaduta = (m: number): number => CADUTA.y0 + m * CADUTA.px;
+{
+  const { x, r, metro, freccia } = CADUTA;
+  const { g, tempi } = DATI_P3D.caduta;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 16, '', { chiave: 'fis.p3.cadutaTitolo', corpo: 12 }));
+  prims.push(segmento(P(metro, yCaduta(0)), P(metro, yCaduta(45)), 'base', 1.6));
+  for (let m = 0; m <= 45; m += 5) prims.push(segmento(P(metro - 4, yCaduta(m)), P(metro, yCaduta(m)), 'base', 1.2));
+  tempi.forEach((t) => {
+    const d = (g / 2) * t * t;
+    const v = g * t;
+    const y = yCaduta(d);
+    prims.push(scritta(metro - 9, y, `${d} m`, { corpo: 11, peso: 'normale', ancora: 'fine' }));
+    prims.push({ t: 'cerchio', c: P(x, y), r, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6 });
+    if (v > 0) prims.push({ t: 'freccia', da: P(x, y + r), a: P(x, d1(y + r + v * freccia)), tinta: 'rosso', spessore: 2.4 });
+    prims.push(scritta(x + 22, y, `t = ${t} s, v = ${v} m/s`, { corpo: 11, ancora: 'inizio' }));
+  });
+  prims.push(scritta(330, 110, `v = ${g} · t`, { corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(330, 134, `d = ${g / 2} · t²`, { corpo: 12, tinta: 'blu' }));
+  registra('fis-p3-caduta', fig(400, 280, prims, 'fis.p3.cadutaDid'));
+}
+
+// Lezione 19: il lancio verso l'alto a 20 m/s. A sinistra la salita (0, 1, 2 s), a destra la discesa (2, 3, 4 s).
+export const LANCIO = { suolo: 206, px: 8, colonne: [170, 250] as [number, number], r: 8, freccia: 2 };
+export const yLancio = (h: number): number => LANCIO.suolo - h * LANCIO.px;
+{
+  const { suolo, colonne, r, freccia } = LANCIO;
+  const { v0, g, tempi } = DATI_P3D.lancio;
+  const prims: Prim[] = [];
+  prims.push(scritta(210, 20, '', { chiave: 'fis.p3.cima', corpo: 12, tinta: 'verde' }));
+  prims.push(segmento(P(40, suolo + r), P(360, suolo + r), 'base', 2.4));
+  for (const h of [15, 20]) {
+    prims.push(segmento(P(colonne[0] + r + 4, yLancio(h)), P(colonne[1] - r - 4, yLancio(h)), 'tenue', 1, true));
+    prims.push(scritta(210, yLancio(h) - 11, `${h} m`, { corpo: 10, tinta: 'tenue', peso: 'normale' }));
+  }
+  tempi.forEach((t) => {
+    const h = v0 * t - (g / 2) * t * t;
+    const v = v0 - g * t;
+    // In salita la foto sta a sinistra, in discesa a destra; in cima (t = 2 s) in tutte e due le colonne.
+    const lato = t < 2 ? [0] : t > 2 ? [1] : [0, 1];
+    for (const k of lato) {
+      const x = colonne[k];
+      const y = yLancio(h);
+      prims.push({ t: 'cerchio', c: P(x, y), r, riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6 });
+      const xf = k === 0 ? x - 20 : x + 20;
+      if (v > 0) prims.push({ t: 'freccia', da: P(xf, y), a: P(xf, y - v * freccia), tinta: 'rosso', spessore: 2.4 });
+      if (v < 0) prims.push({ t: 'freccia', da: P(xf, y + v * freccia), a: P(xf, y), tinta: 'rosso', spessore: 2.4 });
+      const xs = k === 0 ? x - 34 : x + 34;
+      const anc = k === 0 ? 'fine' : 'inizio';
+      const segno = v > 0 ? '+' : v < 0 ? '−' : '';
+      // Le palle a terra hanno le scritte più in alto, così non toccano il suolo.
+      const dy = h === 0 ? -13 : 0;
+      prims.push(scritta(xs, y - 7 + dy, `t = ${t} s`, { corpo: 10, peso: 'normale', ancora: anc }));
+      prims.push(scritta(xs, y + 7 + dy, `v = ${segno}${Math.abs(v)} m/s`, { corpo: 10, tinta: 'rosso', ancora: anc }));
+    }
+  });
+  prims.push(scritta(colonne[0], suolo + 28, '', { chiave: 'fis.p3.salita', corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(colonne[1], suolo + 28, '', { chiave: 'fis.p3.discesa', corpo: 11, tinta: 'verde' }));
+  registra('fis-p3-lancio', fig(400, 250, prims, 'fis.p3.lancioDid'));
+}
+
+// Lezione 20: il moto circolare uniforme. La velocità è tangente alla circonferenza, l'accelerazione punta al centro.
+export const CIRCOLARE = { c: P(200, 122), r: 82, lungV: 58, lungA: 40 };
+{
+  const { c, r, lungV, lungA } = CIRCOLARE;
+  const { r: raggio } = DATI_P3D.circolare;
+  const prims: Prim[] = [];
+  prims.push({ t: 'cerchio', c, r, bordo: 'tenue', spessore: 1.6 });
+  prims.push(segmento(c, P(c.x - r, c.y), 'base', 1.4));
+  prims.push({ t: 'cerchio', c, r: 3, riempi: 'base', bordo: 'base', spessore: 1 });
+  prims.push(scritta(c.x - r / 2, c.y - 12, `r = ${raggio} m`, { corpo: 11 }));
+  // In alto: v verso destra, a verso il centro. A destra: v verso il basso, a verso il centro.
+  const punti = [
+    { p: P(c.x, c.y - r), v: P(1, 0), sv: P(14, -8), sa: P(14, 26) },
+    { p: P(c.x + r, c.y), v: P(0, 1), sv: P(14, -8), sa: P(-28, -12) },
+  ];
+  for (const q of punti) {
+    const verso = P((c.x - q.p.x) / r, (c.y - q.p.y) / r);
+    prims.push({ t: 'freccia', da: q.p, a: P(q.p.x + q.v.x * lungV, q.p.y + q.v.y * lungV), tinta: 'blu', spessore: 2.6 });
+    prims.push({ t: 'freccia', da: P(q.p.x + verso.x * 8, q.p.y + verso.y * 8), a: P(q.p.x + verso.x * (8 + lungA), q.p.y + verso.y * (8 + lungA)), tinta: 'rosso', spessore: 2.6 });
+    prims.push({ t: 'cerchio', c: q.p, r: 7, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+    // La v accanto alla punta della sua freccia, la a accanto alla sua.
+    prims.push(scritta(q.p.x + q.v.x * lungV + q.sv.x, q.p.y + q.v.y * lungV + q.sv.y, 'v', { corpo: 13, tinta: 'blu', corsivo: true }));
+    prims.push(scritta(q.p.x + q.sa.x, q.p.y + q.sa.y, 'a', { corpo: 13, tinta: 'rosso', corsivo: true }));
+  }
+  prims.push(scritta(200, 228, '', { chiave: 'fis.p3.giro', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(200, 250, '', { chiave: 'fis.p3.centripeta', corpo: 11, tinta: 'rosso' }));
+  registra('fis-p3-circolare', fig(400, 264, prims, 'fis.p3.circolareDid'));
+}
