@@ -11,7 +11,7 @@ così una sessione nuova riparte esattamente da qui.
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 4 – Dinamica | 20 | 20 di 21 (argomenti 1–20) | 700 | 20 | it fr de en | in corso (manca il ripasso) |
+| 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,13 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 4, « Dinamica », posizione 490 (`fis-p4-90-ripasso`), come i ripassi
-delle parti 1–3: una mappa a blocchi (figura nuova), un riassunto per blocco, formulario, unità, glossario, un esempio svolto che
-unisce più blocchi e un test di 35 domande, senza fatti nuovi e con le fonti distinte delle lezioni 401–420. Poi la parte 5. Il
-filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2 e 3 sono complete: 21 + 16 + 21 lezioni, ripassi compresi. Della parte 4 sono caricate le lezioni 401–420; manca il ripasso 490.
+**Prossimo punto da sviluppare:** la parte 5, « Lavoro, energia e potenza » (15 argomenti, posizioni 501–515, ripasso 590), dopo
+aver letto le fonti ufficiali. Le lezioni vecchie « Le leve » (posizione 11), « Energia cinetica ed energia potenziale » (16), « La
+conservazione dell'energia » (17) e « Lavoro e potenza » (18) tengono i titoli più naturali: le lezioni nuove devono avere titoli
+diversi (indice unico sui titoli italiani nel curriculum), citarle per titolo in ogni lingua e aggiungere qualcosa. La lezione 418
+ha già mostrato con i numeri che F∥ · l = P · h (60 · 5 = 100 · 3): la parte 5 può riprenderlo. Il filtro per capitolo nella scheda
+Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -126,8 +128,9 @@ Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 erro
 | 418 | fis-p4-18-piano-inclinato | Il piano inclinato | 35 | 35 | fis-p4-piano |
 | 419 | fis-p4-19-centripeta | La forza centripeta | 35 | 35 | fis-p4-centripeta |
 | 420 | fis-p4-20-applicazioni | Applicazioni delle leggi di Newton | 35 | 35 | fis-p4-ascensore |
+| 490 | fis-p4-90-ripasso | Ripasso e test finale della parte 4 | 35 | 35 | fis-p4-mappa; riusate fis-p4-hooke, fis-p4-leggi, fis-p4-piano (testo) e fis-p4-scala, fis-p4-hooke, fis-p4-attrito, fis-p4-terzo, fis-p4-piano (esercizi) |
 
-Parte 4 finora: 700 attività per lingua (2800 nelle quattro lingue), 632 errori tipici per lingua.
+Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -313,6 +316,19 @@ rileggendola è emerso che a pesare 50 N è la slitta di Julia e che la pagina n
 appoggia al muro talloni, schiena e testa e chiede se ci si riesce senza cadere; OpenStax 4.7 dà la massa del calciatore (70,0 kg).
 Le frasi sono state corrette nelle quattro lingue prima di copiare le righe nelle tabelle.
 
+Ripasso della parte 4 (posizione 490, 25 dicembre 2026): titoli « Ripasso e test finale della parte 4 », fr « Révision et test final
+de la partie 4 », de « Repetition und Schlusstest von Teil 4 », en « Review and final test of part 4 ». Come i ripassi delle parti
+1–3: mappa a sei blocchi (le forze 1–5, molle e attrito 6–10, le leggi di Newton 11–15, risultante ed equilibrio 16–17, piano
+inclinato e curve 18–19, applicazioni 20; de « Addition und Stabilität » e « schiefe Ebene, Kreisbahn », en « resultant and balance »
+e « slopes and circles »), un riassunto per blocco, formulario, unità, glossario, un esempio svolto che unisce quattro blocchi (Sara
+spinge una cassa di 20 kg con attrito sul pavimento e poi su una rampa 3-4-5) e un test di 35 domande, cinque delle quali riusano
+figure delle lezioni chiedendo un passo in più (la risultante di F₁ e F₂ della 402 con Pitagora, l'allungamento della molla B,
+l'accelerazione della cassa che scivola, la velocità di A dopo la spinta, lo spazio percorso sul piano in 1 s). Nessun fatto nuovo;
+le sue 34 fonti sono le pagine distinte citate dalle lezioni 401–420 (distinte per indirizzo, con la descrizione della prima lezione
+che le cita, nell'ordine in cui compaiono). La prima stesura superava gli 8000 caratteri in italiano, francese e tedesco: sono state
+tolte nelle quattro lingue le stesse frasi già dette altrove nella lezione (l'esempio lungo nella riga della mappa, due voci per
+glossario, formule ripetute in « Da ricordare »).
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -474,6 +490,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   tre ascensori: 600, 500 e 400 N); costanti esportate `RISULTANTE`, `STABILITA`, `PIANO`, `GIRO`, `ASCENSORE` e la funzione
   `ruotaAttorno`; 21 chiavi `fis.p4.*` nuove (94 in tutto); 5 test nuovi in `tests/fisicaP4.test.cjs` (26 in tutto). Nessun altro
   file cambiato.
+- Ripasso della parte 4 (25 dicembre 2026), solo aggiunte nello stesso file `figureFisicaP4.ts`: costante `MAPPA_P4` e figura
+  `fis-p4-mappa` (sei riquadri larghi 176 attorno all'ellisse « Parte 4 », come `fis-p3-mappa`); 14 chiavi `fis.p4.*` nuove (108 in
+  tutto); 1 test nuovo in `tests/fisicaP4.test.cjs` (27 in tutto). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -698,6 +717,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   sopraelevate) e 9.3 « Stability » (tre tipi di equilibrio, la bambola sulla mano, il punto critico, piedi e ginocchia, bastone,
   stampelle e deambulatore, il baricentro dell'adulto, dei bambini e della gallina, gli edifici, l'esperimento al muro); OpenStax,
   Physics (high school), 6.2 (già nel database, per la parte 3, lezione 20).
+- Ripasso della parte 4: nessuna fonte nuova; le 34 fonti sono quelle delle lezioni 401–420.
 
 ## Test effettuati
 
@@ -929,6 +949,15 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Browser: 312/312 pagine di lezione (78 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (416 it, 417 fr,
   418 de, 419 en, 420 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript);
   schermate guardate (F∥ e F⊥ si vedono bene nel testo, le cinque figure al loro posto).
+- 25.12.2026, ripasso della parte 4: `npm run test:math` 1228/1228 (1 test nuovo: sei blocchi che coprono le lezioni 1–20 una volta
+  sola, i numeri scritti sotto ogni nome uguali alle sue lezioni nelle quattro lingue, ogni nome dentro il suo riquadro, sei raggi
+  dall'ellisse ai riquadri); mappa guardata in tedesco; controllo dei tipi senza errori; costruttore: la prima stesura superava gli
+  8000 caratteri in tre lingue (8079, 8835, 8911), accorciata a 7212, 7909, 7956 e 7046; prova delle risposte: 74 736 prove sulle 79
+  lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia locale
+  (140 esercizi, 140 errori tipici nelle 4 lingue; migrazioni `fisica_p4e_import_temporaneo` e `_pulizia`, la pulizia al primo
+  tentativo; dopo: 895 lezioni, 2685 traduzioni, 895 righe di curriculum, 408 lesson_meta).
+  Browser: 316/316 pagine di lezione (79 lezioni × 4 lingue) e scheda Esercizi del ripasso in tutte e quattro le lingue (35 schede,
+  calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript); schermata della mappa guardata.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

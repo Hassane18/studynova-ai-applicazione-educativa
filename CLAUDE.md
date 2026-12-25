@@ -996,6 +996,15 @@ anything that must survive lives here instead.
   of the acceleration, not of the motion. RULE learned here: before loading, re-read in full every page a lesson attributes a fact to;
   a page seen only as a search excerpt is not a read source. Doing so changed three sentences (Julia's SLEDGE weighs 50 N and LEIFI does
   not print the 25 N; OpenStax's wall experiment uses heels, back and head and asks a question; OpenStax gives the footballer's mass).
+  The part 4 review `fis-p4-90-ripasso` (position 490, 25 December 2026, migrations `fisica_p4e_import_temporaneo` / `_pulizia`, cleanup
+  passed first time; after it: 895 lessons, 2685 translations, 895 curriculum rows, 408 lesson_meta, old rows' md5 unchanged) mirrors the
+  part 1–3 reviews: map `fis-p4-mappa` (`MAPPA_P4`, six blocks 1–5, 6–10, 11–15, 16–17, 18–19, 20; block names at most 24 characters in
+  every language so they fit the 176-wide boxes), a summary per block, formula sheet, units, glossary, a worked example joining four
+  blocks and a 35-question test; no new facts, its 34 sources are the distinct pages cited by lessons 401–420 (distinct by URL, the
+  first lesson's description, in order of first appearance). The first draft was over 8000 characters in it/fr/de: the same repeated
+  sentences were cut in all four languages. Part 4 is complete. Next: part 5 « Lavoro, energia e potenza » (positions 501–515, review
+  590); the old lessons « Le leve », « Energia cinetica ed energia potenziale », « La conservazione dell'energia » and « Lavoro e
+  potenza » hold the natural titles, so new lessons need different ones.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
