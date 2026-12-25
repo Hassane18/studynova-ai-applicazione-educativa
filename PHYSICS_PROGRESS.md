@@ -9,7 +9,7 @@ così una sessione nuova riparte esattamente da qui.
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
-| 2 – La materia e le sue proprietà | 15 | 10 di 16 (argomenti 1–10) | 350 | 11 + 1 riusata | it fr de en | in corso |
+| 2 – La materia e le sue proprietà | 15 | 15 di 16 (argomenti 1–15) | 525 | 16 + 1 riusata | it fr de en | in corso |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,10 +21,9 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 2, argomenti 11–15 (posizioni 211–215: la pressione nei liquidi, che ha
-bisogno di un titolo diverso da quello della lezione vecchia in posizione 14, il principio di Pascal, la legge di
-Stevino, il principio di Archimede, il galleggiamento dei corpi), poi il ripasso 290.
-La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–10 (201–210).
+**Prossimo punto da sviluppare:** Parte 2, lezione di ripasso 290 « Ripasso e test finale della parte 2 » (mappa dei
+blocchi, riassunti, formulario, glossario, test di 35 domande su tutte le quindici lezioni), poi la parte 3 (cinematica).
+La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–15 (201–215).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -70,8 +69,13 @@ properties »; curriculum ciclo 3, anno scolastico 9, come la vecchia lezione su
 | 208 | fis-p2-08-cambiamenti-stato | I cambiamenti di stato | 35 | 9 | fis-p2-passaggi; riusata chi-curva-riscaldamento |
 | 209 | fis-p2-09-temperatura-calore | Temperatura e calore | 35 | 13 | fis-p2-scale |
 | 210 | fis-p2-10-pressione | La pressione | 35 | 11 | fis-p2-mattone |
+| 211 | fis-p2-11-pressione-profondita | Pressione e profondità nei liquidi | 35 | 9 | fis-p2-direzioni |
+| 212 | fis-p2-12-pascal | Il principio di Pascal | 35 | 10 | fis-p2-torchio |
+| 213 | fis-p2-13-stevino | La legge di Stevino | 35 | 10 | fis-p2-stevino |
+| 214 | fis-p2-14-archimede | Il principio di Archimede | 35 | 9 | fis-p2-archimede |
+| 215 | fis-p2-15-galleggiamento | Il galleggiamento dei corpi | 35 | 10 | fis-p2-galleggia |
 
-Totale parte 2 finora: 350 attività per lingua (1400 nelle quattro lingue), 129 errori tipici per lingua.
+Totale parte 2 finora: 525 attività per lingua (2100 nelle quattro lingue), 177 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -82,6 +86,20 @@ le frecce (non si cambia, appartiene a una lezione esistente); la lezione 208 ha
 riusa solo la curva `chi-curva-riscaldamento`. Le lezioni 209 e 210 citano le lezioni vecchie « Calore e temperatura » e
 « La pressione: forza su una superficie » con il loro titolo in ogni lingua; la pressione usa p = F : S (it, fr) e
 p = F : A (de, en), come la lezione vecchia.
+Lezioni 11–15: fr « Pression et profondeur dans les liquides », « Le principe de Pascal », « La loi de Stevin » (la
+lezione dice che si chiama anche « principe fondamental de l'hydrostatique »), « Le principe d'Archimède », « La
+flottaison des corps »; de « Druck und Tiefe in Flüssigkeiten », « Das Prinzip von Pascal », « Das Gesetz von Stevin »
+(con « Schweredruck », « hydrostatisches Paradoxon », « kommunizierende Gefässe (auch kommunizierende Röhren) »), « Das
+Prinzip des Archimedes », « Schwimmen, Schweben und Sinken »; en « Pressure and depth in liquids », « Pascal's
+principle », « Stevin's law » (« many books call this rule Stevin's law »), « Archimedes' principle », « Floating and
+sinking ». Il titolo della 211 è diverso da quello della lezione vecchia « La pressione nei liquidi » (indice unico del
+curriculum); le lezioni vecchie 14 e 15 sono citate con il loro titolo in ogni lingua. Simboli: p = ρ · g · h,
+p = p₀ + ρ · g · h, Δp = ρ · g · Δh, F₁ : S₁ = F₂ : S₂ (de/en A₁, A₂; en ÷), spinta Fₐ = ρₗ · V · g in tutte e quattro le
+lingue (i pedici ₀, ₐ, ₗ si vedono bene nella build web, schermate guardate); dinamometro / dynamomètre / Kraftmesser /
+newton meter come nelle lezioni precedenti. Il racconto della corona di Archimede è presentato come racconto antico (lo
+riporta OpenStax, MacTutor no); l'acqua di mare è detta « un po' più densa » senza numero (nessuna fonte letta lo dava).
+Gli esercizi delle lezioni 11–15 sono scritti una volta sola con la risposta comune (scratchpad `fis/esercizi_comuni.py`),
+e le quattro tuple nascono da lì: risposte ed errori tipici uguali nelle quattro lingue per costruzione.
 Titoli: fr « Qu'est-ce que la matière ? », « La masse », « Le volume », « La masse volumique » (il francese dice masse
 volumique, come la vecchia lezione; la lezione spiega che « densité » è il rapporto con l'acqua, senza unità),
 « La différence entre masse et poids »; de « Was ist Materie? », « Die Masse », « Das Volumen », « Die Dichte », « Der
@@ -195,9 +213,40 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `es-fis-p2-`). Per le lezioni 6–10 (25 dicembre 2026) lo stesso file ha in più `DATI_P2B`, le figure `fis-p2-stati`,
   `fis-p2-siringhe`, `fis-p2-passaggi`, `fis-p2-scale`, `fis-p2-mattone` e le costanti esportate `STATI`,
   `particelleStato`, `SIRINGHE`, `PASSAGGI`, `FRECCE_PASSAGGI`, `SCALE`, `altezzaScala`, `MATTONE`, `APPOGGI`,
-  `pressioneMattone`; 36 chiavi `fis.p2.*` nuove (68 in tutto).
+  `pressioneMattone`; 36 chiavi `fis.p2.*` nuove (68 in tutto). Per le
+  lezioni 11–15 (25 dicembre 2026) lo stesso file ha in più `DATI_P2C`, `pressioneAcqua`, le figure `fis-p2-direzioni`,
+  `fis-p2-torchio`, `fis-p2-stevino`, `fis-p2-archimede`, `fis-p2-galleggia` e le costanti esportate `DIREZIONI`,
+  `TORCHIO`, `STEVINO`, `RECIPIENTI`, `ARCHIMEDE`, `pesoSasso`, `spintaSasso`, `GALLEGGIA`, `CORPI_GALLEGGIA`; 20 chiavi
+  `fis.p2.*` nuove (88 in tutto); 5 test nuovi in `tests/fisicaP2.test.cjs`. Nessun altro file del codice è cambiato.
 
 ## Fonti consultate (verificate online)
+
+Parte 2, argomenti 11–15 (lette il 25.12.2026):
+- OpenStax, College Physics 2e, 11.4 « Variation of Pressure with Depth in a Fluid »: P = hρg dal peso della colonna di
+  fluido; vale anche senza recipiente; la pressione sulla diga non dipende dalla larghezza e dalla lunghezza del lago;
+  « Just 10.3 m of water creates the same pressure as 120 km of air »; a 10,3 m la pressione totale è 2 atm, metà
+  dall'acqua e metà dall'aria, e le pressioni dei fluidi si sommano.
+- OpenStax, College Physics 2e, 11.5 « Pascal's Principle »: « A change in pressure applied to an enclosed fluid is
+  transmitted undiminished to all portions of the fluid and to the walls of its container »; Blaise Pascal (1623–1662),
+  filosofo e scienziato francese, autore di una calcolatrice meccanica (la lezione dice « una delle prime »); F1/A1 = F2/A2
+  con i pistoni alla stessa altezza e senza attriti; 100 N e area 5 volte più grande danno 500 N; esempio 11.6 dei freni
+  (cilindri di 0,500 cm e 2,50 cm, 500 N → 1,25 · 10⁴ N); il cilindro della ruota si sposta meno; un sistema idraulico
+  aumenta la forza ma non il lavoro. 11.1: liquidi quasi incomprimibili (perché si usa un liquido nei freni).
+- MacTutor « Simon Stevin »: Bruges 1548 – L'Aia 1620; nel 1586, in « De Beghinselen des Waterwichts », la pressione di
+  un liquido su una superficie dipende dall'altezza del liquido e dall'area della superficie. Wikipedia it « Legge di
+  Stevino » (p = ρ · g · h + p0, base dei paradossi idrostatici); Wikipedia de « Hydrostatischer Druck » (Schweredruck,
+  p(h) = ρgh + p0, hydrostatisches Paradoxon: il fondo non dipende dalla forma o dalla grandezza del recipiente,
+  kommunizierende Röhren). La pagina francese « Principe fondamental de l'hydrostatique » non esiste (404): il nome
+  francese e « vases communicants » vengono da una ricerca (estratti di corsi universitari), non da una pagina letta per
+  intero. L'acquedotto in alto, l'annaffiatoio e il tubo d'acqua dei muratori sono esempi di fisica elementare.
+- OpenStax, College Physics 2e, 11.7 « Archimedes' Principle »: « The buoyant force on an object equals the weight of the
+  fluid it displaces »; galleggia se la densità media è minore del fluido; frazione sommersa = ρ media : ρ del fluido;
+  mongolfiera, sughero, iceberg, navi d'acciaio, sottomarini con serbatoi di zavorra; esempio 11.8 (acciaio pieno contro
+  nave), 11.9 (60,0 kg, 97,0 % sommerso, 970 kg/m³), 11.10 (moneta di 8,630 g e 7,800 g, 10,4 g/cm³); il racconto della
+  corona del re di Siracusa e « Eureka! »; i densimetri. MacTutor « Archimedes »: Siracusa, 287–212 a.C.; « On floating
+  bodies » pone le basi dell'idrostatica e contiene il principio (MacTutor non racconta la corona).
+- Densità (OpenStax 11.2, già nella lezione 4): sughero 0,24, ghiaccio 0,917, alluminio 2,7, ferro 7,8, mercurio 13,6,
+  olio d'oliva 0,92, oro 19,32 g/cm³. La colonna di mercurio di 0,76 m (≈ 101,4 kPa) è un conto, senza riferimenti storici.
 
 Parte 2, argomenti 6–10 (lette il 24.12.2026):
 - OpenStax, College Physics 2e, 11.1 « What Is a Fluid? »: atomi a contatto che vibrano senza cambiare vicini nei
@@ -381,6 +430,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   `fisica_p2b_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 847 lezioni, 2541 traduzioni, 847
   righe di curriculum, 360 lesson_meta); browser: 124/124 pagine di lezione (31 lezioni × 4 lingue) e scheda Esercizi di
   una lezione nuova per lingua (35 schede, calcolatrice, errore tipico, procedimento), schermate guardate.
+
+- 25.12.2026, parte 2 lezioni 11–15: `npm run test:math` 1173/1173 (5 test nuovi in `tests/fisicaP2.test.cjs` che
+  rileggono le figure dal disegno: a 1, 2 e 3 m quattro frecce uguali per punto, una per direzione, lunghe in proporzione a
+  ρ · g · h, doppie e triple; i pistoni del torchio alla stessa altezza, larghi 10 e 50 cm² in scala, F₁ : S₁ = F₂ : S₂ e
+  i versi delle frecce; i tre recipienti di forme e aree diverse con la stessa altezza d'acqua di 1 m e tre volte
+  p = 9,81 kPa; le due molle del dinamometro allungate di 2,943 N e 1,962 N, il sasso tutto sott'acqua senza toccare il
+  fondo, la spinta 0,981 N in ogni lingua; sughero e ghiaccio sommersi per 0,24 e 0,917 del lato, il ferro sul fondo, con
+  le densità della lezione 4); controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 3693 e 5129
+  caratteri); prova delle risposte: 32 524 prove sulle 36 lezioni, 0 errori; database: righe vecchie con le stesse impronte
+  md5 prima e dopo, testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 192 errori tipici nelle 4 lingue;
+  migrazioni `fisica_p2c_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 852 lezioni, 2556
+  traduzioni, 852 righe di curriculum, 365 lesson_meta); browser: 144/144 pagine di lezione (36 lezioni × 4 lingue) e
+  scheda Esercizi di tutte e cinque le lezioni nuove (211 it, 212 fr, 213 de, 214 en, 215 it: 35 schede, calcolatrice,
+  errore tipico, procedimento), schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

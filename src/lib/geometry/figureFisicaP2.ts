@@ -476,3 +476,147 @@ export const pressioneMattone = (a: { largo: number; fondo: number }): number =>
   });
   registra('fis-p2-mattone', fig(400, 250, prims, 'fis.p2.mattoneDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–15 della parte 2: pressione nei liquidi, Pascal, Stevino, Archimede, galleggiamento.
+// ---------------------------------------------------------------------------
+
+export const DATI_P2C = {
+  // OpenStax, College Physics 2e, 11.4: la pressione dovuta al peso di un liquido a profondità h è
+  // p = h · ρ · g. Acqua: ρ = 1000 kg/m³, g = 9,81 N/kg.
+  acqua: 1000,
+  g: 9.81,
+  profondita: [1, 2, 3],
+  // 11.5: con un'area cinque volte più grande, 100 N diventano 500 N.
+  torchio: { f1: 100, s1: 10, s2: 50 },
+  // La stessa altezza d'acqua, 1 m, in tre recipienti di forma diversa.
+  stevino: { h: 1 },
+  // Un sasso di 100 cm³ e densità 3 g/cm³, pesato in aria e in acqua.
+  sasso: { volumeCm3: 100, densita: 3 },
+};
+export const pressioneAcqua = (h: number): number => DATI_P2C.acqua * DATI_P2C.g * h;
+
+// Lezione 11: in un liquido la pressione spinge in tutte le direzioni e cresce con la profondità.
+// Tre punti a 1, 2 e 3 m, con quattro frecce lunghe in proporzione alla pressione dell'acqua.
+export const DIREZIONI = { x0: 40, x1: 300, superficie: 50, fondo: 290, pxMetro: 60, punti: [100, 170, 240], pxKPa: 1.6, r: 4 };
+{
+  const { x0, x1, superficie, fondo, pxMetro, punti, pxKPa, r } = DIREZIONI;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(x0, superficie, x1 - x0, fondo - superficie, 'pieno', 'celeste', 0.8));
+  prims.push({ t: 'poly', punti: [P(x0, superficie - 14), P(x0, fondo), P(x1, fondo), P(x1, superficie - 14)], bordo: 'base', spessore: 2, chiusa: false });
+  const chiavi = ['fis.p2.k981', 'fis.p2.k1962', 'fis.p2.k2943'];
+  DATI_P2C.profondita.forEach((h, i) => {
+    const y = superficie + h * pxMetro;
+    const x = punti[i];
+    const lungo = d1((pressioneAcqua(h) / 1000) * pxKPa);
+    prims.push(segmento(P(x0, y), P(d1(x - r - 6 - lungo), y), 'tenue', 1, true));
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      prims.push({ t: 'freccia', da: P(x + dx * (r + 2), y + dy * (r + 2)), a: P(d1(x + dx * (r + 2 + lungo)), d1(y + dy * (r + 2 + lungo))), tinta: 'rosso', spessore: 1.6 });
+    }
+    prims.push({ t: 'cerchio', c: P(x, y), r, riempi: 'blu', bordo: 'blu', spessore: 1 });
+    prims.push(scritta(x0 - 6, y, `${h} m`, { corpo: 11, ancora: 'fine' }));
+    prims.push(scritta(x1 + 8, y, '', { chiave: chiavi[i], corpo: 11, ancora: 'inizio', tinta: 'rosso' }));
+  });
+  prims.push(scritta(x0 - 6, superficie, '0 m', { corpo: 11, ancora: 'fine' }));
+  registra('fis-p2-direzioni', fig(400, 300, prims, 'fis.p2.direzioniDid'));
+}
+
+// Lezione 12: il torchio idraulico. Due pistoni alla stessa altezza; quello di destra ha una
+// superficie 5 volte più grande, quindi la forza che riceve è 5 volte più grande.
+export const TORCHIO = { xa: 60, xb: 230, pxCm2: 2.4, pistone: 112, canale: 220, fondo: 250 };
+{
+  const { f1, s1, s2 } = DATI_P2C.torchio;
+  const { xa, xb, pxCm2, pistone, canale, fondo } = TORCHIO;
+  const la = s1 * pxCm2;
+  const lb = s2 * pxCm2;
+  const prims: Prim[] = [];
+  const liquido = [P(xa, pistone + 8), P(xa + la, pistone + 8), P(xa + la, canale), P(xb, canale), P(xb, pistone + 8), P(xb + lb, pistone + 8), P(xb + lb, fondo), P(xa, fondo)];
+  prims.push({ t: 'poly', punti: liquido, riempi: 'pieno', bordo: 'celeste', spessore: 0.8, chiusa: true });
+  prims.push({ t: 'path', d: `M${xa} ${pistone - 30}V${fondo}H${xb + lb}V${pistone - 30}M${xa + la} ${pistone - 30}V${canale}H${xb}V${pistone - 30}`, bordo: 'base', spessore: 2 });
+  prims.push(rettangolo(xa, pistone, la, 8, 'grigio', 'base', 1.2));
+  prims.push(rettangolo(xb, pistone, lb, 8, 'grigio', 'base', 1.2));
+  const ca = xa + la / 2;
+  const cb = xb + lb / 2;
+  prims.push({ t: 'freccia', da: P(ca, pistone - 62), a: P(ca, pistone - 4), tinta: 'rosso', spessore: 2.4 });
+  prims.push({ t: 'freccia', da: P(cb, pistone - 4), a: P(cb, pistone - 72), tinta: 'verde', spessore: 2.4 });
+  prims.push(scritta(ca, pistone - 74, `F₁ = ${f1} N`, { corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(cb, pistone - 84, `F₂ = ${f1 * (s2 / s1)} N`, { corpo: 12, tinta: 'verde' }));
+  prims.push(scritta(ca, fondo + 16, '', { chiave: 'fis.p2.s1', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(cb, fondo + 16, '', { chiave: 'fis.p2.s2', corpo: 11, peso: 'normale' }));
+  registra('fis-p2-torchio', fig(400, 280, prims, 'fis.p2.torchioDid'));
+}
+
+// Lezione 13: tre recipienti di forma diversa con la stessa altezza d'acqua: sul fondo la stessa
+// pressione, p = ρ · g · h = 9,81 kPa (il paradosso idrostatico).
+export const STEVINO = { fondo: 230, pxMetro: 120, bordoAlto: 70 };
+export const RECIPIENTI = [
+  { basso: [24, 124], alto: [24, 124] },
+  { basso: [172, 194], alto: [172, 194] },
+  { basso: [262, 318], alto: [232, 348] },
+];
+{
+  const { fondo, pxMetro, bordoAlto } = STEVINO;
+  const pelo = fondo - DATI_P2C.stevino.h * pxMetro;
+  const prims: Prim[] = [];
+  const xa = (r: { basso: number[]; alto: number[] }, y: number, i: number) => d1(r.basso[i] + ((r.alto[i] - r.basso[i]) * (fondo - y)) / (fondo - bordoAlto));
+  RECIPIENTI.forEach((r) => {
+    prims.push({ t: 'poly', punti: [P(xa(r, pelo, 0), pelo), P(xa(r, pelo, 1), pelo), P(r.basso[1], fondo), P(r.basso[0], fondo)], riempi: 'pieno', bordo: 'celeste', spessore: 0.8, chiusa: true });
+    prims.push({ t: 'poly', punti: [P(r.alto[0], bordoAlto), P(r.basso[0], fondo), P(r.basso[1], fondo), P(r.alto[1], bordoAlto)], bordo: 'base', spessore: 2, chiusa: false });
+    const c = (r.basso[0] + r.basso[1]) / 2;
+    prims.push({ t: 'freccia', da: P(c, fondo - 26), a: P(c, fondo - 3), tinta: 'rosso', spessore: 2 });
+    prims.push(scritta(c, fondo + 16, '', { chiave: 'fis.p2.p981', corpo: 11, tinta: 'rosso' }));
+  });
+  prims.push(segmento(P(8, pelo), P(392, pelo), 'rosso', 1.2, true));
+  prims.push(scritta(200, 34, '', { chiave: 'fis.p2.stessaAltezza', corpo: 11 }));
+  registra('fis-p2-stevino', fig(400, 260, prims, 'fis.p2.stevinoDid'));
+}
+
+// Lezione 14: lo stesso sasso appeso al dinamometro, in aria e in acqua. In acqua la molla si
+// allunga meno: la differenza è la spinta di Archimede, uguale al peso dell'acqua spostata.
+export const ARCHIMEDE = { centri: [100, 290], attacco: 30, riposo: 20, pxNewton: 30, sasso: [36, 30], pelo: 100, vasca: [240, 340, 90, 210] };
+export const pesoSasso = (): number => (DATI_P2C.sasso.volumeCm3 * DATI_P2C.sasso.densita / 1000) * DATI_P2C.g;
+export const spintaSasso = (): number => (DATI_P2C.sasso.volumeCm3 / 1000) * DATI_P2C.g;
+{
+  const { centri, attacco, riposo, pxNewton, sasso, pelo, vasca } = ARCHIMEDE;
+  const prims: Prim[] = [];
+  const [vx0, vx1, vy0, vy1] = vasca;
+  prims.push(rettangolo(vx0, pelo, vx1 - vx0, vy1 - pelo, 'pieno', 'celeste', 0.8));
+  prims.push({ t: 'poly', punti: [P(vx0, vy0), P(vx0, vy1), P(vx1, vy1), P(vx1, vy0)], bordo: 'base', spessore: 2, chiusa: false });
+  const forze = [pesoSasso(), pesoSasso() - spintaSasso()];
+  const letture = ['fis.p2.r2943', 'fis.p2.r1962'];
+  const dove = ['fis.p2.inAria', 'fis.p2.inAcqua'];
+  centri.forEach((cx, i) => {
+    prims.push(rettangolo(cx - 40, attacco - 8, 80, 8, 'pienoOcra', 'ocra', 1.4));
+    const fine = d1(attacco + riposo + forze[i] * pxNewton);
+    prims.push(molla(cx, attacco, fine));
+    prims.push(rettangolo(cx - sasso[0] / 2, fine, sasso[0], sasso[1], 'pienoOcra', 'ocra', 1.6));
+    prims.push(scritta(cx, 228, '', { chiave: dove[i], corpo: 12 }));
+    prims.push(scritta(cx, 246, '', { chiave: letture[i], corpo: 12, tinta: 'rosso' }));
+  });
+  prims.push(scritta(200, 280, '', { chiave: 'fis.p2.spinta', corpo: 11, tinta: 'verde' }));
+  registra('fis-p2-archimede', fig(400, 300, prims, 'fis.p2.archimedeDid'));
+}
+
+// Lezione 15: sughero, ghiaccio e ferro nell'acqua. Un corpo pieno che galleggia ha sott'acqua la
+// frazione ρ del corpo : ρ del liquido (OpenStax 11.7): 24 % il sughero, 91,7 % il ghiaccio; il ferro affonda.
+export const GALLEGGIA = { x0: 20, x1: 380, pelo: 110, fondo: 230, lato: 60, x: [50, 170, 290] };
+export const CORPI_GALLEGGIA = [
+  { nome: 'fis.p2.sughero', valore: 'fis.p2.vSughero', rho: 0.24, sotto: 'fis.p2.sotto24', riempi: 'pienoOcra' as Tinta, bordo: 'ocra' as Tinta },
+  { nome: 'fis.p2.ghiaccio', valore: 'fis.p2.vGhiaccio', rho: 0.917, sotto: 'fis.p2.sotto917', riempi: 'pienoViola' as Tinta, bordo: 'viola' as Tinta },
+  { nome: 'fis.p2.ferro', valore: 'fis.p2.vFerro', rho: 7.8, sotto: 'fis.p2.affonda', riempi: 'pienoRosso' as Tinta, bordo: 'rosso' as Tinta },
+];
+{
+  const { x0, x1, pelo, fondo, lato, x } = GALLEGGIA;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(x0, pelo, x1 - x0, fondo - pelo, 'pieno', 'celeste', 0.8));
+  prims.push({ t: 'poly', punti: [P(x0, pelo - 50), P(x0, fondo), P(x1, fondo), P(x1, pelo - 50)], bordo: 'base', spessore: 2, chiusa: false });
+  CORPI_GALLEGGIA.forEach((c, i) => {
+    const giu = c.rho < 1 ? d1(pelo + c.rho * lato) : fondo;
+    prims.push(rettangolo(x[i], giu - lato, lato, lato, c.riempi, c.bordo, 1.6));
+    const cx = x[i] + lato / 2;
+    prims.push(scritta(cx, 20, '', { chiave: c.nome, corpo: 12 }));
+    prims.push(scritta(cx, 37, '', { chiave: c.valore, corpo: 11, peso: 'normale' }));
+    prims.push(scritta(cx, fondo + 16, '', { chiave: c.sotto, corpo: 11, peso: 'normale', tinta: c.rho < 1 ? 'verde' : 'rosso' }));
+  });
+  registra('fis-p2-galleggia', fig(400, 260, prims, 'fis.p2.galleggiaDid'));
+}

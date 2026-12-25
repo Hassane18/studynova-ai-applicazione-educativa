@@ -885,6 +885,13 @@ anything that must survive lives here instead.
   words (fr « condensation solide », de « Resublimieren », en « deposition »). The chemistry diagram `chi-passaggi` was
   NOT reused because its French labels sit on its arrows (it belongs to an existing lesson, so it stays as it is);
   lesson 208 reuses only `chi-curva-riscaldamento`.
+  Part 2 lessons 11–15 (positions 211–215: pressure and depth in liquids, Pascal, Stevin, Archimedes, floating) were
+  loaded on 25 December 2026 with `fisica_p2c_import_temporaneo` / `_pulizia`; figures `fis-p2-direzioni`, `-torchio`,
+  `-stevino`, `-archimede`, `-galleggia` (data `DATI_P2C`). Topic 211 is titled « Pressione e profondità nei liquidi »
+  because the old lesson at position 14 is « La pressione nei liquidi ». The upthrust is written Fₐ = ρₗ · V · g in all
+  four languages (these subscripts render in the web build); the crown story is told as a story (OpenStax tells it,
+  MacTutor does not). The exercises of 211–215 were written once with one shared answer in the scratchpad helper
+  `fis/esercizi_comuni.py`, which builds the four language tuples, so answers and typical mistakes match by construction.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
