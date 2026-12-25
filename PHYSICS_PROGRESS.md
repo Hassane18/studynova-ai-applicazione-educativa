@@ -9,7 +9,7 @@ così una sessione nuova riparte esattamente da qui.
 | Parte | Argomenti | Lezioni caricate | Attività (per lingua) | Figure nuove | Lingue | Stato |
 |---|---|---|---|---|---|---|
 | 1 – Le fondamenta della fisica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 30 + 1 riusata | it fr de en | completata |
-| 2 – La materia e le sue proprietà | 15 | 5 di 16 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
+| 2 – La materia e le sue proprietà | 15 | 10 di 16 (argomenti 1–10) | 350 | 11 + 1 riusata | it fr de en | in corso |
 | 3 – Cinematica | 20 | 0 | 0 | 0 | – | da fare |
 | 4 – Dinamica | 20 | 0 | 0 | 0 | – | da fare |
 | 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
@@ -21,9 +21,10 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** Parte 2, argomenti 6–10 (posizioni 206–210: stati della materia, solidi liquidi e
-gas, cambiamenti di stato, temperatura e calore, pressione), poi 11–15 (211–215) e il ripasso 290.
-La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–5 (201–205).
+**Prossimo punto da sviluppare:** Parte 2, argomenti 11–15 (posizioni 211–215: la pressione nei liquidi, che ha
+bisogno di un titolo diverso da quello della lezione vecchia in posizione 14, il principio di Pascal, la legge di
+Stevino, il principio di Archimede, il galleggiamento dei corpi), poi il ripasso 290.
+La parte 1 è completa (21 lezioni, ripasso compreso); della parte 2 sono caricati gli argomenti 1–10 (201–210).
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -64,8 +65,23 @@ properties »; curriculum ciclo 3, anno scolastico 9, come la vecchia lezione su
 | 203 | fis-p2-03-volume | Il volume | 35 | 16 | fis-p2-immersione; esercizio es-fis-p2-immersione |
 | 204 | fis-p2-04-densita | La densità | 35 | 11 | fis-p2-densita |
 | 205 | fis-p2-05-massa-peso | Differenza tra massa e peso | 35 | 15 | fis-p2-terra-luna |
+| 206 | fis-p2-06-stati | Gli stati della materia | 35 | 10 | fis-p2-stati |
+| 207 | fis-p2-07-solidi-liquidi-gas | Solidi, liquidi e gas | 35 | 8 | fis-p2-siringhe |
+| 208 | fis-p2-08-cambiamenti-stato | I cambiamenti di stato | 35 | 9 | fis-p2-passaggi; riusata chi-curva-riscaldamento |
+| 209 | fis-p2-09-temperatura-calore | Temperatura e calore | 35 | 13 | fis-p2-scale |
+| 210 | fis-p2-10-pressione | La pressione | 35 | 11 | fis-p2-mattone |
 
-Totale parte 2 finora: 175 attività per lingua (700 nelle quattro lingue), 78 errori tipici per lingua.
+Totale parte 2 finora: 350 attività per lingua (1400 nelle quattro lingue), 129 errori tipici per lingua.
+Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
+chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
+Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
+« Changes of state », « Temperature and heat », « Pressure ». I nomi dei sei passaggi di stato sono quelli della lezione
+di chimica « I passaggi di stato » (fr « condensation solide », de « Resublimieren », en « deposition »), che la
+lezione 208 cita. Il diagramma di chimica `chi-passaggi` NON è stato riusato: in francese le sue scritte stanno sopra
+le frecce (non si cambia, appartiene a una lezione esistente); la lezione 208 ha un diagramma nuovo, `fis-p2-passaggi`, e
+riusa solo la curva `chi-curva-riscaldamento`. Le lezioni 209 e 210 citano le lezioni vecchie « Calore e temperatura » e
+« La pressione: forza su una superficie » con il loro titolo in ogni lingua; la pressione usa p = F : S (it, fr) e
+p = F : A (de, en), come la lezione vecchia.
 Titoli: fr « Qu'est-ce que la matière ? », « La masse », « Le volume », « La masse volumique » (il francese dice masse
 volumique, come la vecchia lezione; la lezione spiega che « densité » è il rapporto con l'acqua, senza unità),
 « La différence entre masse et poids »; de « Was ist Materie? », « Die Masse », « Das Volumen », « Die Dichte », « Der
@@ -176,9 +192,33 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   test usa per rileggere il disegno), `tests/fisicaP2.test.cjs` (nuovo), 32 chiavi `fis.p2.*` nelle quattro lingue in
   `dict.ts` (solo aggiunte; il tedesco dice « Spinnenfaden », i numeri decimali delle barre stanno nelle chiavi), e
   una riga ciascuno in `package.json`, `figureSvg.ts`, `Figura.tsx` e `tests/misure.test.cjs` (prefissi `fis-p2-`,
-  `es-fis-p2-`).
+  `es-fis-p2-`). Per le lezioni 6–10 (25 dicembre 2026) lo stesso file ha in più `DATI_P2B`, le figure `fis-p2-stati`,
+  `fis-p2-siringhe`, `fis-p2-passaggi`, `fis-p2-scale`, `fis-p2-mattone` e le costanti esportate `STATI`,
+  `particelleStato`, `SIRINGHE`, `PASSAGGI`, `FRECCE_PASSAGGI`, `SCALE`, `altezzaScala`, `MATTONE`, `APPOGGI`,
+  `pressioneMattone`; 36 chiavi `fis.p2.*` nuove (68 in tutto).
 
 ## Fonti consultate (verificate online)
+
+Parte 2, argomenti 6–10 (lette il 24.12.2026):
+- OpenStax, College Physics 2e, 11.1 « What Is a Fluid? »: atomi a contatto che vibrano senza cambiare vicini nei
+  solidi, a contatto ma scorrevoli nei liquidi, molto distanti nei gas; il plasma senza forma né volume; liquidi, gas e
+  plasmi sono fluidi; i gas si comprimono facilmente, liquidi e solidi no.
+- OpenStax, College Physics 2e, 14.3 « Phase Change and Latent Heat »: Q = m · L, Lf = 334 kJ/kg e Lv = 2256 kJ/kg per
+  l'acqua, temperatura ferma a 0 °C e a 100 °C durante il passaggio, evaporazione sotto il punto di ebollizione e
+  raffreddamento per sudore, ghiaccio secco e neve che sublimano, brina sui vetri freddi.
+- OpenStax, College Physics 2e, 13.5 « Phase Changes »: a 1 atm l'acqua fonde a 0 °C e bolle a 100 °C, la temperatura
+  di ebollizione sale con la pressione, la pentola a pressione. 13.6 « Humidity, Evaporation, and Boiling », tabella
+  13.5: pressione del vapore 7,01 · 10⁴ Pa a 90 °C, 1,01 · 10⁵ Pa a 100 °C (la regola « bolle quando la pressione del
+  vapore arriva a quella dell'aria » vi è implicita nell'esempio dei 100 °C). Nessuna fonte letta dà numeri di altitudine:
+  la lezione dice solo che in montagna la pressione è più bassa (11.4) e che con circa 70 100 Pa l'acqua bolle a circa 90 °C.
+- OpenStax, College Physics 2e, 13.1 « Temperature »: scale Celsius, Kelvin (T = t + 273,15, 0 K zero assoluto, kelvin
+  senza segno di grado) e Fahrenheit (32 °F, 212 °F, t(°F) = 9/5 · t(°C) + 32), corpo 37,0 °C, equilibrio termico e
+  principio zero. 14.1 « Heat »: il calore è energia trasferita per una differenza di temperatura, in joule;
+  1 kcal = 4186 J; le calorie del cibo sono kilocalorie. BIPM « SI base unit: kelvin »: costante di Boltzmann
+  k = 1,380 649 · 10⁻²³ J/K.
+- OpenStax, College Physics 2e, 11.3 « Pressure »: P = F/A, il pascal, il millibar (100 mb = 1 · 10⁴ Pa), l'ago. 11.4:
+  1 atm = 1,01 · 10⁵ Pa = 101 kPa al livello del mare, che diminuisce salendo. 11.6: 1,0 atm = 1,013 · 10⁵ Pa, pressione
+  relativa e assoluta, il manometro delle gomme (34 psi + 14,7 psi = 48,7 psi).
 
 Parte 2, argomenti 1–5 (lette il 24.12.2026):
 - OpenStax, Chemistry 2e, 1.2 « Phases and Classification of Matter »: la materia occupa spazio e ha massa (il pallone
@@ -328,6 +368,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   2526 traduzioni, 842 righe di curriculum, 355 lesson_meta); browser: 104/104 pagine di lezione (26 lezioni × 4 lingue)
   e scheda Esercizi di una lezione nuova per lingua (35 schede, calcolatrice, errore tipico, procedimento), schermate
   guardate.
+
+- 25.12.2026, parte 2 lezioni 6–10: `npm run test:math` 1168/1168 (5 test nuovi in `tests/fisicaP2.test.cjs` che
+  rileggono le figure dal disegno: le stesse 12 particelle nelle tre scatole, in griglia nel solido, sotto la superficie
+  nel liquido, sparse e con una freccia ciascuna nel gas; gli stantuffi delle siringhe a 20 mL e 40 mL letti sulla
+  scala, la riga tratteggiata a 40 mL; i sei passaggi di stato, rossi verso il disordine e blu verso l'ordine, con il nome
+  giusto e gli stessi termini della chimica; le scale Celsius e Kelvin in scala con i valori in kelvin uguali a °C + 273,15
+  in ogni lingua; il mattone di 20 × 10 × 5 cm riletto dalle tre assonometrie, le impronte in vera grandezza e
+  p = F : S); controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 3676 e 4938 caratteri); prova
+  delle risposte: 28 220 prove sulle 31 lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo,
+  testi ed esercizi nuovi uguali alla copia locale (700 esercizi, 204 errori tipici nelle 4 lingue; migrazioni
+  `fisica_p2b_import_temporaneo` / `_pulizia`, pulizia riuscita al primo colpo; dopo: 847 lezioni, 2541 traduzioni, 847
+  righe di curriculum, 360 lesson_meta); browser: 124/124 pagine di lezione (31 lezioni × 4 lingue) e scheda Esercizi di
+  una lezione nuova per lingua (35 schede, calcolatrice, errore tipico, procedimento), schermate guardate.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

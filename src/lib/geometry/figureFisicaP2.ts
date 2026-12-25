@@ -250,3 +250,229 @@ function molla(x: number, da: number, a: number): Prim {
   });
   registra('fis-p2-terra-luna', fig(400, 290, prims, 'fis.p2.terraLunaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 della parte 2: stati, compressione, passaggi di stato, scale di temperatura,
+// pressione.
+// ---------------------------------------------------------------------------
+
+export const DATI_P2B = {
+  // OpenStax, College Physics 2e, 11.1: nei solidi gli atomi sono a contatto e non cambiano vicini;
+  // nei liquidi sono a contatto ma scorrono; nei gas sono lontani, molto più della loro grandezza.
+  // Le stesse 12 particelle nei tre stati.
+  particelle: 12,
+  // La siringa chiusa: l'aria passa da 40 mL a 20 mL, l'acqua resta a 40 mL (11.1: i gas si
+  // comprimono facilmente, i liquidi no).
+  siringa: { prima: 40, dopoAria: 20, dopoAcqua: 40, max: 50 },
+  // OpenStax 13.1: T(K) = T(°C) + 273,15; l'acqua gela a 0 °C e bolle a 100 °C; temperatura
+  // normale del corpo 37,0 °C; lo zero assoluto è 0 K.
+  temperature: [
+    { c: 100, chiave: 'fis.p2.bolle', k: 'fis.p2.kBolle' },
+    { c: 37, chiave: 'fis.p2.corpoUmano', k: 'fis.p2.kCorpo' },
+    { c: 0, chiave: 'fis.p2.fonde', k: 'fis.p2.kFonde' },
+    { c: -273.15, chiave: 'fis.p2.zeroAssoluto', k: 'fis.p2.kZero', cChiave: 'fis.p2.cZero' },
+  ],
+  zeroAssoluto: -273.15,
+  // Lo stesso mattone di 20 cm × 10 cm × 5 cm, che pesa 20 N, appoggiato su tre facce.
+  mattone: { forza: 20, lati: [20, 10, 5] },
+};
+
+// Lezione 6: le stesse 12 particelle in un solido, in un liquido e in un gas.
+export const STATI = { x: [12, 144, 276], y: 30, lato: 112, alto: 120, r: 6, passo: 13 };
+// Le posizioni del liquido (due file un po' disordinate) e del gas (sparse in tutta la scatola),
+// rispetto all'angolo in alto a sinistra della scatola; le frecce del gas in gradi.
+const LIQUIDO = [[11, 111], [31, 109], [47, 112], [67, 110], [83, 112], [101, 111],
+  [20, 97], [39, 99], [57, 96], [75, 98], [90, 97], [104, 98]].map(([x, y]) => [x, y] as const);
+const GAS = [[18, 14, 20], [54, 10, 160], [92, 18, 230], [34, 40, 300], [70, 36, 40], [100, 56, 200],
+  [14, 66, 330], [48, 64, 100], [80, 80, 250], [26, 98, 45], [60, 104, 30], [96, 104, 135]] as const;
+export function particelleStato(stato: 0 | 1 | 2): Punto[] {
+  const { x, y, lato, alto, r, passo } = STATI;
+  const x0 = x[stato];
+  if (stato === 0) {
+    const punti: Punto[] = [];
+    for (let j = 0; j < 3; j++) for (let i = 0; i < 4; i++) punti.push(P(d1(x0 + lato / 2 + (i - 1.5) * passo), d1(y + alto - r - 2 - j * passo)));
+    return punti;
+  }
+  if (stato === 1) return LIQUIDO.map(([a, b]) => P(x0 + a, y + b));
+  return GAS.map(([a, b]) => P(x0 + a, y + b));
+}
+{
+  const { x, y, lato, alto, r } = STATI;
+  const prims: Prim[] = [];
+  const nomi = ['fis.p2.solido', 'fis.p2.liquido', 'fis.p2.gas'];
+  const forma = ['fis.p2.formaPropria', 'fis.p2.formaNo', 'fis.p2.formaNo'];
+  const volume = ['fis.p2.volumeProprio', 'fis.p2.volumeProprio', 'fis.p2.volumeNo'];
+  ([0, 1, 2] as const).forEach((s) => {
+    const x0 = x[s];
+    prims.push(rettangolo(x0, y, lato, alto, undefined, 'base', 1.6));
+    if (s === 1) prims.push(segmento(P(x0 + 2, y + 86), P(x0 + lato - 2, y + 86), 'celeste', 1.4));
+    for (const c of particelleStato(s)) prims.push({ t: 'cerchio', c, r, riempi: 'pieno', bordo: 'blu', spessore: 1.2 });
+    if (s === 2) {
+      GAS.forEach(([a, b, gradi]) => {
+        const u = P(Math.cos((gradi * Math.PI) / 180), -Math.sin((gradi * Math.PI) / 180));
+        const c = P(x0 + a, y + b);
+        prims.push({ t: 'freccia', da: P(d1(c.x + u.x * (r + 1)), d1(c.y + u.y * (r + 1))), a: P(d1(c.x + u.x * (r + 13)), d1(c.y + u.y * (r + 13))), tinta: 'rosso', spessore: 1.2 });
+      });
+    }
+    const cx = x0 + lato / 2;
+    prims.push(scritta(cx, y + alto + 18, '', { chiave: nomi[s], corpo: 13 }));
+    prims.push(scritta(cx, y + alto + 38, '', { chiave: forma[s], corpo: 10, peso: 'normale', tinta: s === 0 ? 'verde' : 'rosso' }));
+    prims.push(scritta(cx, y + alto + 54, '', { chiave: volume[s], corpo: 10, peso: 'normale', tinta: s === 2 ? 'rosso' : 'verde' }));
+  });
+  registra('fis-p2-stati', fig(400, 220, prims, 'fis.p2.statiDid'));
+}
+
+// Lezione 7: due siringhe chiuse. Si spinge lo stantuffo: l'aria passa da 40 mL a 20 mL,
+// l'acqua resta a 40 mL. Lo 0 della scala è all'ascissa x0, ogni millilitro vale px punti.
+export const SIRINGHE = { x0: 80, px: 4, y: [48, 158], alto: 28, asta: 100, testa: 6 };
+{
+  const { prima, dopoAria, dopoAcqua, max } = DATI_P2B.siringa;
+  const { x0, px, y, alto, asta, testa } = SIRINGHE;
+  const prims: Prim[] = [];
+  [[dopoAria, 'fis.p2.aria', 'fis.p2.siComprime'], [dopoAcqua, 'fis.p2.acqua', 'fis.p2.nonSiComprime']].forEach(([v, nome, esito], i) => {
+    const yt = y[i];
+    const yc = yt + alto / 2;
+    const xt = x0 + (v as number) * px;
+    // Il contenuto: l'acqua riempie fino allo stantuffo, l'aria è fatta di puntini.
+    if (i === 1) prims.push(rettangolo(x0, yt + 2, xt - x0, alto - 4, 'pieno', 'celeste', 0.8));
+    else {
+      for (let xx = x0 + 6; xx < xt - 6; xx += 9) for (const yy of [yt + 7, yt + 14, yt + 21]) prims.push({ t: 'cerchio', c: P(d1(xx + (yy === yt + 14 ? 4 : 0)), yy), r: 2, riempi: 'verde', bordo: 'verde', spessore: 0.6 });
+    }
+    // Il cilindro, il beccuccio e il tappo.
+    prims.push(rettangolo(x0, yt, max * px + 8, alto, undefined, 'base', 1.6));
+    prims.push(rettangolo(x0 - 18, yc - 4, 18, 8, undefined, 'base', 1.4));
+    prims.push(rettangolo(x0 - 26, yc - 6, 8, 12, 'grigio', 'base', 1.2));
+    // La scala: una tacca ogni 5 mL, i numeri ogni 10.
+    let d = '';
+    for (let m = 0; m <= max; m += 5) d += `M${x0 + m * px} ${yt}V${yt + (m % 10 === 0 ? 7 : 4)}`;
+    prims.push({ t: 'path', d, bordo: 'base', spessore: 1 });
+    for (let m = 0; m <= max; m += 10) prims.push(scritta(x0 + m * px, yt - 9, String(m), { corpo: 10, peso: 'normale' }));
+    prims.push(scritta(x0 + max * px + 22, yt - 9, 'mL', { corpo: 10, ancora: 'inizio' }));
+    // Dove stava lo stantuffo prima (solo per l'aria, che si è mossa).
+    if (i === 0) prims.push(segmento(P(x0 + prima * px, yt + 2), P(x0 + prima * px, yt + alto - 2), 'rosso', 1.4, true));
+    // Lo stantuffo: la testa, l'asta, l'impugnatura e la forza che spinge.
+    prims.push(rettangolo(xt, yt + 2, testa, alto - 4, 'grigio', 'base', 1.2));
+    prims.push(segmento(P(xt + testa, yc), P(xt + asta, yc), 'base', 2.4));
+    prims.push(rettangolo(xt + asta, yt - 6, 6, alto + 12, 'grigio', 'base', 1.2));
+    prims.push({ t: 'freccia', da: P(xt + asta + 38, yc), a: P(xt + asta + 10, yc), tinta: 'rosso', spessore: 2 });
+    prims.push(scritta(xt + asta + 44, yc, 'F', { corpo: 12, tinta: 'rosso', corsivo: true, ancora: 'inizio' }));
+    // Il nome e che cosa succede.
+    prims.push(scritta(18, yt - 24, '', { chiave: nome as string, corpo: 13, ancora: 'inizio' }));
+    prims.push(scritta(18, yt + alto + 18, '', { chiave: esito as string, corpo: 11, peso: 'normale', ancora: 'inizio', tinta: i === 0 ? 'rosso' : 'blu' }));
+  });
+  registra('fis-p2-siringhe', fig(400, 222, prims, 'fis.p2.siringheDid'));
+}
+
+// Lezione 8: i sei passaggi di stato. Tre riquadri in fila; sopra le frecce verso il disordine
+// (rosse, assorbono calore), sotto quelle verso l'ordine (blu, cedono calore); la sublimazione e
+// il brinamento saltano il liquido con due archi.
+export const PASSAGGI = { cx: [60, 200, 340], cy: 150, largo: 84, alto: 40, sopra: 140, sotto: 160 };
+export const FRECCE_PASSAGGI = [
+  { da: 0, a: 1, chiave: 'fis.p2.fusione' },
+  { da: 1, a: 2, chiave: 'fis.p2.vaporizzazione' },
+  { da: 0, a: 2, chiave: 'fis.p2.sublimazione' },
+  { da: 1, a: 0, chiave: 'fis.p2.solidificazione' },
+  { da: 2, a: 1, chiave: 'fis.p2.condensazione' },
+  { da: 2, a: 0, chiave: 'fis.p2.brinamento' },
+];
+{
+  const { cx, cy, largo, alto, sopra, sotto } = PASSAGGI;
+  const prims: Prim[] = [];
+  const nomi = ['fis.p2.solido', 'fis.p2.liquido', 'fis.p2.gas'];
+  const pieni: Tinta[] = ['pienoOcra', 'pieno', 'pienoVerde'];
+  cx.forEach((x, i) => {
+    prims.push(rettangolo(x - largo / 2, cy - alto / 2, largo, alto, pieni[i], 'base', 1.6));
+    prims.push(scritta(x, cy, '', { chiave: nomi[i], corpo: 13 }));
+  });
+  for (const f of FRECCE_PASSAGGI) {
+    const verso = f.a > f.da ? 1 : -1;
+    const rossa = verso === 1;
+    const tinta: Tinta = rossa ? 'rosso' : 'blu';
+    if (Math.abs(f.a - f.da) === 1) {
+      const xa = cx[Math.min(f.da, f.a)] + largo / 2 + 4;
+      const xb = cx[Math.max(f.da, f.a)] - largo / 2 - 4;
+      const yy = rossa ? sopra : sotto;
+      prims.push({ t: 'freccia', da: P(rossa ? xa : xb, yy), a: P(rossa ? xb : xa, yy), tinta, spessore: 2 });
+      prims.push(scritta((xa + xb) / 2, rossa ? cy - alto / 2 - 14 : cy + alto / 2 + 14, '', { chiave: f.chiave, corpo: 11, tinta }));
+    } else {
+      // L'arco: sopra da sinistra a destra, sotto da destra a sinistra; la punta è una freccia corta.
+      const y0 = rossa ? cy - alto / 2 : cy + alto / 2;
+      const yc = rossa ? 10 : 290;
+      const xs = rossa ? 30 : 370;
+      const xe = rossa ? 370 : 30;
+      prims.push({ t: 'path', d: `M${xs} ${y0}Q200 ${yc} ${xe} ${y0}`, bordo: tinta, spessore: 2 });
+      const t = 0.9;
+      const bx = (1 - t) * (1 - t) * xs + 2 * t * (1 - t) * 200 + t * t * xe;
+      const by = (1 - t) * (1 - t) * y0 + 2 * t * (1 - t) * yc + t * t * y0;
+      prims.push({ t: 'freccia', da: P(d1(bx), d1(by)), a: P(xe, y0), tinta, spessore: 2 });
+      const cima = y0 / 2 + yc / 2;
+      prims.push(scritta(200, rossa ? cima - 16 : cima + 16, '', { chiave: f.chiave, corpo: 11, tinta }));
+    }
+  }
+  prims.push(scritta(200, 268, '', { chiave: 'fis.p2.assorbe', corpo: 11, peso: 'normale', tinta: 'rosso' }));
+  prims.push(scritta(200, 286, '', { chiave: 'fis.p2.cede', corpo: 11, peso: 'normale', tinta: 'blu' }));
+  registra('fis-p2-passaggi', fig(400, 300, prims, 'fis.p2.passaggiDid'));
+}
+
+// Lezione 9: la scala Celsius e la scala Kelvin, in scala: un grado Celsius è lungo quanto un
+// kelvin, e lo zero della scala Kelvin sta a −273,15 °C.
+export const SCALE = { xC: 120, xK: 280, y0: 352, px: 0.8 };
+export const altezzaScala = (celsius: number): number => d1(SCALE.y0 - (celsius - DATI_P2B.zeroAssoluto) * SCALE.px);
+{
+  const { xC, xK, y0 } = SCALE;
+  const prims: Prim[] = [];
+  const cima = altezzaScala(100) - 12;
+  prims.push(scritta(xC, 22, 'Celsius (°C)', { corpo: 12 }));
+  prims.push(scritta(xK, 22, 'Kelvin (K)', { corpo: 12 }));
+  prims.push(segmento(P(xC, cima), P(xC, y0 + 8), 'base', 2));
+  prims.push(segmento(P(xK, cima), P(xK, y0 + 8), 'base', 2));
+  for (const t of DATI_P2B.temperature) {
+    const yy = altezzaScala(t.c);
+    prims.push(segmento(P(xC - 6, yy), P(xC + 6, yy), 'base', 2));
+    prims.push(segmento(P(xK - 6, yy), P(xK + 6, yy), 'base', 2));
+    prims.push(segmento(P(xC + 10, yy), P(xK - 10, yy), 'tenue', 1.2, true));
+    prims.push(scritta(200, yy - 9, '', { chiave: t.chiave, corpo: 10, peso: 'normale' }));
+    prims.push(scritta(xC - 12, yy, t.cChiave ? '' : `${t.c} °C`, { chiave: t.cChiave, corpo: 11, ancora: 'fine', tinta: 'blu' }));
+    prims.push(scritta(xK + 12, yy, '', { chiave: t.k, corpo: 11, ancora: 'inizio', tinta: 'rosso' }));
+  }
+  prims.push(scritta(200, altezzaScala(-130), '', { chiave: 'fis.p2.formulaK', corpo: 12 }));
+  registra('fis-p2-scale', fig(400, 372, prims, 'fis.p2.scaleDid'));
+}
+
+// Lezione 10: lo stesso mattone (20 cm × 10 cm × 5 cm, 20 N) su tre facce. Sopra il terreno il
+// mattone in assonometria; sotto, l'impronta vista dall'alto, in vera grandezza nella stessa scala.
+export const MATTONE = { cm: 3.2, terra: 150, impronta: 164, x: [24, 156, 300], k: 0.5 };
+// Per ogni appoggio: larghezza davanti, altezza, profondità (in cm), e la chiave della superficie.
+export const APPOGGI = [
+  { largo: 20, alto: 5, fondo: 10, area: 'fis.p2.s200' },
+  { largo: 20, alto: 10, fondo: 5, area: 'fis.p2.s100' },
+  { largo: 10, alto: 20, fondo: 5, area: 'fis.p2.s50' },
+];
+export const pressioneMattone = (a: { largo: number; fondo: number }): number => DATI_P2B.mattone.forza / ((a.largo * a.fondo) / 10000);
+{
+  const { cm, terra, impronta, x, k } = MATTONE;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(8, terra), P(392, terra), 'tenue', 1.6));
+  APPOGGI.forEach((a, i) => {
+    const w = a.largo * cm;
+    const h = a.alto * cm;
+    const dd = d1((a.fondo * cm * k) / Math.SQRT2);
+    const x0 = x[i];
+    // La faccia davanti, la faccia di sopra e il fianco destro.
+    prims.push({ t: 'poly', punti: [P(x0, terra), P(x0 + w, terra), P(x0 + w, terra - h), P(x0, terra - h)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6, chiusa: true });
+    prims.push({ t: 'poly', punti: [P(x0, terra - h), P(x0 + w, terra - h), P(x0 + w + dd, terra - h - dd), P(x0 + dd, terra - h - dd)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6, chiusa: true });
+    prims.push({ t: 'poly', punti: [P(x0 + w, terra), P(x0 + w + dd, terra - dd), P(x0 + w + dd, terra - h - dd), P(x0 + w, terra - h)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6, chiusa: true });
+    // La forza peso, sempre 20 N, al centro della faccia di sopra.
+    const xf = x0 + w / 2 + dd / 2;
+    const yf = terra - h - dd / 2;
+    prims.push({ t: 'freccia', da: P(d1(xf), d1(yf - 30)), a: P(d1(xf), d1(yf - 2)), tinta: 'rosso', spessore: 2 });
+    prims.push(scritta(xf + 6, yf - 22, `${DATI_P2B.mattone.forza} N`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+    // L'impronta, vista dall'alto, e i due numeri.
+    const fondo = a.fondo * cm;
+    prims.push(rettangolo(x0, impronta, w, fondo, 'pienoRosso', 'rosso', 1.4));
+    const sotto = impronta + 10 * cm + 16;
+    prims.push(scritta(x0 + w / 2, sotto, '', { chiave: a.area, corpo: 11, peso: 'normale' }));
+    prims.push(scritta(x0 + w / 2, sotto + 18, `p = ${Math.round(pressioneMattone(a))} Pa`, { corpo: 12, tinta: 'rosso' }));
+  });
+  registra('fis-p2-mattone', fig(400, 250, prims, 'fis.p2.mattoneDid'));
+}

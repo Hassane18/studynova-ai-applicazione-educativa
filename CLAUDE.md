@@ -879,6 +879,12 @@ anything that must survive lives here instead.
   g = 9.81 N/kg and quotes the old lesson « La forza peso » (10 N/kg for quick sums) by its title in each language. Old
   lesson position 14 is « La pressione nei liquidi », so topic 11 of part 2 needs a different title (curriculum has a
   unique index on subject and lower(title_it)).
+  Part 2 lessons 6–10 (positions 206–210: states of matter, solids/liquids/gases, changes of state, temperature and heat,
+  pressure) were loaded on 25 December 2026 with `fisica_p2b_import_temporaneo` / `_pulizia`; figures `fis-p2-stati`,
+  `-siringhe`, `-passaggi`, `-scale`, `-mattone` (data `DATI_P2B`). The six changes of state use the chemistry lesson's
+  words (fr « condensation solide », de « Resublimieren », en « deposition »). The chemistry diagram `chi-passaggi` was
+  NOT reused because its French labels sit on its arrows (it belongs to an existing lesson, so it stays as it is);
+  lesson 208 reuses only `chi-curva-riscaldamento`.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

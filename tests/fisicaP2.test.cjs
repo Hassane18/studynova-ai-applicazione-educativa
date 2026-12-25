@@ -21,6 +21,7 @@ const scritta = A.scrittaDi(DICT);
 const vicino = (a, b, t = 1e-6) => Math.abs(a - b) <= t;
 const testi = (nome) => grezze(nome).filter((q) => q.t === 'testo');
 const D = FP.DATI_P2;
+const D2 = FP.DATI_P2B;
 
 // ---------------------------------------------------------------------------
 // Primo: le figure rilette
@@ -155,6 +156,187 @@ test('Terra e Luna: la stessa massa, ma la molla si allunga in proporzione al pe
   assert.ok(Math.abs(terra / luna - 6) < 0.1);
 });
 
+test('gli stati: le stesse 12 particelle, ordinate nel solido, vicine sul fondo nel liquido, sparse nel gas', () => {
+  const { x, y, lato, alto, r, passo } = FP.STATI;
+  const g = grezze('fis-p2-stati');
+  const palline = g.filter((q) => q.t === 'cerchio' && q.r === r);
+  const scatola = (s) => palline.filter((q) => q.c.x > x[s] && q.c.x < x[s] + lato);
+  const dist = (a, b) => Math.hypot(a.c.x - b.c.x, a.c.y - b.c.y);
+  const vicinoPiu = (lista, a) => Math.min(...lista.filter((b) => b !== a).map((b) => dist(a, b)));
+  for (const s of [0, 1, 2]) {
+    const ps = scatola(s);
+    assert.equal(ps.length, D2.particelle, `stato ${s}`);
+    for (const a of ps) {
+      // Intere dentro la scatola, e mai una sopra l'altra.
+      assert.ok(a.c.x - r > x[s] + 1 && a.c.x + r < x[s] + lato - 1 && a.c.y - r > y + 1 && a.c.y + r < y + alto - 1, `fuori ${s}`);
+      assert.ok(vicinoPiu(ps, a) >= 2 * r, `sovrapposte ${s}`);
+    }
+  }
+  // Solido: una griglia, ogni particella ha la vicina a esattamente un passo, e il blocco sta sul fondo.
+  const solido = scatola(0);
+  for (const a of solido) assert.ok(vicino(vicinoPiu(solido, a), passo, 0.11));
+  assert.equal(new Set(solido.map((a) => a.c.y)).size, 3);
+  assert.equal(new Set(solido.map((a) => a.c.x)).size, 4);
+  // Liquido: tutte vicine (al massimo un diametro e mezzo dalla più vicina), sotto la superficie disegnata.
+  const liquido = scatola(1);
+  const superficie = g.find((q) => q.t === 'linea' && q.tinta === 'celeste');
+  assert.ok(superficie.da.x > x[1] && superficie.a.x < x[1] + lato);
+  for (const a of liquido) {
+    assert.ok(vicinoPiu(liquido, a) <= 3 * r, 'liquido sparso');
+    assert.ok(a.c.y - r > superficie.da.y + 0.7, 'sopra la superficie');
+  }
+  // Gas: lontane fra loro e sparse in tutta la scatola, ognuna con la sua freccia di movimento.
+  const gas = scatola(2);
+  for (const a of gas) assert.ok(vicinoPiu(gas, a) >= 4 * r, 'gas troppo fitto');
+  const xs = gas.map((a) => a.c.x), ys = gas.map((a) => a.c.y);
+  assert.ok(Math.max(...xs) - Math.min(...xs) >= 0.7 * lato && Math.max(...ys) - Math.min(...ys) >= 0.7 * alto);
+  const frecce = g.filter((q) => q.t === 'freccia');
+  assert.equal(frecce.length, gas.length);
+  for (const f of frecce) {
+    const da = gas.find((a) => vicino(Math.hypot(f.da.x - a.c.x, f.da.y - a.c.y), r + 1, 0.15));
+    assert.ok(da, 'freccia senza particella');
+    for (const p of [f.da, f.a]) assert.ok(p.x > x[2] + 2 && p.x < x[2] + lato - 2 && p.y > y + 2 && p.y < y + alto - 2, 'freccia fuori');
+  }
+  // Le scritte sotto ogni scatola: forma propria solo il solido, volume proprio solido e liquido.
+  const sotto = (s, k) => testi('fis-p2-stati').some((q) => q.chiave === k && vicino(q.p.x, x[s] + lato / 2));
+  assert.ok(sotto(0, 'fis.p2.formaPropria') && sotto(1, 'fis.p2.formaNo') && sotto(2, 'fis.p2.formaNo'));
+  assert.ok(sotto(0, 'fis.p2.volumeProprio') && sotto(1, 'fis.p2.volumeProprio') && sotto(2, 'fis.p2.volumeNo'));
+});
+
+test('le siringhe: lo stantuffo dell’aria è a 20 mL (partito da 40), quello dell’acqua resta a 40 mL', () => {
+  const { x0, px, y, alto, testa } = FP.SIRINGHE;
+  const g = grezze('fis-p2-siringhe');
+  const teste = g.filter((q) => q.t === 'poly' && q.riempi === 'grigio' && vicino(q.punti[1].x - q.punti[0].x, testa) && vicino(q.punti[2].y - q.punti[1].y, alto - 4));
+  assert.equal(teste.length, 2);
+  const volume = (i) => (teste.find((q) => vicino(q.punti[0].y, y[i] + 2)).punti[0].x - x0) / px;
+  assert.equal(volume(0), D2.siringa.dopoAria);
+  assert.equal(volume(1), D2.siringa.dopoAcqua);
+  // La riga tratteggiata dice dove stava lo stantuffo dell'aria: 40 mL.
+  const prima = g.filter((q) => q.t === 'linea' && q.tratteggio);
+  assert.equal(prima.length, 1);
+  assert.equal((prima[0].da.x - x0) / px, D2.siringa.prima);
+  assert.ok(prima[0].da.y > y[0] && prima[0].a.y < y[0] + alto);
+  // L'acqua riempie da 0 allo stantuffo; i puntini dell'aria stanno tutti prima dello stantuffo.
+  const acqua = g.find((q) => q.t === 'poly' && q.riempi === 'pieno');
+  assert.equal((acqua.punti[1].x - x0) / px, D2.siringa.dopoAcqua);
+  assert.ok(vicino(acqua.punti[0].x, x0));
+  const puntini = g.filter((q) => q.t === 'cerchio' && q.r === 2);
+  assert.ok(puntini.length >= 15);
+  for (const q of puntini) assert.ok(q.c.x - q.r > x0 && q.c.x + q.r < x0 + volume(0) * px && q.c.y > y[0] && q.c.y < y[0] + alto);
+  // I numeri della scala sono al loro posto, sopra ogni siringa.
+  for (const yy of y) for (let m = 0; m <= D2.siringa.max; m += 10) assert.ok(testi('fis-p2-siringhe').some((q) => q.testo === String(m) && vicino(q.p.x, x0 + m * px) && q.p.y < yy));
+  // Le scritte dicono gli stessi numeri del disegno, in ogni lingua.
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p2.siComprime'], l), [D2.siringa.prima, D2.siringa.dopoAria], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p2.nonSiComprime'], l), [D2.siringa.dopoAcqua], l);
+  }
+});
+
+test('i passaggi di stato: sei frecce, rosse verso il disordine e blu verso l’ordine, ognuna col suo nome', () => {
+  const { cx, cy, largo, alto } = FP.PASSAGGI;
+  const g = grezze('fis-p2-passaggi');
+  const nodo = (p) => cx.findIndex((x) => Math.abs(p.x - x) <= largo / 2 + 1 && Math.abs(p.y - cy) <= alto / 2 + 1);
+  const frecce = g.filter((q) => q.t === 'freccia');
+  const archi = g.filter((q) => q.t === 'path');
+  assert.equal(frecce.length, 6);
+  assert.equal(archi.length, 2);
+  const trovate = [];
+  for (const f of frecce) {
+    let da;
+    let a;
+    const arco = archi.find((q) => q.bordo === f.tinta);
+    const n = (s) => s.match(/-?\d+(?:\.\d+)?/g).map(Number);
+    const [xs, ys, , , xe, ye] = n(arco.d);
+    if (vicino(f.a.x, xe) && vicino(f.a.y, ye)) {
+      // La punta di un arco: l'arco parte da un riquadro e arriva nell'altro.
+      da = nodo({ x: xs, y: ys });
+      a = nodo({ x: xe, y: ye });
+    } else {
+      // Una freccia diritta fra due riquadri vicini: da che parte va?
+      assert.ok(vicino(f.da.y, f.a.y));
+      const sx = cx.findIndex((x) => x + largo / 2 < Math.min(f.da.x, f.a.x) && x + 140 - largo / 2 > Math.max(f.da.x, f.a.x));
+      assert.ok(sx >= 0);
+      [da, a] = f.a.x > f.da.x ? [sx, sx + 1] : [sx + 1, sx];
+    }
+    assert.ok(da >= 0 && a >= 0 && da !== a);
+    // Verso il disordine (solido → liquido → gas) è rossa: assorbe calore.
+    assert.equal(f.tinta, a > da ? 'rosso' : 'blu');
+    trovate.push(`${da}${a}`);
+    const atteso = FP.FRECCE_PASSAGGI.find((q) => q.da === da && q.a === a);
+    assert.ok(testi('fis-p2-passaggi').some((q) => q.chiave === atteso.chiave && q.tinta === f.tinta), atteso.chiave);
+  }
+  assert.deepEqual(trovate.sort(), ['01', '02', '10', '12', '20', '21']);
+  // Gli stessi nomi della lezione di chimica « I passaggi di stato ».
+  assert.equal(DICT.fr['fis.p2.brinamento'], 'condensation solide');
+  assert.equal(DICT.de['fis.p2.brinamento'], 'Resublimieren');
+  assert.equal(DICT.en['fis.p2.brinamento'], 'deposition');
+});
+
+test('le scale di temperatura: in scala, e ogni valore in kelvin è quello in gradi Celsius più 273,15', () => {
+  const { xC, xK, px } = FP.SCALE;
+  const g = grezze('fis-p2-scale');
+  const tacca = (x, yy) => g.some((q) => q.t === 'linea' && vicino(q.da.y, yy) && vicino(q.a.y, yy) && q.da.x < x && q.a.x > x);
+  const T = D2.temperature;
+  for (const t of T) {
+    const yy = FP.altezzaScala(t.c);
+    assert.ok(tacca(xC, yy) && tacca(xK, yy), `tacche ${t.c}`);
+    for (const l of LINGUE) {
+      const k = A.numeriIn(DICT[l][t.k], l);
+      assert.equal(k.length, 1);
+      assert.ok(vicino(k[0], t.c + 273.15, 1e-9), `${l}: ${t.k}`);
+      const c = t.cChiave ? A.numeriIn(DICT[l][t.cChiave], l)[0] : Number(testi('fis-p2-scale').find((q) => vicino(q.p.y, yy) && q.p.x < xC).testo.split(' ')[0]);
+      assert.ok(vicino(c, t.c, 1e-9), `${l}: ${t.c}`);
+    }
+  }
+  // In scala: 100 gradi fra il ghiaccio che fonde e l'acqua che bolle, 273,15 fra lo zero assoluto e 0 °C.
+  assert.ok(vicino(FP.altezzaScala(0) - FP.altezzaScala(100), 100 * px, 0.11));
+  assert.ok(vicino(FP.altezzaScala(-273.15) - FP.altezzaScala(0), 273.15 * px, 0.11));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p2.formulaK'], l), [273.15], l);
+  assert.equal(D2.zeroAssoluto, -273.15);
+});
+
+test('il mattone: lo stesso mattone su tre facce, impronte in vera grandezza e p = F : S per ciascuna', () => {
+  const { cm, terra, impronta } = FP.MATTONE;
+  const g = grezze('fis-p2-mattone');
+  const ocra = g.filter((q) => q.t === 'poly' && q.riempi === 'pienoOcra');
+  assert.equal(ocra.length, 9);
+  const rosse = g.filter((q) => q.t === 'poly' && q.riempi === 'pienoRosso');
+  assert.equal(rosse.length, 3);
+  const scritte = testi('fis-p2-mattone');
+  for (let i = 0; i < 3; i++) {
+    // Davanti, sopra, fianco: dal disegno la larghezza, l'altezza e la profondità in centimetri.
+    const [davanti, sopra] = ocra.slice(3 * i, 3 * i + 2);
+    const largo = (davanti.punti[1].x - davanti.punti[0].x) / cm;
+    const alto = (davanti.punti[0].y - davanti.punti[3].y) / cm;
+    assert.ok(vicino(davanti.punti[0].y, terra), 'appoggiato a terra');
+    const dd = sopra.punti[2].x - sopra.punti[1].x;
+    assert.ok(vicino(dd, sopra.punti[1].y - sopra.punti[2].y), 'assonometria a 45°');
+    const fondo = (dd * Math.SQRT2) / (FP.MATTONE.k * cm);
+    // Lo stesso mattone ogni volta: 20 × 10 × 5 cm.
+    assert.deepEqual([largo, alto, fondo].map((v) => Math.round(v * 10) / 10).sort((a, b) => a - b), D2.mattone.lati.slice().sort((a, b) => a - b), `mattone ${i}`);
+    assert.ok(Math.abs(fondo - Math.round(fondo)) < 0.05);
+    // L'impronta, vista dall'alto, ha la stessa larghezza e la profondità vera.
+    const r = rosse[i];
+    assert.ok(vicino(r.punti[0].y, impronta) && vicino(r.punti[0].x, davanti.punti[0].x));
+    const area = ((r.punti[1].x - r.punti[0].x) / cm) * ((r.punti[2].y - r.punti[1].y) / cm);
+    assert.ok(vicino(area, largo * Math.round(fondo), 1e-6));
+    // Le due scritte sotto l'impronta: la superficie e la pressione, che è F diviso S in m².
+    const sotto = scritte.filter((q) => vicino(q.p.x, davanti.punti[0].x + (largo * cm) / 2));
+    const kArea = sotto.find((q) => q.chiave).chiave;
+    for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l][kArea], l), [Math.round(area)], `${l} ${kArea}`);
+    const p = sotto.find((q) => q.testo.startsWith('p = '));
+    assert.equal(p.testo, `p = ${D2.mattone.forza / (area / 10000)} Pa`);
+  }
+  // La forza è la stessa per tutti: tre frecce rosse verso il basso, tre volte « 20 N ».
+  const frecce = g.filter((q) => q.t === 'freccia');
+  assert.equal(frecce.length, 3);
+  for (const f of frecce) assert.ok(f.tinta === 'rosso' && vicino(f.da.x, f.a.x) && f.a.y > f.da.y);
+  assert.equal(scritte.filter((q) => q.testo === `${D2.mattone.forza} N`).length, 3);
+  // Le pressioni: 1000, 2000 e 4000 Pa, cioè doppia quando la superficie è metà.
+  assert.deepEqual(scritte.filter((q) => q.testo.startsWith('p = ')).map((q) => q.testo), ['p = 1000 Pa', 'p = 2000 Pa', 'p = 4000 Pa']);
+  for (const l of LINGUE) assert.equal(DICT[l]['fis.p2.s200'][0], l === 'de' || l === 'en' ? 'A' : 'S', l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -165,7 +347,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p2.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p2.'));
-  assert.equal(chiavi.length, 32);
+  assert.equal(chiavi.length, 68);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
   // In francese la densità con l'unità si chiama « masse volumique », come nelle lezioni.
@@ -189,5 +371,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p2-immersione', 'fis-p2-bilancia', 'fis-p2-densita', 'fis-p2-immersione', 'fis-p2-particelle', 'fis-p2-terra-luna']);
+  assert.deepEqual(NOMI.slice().sort(), ['es-fis-p2-immersione', 'fis-p2-bilancia', 'fis-p2-densita', 'fis-p2-immersione', 'fis-p2-mattone', 'fis-p2-particelle', 'fis-p2-passaggi', 'fis-p2-scale', 'fis-p2-siringhe', 'fis-p2-stati', 'fis-p2-terra-luna']);
 });
