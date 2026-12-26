@@ -1,0 +1,225 @@
+// Le figure del corso completo di fisica, parte 5 (fis-p5-*, es-fis-p5-*).
+// Primo: ogni figura riletta dal disegno (il lavoro di una forza, la parte della forza lungo lo
+// spostamento, la scala delle energie per potenze di dieci, l'energia cinetica che cresce con il
+// quadrato della velocità, l'energia potenziale che dipende solo dal dislivello). Secondo: le parole
+// nelle quattro lingue, con i numeri scritti come li scrive ogni lingua. Terzo: le scritte, che non
+// devono toccarsi né toccare i contorni, in nessuna lingua.
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const path = require('node:path');
+const A = require('./aiuti-figure.cjs');
+
+const dir = path.join(__dirname, '..', '.math-build');
+const F = require(path.join(dir, 'geometry', 'figure.js'));
+const FP = require(path.join(dir, 'geometry', 'figureFisicaP5.js'));
+const { DICT } = require(path.join(dir, 'i18n', 'dict.js'));
+
+const LINGUE = ['it', 'fr', 'de', 'en'];
+const NOMI = F.nomiFigure().filter((n) => /^(es-)?fis-p5-/.test(n));
+const grezze = (nome) => F.figura(nome).prims;
+const prims = (nome) => F.espandi(grezze(nome));
+const scritta = A.scrittaDi(DICT);
+const vicino = (a, b, t = 1e-6) => Math.abs(a - b) <= t;
+const testi = (nome) => grezze(nome).filter((q) => q.t === 'testo');
+const frecce = (nome, tinta) => grezze(nome).filter((q) => q.t === 'freccia' && (!tinta || q.tinta === tinta));
+const lunghezza = (f) => Math.hypot(f.a.x - f.da.x, f.a.y - f.da.y);
+const scatole = (nome) => grezze(nome).filter((q) => q.t === 'poly' && q.chiusa && q.punti.length === 4);
+const D = FP.DATI_P5A;
+
+// ---------------------------------------------------------------------------
+// Primo: le figure rilette
+// ---------------------------------------------------------------------------
+
+test('il lavoro: forza e spostamento nello stesso verso danno L = F · s = 200 J; tenendo ferma la cassa o portandola in piano L = 0', () => {
+  const { forza, spostamento, pxN, pxMetro } = D.lavoro;
+  const { divisori, suolo, centri } = FP.LAVORO;
+  const t = testi('fis-p5-lavoro');
+  const rosse = frecce('fis-p5-lavoro', 'rosso');
+  const verdi = frecce('fis-p5-lavoro', 'verde');
+  const riquadro = (x) => (x < divisori[0] ? 0 : x < divisori[1] ? 1 : 2);
+  assert.equal(rosse.length, 3);
+  for (const r of rosse) assert.ok(vicino(lunghezza(r), forza * pxN, 0.1), 'ogni forza è lunga 50 N');
+  const [r1, r2, r3] = [0, 1, 2].map((i) => rosse.find((r) => riquadro(r.da.x) === i));
+  // 1: la forza è orizzontale verso destra, come lo spostamento.
+  assert.ok(vicino(r1.da.y, r1.a.y) && r1.a.x > r1.da.x);
+  // 2 e 3: la forza della mano è verticale, verso l'alto.
+  for (const r of [r2, r3]) assert.ok(vicino(r.da.x, r.a.x) && r.a.y < r.da.y);
+  // Gli spostamenti: nel riquadro 1 e nel 3, lunghi 4 m, orizzontali; nel 2 nessuno.
+  assert.equal(verdi.length, 2);
+  for (const v of verdi) {
+    assert.ok(vicino(v.da.y, v.a.y) && v.a.x > v.da.x, 'lo spostamento è orizzontale');
+    assert.ok(vicino(lunghezza(v), spostamento * pxMetro, 0.1));
+  }
+  assert.deepEqual(verdi.map((v) => riquadro(v.da.x)).sort(), [0, 2]);
+  assert.ok(t.some((s) => s.testo === 's = 0' && riquadro(s.p.x) === 1));
+  // La cassa tratteggiata sta dove arriva: spostata di s.
+  const piene = scatole('fis-p5-lavoro').filter((q) => q.riempi === 'pienoOcra');
+  const vuote = scatole('fis-p5-lavoro').filter((q) => q.tratteggio);
+  assert.equal(piene.length, 3);
+  assert.equal(vuote.length, 2);
+  for (const v of vuote) {
+    const p = piene.find((q) => riquadro(q.punti[0].x) === riquadro(v.punti[0].x - 1));
+    assert.ok(p && vicino(v.punti[0].x - p.punti[0].x, spostamento * pxMetro) && vicino(v.punti[0].y, p.punti[0].y));
+  }
+  // Nel riquadro 1 la cassa sta sul pavimento.
+  assert.ok(vicino(piene.find((q) => riquadro(q.punti[0].x) === 0).punti[2].y, suolo));
+  assert.ok(centri.every((c, i) => riquadro(c) === i));
+  // Le scritte del conto: 50 · 4 = 200 nel riquadro 1, L = 0 negli altri due.
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.calcoloLavoro'], l), [forza, spostamento, forza * spostamento], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.lavoroZero'], l), [0], l);
+  }
+  const zeri = t.filter((s) => s.chiave === 'fis.p5.lavoroZero').map((s) => riquadro(s.p.x)).sort();
+  assert.deepEqual(zeri, [1, 2]);
+  assert.equal(riquadro(t.find((s) => s.chiave === 'fis.p5.calcoloLavoro').p.x), 0);
+  assert.ok(DICT.it['fis.p5.calcoloLavoro'].startsWith('L =') && DICT.en['fis.p5.calcoloLavoro'].startsWith('W ='));
+});
+
+test('forza e spostamento: la fune di 50 N si scompone in 40 N lungo lo spostamento e 30 N verso l’alto; lavora solo la prima', () => {
+  const { forza, orizzontale, verticale, spostamento, pxN, pxMetro } = D.angolo;
+  const [rossa] = frecce('fis-p5-angolo', 'rosso');
+  const [blu] = frecce('fis-p5-angolo', 'blu');
+  const [viola] = frecce('fis-p5-angolo', 'viola');
+  const [verde] = frecce('fis-p5-angolo', 'verde');
+  // Le tre forze partono dallo stesso punto, in scala.
+  for (const f of [blu, viola]) assert.ok(vicino(f.da.x, rossa.da.x) && vicino(f.da.y, rossa.da.y));
+  assert.ok(vicino(lunghezza(rossa), forza * pxN, 0.1));
+  assert.ok(vicino(lunghezza(blu), orizzontale * pxN, 0.1) && vicino(blu.da.y, blu.a.y) && blu.a.x > blu.da.x);
+  assert.ok(vicino(lunghezza(viola), verticale * pxN, 0.1) && vicino(viola.da.x, viola.a.x) && viola.a.y < viola.da.y);
+  // La rossa è la somma delle due componenti (la punta sta all'angolo del rettangolo).
+  assert.ok(vicino(rossa.a.x, blu.a.x, 0.06) && vicino(rossa.a.y, viola.a.y, 0.06));
+  assert.equal(orizzontale ** 2 + verticale ** 2, forza ** 2);
+  // Lo spostamento è orizzontale, come la componente blu, lungo 10 m.
+  assert.ok(vicino(verde.da.y, verde.a.y) && verde.a.x > verde.da.x && vicino(lunghezza(verde), spostamento * pxMetro, 0.1));
+  const t = testi('fis-p5-angolo');
+  for (const n of [forza, orizzontale, verticale]) assert.ok(t.some((s) => s.testo === `${n} N`), `${n} N`);
+  assert.ok(t.some((s) => s.testo === `s = ${spostamento} m`));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.calcoloAngolo'], l), [orizzontale, spostamento, orizzontale * spostamento], l);
+});
+
+test('la scala delle energie: ogni pallino sta all’altezza del logaritmo della sua energia, e la scritta dice la stessa energia', () => {
+  const { voci, min, max, pxDecade } = D.energie;
+  const g = grezze('fis-p5-energie');
+  const t = testi('fis-p5-energie');
+  // Le tacche ogni due potenze di dieci, con la loro scritta a sinistra.
+  const tacche = g.filter((q) => q.t === 'linea' && vicino(q.da.y, q.a.y) && vicino(q.a.x - q.da.x, 10));
+  assert.equal(tacche.length, (max - min) / 2 + 1);
+  const scritteTacche = t.filter((s) => s.ancora === 'fine');
+  for (const q of tacche) {
+    const s = scritteTacche.find((x) => vicino(x.p.y, q.da.y));
+    assert.ok(s, `una scritta per la tacca a y = ${q.da.y}`);
+    const e = s.testo === '1' ? 0 : Number(s.testo.slice(2).replace('⁻', '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)));
+    assert.ok(vicino(FP.yEnergia(10 ** e), q.da.y, 0.06), `10^${e}`);
+  }
+  // La scala: una potenza di dieci = pxDecade punti, verso l'alto.
+  assert.ok(vicino(FP.yEnergia(10) - FP.yEnergia(100), pxDecade, 0.06));
+  const pallini = g.filter((q) => q.t === 'cerchio' && q.riempi === 'rosso').sort((a, b) => b.c.y - a.c.y);
+  assert.equal(pallini.length, voci.length);
+  voci.forEach((v, i) => {
+    const y = pallini[i].c.y;
+    assert.ok(vicino(y, FP.yEnergia(v.joule), 0.06), v.chiave);
+    const s = t.find((x) => x.chiave === v.chiave);
+    assert.ok(s && vicino(s.p.y, y), `${v.chiave} accanto al suo pallino`);
+    // Il numero di joule della scritta è proprio quello del pallino, in ogni lingua.
+    for (const l of LINGUE) {
+      const testo = DICT[l][v.chiave];
+      const m = testo.match(/([\d.,]+)(?: · 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+))? J$/);
+      assert.ok(m, `${v.chiave} (${l}): ${testo}`);
+      const mant = Number(l === 'it' || l === 'fr' ? m[1].replace(',', '.') : m[1]);
+      const esp = m[2] ? Number(m[2].replace('⁻', '-').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))) : 0;
+      assert.ok(Math.abs(mant * 10 ** esp - v.joule) <= v.joule * 1e-9, `${v.chiave} (${l}): ${mant} · 10^${esp}`);
+    }
+  });
+  // In ordine dal basso: la zanzara è la più piccola, la casa la più grande.
+  assert.deepEqual(voci.map((v) => v.joule), voci.map((v) => v.joule).slice().sort((a, b) => a - b));
+});
+
+test('l’energia cinetica: barre alte ½ · m · v², 50, 200 e 450 kJ; con velocità doppia quattro volte, tripla nove volte', () => {
+  const { massa, velocita, pxKJ } = D.cinetica;
+  const { base, centri } = FP.CINETICA;
+  const barre = scatole('fis-p5-cinetica').filter((q) => q.riempi === 'pieno').sort((a, b) => a.punti[0].x - b.punti[0].x);
+  const t = testi('fis-p5-cinetica');
+  assert.equal(barre.length, velocita.length);
+  const kj = velocita.map((v) => (massa * v * v) / 2 / 1000);
+  assert.deepEqual(kj, [50, 200, 450]);
+  barre.forEach((q, i) => {
+    const alta = base - q.punti[0].y;
+    assert.ok(vicino(q.punti[2].y, base), 'la barra parte dalla base');
+    assert.ok(vicino(alta, kj[i] * pxKJ, 0.1), `${velocita[i]} m/s`);
+    const centro = (q.punti[0].x + q.punti[1].x) / 2;
+    assert.ok(vicino(centro, centri[i]));
+    assert.ok(t.some((s) => s.testo === `${kj[i]} kJ` && vicino(s.p.x, centro) && s.p.y < q.punti[0].y));
+    assert.ok(t.some((s) => s.testo === `${velocita[i]} m/s` && vicino(s.p.x, centro) && s.p.y > base));
+    assert.ok(t.some((s) => s.testo === `${Math.round(velocita[i] * 3.6)} km/h` && vicino(s.p.x, centro)));
+  });
+  const alt = barre.map((q) => base - q.punti[0].y);
+  assert.ok(vicino(alt[1] / alt[0], 4, 1e-6) && vicino(alt[2] / alt[0], 9, 1e-6));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.auto1000'], l), [massa], l);
+});
+
+test('l’energia potenziale: due strade dal pavimento alla terrazza, lo stesso dislivello di 2 m, Ep = 10 · 10 · 2 = 200 J', () => {
+  const { massa, g: gg, h, pxMetro } = D.potenziale;
+  const { suolo, terrazza, rampa, quota } = FP.POTENZIALE;
+  const g = grezze('fis-p5-potenziale');
+  const t = testi('fis-p5-potenziale');
+  const alto = suolo - h * pxMetro;
+  // La terrazza è alta h, la rampa sale dal pavimento al suo bordo.
+  const muri = g.filter((q) => q.t === 'poly' && q.chiusa === false);
+  assert.ok(muri.some((q) => q.punti.some((p) => vicino(p.x, terrazza.x0) && vicino(p.y, alto)) && q.punti.some((p) => vicino(p.y, suolo))));
+  const r = muri.find((q) => q.punti.length === 2);
+  assert.ok(r && vicino(r.punti[0].x, rampa) && vicino(r.punti[0].y, suolo) && vicino(r.punti[1].x, terrazza.x0) && vicino(r.punti[1].y, alto));
+  // Le due scatole: una sul pavimento, una sulla terrazza, entrambe di 10 kg.
+  const box = scatole('fis-p5-potenziale').filter((q) => q.bordo === 'blu');
+  assert.equal(box.length, 2);
+  assert.ok(box.some((q) => vicino(q.punti[2].y, suolo)) && box.some((q) => vicino(q.punti[2].y, alto)));
+  assert.equal(t.filter((s) => s.testo === `${massa} kg`).length, 2);
+  // La freccia blu corre parallela alla rampa.
+  const [blu] = frecce('fis-p5-potenziale', 'blu');
+  const pend = (a, b) => (b.y - a.y) / (b.x - a.x);
+  assert.ok(vicino(pend(blu.da, blu.a), pend(r.punti[0], r.punti[1]), 1e-3), 'parallela alla rampa');
+  // La quota misura proprio h: dal pavimento alla terrazza.
+  const quotaV = g.find((q) => q.t === 'linea' && vicino(q.da.x, quota) && vicino(q.a.x, quota));
+  assert.ok(quotaV && vicino(Math.abs(quotaV.a.y - quotaV.da.y), h * pxMetro));
+  assert.ok(t.some((s) => s.testo === `h = ${h} m`));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.calcoloPotenziale'], l), [massa, gg, h, massa * gg * h], l);
+  assert.ok(DICT.de['fis.p5.calcoloPotenziale'].startsWith('Epot') && DICT.it['fis.p5.calcoloPotenziale'].startsWith('Ep ='));
+});
+
+test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
+  for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
+});
+
+// ---------------------------------------------------------------------------
+// Secondo: le parole
+// ---------------------------------------------------------------------------
+
+test('le parole: tutte le chiavi fis.p5.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
+  const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p5.'));
+  assert.equal(chiavi.length, 22);
+  for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
+  for (const nome of NOMI) {
+    const did = F.figura(nome).didascaliaChiave;
+    if (did) for (const l of LINGUE) assert.ok(DICT[l][did], `${nome}: ${did} (${l})`);
+    for (const q of grezze(nome)) if (q.chiave) for (const l of LINGUE) assert.ok(DICT[l][q.chiave], `${nome}: ${q.chiave} (${l})`);
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Terzo: le scritte
+// ---------------------------------------------------------------------------
+
+test('nessuna scritta si sovrappone a un’altra, in nessuna lingua', () => {
+  assert.deepEqual(A.scritteSovrapposte(NOMI, prims, scritta), []);
+});
+
+test('nessuna scritta tocca una linea, un arco o un cerchio, in nessuna lingua', () => {
+  assert.deepEqual(A.scritteSuiContorni(NOMI, prims, scritta), []);
+});
+
+test('nessuna scritta sta su un colore pieno', () => {
+  assert.deepEqual(A.scritteSuPieni(NOMI, prims, scritta), []);
+});
+
+test('le figure sono quelle delle lezioni, tutte registrate', () => {
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p5-angolo', 'fis-p5-cinetica', 'fis-p5-energie', 'fis-p5-lavoro', 'fis-p5-potenziale']);
+});

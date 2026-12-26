@@ -1005,6 +1005,20 @@ anything that must survive lives here instead.
   sentences were cut in all four languages. Part 4 is complete. Next: part 5 « Lavoro, energia e potenza » (positions 501–515, review
   590); the old lessons « Le leve », « Energia cinetica ed energia potenziale », « La conservazione dell'energia » and « Lavoro e
   potenza » hold the natural titles, so new lessons need different ones.
+  Part 5 « Lavoro, energia e potenza » (fr « Partie 5 – Travail, énergie et puissance », de « Teil 5 – Arbeit, Energie und Leistung »,
+  en « Part 5 – Work, energy and power »), curriculum school year 10 like the old energy lessons: lessons 1–5 (positions 501–505: « Che
+  cos'è il lavoro in fisica? », « Forza e spostamento », « L'energia », « L'energia cinetica », « L'energia potenziale gravitazionale »;
+  de « Was ist Arbeit in der Physik? », « Kraft und Weg », « Die Energie », « Die Bewegungsenergie », « Die Lageenergie »; fr « … de
+  pesanteur », en « Gravitational potential energy ») were loaded on 26 December 2026 with `fisica_p5a_import_temporaneo` / `_pulizia`
+  (cleanup passed first time; after it: 900 lessons, 2700 translations, 900 curriculum rows, 413 lesson_meta, old rows' md5 unchanged).
+  Figures in the NEW file `figureFisicaP5.ts` (data `DATI_P5A`, keys `fis.p5.*`, test `tests/fisicaP5.test.cjs`, prefixes `fis-p5-` /
+  `es-fis-p5-` in `controllata`): `fis-p5-lavoro`, `-angolo`, `-energie` (a powers-of-ten scale with OpenStax table 7.1 values),
+  `-cinetica`, `-potenziale`. Symbols follow the old lessons: work L in Italian and W elsewhere; Ec / Ekin / Ek and Ep / Epot. Work of a
+  slanting force uses the part 4 decomposition (F∥), not the cosine; negative work answers carry their sign (« -30 », the question
+  says so). Sources: OpenStax College Physics 2e 7.1, 7.2, 7.3, 7.6, read in full; LEIFIphysik could not be read this time (403), so
+  it is not cited. In it/fr lesson text a section or table number is written « capitolo 7, figura 2 », because the builder refuses
+  « 7.2 » (decimal point). A rounding such as round(19.15, 1) gives 19.1 in Python: ask for the exact decimal (« Scrivi il numero
+  decimale ») when the value ends in 5.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

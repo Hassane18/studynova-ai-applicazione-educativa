@@ -12,7 +12,7 @@ così una sessione nuova riparte esattamente da qui.
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 5 – Lavoro, energia e potenza | 15 | 0 | 0 | 0 | – | da fare |
+| 5 – Lavoro, energia e potenza | 15 | 5 di 16 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,13 +21,15 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 5, « Lavoro, energia e potenza » (15 argomenti, posizioni 501–515, ripasso 590), dopo
-aver letto le fonti ufficiali. Le lezioni vecchie « Le leve » (posizione 11), « Energia cinetica ed energia potenziale » (16), « La
-conservazione dell'energia » (17) e « Lavoro e potenza » (18) tengono i titoli più naturali: le lezioni nuove devono avere titoli
-diversi (indice unico sui titoli italiani nel curriculum), citarle per titolo in ogni lingua e aggiungere qualcosa. La lezione 418
-ha già mostrato con i numeri che F∥ · l = P · h (60 · 5 = 100 · 3): la parte 5 può riprenderlo. Il filtro per capitolo nella scheda
-Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi.
+**Prossimo punto da sviluppare:** parte 5, argomenti 6–10 (posizioni 506–510: « Energia potenziale elastica », « Energia
+meccanica », « Conservazione dell'energia », « Trasformazioni dell'energia », « La potenza »), poi 11–15 e il ripasso 590. Le lezioni
+vecchie « La conservazione dell'energia » (17), « Lavoro e potenza » (18) e « Le leve » (11) tengono i titoli più naturali: i
+titoli italiani nuovi devono essere diversi (indice unico nel curriculum), le lezioni nuove le citano per titolo in ogni lingua e
+aggiungono qualcosa. La 505 ha già mostrato che F∥ · l = P · h (la rampa della parte 4): la lezione sul piano inclinato (515) e
+quella sulle macchine semplici possono riprenderlo. Il 26.12.2026 le pagine LEIFIphysik non si sono potute leggere (il lettore web
+ha avuto 403, e lo strumento di estrazione non era permesso in questa sessione): le lezioni 501–505 non le citano. Il filtro per
+capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–5.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -131,6 +133,16 @@ Parte 3 completa: 735 attività per lingua (2940 nelle quattro lingue), 279 erro
 | 490 | fis-p4-90-ripasso | Ripasso e test finale della parte 4 | 35 | 35 | fis-p4-mappa; riusate fis-p4-hooke, fis-p4-leggi, fis-p4-piano (testo) e fis-p4-scala, fis-p4-hooke, fis-p4-attrito, fis-p4-terzo, fis-p4-piano (esercizi) |
 
 Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici per lingua.
+
+| Pos. | Id | Titolo (it) | Attività | Errori tipici | Figura |
+|---|---|---|---|---|---|
+| 501 | fis-p5-01-lavoro | Che cos'è il lavoro in fisica? | 35 | 35 | fis-p5-lavoro |
+| 502 | fis-p5-02-forza-spostamento | Forza e spostamento | 35 | 35 | fis-p5-angolo |
+| 503 | fis-p5-03-energia | L'energia | 35 | 35 | fis-p5-energie |
+| 504 | fis-p5-04-energia-cinetica | L'energia cinetica | 35 | 35 | fis-p5-cinetica |
+| 505 | fis-p5-05-energia-potenziale | L'energia potenziale gravitazionale | 35 | 35 | fis-p5-potenziale |
+
+Parte 5 finora: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -329,6 +341,26 @@ che le cita, nell'ordine in cui compaiono). La prima stesura superava gli 8000 c
 tolte nelle quattro lingue le stesse frasi già dette altrove nella lezione (l'esempio lungo nella riga della mappa, due voci per
 glossario, formule ripetute in « Da ricordare »).
 
+Parte 5, lezioni 1–5 (posizioni 501–505, 26 dicembre 2026): argomento « Parte 5 – Lavoro, energia e potenza » (fr « Partie 5 –
+Travail, énergie et puissance », de « Teil 5 – Arbeit, Energie und Leistung », en « Part 5 – Work, energy and power »), curriculum anno
+10 come le lezioni vecchie sull'energia. Titoli fr « Qu'est-ce que le travail en physique ? », « Force et déplacement », « L'énergie »,
+« L'énergie cinétique », « L'énergie potentielle de pesanteur »; de « Was ist Arbeit in der Physik? », « Kraft und Weg », « Die
+Energie », « Die Bewegungsenergie », « Die Lageenergie »; en « What is work in physics? », « Force and displacement », « Energy »,
+« Kinetic energy », « Gravitational potential energy ». Simboli come le lezioni vecchie: il lavoro è L in italiano e W nelle altre
+lingue; Ec / Ekin / Ek e Ep / Epot. La 501 cita « Lavoro e potenza » e porta i tre casi di OpenStax 7.1 (spingere, tenere fermo,
+portare in piano) e il joule (la mela di 100 g alzata di 1 m). La 502 usa la scomposizione della parte 4 (lezioni 16 e 18) al posto
+del coseno: lavora solo F∥; forza perpendicolare → 0, forza opposta → lavoro negativo (risposte con il segno, « −30 »); lavoro
+totale = somma con i segni = risultante · s, con il pacco di OpenStax 7.2 (96 − 4 = 92 J). La 503 presenta le forme di energia di
+OpenStax 7.6, la scala per potenze di dieci con sei righe della tabella 7.1, 1 kcal = 4186 J e il rendimento del 20 % in bicicletta
+(tabella 7.2). La 504 cita « Energia cinetica ed energia potenziale », dà il teorema dell'energia cinetica con gli esempi 7.2–7.5
+(3,75 J, 95,75 J, 2,53 m/s, 19,15 m, che OpenStax arrotonda a 19,2) e ricava, come conto nostro, che a velocità doppia lo spazio di
+frenata diventa quattro volte. La 505 dà Ep = m · g · h, il livello zero arbitrario (con energie negative sotto lo zero), la strada
+che non conta (F∥ · l = P · h) e l'orologio a cucù (4,9 J con g = 9,8). Nelle lezioni italiane e francesi i numeri di sezione e di
+tabella di OpenStax si scrivono « capitolo 7, figura 2 » / « tabella 1 del capitolo 7 », perché il costruttore rifiuta « 7.2 » con
+il punto in quelle lingue. Prima del caricamento le frasi attribuite a OpenStax sono state riconfrontate con le pagine lette per
+intero: due sono state accorciate a ciò che la pagina dice (la valigia « abbassata », non « lentamente »; l'orologio a cucù dà solo
+il conto dei 4,9 J, il funzionamento dell'orologio è detto senza attribuirlo).
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -493,6 +525,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Ripasso della parte 4 (25 dicembre 2026), solo aggiunte nello stesso file `figureFisicaP4.ts`: costante `MAPPA_P4` e figura
   `fis-p4-mappa` (sei riquadri larghi 176 attorno all'ellisse « Parte 4 », come `fis-p3-mappa`); 14 chiavi `fis.p4.*` nuove (108 in
   tutto); 1 test nuovo in `tests/fisicaP4.test.cjs` (27 in tutto). Nessun altro file cambiato.
+- Parte 5, lezioni 1–5 (26 dicembre 2026): file nuovo `src/lib/geometry/figureFisicaP5.ts` (dati `DATI_P5A` con le fonti nei
+  commenti; figure `fis-p5-lavoro` (tre riquadri: spingere, tenere fermo, portare in piano), `fis-p5-angolo` (fune di 50 N scomposta
+  in 40 N e 30 N, 10 m), `fis-p5-energie` (scala per potenze di dieci da 10⁻⁶ a 10⁸ J), `fis-p5-cinetica` (auto di 1000 kg a 10, 20,
+  30 m/s: 50, 200, 450 kJ) e `fis-p5-potenziale` (pacco di 10 kg, 2 m, in verticale o sulla rampa); costanti esportate `LAVORO`,
+  `ANGOLO`, `ENERGIE`, `CINETICA`, `POTENZIALE` e la funzione `yEnergia`); l'import nuovo in `src/components/geometry/Figura.tsx` e
+  `src/lib/geometry/figureSvg.ts` (una riga ciascuno); 22 chiavi `fis.p5.*` in `src/lib/i18n/dict.ts`; `tests/fisicaP5.test.cjs`
+  (nuovo, 11 test); `package.json` (le due voci nuove nell'elenco di `test:math`) e `tests/misure.test.cjs` (i prefissi `fis-p5-` ed
+  `es-fis-p5-` in `controllata`). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -718,6 +758,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   stampelle e deambulatore, il baricentro dell'adulto, dei bambini e della gallina, gli edifici, l'esperimento al muro); OpenStax,
   Physics (high school), 6.2 (già nel database, per la parte 3, lezione 20).
 - Ripasso della parte 4: nessuna fonte nuova; le 34 fonti sono quelle delle lezioni 401–420.
+- Parte 5, lezioni 1–5 (lette per intero il 26.12.2026): OpenStax, College Physics 2e, 7.1 « Work: The Scientific Definition »
+  (componente della forza lungo il moto per la distanza, joule, tenere fermo e portare in piano senza lavoro, lavoro negativo
+  abbassando la valigia, la mela di 100 g, il tosaerba 1536 J, 1 kcal = 4186 J, 10 000 kJ di cibo al giorno), 7.2 « Kinetic Energy
+  and the Work-Energy Theorem » (lavoro netto, peso e forza normale perpendicolari, attrito negativo, ½mv², il teorema, gli esempi
+  7.2–7.5 del pacco, l'auto a 100 e a 50 km/h), 7.3 « Gravitational Potential Energy » (mgh, livello arbitrario, qualunque percorso,
+  l'orologio a cucù, l'ottovolante) e 7.6 « Conservation of Energy » (energia totale costante, le forme dell'energia, tabelle 7.1 e
+  7.2). LEIFIphysik « Arbeit, Energie und Leistung »: non letta (403 al lettore web), quindi non citata.
 
 ## Test effettuati
 
@@ -958,6 +1005,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   tentativo; dopo: 895 lezioni, 2685 traduzioni, 895 righe di curriculum, 408 lesson_meta).
   Browser: 316/316 pagine di lezione (79 lezioni × 4 lingue) e scheda Esercizi del ripasso in tutte e quattro le lingue (35 schede,
   calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript); schermata della mappa guardata.
+- 26.12.2026, parte 5, lezioni 1–5: `npm run test:math` 1239/1239 (11 test nuovi in `tests/fisicaP5.test.cjs`: forza e spostamento
+  riletti dal disegno nei tre riquadri del lavoro, le componenti 40 N e 30 N che ridanno 50 N, ogni pallino della scala delle energie
+  all'altezza del suo logaritmo e uguale al numero della sua scritta in ogni lingua, le barre ½ · m · v² con i rapporti 4 e 9, le due
+  strade con lo stesso dislivello e la freccia parallela alla rampa; poi larghezza, chiavi e scritte in quattro lingue); il primo giro
+  trovò « über die Rampe » su una linea (spostata sotto la rampa); fogli di prova guardati in italiano, tedesco e francese (la figura
+  della fune era troppo alta e vuota in cima, la cassa tratteggiata del primo riquadro toccava il divisorio: corretti); controllo dei
+  tipi senza errori; costruttore: nessun problema (corpi fra 4309 e 5499 caratteri); prova delle risposte: 80 368 prove sulle 84
+  lezioni, 0 errori; database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed esercizi nuovi uguali alla copia locale
+  (700 esercizi, 700 errori tipici nelle 4 lingue; migrazioni `fisica_p5a_import_temporaneo` e `_pulizia`, la pulizia al primo
+  tentativo: to_regclass nullo, 0 funzioni; dopo: 900 lezioni, 2700 traduzioni, 900 righe di curriculum, 413 lesson_meta).
+  Browser: 336/336 pagine di lezione (84 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (501 it, 502 fr,
+  503 de, 504 en, 505 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript);
+  schermate guardate (le figure della 503 e della 505 al loro posto nel testo).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
