@@ -234,3 +234,200 @@ export const POTENZIALE = { suolo: 222, terrazza: { x0: 210, x1: 320 }, rampa: 9
   prims.push(scritta(20, 16, '', { chiave: 'fis.p5.calcoloPotenziale', corpo: 12, ancora: 'inizio' }));
   registra('fis-p5-potenziale', fig(400, suolo + 26, prims, 'fis.p5.potenzialeDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 506–510)
+// ---------------------------------------------------------------------------
+
+// Fonti: OpenStax, College Physics 2e, 7.4 (energia potenziale della molla ½kx², l'area sotto il grafico F-x; energia
+// meccanica = cinetica + potenziale, che resta costante se agiscono solo forze conservative), 7.5 (l'attrito trasforma
+// energia meccanica in energia termica), 7.6 (l'energia totale resta costante), 7.7 (P = W : t, il watt; una lampadina
+// a incandescenza da 60 W ne trasforma in luce solo 5). La molla di 200 N/m, la palla di 1 kg, la bambina sullo scivolo,
+// la centrale e Anna e Ben sulle scale sono conti nostri.
+export const DATI_P5B = {
+  elastica: { k: 200, allungamenti: [0.1, 0.2], pxCm: 12, pxN: 4 },
+  meccanica: { massa: 1, g: 10, h0: 20, altezze: [20, 15, 10, 5, 0], pxJ: 0.8 },
+  scivolo: { massa: 30, g: 10, h: 2.5, termica: 210, pxJ: 0.2 },
+  potenza: { massa: 60, g: 10, h: 3, tempi: [3, 6], pxJ: 0.1, pxW: 0.3 },
+};
+
+// Una colonna di rettangoli impilati dal basso, alti in proporzione ai joule.
+function pila(x: number, base: number, largo: number, pezzi: { joule: number; riempi: Tinta; bordo: Tinta }[], px: number): Prim[] {
+  const out: Prim[] = [];
+  let y = base;
+  for (const p of pezzi) {
+    const h = d1(p.joule * px);
+    if (h > 0) out.push(rettangolo(x - largo / 2, d1(y - h), largo, h, p.riempi, p.bordo, 1.6));
+    y = d1(y - h);
+  }
+  return out;
+}
+
+// Una legenda con un quadratino colorato e il nome: niente scritte sopra i colori pieni.
+function legendaQuadrati(y: number, voci: [Tinta, Tinta, string][], x0: number, passo: number, corpo = 10): Prim[] {
+  const out: Prim[] = [];
+  voci.forEach(([riempi, bordo, chiave], i) => {
+    const x = x0 + i * passo;
+    out.push(rettangolo(x, y - 6, 12, 12, riempi, bordo, 1.2));
+    out.push(scritta(x + 18, y, '', { chiave, corpo, peso: 'normale', ancora: 'inizio' }));
+  });
+  return out;
+}
+
+// Lezione 6: l'energia potenziale elastica. Il grafico F-Δl di una molla di 200 N/m (2 N per cm), disegnato a mano: 12
+// punti per cm, 4 punti per newton. L'area del triangolo sotto la retta è il lavoro fatto per allungarla, cioè l'energia
+// immagazzinata (OpenStax 7.4): fino a 10 cm 1 J (verde), fino a 20 cm 4 J (verde + giallo): allungamento doppio, energia
+// quattro volte.
+export const MOLLA = { o: { x: 60, y: 220 }, finoX: 20, finoY: 40, legenda: 252 };
+{
+  const { k, allungamenti, pxCm, pxN } = DATI_P5B.elastica;
+  const { o, finoX, finoY, legenda } = MOLLA;
+  const X = (cm: number) => o.x + cm * pxCm;
+  const Y = (n: number) => o.y - n * pxN;
+  const F = (cm: number) => (k * cm) / 100;
+  const prims: Prim[] = [];
+  const [a, b] = allungamenti.map((m) => m * 100);
+  prims.push({ t: 'poly', punti: [P(X(a), o.y), P(X(b), o.y), P(X(b), Y(F(b))), P(X(a), Y(F(a)))], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.2, chiusa: true });
+  prims.push({ t: 'poly', punti: [P(o.x, o.y), P(X(a), o.y), P(X(a), Y(F(a)))], riempi: 'pienoVerde', bordo: 'verde', spessore: 1.2, chiusa: true });
+  prims.push(segmento(P(o.x, Y(F(a))), P(X(a), Y(F(a))), 'tenue', 1, true));
+  prims.push(freccia(P(o.x, o.y), P(X(finoX) + 26, o.y), 'base', 1.6));
+  prims.push(freccia(P(o.x, o.y), P(o.x, Y(finoY) - 20), 'base', 1.6));
+  for (let cm = 5; cm <= finoX; cm += 5) {
+    prims.push(segmento(P(X(cm), o.y - 4), P(X(cm), o.y + 4), 'base', 1.2));
+    prims.push(scritta(X(cm), o.y + 14, String(cm), { corpo: 11, peso: 'normale' }));
+  }
+  for (let n = 10; n <= finoY; n += 10) {
+    prims.push(segmento(P(o.x - 4, Y(n)), P(o.x + 4, Y(n)), 'base', 1.2));
+    prims.push(scritta(o.x - 9, Y(n), String(n), { corpo: 11, peso: 'normale', ancora: 'fine' }));
+  }
+  prims.push(scritta(o.x - 9, o.y + 10, '0', { corpo: 11, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(X(finoX) + 32, o.y, 'Δl (cm)', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(o.x + 8, Y(finoY) - 18, 'F (N)', { corpo: 11, ancora: 'inizio' }));
+  prims.push(segmento(P(o.x, o.y), P(X(finoX), Y(F(finoX))), 'blu', 2.2));
+  prims.push(scritta(X(finoX) - 30, Y(F(finoX)) - 4, '', { chiave: 'fis.p5.kMolla', corpo: 11, tinta: 'blu', ancora: 'fine' }));
+  prims.push(...legendaQuadrati(legenda, [['pienoVerde', 'verde', 'fis.p5.elaVerde']], 20, 0, 11));
+  prims.push(...legendaQuadrati(legenda + 18, [['pienoOcra', 'ocra', 'fis.p5.elaGialla']], 20, 0, 11));
+  prims.push(scritta(20, legenda + 38, '', { chiave: 'fis.p5.elaTotale', corpo: 11, ancora: 'inizio' }));
+  registra('fis-p5-elastica', fig(400, legenda + 50, prims, 'fis.p5.elasticaDid'));
+}
+
+// Lezione 7: l'energia meccanica. Una palla di 1 kg cade da 20 m (g = 10 N/kg, senza aria): a 20, 15, 10, 5 e 0 m
+// l'energia potenziale (blu) cala, quella cinetica (rosso) cresce, e la somma resta 200 J. Le barre sono in scala,
+// 0,8 punti per joule; sotto ogni barra l'altezza e la velocità v = √(2 · g · (20 − h)).
+export const MECCANICA = { base: 226, centri: [80, 150, 220, 290, 360], largo: 40 };
+export const velocitaCaduta = (h: number): number => Math.sqrt(2 * DATI_P5B.meccanica.g * (DATI_P5B.meccanica.h0 - h));
+{
+  const { massa, g, h0, altezze, pxJ } = DATI_P5B.meccanica;
+  const { base, centri, largo } = MECCANICA;
+  const prims: Prim[] = [];
+  const totale = massa * g * h0;
+  prims.push(...legendaQuadrati(16, [['pieno', 'blu', 'fis.p5.legEp'], ['pienoRosso', 'rosso', 'fis.p5.legEc']], 20, 190));
+  prims.push(segmento(P(40, d1(base - totale * pxJ)), P(395, d1(base - totale * pxJ)), 'tenue', 1.2, true));
+  prims.push(scritta(200, d1(base - totale * pxJ) - 14, '', { chiave: 'fis.p5.emTotale', corpo: 11 }));
+  prims.push(segmento(P(40, base), P(395, base), 'base', 2));
+  altezze.forEach((h, i) => {
+    const ep = massa * g * h;
+    prims.push(...pila(centri[i], base, largo, [{ joule: ep, riempi: 'pieno', bordo: 'blu' }, { joule: totale - ep, riempi: 'pienoRosso', bordo: 'rosso' }], pxJ));
+    prims.push(scritta(centri[i], base + 14, `h = ${h} m`, { corpo: 10 }));
+    const v = velocitaCaduta(h);
+    const intera = Math.abs(v - Math.round(v)) < 1e-9;
+    prims.push(scritta(centri[i], base + 28, intera ? `v = ${Math.round(v)} m/s` : '', { chiave: intera ? undefined : `fis.p5.v${Math.round(v * 10)}`, corpo: 10, peso: 'normale' }));
+  });
+  registra('fis-p5-meccanica', fig(400, base + 40, prims, 'fis.p5.meccanicaDid'));
+}
+
+// Lezione 8: la conservazione dell'energia. Una bambina di 30 kg in cima a uno scivolo alto 2,5 m ha 750 J di energia
+// potenziale. In fondo, senza attrito, sono 750 J di energia cinetica; con l'attrito 540 J cinetici (v = 6 m/s) e 210 J
+// termici. Il totale è sempre 750 J. In scala, 0,2 punti per joule.
+export const SCIVOLO = { base: 214, centri: [80, 200, 320], largo: 56 };
+{
+  const { massa, g, h, termica, pxJ } = DATI_P5B.scivolo;
+  const { base, centri, largo } = SCIVOLO;
+  const totale = massa * g * h;
+  const prims: Prim[] = [];
+  prims.push(...legendaQuadrati(16, [['pieno', 'blu', 'fis.p5.legEp'], ['pienoRosso', 'rosso', 'fis.p5.legEc'], ['pienoOcra', 'ocra', 'fis.p5.legTermica']], 8, 132));
+  const colonne: { joule: number; riempi: Tinta; bordo: Tinta }[][] = [
+    [{ joule: totale, riempi: 'pieno', bordo: 'blu' }],
+    [{ joule: totale, riempi: 'pienoRosso', bordo: 'rosso' }],
+    [{ joule: totale - termica, riempi: 'pienoRosso', bordo: 'rosso' }, { joule: termica, riempi: 'pienoOcra', bordo: 'ocra' }],
+  ];
+  const yTot = d1(base - totale * pxJ);
+  prims.push(segmento(P(20, yTot), P(395, yTot), 'tenue', 1.2, true));
+  prims.push(scritta(200, yTot - 14, '', { chiave: 'fis.p5.totaleScivolo', corpo: 11 }));
+  prims.push(segmento(P(20, base), P(395, base), 'base', 2));
+  colonne.forEach((pezzi, i) => {
+    prims.push(...pila(centri[i], base, largo, pezzi, pxJ));
+    let y = base;
+    for (const p of pezzi) {
+      const hh = p.joule * pxJ;
+      prims.push(scritta(centri[i] + largo / 2 + 5, d1(y - hh / 2), `${p.joule} J`, { corpo: 10, ancora: 'inizio' }));
+      y -= hh;
+    }
+  });
+  const sotto: [string, string][] = [['fis.p5.inCima', 'fis.p5.scivoloAlto'], ['fis.p5.inFondo', 'fis.p5.senzaAttrito'], ['fis.p5.inFondo', 'fis.p5.conAttrito']];
+  sotto.forEach(([k1, k2], i) => {
+    prims.push(scritta(centri[i], base + 14, '', { chiave: k1, corpo: 10 }));
+    prims.push(scritta(centri[i], base + 27, '', { chiave: k2, corpo: 10, peso: 'normale' }));
+  });
+  registra('fis-p5-scivolo', fig(400, base + 38, prims, 'fis.p5.scivoloDid'));
+}
+
+// Lezione 9: le trasformazioni dell'energia in una centrale idroelettrica, dall'acqua in alto alla luce di una lampadina.
+// Ogni riquadro dice dove sta l'energia e in che forma; le frecce verso destra sono la parte che diventa calore a ogni
+// passaggio (OpenStax 7.6: non tutta l'energia va nelle forme volute; 7.7: una lampadina da 60 W dà 5 W di luce).
+export const CATENA = { x: 20, largo: 280, alto: 44, cime: [12, 90, 168, 246], perdite: [1, 2, 3] };
+{
+  const { x, largo, alto, cime, perdite } = CATENA;
+  const colori: Tinta[] = ['blu', 'rosso', 'viola', 'ocra'];
+  const prims: Prim[] = [];
+  cime.forEach((y, i) => {
+    prims.push(rettangolo(x, y, largo, alto, undefined, colori[i], 2));
+    prims.push(scritta(x + largo / 2, y + 15, '', { chiave: `fis.p5.tr${i + 1}a`, corpo: 11 }));
+    prims.push(scritta(x + largo / 2, y + 31, '', { chiave: `fis.p5.tr${i + 1}b`, corpo: 11, tinta: colori[i], peso: 'normale' }));
+    if (i < cime.length - 1) prims.push(freccia(P(x + largo / 2, y + alto + 2), P(x + largo / 2, cime[i + 1] - 3), 'base', 2));
+  });
+  for (const i of perdite) {
+    const y = cime[i] + alto / 2;
+    prims.push(freccia(P(x + largo + 2, y), P(x + largo + 32, y), 'tenue', 1.6));
+    prims.push(scritta(x + largo + 38, y, '', { chiave: 'fis.p5.calore', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  }
+  registra('fis-p5-trasformazioni', fig(400, cime[cime.length - 1] + alto + 12, prims, 'fis.p5.trasformazioniDid'));
+}
+
+// Lezione 10: la potenza. Anna e Ben, 60 kg ciascuno, salgono le stesse scale alte 3 m: Anna in 3 s, Ben in 6 s. Il lavoro
+// è lo stesso, m · g · h = 1800 J (barre verdi, 0,1 punti per joule); la potenza P = L : t è 600 W per Anna e 300 W per Ben
+// (barre rosse, 0,3 punti per watt). La scala è disegnata a 40 punti per metro.
+export const SCALE = { x0: 20, base: 150, gradini: 6, pedata: 18, pxMetro: 40, barre: { x: 128, righe: [192, 210, 246, 264], alto: 12 } };
+{
+  const { massa, g, h, tempi, pxJ, pxW } = DATI_P5B.potenza;
+  const { x0, base, gradini, pedata, pxMetro, barre } = SCALE;
+  const prims: Prim[] = [];
+  const alzata = (h * pxMetro) / gradini;
+  const punti: Punto[] = [P(x0 - 10, base)];
+  for (let i = 0; i < gradini; i++) {
+    punti.push(P(x0 + i * pedata, d1(base - i * alzata)), P(x0 + i * pedata, d1(base - (i + 1) * alzata)));
+  }
+  punti.push(P(x0 + gradini * pedata + 40, base - h * pxMetro));
+  prims.push({ t: 'poly', punti, bordo: 'base', spessore: 2, chiusa: false });
+  const xq = x0 + gradini * pedata + 54;
+  prims.push(segmento(P(xq, base - h * pxMetro), P(xq, base), 'base', 1.2));
+  prims.push(segmento(P(xq - 5, base - h * pxMetro), P(xq + 5, base - h * pxMetro), 'base', 1.2));
+  prims.push(segmento(P(xq - 5, base), P(xq + 5, base), 'base', 1.2));
+  prims.push(scritta(xq + 8, base - (h * pxMetro) / 2, `h = ${h} m`, { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(240, 40, '', { chiave: 'fis.p5.scaleDati', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(240, 60, '', { chiave: 'fis.p5.scaleAnna', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(240, 78, '', { chiave: 'fis.p5.scaleBen', corpo: 11, ancora: 'inizio' }));
+  const lavoro = massa * g * h;
+  tempi.forEach((t, i) => {
+    const [yL, yP] = [barre.righe[2 * i], barre.righe[2 * i + 1]];
+    const potenza = lavoro / t;
+    prims.push(scritta(20, (yL + yP) / 2, '', { chiave: i === 0 ? 'fis.p5.anna' : 'fis.p5.ben', corpo: 11, ancora: 'inizio' }));
+    prims.push(scritta(barre.x - 6, yL, '', { chiave: 'fis.p5.lavoroBreve', corpo: 10, peso: 'normale', ancora: 'fine' }));
+    prims.push(scritta(barre.x - 6, yP, '', { chiave: 'fis.p5.potenzaBreve', corpo: 10, peso: 'normale', ancora: 'fine' }));
+    prims.push(rettangolo(barre.x, yL - barre.alto / 2, d1(lavoro * pxJ), barre.alto, 'pienoVerde', 'verde', 1.2));
+    prims.push(rettangolo(barre.x, yP - barre.alto / 2, d1(potenza * pxW), barre.alto, 'pienoRosso', 'rosso', 1.2));
+    prims.push(scritta(barre.x + d1(lavoro * pxJ) + 6, yL, `${lavoro} J`, { corpo: 10, ancora: 'inizio' }));
+    prims.push(scritta(barre.x + d1(potenza * pxW) + 6, yP, `${potenza} W`, { corpo: 10, ancora: 'inizio' }));
+  });
+  registra('fis-p5-potenza', fig(400, 280, prims, 'fis.p5.potenzaDid'));
+}

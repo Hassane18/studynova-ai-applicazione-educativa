@@ -12,7 +12,7 @@ così una sessione nuova riparte esattamente da qui.
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 5 – Lavoro, energia e potenza | 15 | 5 di 16 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
+| 5 – Lavoro, energia e potenza | 15 | 10 di 16 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,15 +21,16 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** parte 5, argomenti 6–10 (posizioni 506–510: « Energia potenziale elastica », « Energia
-meccanica », « Conservazione dell'energia », « Trasformazioni dell'energia », « La potenza »), poi 11–15 e il ripasso 590. Le lezioni
-vecchie « La conservazione dell'energia » (17), « Lavoro e potenza » (18) e « Le leve » (11) tengono i titoli più naturali: i
-titoli italiani nuovi devono essere diversi (indice unico nel curriculum), le lezioni nuove le citano per titolo in ogni lingua e
-aggiungono qualcosa. La 505 ha già mostrato che F∥ · l = P · h (la rampa della parte 4): la lezione sul piano inclinato (515) e
-quella sulle macchine semplici possono riprenderlo. Il 26.12.2026 le pagine LEIFIphysik non si sono potute leggere (il lettore web
-ha avuto 403, e lo strumento di estrazione non era permesso in questa sessione): le lezioni 501–505 non le citano. Il filtro per
-capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–5.
+**Prossimo punto da sviluppare:** parte 5, argomenti 11–15 (posizioni 511–515: « Il rendimento », « Le macchine semplici »,
+« Le leve », « Le carrucole », « Il piano inclinato »), poi il ripasso 590. Le lezioni vecchie « Le leve » (11) e « Lavoro e potenza »
+(18) e la lezione 418 « Il piano inclinato » della parte 4 tengono già quei titoli: i titoli italiani nuovi devono essere diversi
+(indice unico nel curriculum) e le lezioni nuove li citano per titolo in ogni lingua e aggiungono qualcosa. La 509 ha già dato la
+definizione del rendimento, la tabella 7.2 di OpenStax e la catena della centrale idroelettrica: la 511 deve andare oltre (per esempio
+rendimenti in serie, energia dispersa, confronti fra apparecchi). La 505 ha mostrato che F∥ · l = P · h (la rampa della parte 4): la
+515 e la 512 possono riprenderlo. Il 26.12.2026 le pagine LEIFIphysik non si sono potute leggere (il lettore web ha avuto 403, e lo
+strumento di estrazione non era permesso in questa sessione): le lezioni 501–510 non le citano. Il filtro per capitolo nella scheda
+Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–10.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -141,8 +142,13 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 503 | fis-p5-03-energia | L'energia | 35 | 35 | fis-p5-energie |
 | 504 | fis-p5-04-energia-cinetica | L'energia cinetica | 35 | 35 | fis-p5-cinetica |
 | 505 | fis-p5-05-energia-potenziale | L'energia potenziale gravitazionale | 35 | 35 | fis-p5-potenziale |
+| 506 | fis-p5-06-energia-elastica | L'energia potenziale elastica | 35 | 35 | fis-p5-elastica |
+| 507 | fis-p5-07-energia-meccanica | L'energia meccanica | 35 | 35 | fis-p5-meccanica |
+| 508 | fis-p5-08-conservazione-energia | Il principio di conservazione dell'energia | 35 | 35 | fis-p5-scivolo |
+| 509 | fis-p5-09-trasformazioni-energia | Le trasformazioni dell'energia | 35 | 35 | fis-p5-trasformazioni |
+| 510 | fis-p5-10-potenza | La potenza | 35 | 35 | fis-p5-potenza |
 
-Parte 5 finora: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
+Parte 5 finora: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -361,6 +367,31 @@ il punto in quelle lingue. Prima del caricamento le frasi attribuite a OpenStax 
 intero: due sono state accorciate a ciò che la pagina dice (la valigia « abbassata », non « lentamente »; l'orologio a cucù dà solo
 il conto dei 4,9 J, il funzionamento dell'orologio è detto senza attribuirlo).
 
+Parte 5, lezioni 6–10 (posizioni 506–510, 26 dicembre 2026). Titoli fr « L'énergie potentielle élastique », « L'énergie mécanique »,
+« Le principe de conservation de l'énergie », « Les transformations de l'énergie », « La puissance »; de « Die Spannenergie », « Die
+mechanische Energie », « Der Energieerhaltungssatz », « Die Umwandlungen der Energie », « Die Leistung »; en « Elastic potential
+energy », « Mechanical energy », « The law of conservation of energy », « Energy transformations », « Power ». La 506 dà
+Ee = ½ · k · Δl² (in tedesco Espann = ½ · D · Δl², la D della lezione 408), il ½ come forza media e come area del triangolo del grafico
+forza-allungamento (OpenStax 7.4, figura 10), allungamento doppio → energia quattro volte, le unità (k in N/m, Δl in m: con N/cm e cm
+escono newton per centimetro, non joule) e la macchinina dell'esempio 7.8 (0,2 J, 2 m/s, 0,687 m/s in cima a 0,18 m). La 507 definisce
+l'energia meccanica Ec + Ep, la conservazione con sole forze conservative « nella misura in cui l'attrito è trascurabile », v = √(2 · g · h)
+con la massa che si semplifica (ottovolante di OpenStax 7.3, 19,8 m/s) e h = v² : (2 · g), che ritrova i risultati della parte 3 con
+l'energia invece del tempo; esempio svolto con lo skater nell'half-pipe. La 508 cita « La conservazione dell'energia » e porta
+l'enunciato di OpenStax 7.6, l'attrito come forza non conservativa (7.5), il bilancio Ec + Ep iniziali = Ec + Ep finali + energia termica
+(e la forma con Wnc di OpenStax), energia termica = attrito · s, il giocatore di baseball degli esempi 7.9 e 7.10 (2,6 m in piano, 2,31 m
+su 5 gradi in salita) e la slitta come esempio svolto. Lo scivolo della figura ha 210 J termici e 540 J cinetici (v = 6 m/s): la prima
+bozza della figura aveva 300 J e 450 J, che davano una velocità non intera, e fu cambiata prima di scrivere la lezione. La 509 porta le
+catene di OpenStax 7.6 (centrale a carbone, cella solare), la centrale idroelettrica della figura, il rendimento = energia utile : energia
+ricevuta con i valori indicativi della tabella 7.2, la lampadina a incandescenza da 60 W che dà 5 W di luce (OpenStax 7.7) e i dati
+dell'UFE del 4.5.2026 (circa il 58,5 % dell'elettricità prodotta nel 2025 dalla forza idrica, media decennale; produzione media attesa
+37 162 GWh/a delle 706 centrali sopra i 300 kW; Vallese 10 469, Grigioni 7919, Ticino 3485 GWh/a, cioè il 9,4 %): la prima stesura
+diceva « producono in media » e « forniscono il 58,5 % » senza la media decennale, e fu corretta dopo aver riletto il comunicato.
+La luce del Sole porta « al massimo » circa 1,3 kW/m² (OpenStax 7.7): anche questa parola fu aggiunta alla rilettura. La 510 cita
+« Lavoro e potenza » e dà P = L : t (W nelle altre lingue, con l'avvertenza che in fr/de/en W indica sia il lavoro sia il watt),
+1 W = 1 J/s, 1 hp = 746 W come unità di OpenStax (il cavallo vapore europeo non è citato, perché non verificato), E = P · t,
+1 kWh = 3 600 000 J (conto nostro), gli esempi 7.11 (538 W) e 7.12 (36 kWh, 4,32 dollari) e il consiglio di OpenStax di limitare gli
+apparecchi di grande potenza accesi a lungo; i prezzi in centesimi dell'esempio svolto sono dichiarati ipotetici.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -533,6 +564,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `src/lib/geometry/figureSvg.ts` (una riga ciascuno); 22 chiavi `fis.p5.*` in `src/lib/i18n/dict.ts`; `tests/fisicaP5.test.cjs`
   (nuovo, 11 test); `package.json` (le due voci nuove nell'elenco di `test:math`) e `tests/misure.test.cjs` (i prefissi `fis-p5-` ed
   `es-fis-p5-` in `controllata`). Nessun altro file cambiato.
+- Parte 5, lezioni 6–10 (26 dicembre 2026): in `src/lib/geometry/figureFisicaP5.ts` i dati `DATI_P5B` e cinque figure nuove:
+  `fis-p5-elastica` (grafico forza-allungamento della molla di 200 N/m, triangolo verde fino a 10 cm = 1 J, trapezio giallo fino a
+  20 cm = altri 3 J), `fis-p5-meccanica` (palla di 1 kg da 20 m: cinque barre impilate Ep + Ec = 200 J con le velocità sotto),
+  `fis-p5-scivolo` (750 J in cima; in fondo 750 J cinetici senza attrito, 540 + 210 J con l'attrito), `fis-p5-trasformazioni` (la
+  catena lago → condotta → turbina e generatore → lampadina, con le frecce del calore) e `fis-p5-potenza` (le scale alte 3 m, Anna in
+  3 s e Ben in 6 s: 1800 J ciascuno, 600 W e 300 W); costanti esportate `MOLLA`, `MECCANICA`, `velocitaCaduta`, `SCIVOLO`, `CATENA`,
+  `SCALE`; 37 chiavi `fis.p5.*` nuove (59 in tutto); 5 test nuovi in `tests/fisicaP5.test.cjs` (16 in tutto). Nessun altro file
+  cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -765,6 +804,15 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   7.2–7.5 del pacco, l'auto a 100 e a 50 km/h), 7.3 « Gravitational Potential Energy » (mgh, livello arbitrario, qualunque percorso,
   l'orologio a cucù, l'ottovolante) e 7.6 « Conservation of Energy » (energia totale costante, le forme dell'energia, tabelle 7.1 e
   7.2). LEIFIphysik « Arbeit, Energie und Leistung »: non letta (403 al lettore web), quindi non citata.
+- Parte 5, lezioni 6–10 (lette per intero il 26.12.2026, e rilette prima del caricamento): OpenStax, College Physics 2e, 7.4
+  « Conservative Forces and Potential Energy » (forza conservativa, energia potenziale per posizione, forma o configurazione, molle dei
+  giocattoli, timer e vecchi orologi, F = kx e ½kx² come area del grafico, la corda della chitarra, energia meccanica costante con sole
+  forze conservative, esempio 7.8 e figura 12: stessa velocità finale per l'altro percorso), 7.5 « Nonconservative Forces » (lavoro
+  dell'attrito che dipende dal percorso, energia termica non del tutto recuperabile, il sasso che cade a terra, KE + PE + Wnc, esempi 7.9
+  e 7.10), 7.6 « Conservation of Energy » (enunciato, forme dell'energia, catene della centrale a carbone e della cella solare, il Sole
+  come fonte, rendimento e tabella 7.2), 7.7 « Power » (P = W/t, watt, esempio 7.11, hp, tabella 7.3, la luce del Sole al massimo circa
+  1,3 kW/m², la lampadina da 60 W, E = Pt, kWh, esempio 7.12, il consiglio sugli apparecchi accesi a lungo) e 7.3 (ottovolante, già nel
+  database). UFE, comunicato « Energia idroelettrica in Svizzera: statistica 2025 » del 4.5.2026 (già nel database per la parte 1).
 
 ## Test effettuati
 
@@ -1018,6 +1066,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Browser: 336/336 pagine di lezione (84 lezioni × 4 lingue) e scheda Esercizi di tutte e cinque le lezioni nuove (501 it, 502 fr,
   503 de, 504 en, 505 it: 35 schede, calcolatrice, errore tipico, procedimento, etichetta del livello, nessun errore JavaScript);
   schermate guardate (le figure della 503 e della 505 al loro posto nel testo).
+- 26.12.2026, parte 5, lezioni 6–10: `npm run test:math` 1244/1244 (5 test nuovi in `tests/fisicaP5.test.cjs`: la molla letta dal
+  disegno, con la scala presa dalle tacche, la pendenza k e le aree del triangolo e del trapezio misurate (1 J e 4 J); le barre impilate
+  della caduta che arrivano tutte a 200 J; le colonne dello scivolo; la catena dei quattro riquadri; le barre del lavoro e della potenza
+  di Anna e Ben). Il primo giro trovò lo « 0 » dell'asse contato come tacca, « Δl (cm) » sopra il « 20 » e una legenda che usciva di
+  7 px dal riquadro in italiano: corretti (didascalia della legenda accorciata nelle quattro lingue). Fogli di prova guardati in
+  italiano, tedesco e francese; controllo dei tipi senza errori; costruttore: nessun problema (corpi fra 4353 e 6053 caratteri); prova
+  delle risposte: 86 072 prove sulle 89 lezioni, 0 errori; frasi attribuite a OpenStax 7.3–7.7 e all'UFE riconfrontate con le pagine
+  rilette per intero (due precisazioni nella 509, vedi sopra). Database: righe vecchie con le stesse impronte md5 prima e dopo, testo ed
+  esercizi nuovi uguali alla copia locale (700 esercizi, 700 errori tipici nelle 4 lingue; migrazioni `fisica_p5b_import_temporaneo` e
+  `_pulizia`, la pulizia al primo tentativo: to_regclass nullo, 0 funzioni; dopo: 905 lezioni, 2715 traduzioni, 905 righe di
+  curriculum, 418 lesson_meta). Browser: 356/356 pagine di lezione (89 lezioni × 4 lingue, l'italiano due volte) e scheda Esercizi di
+  tutte e cinque le lezioni nuove (506 it, 507 fr, 508 de, 509 en, 510 it: 35 schede, calcolatrice, errore tipico, procedimento,
+  etichetta del livello, nessun errore JavaScript); schermate guardate (506 it, 509 fr, 507 en con le velocità « 14.1 m/s » in inglese,
+  esercizi della 508 in tedesco con la figura dello scivolo).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

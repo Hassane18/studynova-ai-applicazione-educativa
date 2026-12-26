@@ -185,6 +185,137 @@ test('l’energia potenziale: due strade dal pavimento alla terrazza, lo stesso 
   assert.ok(DICT.de['fis.p5.calcoloPotenziale'].startsWith('Epot') && DICT.it['fis.p5.calcoloPotenziale'].startsWith('Ep ='));
 });
 
+const D5 = FP.DATI_P5B;
+const area = (pts) => Math.abs(pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p.x * q.y - q.x * p.y; }, 0)) / 2;
+const rettangoli = (nome, riempi) => scatole(nome).filter((q) => q.riempi === riempi);
+const alto = (q) => q.punti[2].y - q.punti[0].y;
+const largoR = (q) => q.punti[1].x - q.punti[0].x;
+
+test('l’energia elastica: la retta F = k · Δl, l’area verde fino a 10 cm vale 1 J, tutta l’area fino a 20 cm 4 J', () => {
+  const { k, allungamenti, pxCm, pxN } = D5.elastica;
+  const { o } = FP.MOLLA;
+  const g = grezze('fis-p5-elastica');
+  const t = testi('fis-p5-elastica');
+  // La scala si rilegge dalle tacche: i numeri sotto l'asse x sono cm, quelli a sinistra newton.
+  const cm = t.filter((s) => /^\d+$/.test(s.testo) && s.testo !== '0' && s.p.y > o.y).map((s) => [Number(s.testo), s.p.x]);
+  for (const [c, x] of cm) assert.ok(vicino(x, o.x + c * pxCm), `${c} cm`);
+  const nn = t.filter((s) => /^\d+$/.test(s.testo) && s.ancora === 'fine' && s.p.y < o.y).map((s) => [Number(s.testo), s.p.y]);
+  for (const [n, y] of nn) assert.ok(vicino(y, o.y - n * pxN), `${n} N`);
+  assert.equal(cm.length, 4); assert.equal(nn.length, 4);
+  // La retta blu parte dall'origine e ha pendenza k (in N per cm: k / 100).
+  const retta = g.find((q) => q.t === 'linea' && q.tinta === 'blu');
+  assert.ok(vicino(retta.da.x, o.x) && vicino(retta.da.y, o.y));
+  const pend = ((o.y - retta.a.y) / pxN) / ((retta.a.x - o.x) / pxCm);
+  assert.ok(vicino(pend, k / 100, 1e-9), 'pendenza k');
+  // Le aree, rilette in N · cm e trasformate in joule (1 J = 100 N · cm).
+  const inJ = (pts) => area(pts.map((p) => ({ x: (p.x - o.x) / pxCm, y: (o.y - p.y) / pxN }))) / 100;
+  const verde = g.find((q) => q.t === 'poly' && q.riempi === 'pienoVerde');
+  const gialla = g.find((q) => q.t === 'poly' && q.riempi === 'pienoOcra');
+  const ee = (m) => 0.5 * k * m * m;
+  assert.ok(vicino(inJ(verde.punti), ee(allungamenti[0]), 1e-6), 'verde = 1 J');
+  assert.ok(vicino(inJ(verde.punti) + inJ(gialla.punti), ee(allungamenti[1]), 1e-6), 'verde + gialla = 4 J');
+  assert.deepEqual([ee(allungamenti[0]), ee(allungamenti[1])], [1, 4]);
+  // I vertici in alto delle due aree stanno sulla retta.
+  for (const p of [...verde.punti, ...gialla.punti]) if (p.y < o.y) assert.ok(vicino((o.y - p.y) / pxN, (k / 100) * ((p.x - o.x) / pxCm), 1e-6));
+  for (const l of LINGUE) {
+    assert.ok(DICT[l]['fis.p5.elaVerde'].endsWith('= 1 J'), l);
+    assert.ok(DICT[l]['fis.p5.elaGialla'].endsWith(' 3 J'), l);
+    assert.ok(DICT[l]['fis.p5.elaTotale'].includes('= 4 J'), l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.kMolla'], l), [k], l);
+  }
+  assert.ok(DICT.de['fis.p5.kMolla'].startsWith('D =') && DICT.it['fis.p5.kMolla'].startsWith('k ='));
+});
+
+test('l’energia meccanica: in ogni barra Ep = m · g · h in basso, Ec sopra, e la somma è sempre 200 J', () => {
+  const { massa, g: gg, h0, altezze, pxJ } = D5.meccanica;
+  const { base, centri } = FP.MECCANICA;
+  const blu = rettangoli('fis-p5-meccanica', 'pieno').sort((a, b) => a.punti[0].x - b.punti[0].x);
+  const rosse = rettangoli('fis-p5-meccanica', 'pienoRosso').sort((a, b) => a.punti[0].x - b.punti[0].x);
+  const tot = massa * gg * h0;
+  const t = testi('fis-p5-meccanica');
+  altezze.forEach((h, i) => {
+    const ep = massa * gg * h;
+    const c = centri[i];
+    const b = blu.find((q) => vicino((q.punti[0].x + q.punti[1].x) / 2, c));
+    const r = rosse.find((q) => vicino((q.punti[0].x + q.punti[1].x) / 2, c));
+    if (ep > 0) assert.ok(b && vicino(b.punti[2].y, base) && vicino(alto(b), ep * pxJ, 0.1), `Ep a ${h} m`);
+    else assert.equal(b, undefined, 'a terra nessuna energia potenziale');
+    if (ep < tot) {
+      assert.ok(r && vicino(alto(r), (tot - ep) * pxJ, 0.1), `Ec a ${h} m`);
+      assert.ok(vicino(r.punti[2].y, b ? b.punti[0].y : base, 0.06), 'la rossa sta sopra la blu');
+      assert.ok(vicino(r.punti[0].y, base - tot * pxJ, 0.1), 'la cima è sempre a 200 J');
+    } else assert.equal(r, undefined, 'in cima nessuna energia cinetica');
+    assert.ok(t.some((s) => s.testo === `h = ${h} m` && vicino(s.p.x, c)));
+    const v = FP.velocitaCaduta(h);
+    assert.ok(vicino(0.5 * massa * v * v + ep, tot, 1e-9), 'Ec + Ep = 200 J');
+    const s = t.find((x) => vicino(x.p.x, c) && x.p.y > base + 20);
+    if (s.chiave) for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l][s.chiave], l), [Math.round(v * 10) / 10], `${h} m (${l})`);
+    else assert.equal(s.testo, `v = ${v} m/s`);
+  });
+  for (const l of LINGUE) assert.ok(DICT[l]['fis.p5.emTotale'].includes(`= ${tot} J`), l);
+});
+
+test('lo scivolo: 750 J di energia potenziale in cima; in fondo 750 J cinetici senza attrito, 540 + 210 J con l’attrito', () => {
+  const { massa, g: gg, h, termica, pxJ } = D5.scivolo;
+  const { base, centri } = FP.SCIVOLO;
+  const tot = massa * gg * h;
+  assert.equal(tot, 750);
+  const colonna = (c) => scatole('fis-p5-scivolo').filter((q) => vicino((q.punti[0].x + q.punti[1].x) / 2, c) && q.punti[2].y <= base + 0.01);
+  const [a, b, c] = centri.map(colonna);
+  assert.deepEqual(a.map((q) => q.riempi), ['pieno']);
+  assert.deepEqual(b.map((q) => q.riempi), ['pienoRosso']);
+  assert.deepEqual(c.map((q) => q.riempi).sort(), ['pienoOcra', 'pienoRosso']);
+  for (const col of [a, b, c]) assert.ok(vicino(col.reduce((s, q) => s + alto(q), 0), tot * pxJ, 0.1), 'ogni colonna è alta 750 J');
+  assert.ok(vicino(alto(c.find((q) => q.riempi === 'pienoOcra')), termica * pxJ, 0.1));
+  const t = testi('fis-p5-scivolo');
+  for (const v of [tot, tot - termica, termica]) assert.ok(t.some((s) => s.testo === `${v} J`), `${v} J`);
+  for (const l of LINGUE) {
+    assert.ok(DICT[l]['fis.p5.totaleScivolo'].endsWith('750 J'), l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.scivoloAlto'], l), [h], l);
+  }
+});
+
+test('le trasformazioni: quattro riquadri collegati da frecce verso il basso, e tre frecce del calore verso destra', () => {
+  const { x, largo, alto: al, cime, perdite } = FP.CATENA;
+  const box = scatole('fis-p5-trasformazioni').sort((p, q) => p.punti[0].y - q.punti[0].y);
+  assert.equal(box.length, 4);
+  box.forEach((q, i) => assert.ok(vicino(q.punti[0].x, x) && vicino(largoR(q), largo) && vicino(q.punti[0].y, cime[i]) && vicino(alto(q), al)));
+  const giu = frecce('fis-p5-trasformazioni', 'base');
+  assert.equal(giu.length, 3);
+  giu.forEach((f, i) => assert.ok(vicino(f.da.x, f.a.x) && f.da.y > cime[i] + al && f.a.y < cime[i + 1], `freccia ${i + 1}`));
+  const destra = frecce('fis-p5-trasformazioni', 'tenue');
+  assert.equal(destra.length, perdite.length);
+  for (const f of destra) assert.ok(vicino(f.da.y, f.a.y) && f.a.x > f.da.x && f.da.x > x + largo);
+  const t = testi('fis-p5-trasformazioni');
+  assert.equal(t.filter((s) => s.chiave === 'fis.p5.calore').length, perdite.length);
+  for (let i = 1; i <= 4; i++) for (const k of ['a', 'b']) assert.ok(t.some((s) => s.chiave === `fis.p5.tr${i}${k}`));
+});
+
+test('la potenza: stesse scale e stesso lavoro, 1800 J; in metà tempo potenza doppia, 600 W contro 300 W', () => {
+  const { massa, g: gg, h, tempi, pxJ, pxW } = D5.potenza;
+  const { base, pxMetro } = FP.SCALE;
+  const g = grezze('fis-p5-potenza');
+  const scala = g.find((q) => q.t === 'poly' && q.chiusa === false);
+  const ys = scala.punti.map((p) => p.y);
+  assert.ok(vicino(Math.max(...ys) - Math.min(...ys), h * pxMetro), 'la scala sale di h');
+  assert.ok(vicino(Math.max(...ys), base));
+  const lavoro = massa * gg * h;
+  assert.equal(lavoro, 1800);
+  const verdi = rettangoli('fis-p5-potenza', 'pienoVerde');
+  const rosse = rettangoli('fis-p5-potenza', 'pienoRosso').sort((a, b) => a.punti[0].y - b.punti[0].y);
+  assert.equal(verdi.length, 2);
+  for (const q of verdi) assert.ok(vicino(largoR(q), lavoro * pxJ, 0.1), 'lavoro uguale');
+  rosse.forEach((q, i) => assert.ok(vicino(largoR(q), (lavoro / tempi[i]) * pxW, 0.1), `potenza ${i}`));
+  assert.ok(vicino(largoR(rosse[0]) / largoR(rosse[1]), tempi[1] / tempi[0], 1e-3), 'tempo metà, potenza doppia');
+  const t = testi('fis-p5-potenza');
+  for (const v of [`${lavoro} J`, `${lavoro / tempi[0]} W`, `${lavoro / tempi[1]} W`]) assert.ok(t.some((s) => s.testo === v), v);
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.scaleAnna'], l), [tempi[0]], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.scaleBen'], l), [tempi[1]], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.scaleDati'], l), [massa], l);
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -195,7 +326,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p5.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p5.'));
-  assert.equal(chiavi.length, 22);
+  assert.equal(chiavi.length, 59);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -221,5 +352,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p5-angolo', 'fis-p5-cinetica', 'fis-p5-energie', 'fis-p5-lavoro', 'fis-p5-potenziale']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p5-angolo', 'fis-p5-cinetica', 'fis-p5-elastica', 'fis-p5-energie', 'fis-p5-lavoro', 'fis-p5-meccanica', 'fis-p5-potenza', 'fis-p5-potenziale', 'fis-p5-scivolo', 'fis-p5-trasformazioni']);
 });

@@ -1019,6 +1019,20 @@ anything that must survive lives here instead.
   it is not cited. In it/fr lesson text a section or table number is written « capitolo 7, figura 2 », because the builder refuses
   « 7.2 » (decimal point). A rounding such as round(19.15, 1) gives 19.1 in Python: ask for the exact decimal (« Scrivi il numero
   decimale ») when the value ends in 5.
+  Part 5 lessons 6–10 (positions 506–510: « L'energia potenziale elastica », « L'energia meccanica », « Il principio di conservazione
+  dell'energia », « Le trasformazioni dell'energia », « La potenza »; de « Die Spannenergie », « Die mechanische Energie », « Der
+  Energieerhaltungssatz », « Die Umwandlungen der Energie », « Die Leistung »; en « Elastic potential energy », « Mechanical energy », « The
+  law of conservation of energy », « Energy transformations », « Power ») were loaded on 26 December 2026 with
+  `fisica_p5b_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 905 lessons, 2715 translations, 905 curriculum rows, 418
+  lesson_meta, old rows' md5 unchanged). Figures `fis-p5-elastica`, `-meccanica`, `-scivolo`, `-trasformazioni`, `-potenza` (data
+  `DATI_P5B`). Elastic energy Ee = ½ · k · Δl² (German Espann with D); thermal energy from friction = attrito · s; efficiency = useful energy
+  : energy received (rendimento / rendement / Wirkungsgrad / efficiency, introduced in 509, so topic 511 « Il rendimento » must add to it);
+  1 kWh = 3 600 000 J; 1 hp = 746 W is quoted as OpenStax's unit (the European metric horsepower was not checked and is not mentioned).
+  Sources: OpenStax 7.3–7.7 read in full and re-read before loading, plus the SFOE release of 4.5.2026, which says « produzione media
+  attesa » and « media decennale »: the first draft had dropped both and was corrected. On this day an SQL query with a quoted title list
+  (« 'l''energia …' ») and `like any (array[…])` came back « Bad Gateway » twice; the same checks written with `left(id, 10) not in (…)`
+  passed. Next: topics 11–15 (rendimento, macchine semplici, leve, carrucole, piano inclinato); « Le leve » (old lesson) and « Il piano
+  inclinato » (part 4, lesson 418) already hold those Italian titles.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
