@@ -316,6 +316,125 @@ test('la potenza: stesse scale e stesso lavoro, 1800 J; in metà tempo potenza d
   }
 });
 
+const D6 = FP.DATI_P5C;
+const poligoni = (nome, riempi, n) => grezze(nome).filter((q) => q.t === 'poly' && q.riempi === riempi && q.punti.length === n);
+const linee = (nome) => grezze(nome).filter((q) => q.t === 'linea');
+
+test('il rendimento: nei diagrammi di flusso il nastro utile e quello del calore sommano l’energia che entra; 40 % e 20 %', () => {
+  const { xDivide } = FP.FLUSSO;
+  const entrate = poligoni('fis-p5-flusso', 'pienoOcra', 4).sort((a, b) => a.punti[0].y - b.punti[0].y);
+  const utili = poligoni('fis-p5-flusso', 'pienoVerde', 5).sort((a, b) => a.punti[0].y - b.punti[0].y);
+  const calori = poligoni('fis-p5-flusso', 'pienoRosso', 7).sort((a, b) => a.punti[0].y - b.punti[0].y);
+  assert.equal(entrate.length, 2);
+  assert.equal(utili.length, 2);
+  assert.equal(calori.length, 2);
+  const t = testi('fis-p5-flusso');
+  D6.flusso.forEach((v, i) => {
+    const H = alto(entrate[i]);
+    const u = utili[i].punti;
+    const c = calori[i].punti;
+    assert.ok(vicino(u[0].x, xDivide) && vicino(c[0].x, xDivide), 'i nastri partono dove finisce l’entrata');
+    const Hu = u[4].y - u[0].y;
+    const Hc = c[6].y - c[0].y;
+    assert.ok(vicino(H, v.entrata * v.px, 0.1), `entrata ${i}`);
+    assert.ok(vicino(Hu, v.utile * v.px, 0.1), `utile ${i}`);
+    assert.ok(vicino(Hc, (v.entrata - v.utile) * v.px, 0.1), `calore ${i}`);
+    assert.ok(vicino(Hu + Hc, H, 0.15), 'nulla si perde: utile + calore = entrata');
+    assert.ok(vicino(c[4].y - c[2].y, Hc, 0.15), 'il nastro del calore non cambia larghezza');
+    assert.ok(vicino(c[0].y, u[4].y, 0.05), 'il calore parte sotto la parte utile');
+    for (const n of [v.entrata, v.utile, v.entrata - v.utile]) assert.ok(t.some((s) => s.testo === `${n} ${v.unita}`), `${n} ${v.unita}`);
+    for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l][v.chiave], l), [Math.round((100 * v.utile) / v.entrata)], `${v.chiave} (${l})`);
+  });
+  assert.deepEqual([D6.flusso[0].entrata, D6.flusso[0].utile], [2500, 1000], 'i numeri di OpenStax 7.7');
+});
+
+test('le macchine semplici: sei riquadri, ognuno con il suo nome e la forza che applichi tu in rosso', () => {
+  const { centri, cime, scritta: ys } = FP.MACCHINE;
+  const nomi = ['fis.p5.macLeva', 'fis.p5.macVerricello', 'fis.p5.macCarrucola', 'fis.p5.macPiano', 'fis.p5.macCuneo', 'fis.p5.macVite'];
+  const t = testi('fis-p5-macchine');
+  nomi.forEach((k, i) => {
+    const s = t.find((q) => q.chiave === k);
+    assert.ok(s, k);
+    assert.ok(vicino(s.p.x, centri[i % 3]) && vicino(s.p.y, cime[Math.floor(i / 3)] + ys), `${k} nel suo riquadro`);
+  });
+  const cella = (p) => (p.x < 133 ? 0 : p.x < 267 ? 1 : 2) + (p.y < 104 ? 0 : 3);
+  const conFreccia = new Set(frecce('fis-p5-macchine', 'rosso').map((f) => cella(f.da)));
+  assert.deepEqual([...conFreccia].sort(), [0, 1, 2, 3, 4, 5]);
+});
+
+test('la leva: bracci 10 e 40 cm, 10 N alzano 40 N; la mano scende 8 cm mentre il carico sale 2 cm, stesso lavoro', () => {
+  const { braccioCarico, braccioForza, carico, forza, sale, pxCm } = D6.leva;
+  const { perno } = FP.LEVA;
+  const barra = linee('fis-p5-leva').find((q) => q.spessore === 4);
+  const xs = [barra.da.x, barra.a.x].sort((a, b) => a - b);
+  assert.ok(vicino((perno.x - xs[0]) / pxCm, braccioCarico) && vicino((xs[1] - perno.x) / pxCm, braccioForza), 'i bracci');
+  assert.equal(carico * braccioCarico, forza * braccioForza, 'momenti uguali: F₁ · b₁ = F₂ · b₂');
+  const giro = linee('fis-p5-leva').find((q) => q.tratteggio);
+  const [s, d] = giro.da.x < giro.a.x ? [giro.da, giro.a] : [giro.a, giro.da];
+  const suPerno = s.y + ((perno.x - s.x) * (d.y - s.y)) / (d.x - s.x);
+  assert.ok(vicino(suPerno, perno.y, 0.05), 'la leva gira attorno al fulcro');
+  const su = (perno.y - s.y) / pxCm;
+  const giu = (d.y - perno.y) / pxCm;
+  assert.ok(vicino(su, sale, 0.02), 'il carico sale');
+  assert.ok(vicino(giu / su, braccioForza / braccioCarico, 1e-3), 'la mano scende quattro volte tanto');
+  assert.ok(vicino(carico * su, forza * giu, 0.05), 'lavoro uguale dalle due parti');
+  const rossa = frecce('fis-p5-leva', 'rosso')[0];
+  assert.ok(vicino(rossa.a.x, xs[1]) && rossa.a.y > rossa.da.y, 'la forza spinge in giù all’estremità del braccio lungo');
+  const t = testi('fis-p5-leva');
+  for (const v of [`${carico} N`, `${forza} N`, `${braccioCarico} cm`, `${braccioForza} cm`, `${sale} cm`, `${giu} cm`]) assert.ok(t.some((q) => q.testo === v), v);
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p5.levaLavoro'], l), [(carico * sale) / 100], l);
+});
+
+test('le carrucole: 1, 2 e 4 funi tengono il carico di 400 N, quindi 400, 200 e 100 N; per alzarlo di 1 m si tirano 1, 2 e 4 m', () => {
+  const { peso, tratti } = D6.carrucole;
+  const { attacchi } = FP.CARRUCOLE;
+  const pannello = (x) => (x < 133 ? 0 : x < 267 ? 1 : 2);
+  const funi = [0, 0, 0];
+  for (const q of linee('fis-p5-carrucole')) {
+    if (!vicino(q.da.x, q.a.x) || q.tinta !== 'base') continue;
+    const i = pannello(q.da.x);
+    const [su, giu] = [Math.min(q.da.y, q.a.y), Math.max(q.da.y, q.a.y)];
+    if (vicino(giu, attacchi[i]) && su <= 52) funi[i]++;
+  }
+  assert.deepEqual(funi, tratti, 'le funi che tengono il carico');
+  const t = testi('fis-p5-carrucole');
+  tratti.forEach((n, i) => {
+    assert.ok(t.some((q) => q.testo === `F = ${peso / n} N` && pannello(q.p.x) === i), `F nel pannello ${i}`);
+    assert.equal(t.filter((q) => q.testo === `${peso} N` && pannello(q.p.x) === i).length, 1, 'lo stesso carico');
+    const k = `fis.p5.tira${n}`;
+    for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l][k], l), [n], `${k} (${l})`);
+    assert.equal((peso / n) * n, peso, 'forza · fune tirata = peso · 1 m');
+  });
+  assert.equal(frecce('fis-p5-carrucole', 'rosso').length, 3);
+});
+
+test('il piano inclinato: l = 5 m e h = 1 m, forza ideale 100 N; con 125 N il rendimento è 500 : 625 = 80 %', () => {
+  const { peso, h, l, spinta, pxMetro } = D6.rampa;
+  const tri = poligoni('fis-p5-rampa', 'pieno', 3)[0];
+  const [A0, B, C] = tri.punti;
+  assert.ok(vicino(B.y - C.y, h * pxMetro, 0.05), 'altezza');
+  const ipo = Math.hypot(C.x - A0.x, C.y - A0.y);
+  assert.ok(vicino(ipo, l * pxMetro, 0.2), 'lunghezza della rampa');
+  const rossa = frecce('fis-p5-rampa', 'rosso')[0];
+  const croce = (rossa.a.x - rossa.da.x) * (C.y - A0.y) - (rossa.a.y - rossa.da.y) * (C.x - A0.x);
+  assert.ok(Math.abs(croce) / (lunghezza(rossa) * ipo) < 0.01, 'la spinta è parallela alla rampa');
+  assert.ok(rossa.a.x > rossa.da.x && rossa.a.y < rossa.da.y, 'verso l’alto della rampa');
+  const ideale = (peso * h) / l;
+  assert.equal(ideale, 100);
+  const rend = (100 * peso * h) / (spinta * l);
+  assert.equal(rend, 80);
+  for (const lg of LINGUE) {
+    const n = (k) => A.numeriIn(DICT[lg][k], lg);
+    assert.equal(n('fis.p5.rampaIdeale').at(-1), ideale, lg);
+    assert.equal(n('fis.p5.rampaReale').at(-1), spinta, lg);
+    assert.deepEqual(n('fis.p5.rampaUtile'), [peso, h, peso * h], lg);
+    assert.deepEqual(n('fis.p5.rampaFatto'), [spinta, l, spinta * l], lg);
+    assert.deepEqual(n('fis.p5.rampaRend'), [peso * h, spinta * l, rend], lg);
+  }
+  const t = testi('fis-p5-rampa');
+  for (const v of [`${peso} N`, `F = ${spinta} N`, `h = ${h} m`, `l = ${l} m`]) assert.ok(t.some((q) => q.testo === v), v);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -326,7 +445,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p5.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p5.'));
-  assert.equal(chiavi.length, 59);
+  assert.equal(chiavi.length, 88);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -352,5 +471,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p5-angolo', 'fis-p5-cinetica', 'fis-p5-elastica', 'fis-p5-energie', 'fis-p5-lavoro', 'fis-p5-meccanica', 'fis-p5-potenza', 'fis-p5-potenziale', 'fis-p5-scivolo', 'fis-p5-trasformazioni']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p5-angolo', 'fis-p5-carrucole', 'fis-p5-cinetica', 'fis-p5-elastica', 'fis-p5-energie', 'fis-p5-flusso', 'fis-p5-lavoro', 'fis-p5-leva', 'fis-p5-macchine', 'fis-p5-meccanica', 'fis-p5-potenza', 'fis-p5-potenziale', 'fis-p5-rampa', 'fis-p5-scivolo', 'fis-p5-trasformazioni']);
 });

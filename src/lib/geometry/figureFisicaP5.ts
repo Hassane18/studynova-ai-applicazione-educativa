@@ -431,3 +431,258 @@ export const SCALE = { x0: 20, base: 150, gradini: 6, pedata: 18, pxMetro: 40, b
   });
   registra('fis-p5-potenza', fig(400, 280, prims, 'fis.p5.potenzaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–15 (posizioni 511–515)
+// ---------------------------------------------------------------------------
+
+// Fonti: OpenStax, College Physics 2e, 7.6 (rendimento = energia utile : energia ricevuta, tabella 7.2: in bici circa
+// 20 %), 7.7 (una centrale a carbone dà 1000 MW elettrici consumando circa 2500 MW di energia chimica, 1500 MW vanno
+// nell'ambiente come calore), 9.5 (le macchine semplici: leva, ruota con asse, carrucola, piano inclinato; MA = Fo : Fi)
+// e OpenStax, Physics (scuola superiore), 9.3 (le sei macchine semplici; con una leva ideale lavoro in entrata = lavoro in
+// uscita; una carrucola con n funi: per alzare il carico di 1 m si tirano n m di fune; rendimento = lavoro in uscita :
+// lavoro in entrata). La leva di 10 e 40 cm, le carrucole con 400 N e la rampa di 5 m con 500 N sono conti nostri.
+export const DATI_P5C = {
+  flusso: [
+    { chiave: 'fis.p5.flCentrale', entrata: 2500, utile: 1000, unita: 'MW', px: 0.02, sotto: 'fis.p5.flChimica', usa: 'fis.p5.tr3b' },
+    { chiave: 'fis.p5.flCiclista', entrata: 100, utile: 20, unita: 'J', px: 0.5, sotto: 'fis.p5.flCibo', usa: 'fis.p5.flLavoro' },
+  ],
+  leva: { braccioCarico: 10, braccioForza: 40, carico: 40, forza: 10, sale: 2, pxCm: 6 },
+  carrucole: { peso: 400, tratti: [1, 2, 4] },
+  rampa: { peso: 500, h: 1, l: 5, spinta: 125, pxMetro: 60 },
+};
+
+// Lezione 11: il rendimento. Due diagrammi di flusso: un nastro arancione largo quanto l'energia che entra si divide in un
+// nastro verde (la parte utile, con la punta) e in un nastro rosso che piega in basso (il calore). Le larghezze sono in
+// scala in ogni diagramma, e verde + rosso = arancione.
+export const FLUSSO = { cime: [10, 130], x0: 16, xDivide: 124, xPiega: 172, xFine: 258, punta: 20, scarto: 18 };
+{
+  const { cime, x0, xDivide, xPiega, xFine, punta, scarto } = FLUSSO;
+  const prims: Prim[] = [];
+  DATI_P5C.flusso.forEach((v, i) => {
+    const cima = cime[i];
+    const top = cima + 18;
+    const H = d1(v.entrata * v.px);
+    const Hu = d1(v.utile * v.px);
+    const Hc = d1(H - Hu);
+    prims.push(scritta(200, cima + 2, '', { chiave: v.chiave, corpo: 11 }));
+    prims.push(rettangolo(x0, top, xDivide - x0, H, 'pienoOcra', 'ocra', 1.6));
+    prims.push(scritta((x0 + xDivide) / 2, top + H / 2, `${v.entrata} ${v.unita}`, { corpo: 11 }));
+    prims.push(scritta((x0 + xDivide) / 2, top + H + 12, '', { chiave: v.sotto, corpo: 10, peso: 'normale' }));
+    const yu = d1(top + Hu);
+    prims.push({ t: 'poly', punti: [P(xDivide, top), P(xFine, top), P(xFine + punta, d1(top + Hu / 2)), P(xFine, yu), P(xDivide, yu)], riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6, chiusa: true });
+    const yc = d1(yu + scarto);
+    prims.push({
+      t: 'poly',
+      punti: [P(xDivide, yu), P(xPiega, yc), P(xFine, yc), P(xFine + punta, d1(yc + Hc / 2)), P(xFine, d1(yc + Hc)), P(xPiega, d1(yc + Hc)), P(xDivide, d1(yu + Hc))],
+      riempi: 'pienoRosso', bordo: 'rosso', spessore: 1.6, chiusa: true,
+    });
+    const xs = xFine + punta + 6;
+    const mu = top + Hu / 2;
+    prims.push(scritta(xs, mu - 6.5, `${v.utile} ${v.unita}`, { corpo: 10, ancora: 'inizio' }));
+    prims.push(scritta(xs, mu + 6.5, '', { chiave: v.usa, corpo: 9, peso: 'normale', ancora: 'inizio' }));
+    const mc = yc + Hc / 2;
+    prims.push(scritta(xs, mc - 6.5, `${v.entrata - v.utile} ${v.unita}`, { corpo: 10, ancora: 'inizio' }));
+    prims.push(scritta(xs, mc + 6.5, '', { chiave: 'fis.p5.calore', corpo: 9, peso: 'normale', ancora: 'inizio' }));
+  });
+  registra('fis-p5-flusso', fig(400, 236, prims, 'fis.p5.flussoDid'));
+}
+
+// Lezione 12: le sei macchine semplici, ognuna nel suo riquadro con la forza che applichi tu in rosso: leva, verricello
+// (ruota con asse), carrucola, piano inclinato, cuneo e vite (OpenStax, Physics 9.3).
+export const MACCHINE = { centri: [67, 200, 333], cime: [6, 108], scritta: 86 };
+{
+  const { centri, cime, scritta: ys } = MACCHINE;
+  const prims: Prim[] = [];
+  for (const x of [133, 267]) prims.push(segmento(P(x, 6), P(x, 202), 'tenue', 1.2, true));
+  prims.push(segmento(P(10, 103), P(390, 103), 'tenue', 1.2, true));
+  const nomi = ['fis.p5.macLeva', 'fis.p5.macVerricello', 'fis.p5.macCarrucola', 'fis.p5.macPiano', 'fis.p5.macCuneo', 'fis.p5.macVite'];
+  nomi.forEach((k, i) => prims.push(scritta(centri[i % 3], cime[Math.floor(i / 3)] + ys, '', { chiave: k, corpo: 10 })));
+  // Leva: barra inclinata su un fulcro, il carico a sinistra, la forza a destra.
+  {
+    const a = P(22, 63);
+    const b = P(120, 51);
+    const yA = (x: number) => a.y + ((x - a.x) * (b.y - a.y)) / (b.x - a.x);
+    prims.push({ t: 'poly', punti: [P(52, d1(yA(52) + 1.5)), P(44, 76), P(60, 76)], riempi: 'pieno', bordo: 'base', spessore: 1.4, chiusa: true });
+    prims.push(segmento(a, b, 'base', 3));
+    prims.push({ t: 'poly', punti: [P(22, d1(yA(22) - 1.5)), P(36, d1(yA(36) - 1.5)), P(36, d1(yA(36) - 15)), P(22, d1(yA(22) - 15))], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+    prims.push(freccia(P(118, 18), P(118, 44), 'rosso'));
+  }
+  // Verricello: una ruota grande e un asse piccolo; la fune scende dall'asse al carico.
+  {
+    const c = P(200, 38);
+    prims.push({ t: 'cerchio', c, r: 24, bordo: 'base', spessore: 2 });
+    prims.push({ t: 'cerchio', c, r: 7, riempi: 'pieno', bordo: 'base', spessore: 1.6 });
+    prims.push(segmento(P(207, 38), P(207, 62), 'base', 1.4));
+    prims.push(rettangolo(201, 62, 12, 12, 'pienoOcra', 'ocra', 1.4));
+    prims.push(freccia(P(168, 22), P(168, 54), 'rosso'));
+  }
+  // Carrucola: il soffitto, la ruota, il carico da una parte e la forza dall'altra.
+  {
+    prims.push(segmento(P(303, 10), P(363, 10), 'base', 3));
+    prims.push(segmento(P(333, 10), P(333, 22), 'base', 1.4));
+    prims.push({ t: 'cerchio', c: P(333, 34), r: 12, riempi: 'pieno', bordo: 'base', spessore: 1.6 });
+    prims.push(segmento(P(321, 34), P(321, 62), 'base', 1.4));
+    prims.push(rettangolo(314, 62, 14, 14, 'pienoOcra', 'ocra', 1.4));
+    prims.push(segmento(P(345, 34), P(345, 48), 'base', 1.4));
+    prims.push(freccia(P(345, 48), P(345, 76), 'rosso'));
+  }
+  // Piano inclinato: la cassa sale lungo la rampa, spinta parallela alla rampa.
+  {
+    const A = P(20, 180);
+    const C = P(118, 145);
+    prims.push({ t: 'poly', punti: [A, P(118, 180), C], riempi: 'pieno', bordo: 'base', spessore: 1.6, chiusa: true });
+    const lung = Math.hypot(C.x - A.x, C.y - A.y);
+    const u = P((C.x - A.x) / lung, (C.y - A.y) / lung);
+    const n = P(u.y, -u.x);
+    const M = P(A.x + u.x * 38, A.y + u.y * 38);
+    const q = (s: number, t: number) => P(d1(M.x + u.x * s + n.x * t), d1(M.y + u.y * s + n.y * t));
+    prims.push({ t: 'poly', punti: [q(-8, 0), q(8, 0), q(8, 12), q(-8, 12)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+    prims.push(freccia(q(11, 6), q(36, 6), 'rosso'));
+  }
+  // Cuneo: entra fra due pezzi di legno e li allarga.
+  {
+    prims.push({ t: 'poly', punti: [P(158, 150), P(193, 150), P(198, 176), P(158, 176)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+    prims.push({ t: 'poly', punti: [P(207, 150), P(242, 150), P(242, 176), P(202, 176)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+    prims.push({ t: 'poly', punti: [P(190, 134), P(210, 134), P(200, 170)], riempi: 'pieno', bordo: 'base', spessore: 1.6, chiusa: true });
+    prims.push(freccia(P(200, 110), P(200, 131), 'rosso'));
+  }
+  // Vite: la testa, il gambo con il filetto e la punta; le frecce dicono che la fai girare.
+  {
+    prims.push(rettangolo(319, 132, 28, 8, 'pieno', 'base', 1.6));
+    prims.push(rettangolo(327, 140, 12, 32, 'pieno', 'base', 1.4));
+    for (let y = 146; y <= 170; y += 6) prims.push(segmento(P(323, y), P(343, y - 4), 'base', 1.2));
+    prims.push({ t: 'poly', punti: [P(327, 172), P(339, 172), P(333, 182)], riempi: 'pieno', bordo: 'base', spessore: 1.4, chiusa: true });
+    prims.push(freccia(P(305, 120), P(305, 142), 'rosso'));
+    prims.push(freccia(P(361, 142), P(361, 120), 'rosso'));
+  }
+  registra('fis-p5-macchine', fig(400, 208, prims, 'fis.p5.macchineDid'));
+}
+
+// Lezione 13: la leva come macchina. Bracci di 10 e 40 cm (6 punti per cm): 10 N alzano 40 N. Quando la leva gira
+// (tratteggio), il carico sale di 2 cm e la mano scende di 8 cm: 40 N · 2 cm = 10 N · 8 cm, lo stesso lavoro, 0,8 J.
+export const LEVA = { perno: { x: 120, y: 74 }, carico: { largo: 32, alto: 26, gancio: 12 }, righe: [150, 168] };
+{
+  const { braccioCarico, braccioForza, carico, forza, sale, pxCm } = DATI_P5C.leva;
+  const { perno, carico: box, righe } = LEVA;
+  const xs = perno.x - braccioCarico * pxCm;
+  const xd = perno.x + braccioForza * pxCm;
+  const su = sale * pxCm;
+  const scende = (sale * braccioForza) / braccioCarico;
+  const giu = scende * pxCm;
+  const prims: Prim[] = [];
+  prims.push({ t: 'poly', punti: [P(perno.x, perno.y + 2), P(perno.x - 14, perno.y + 22), P(perno.x + 14, perno.y + 22)], riempi: 'pieno', bordo: 'base', spessore: 1.6, chiusa: true });
+  prims.push(segmento(P(xs, perno.y - su), P(xd, perno.y + giu), 'tenue', 1.6, true));
+  prims.push(segmento(P(xs, perno.y), P(xd, perno.y), 'base', 4));
+  prims.push(segmento(P(xs, perno.y + 2), P(xs, perno.y + box.gancio), 'base', 1.6));
+  prims.push(rettangolo(xs - box.largo / 2, perno.y + box.gancio, box.largo, box.alto, 'pienoOcra', 'ocra', 1.6));
+  prims.push(scritta(xs, perno.y + box.gancio + box.alto / 2, `${carico} N`, { corpo: 11 }));
+  prims.push(freccia(P(xd, perno.y - 54), P(xd, perno.y - 4), 'rosso'));
+  prims.push(scritta(xd + 6, perno.y - 50, `${forza} N`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(freccia(P(xs - 22, perno.y), P(xs - 22, perno.y - su), 'verde', 2));
+  prims.push(scritta(xs - 28, perno.y - su / 2, `${sale} cm`, { corpo: 10, tinta: 'verde', ancora: 'fine' }));
+  prims.push(freccia(P(xd + 16, perno.y), P(xd + 16, perno.y + giu), 'verde', 2));
+  prims.push(scritta(xd + 10, perno.y + giu / 2, `${scende} cm`, { corpo: 10, tinta: 'verde', ancora: 'fine' }));
+  prims.push(scritta(93, perno.y + 11, `${braccioCarico} cm`, { corpo: 10, peso: 'normale' }));
+  prims.push(scritta((perno.x + xd) / 2, perno.y - 10, `${braccioForza} cm`, { corpo: 10, peso: 'normale' }));
+  prims.push(scritta(perno.x, perno.y + 33, '', { chiave: 'fis.p5.levaFulcro', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(200, righe[0], `${carico} N · ${sale} cm = ${forza} N · ${scende} cm`, { corpo: 11 }));
+  prims.push(scritta(200, righe[1], '', { chiave: 'fis.p5.levaLavoro', corpo: 10, peso: 'normale' }));
+  registra('fis-p5-leva', fig(400, righe[1] + 12, prims, 'fis.p5.levaDid'));
+}
+
+// Lezione 14: tre carrucole con lo stesso carico di 400 N. Fissa: 1 fune lo tiene, tiri 400 N. Mobile: 2 funi, 200 N.
+// Paranco a 4 funi: 100 N. Per alzare il carico di 1 m tiri 1, 2 e 4 m di fune: forza · fune tirata = 400 J ogni volta.
+export const CARRUCOLE = { soffitto: 14, centri: [67, 200, 333], attacchi: [120, 108, 100], r: 14, cassa: { largo: 40, alto: 26 } };
+{
+  const { peso, tratti } = DATI_P5C.carrucole;
+  const { soffitto, centri, attacchi, r, cassa } = CARRUCOLE;
+  const prims: Prim[] = [];
+  const corda = (x: number, y0: number, y1: number) => prims.push(segmento(P(x, y0), P(x, y1), 'base', 1.6));
+  const ruota = (c: Punto) => prims.push({ t: 'cerchio', c, r, riempi: 'pieno', bordo: 'base', spessore: 1.8 });
+  const libero = (x: number, y0: number) => {
+    corda(x, y0, 96);
+    prims.push(freccia(P(x, 96), P(x, 126), 'rosso'));
+  };
+  const scatola = (x: number, y: number) => {
+    prims.push(rettangolo(x - cassa.largo / 2, y, cassa.largo, cassa.alto, 'pienoOcra', 'ocra', 1.6));
+    prims.push(scritta(x, y + cassa.alto / 2, `${peso} N`, { corpo: 11 }));
+  };
+  for (const x of [133, 267]) prims.push(segmento(P(x, 6), P(x, 210), 'tenue', 1.2, true));
+  for (const c of centri) prims.push(segmento(P(c - 52, soffitto), P(c + 52, soffitto), 'base', 3));
+  const yf = soffitto + 20;
+  // 1 – carrucola fissa
+  {
+    const c = centri[0];
+    corda(c, soffitto, yf - r);
+    ruota(P(c, yf));
+    corda(c - r, yf, attacchi[0]);
+    libero(c + r, yf);
+    scatola(c - r, attacchi[0]);
+  }
+  // 2 – carrucola mobile: la fune parte dal soffitto, gira sotto la ruota mobile e sale alla ruota fissa.
+  {
+    const cm = centri[1] - r;
+    const cf = cm + 2 * r;
+    corda(cm - r, soffitto, attacchi[1]);
+    ruota(P(cm, attacchi[1]));
+    corda(cm + r, yf, attacchi[1]);
+    corda(cf, soffitto, yf - r);
+    ruota(P(cf, yf));
+    libero(cf + r, yf);
+    corda(cm, attacchi[1] + r, attacchi[1] + r + 6);
+    scatola(cm, attacchi[1] + r + 6);
+  }
+  // 3 – paranco: un blocco fisso in alto, uno mobile in basso, 4 funi fra i due.
+  {
+    const c = centri[2];
+    const sopra = 52;
+    corda(c, soffitto, 30);
+    prims.push(rettangolo(c - 24, 30, 48, sopra - 30, 'pieno', 'base', 1.8));
+    prims.push(rettangolo(c - 24, attacchi[2], 48, 22, 'pieno', 'base', 1.8));
+    for (const dx of [-18, -6, 6, 18]) corda(c + dx, sopra, attacchi[2]);
+    prims.push(segmento(P(c + 24, 41), P(c + 29, 41), 'base', 1.6));
+    libero(c + 29, 41);
+    corda(c, attacchi[2] + 22, attacchi[2] + 28);
+    scatola(c, attacchi[2] + 28);
+  }
+  const nomi = ['fis.p5.carrFissa', 'fis.p5.carrMobile', 'fis.p5.carrParanco'];
+  tratti.forEach((n, i) => {
+    prims.push(scritta(centri[i], 172, '', { chiave: nomi[i], corpo: 10 }));
+    prims.push(scritta(centri[i], 188, `F = ${peso / n} N`, { corpo: 11, tinta: 'rosso' }));
+    prims.push(scritta(centri[i], 204, '', { chiave: `fis.p5.tira${n}`, corpo: 10, peso: 'normale' }));
+  });
+  registra('fis-p5-carrucole', fig(400, 216, prims, 'fis.p5.carrucoleDid'));
+}
+
+// Lezione 15: il piano inclinato come macchina. Una rampa lunga 5 m e alta 1 m (60 punti per metro); una cassa di 500 N.
+// Senza attrito basta F = P · h : l = 100 N; con l'attrito servono 125 N. Lavoro utile 500 N · 1 m = 500 J, lavoro
+// fatto 125 N · 5 m = 625 J, rendimento 500 : 625 = 80 %.
+export const RAMPA = { A: { x: 40, y: 210 }, testo: { x: 16, righe: [20, 38, 56, 74, 92] }, cassa: { largo: 34, alto: 24, t: 0.5 } };
+{
+  const { peso, h, l, spinta, pxMetro } = DATI_P5C.rampa;
+  const { A, testo, cassa } = RAMPA;
+  const prims: Prim[] = [];
+  const base = Math.sqrt(l * l - h * h) * pxMetro;
+  const B = P(d1(A.x + base), A.y);
+  const C = P(B.x, A.y - h * pxMetro);
+  prims.push({ t: 'poly', punti: [P(A.x, A.y), B, C], riempi: 'pieno', bordo: 'base', spessore: 2, chiusa: true });
+  const lung = Math.hypot(C.x - A.x, C.y - A.y);
+  const u = P((C.x - A.x) / lung, (C.y - A.y) / lung);
+  const n = P(u.y, -u.x);
+  const M = P(A.x + u.x * lung * cassa.t, A.y + u.y * lung * cassa.t);
+  const q = (s: number, t: number) => P(d1(M.x + u.x * s + n.x * t), d1(M.y + u.y * s + n.y * t));
+  const mezza = cassa.largo / 2;
+  prims.push({ t: 'poly', punti: [q(-mezza, 0), q(mezza, 0), q(mezza, cassa.alto), q(-mezza, cassa.alto)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6, chiusa: true });
+  prims.push(scritta(q(0, cassa.alto).x, q(0, cassa.alto).y - 12, `${peso} N`, { corpo: 11 }));
+  const da = q(mezza + 2, cassa.alto / 2);
+  const a = q(mezza + 2 + spinta * 0.32, cassa.alto / 2);
+  prims.push(freccia(da, a, 'rosso'));
+  prims.push(scritta(a.x + 2, a.y - 16, `F = ${spinta} N`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(B.x + 8, (B.y + C.y) / 2, `h = ${h} m`, { corpo: 11, ancora: 'inizio' }));
+  const ml = q(lung * 0.25, -16);
+  prims.push(scritta(ml.x, ml.y, `l = ${l} m`, { corpo: 11 }));
+  const chiavi = ['fis.p5.rampaIdeale', 'fis.p5.rampaReale', 'fis.p5.rampaUtile', 'fis.p5.rampaFatto', 'fis.p5.rampaRend'];
+  chiavi.forEach((k, i) => prims.push(scritta(testo.x, testo.righe[i], '', { chiave: k, corpo: 11, peso: i === 4 ? 'forte' : 'normale', ancora: 'inizio' })));
+  registra('fis-p5-rampa', fig(400, 226, prims, 'fis.p5.rampaDid'));
+}
