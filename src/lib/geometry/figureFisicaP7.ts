@@ -9,7 +9,7 @@
 //  · le misure disegnate sono vere: le curve seguono le loro formule, le distanze sono in scala;
 //  · al massimo 400 punti di larghezza (sul telefono la figura si stringe a circa 330).
 // I dati che le lezioni citano stanno in DATI_P7A, così i test li rileggono.
-import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
+import { arcoPath, registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -263,4 +263,289 @@ export function quotaGabbiano(d: number): number {
   prims.push(freccia(P(244, 20), P(300, 20), 'verde'));
   prims.push(scritta(392, 36, '', { chiave: 'fis.p7.gabbiano', corpo: 10, tinta: 'ocra', ancora: 'fine' }));
   registra('fis-p7-lunghezza', fig(400, 206, prims, 'fis.p7.lunghezzaDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 706–710)
+// ---------------------------------------------------------------------------
+
+// I dati delle figure del blocco B. Le misure sono in punti del disegno; dove c'è una scala, è scritta qui.
+export const DATI_P7B = {
+  interferenza: { colonne: [20, 210], largo: 170, lambda: 85, a: 14, righe: [64, 114, 180] },
+  diffrazione: { lambda: 16, centro: 122, alto: 160, pannelli: [{ x0: 12, muro: 80, fessura: 16, archi: 5 }, { x0: 212, muro: 280, fessura: 80, archi: 5 }] },
+  stazionarie: { x0: 40, L: 260, righe: [56, 128, 200], a: 18 },
+  pressione: { x0: 72, passo: 10, quante: 31, lambda: 100, u: 4, righe: [60, 75, 90], asse: 170, pxP: 25 },
+  // Riflessione su una corda con l'estremo fisso (OpenStax Physics 13.3: l'impulso torna capovolto) e rifrazione delle onde
+  // sull'acqua che passano da acqua profonda ad acqua bassa (rallentano, λ si accorcia, la direzione si avvicina alla
+  // perpendicolare). Le due lunghezze d'onda e l'angolo sono nostri; la frequenza resta la stessa.
+  riflessione: { muro: 330, da: 20, righe: [46, 96], centro: 220, h: 20, w: 14 },
+  rifrazione: { x0: 20, x1: 380, y0: 152, y1: 248, confine: 200, lambda1: 28, lambda2: 17, angolo1: 40, raggio: 200 },
+  // OpenStax, College Physics 2e, tabella 17.1: velocità del suono in m/s (gas a 0 °C, liquidi a 20 °C, solidi senza
+  // temperatura). Sette righe delle diciassette, in ordine di velocità.
+  velocita: {
+    righe: [
+      { chiave: 'fis.p7.gomma', v: 54, stato: 2 }, { chiave: 'fis.p7.aria0', v: 331, stato: 0 }, { chiave: 'fis.p7.elio0', v: 965, stato: 0 },
+      { chiave: 'fis.p7.acquaDolce', v: 1480, stato: 1 }, { chiave: 'fis.p7.piombo', v: 1960, stato: 2 },
+      { chiave: 'fis.p7.alluminio', v: 5120, stato: 2 }, { chiave: 'fis.p7.acciaio', v: 5960, stato: 2 },
+    ],
+    x0: 132, pxV: 0.04, y0: 44, passo: 26, alto: 16, asse: 232,
+  },
+};
+
+// Interferenza: due onde uguali che si sommano punto per punto. A sinistra sono in fase (le creste coincidono) e la somma ha
+// ampiezza doppia; a destra sono in opposizione (cresta contro valle) e la somma è una linea piatta.
+export function ondaInterferenza(x: number, colonna: number, riga: number): number {
+  const { colonne, lambda, a } = DATI_P7B.interferenza;
+  const fase = (2 * Math.PI * (x - colonne[colonna])) / lambda;
+  const s1 = a * Math.sin(fase);
+  const s2 = colonna === 0 ? a * Math.sin(fase) : a * Math.sin(fase + Math.PI);
+  return riga === 0 ? s1 : riga === 1 ? s2 : s1 + s2;
+}
+{
+  const { colonne, largo, righe } = DATI_P7B.interferenza;
+  const prims: Prim[] = [];
+  const tinte: Tinta[] = ['blu', 'verde', 'rosso'];
+  const titoli = ['fis.p7.costruttiva', 'fis.p7.distruttiva'];
+  const sotto = ['fis.p7.sommaDoppia', 'fis.p7.sommaZero'];
+  colonne.forEach((x0, c) => {
+    prims.push(scritta(x0 + largo / 2, 22, '', { chiave: titoli[c], corpo: 11 }));
+    righe.forEach((yc, r) => {
+      prims.push(segmento(P(x0, yc), P(x0 + largo, yc), 'tenue', 0.8, true));
+      const punti: Punto[] = [];
+      for (let x = x0; x <= x0 + largo + 1e-9; x += 2.5) punti.push(P(x, yc - ondaInterferenza(x, c, r)));
+      prims.push(curva(punti, tinte[r], r === 2 ? 2.6 : 2));
+    });
+    prims.push(scritta(x0 + largo / 2, (righe[0] + righe[1]) / 2, '+', { corpo: 14 }));
+    prims.push(scritta(x0 + largo / 2, (righe[1] + righe[2]) / 2 - 6, '=', { corpo: 14 }));
+    prims.push(scritta(x0 + largo / 2, 222, '', { chiave: sotto[c], corpo: 10, tinta: 'rosso' }));
+  });
+  registra('fis-p7-interferenza', fig(400, 234, prims, 'fis.p7.interferenzaDid'));
+}
+
+// Diffrazione: onde piane che arrivano da sinistra su un muro con una fessura. Con una fessura larga circa quanto λ
+// (a sinistra) dietro il muro l'onda si allarga in semicerchi; con una fessura larga 5 · λ (a destra) passa quasi dritta e
+// si piega solo ai bordi. I fronti d'onda sono a λ l'uno dall'altro da tutte e due le parti del muro.
+export function frontiDiffrazione(pannello: number): { prima: number[]; dopo: number[] } {
+  const { lambda, pannelli } = DATI_P7B.diffrazione;
+  const { x0, muro, archi } = pannelli[pannello];
+  const prima: number[] = [];
+  for (let x = muro - lambda; x > x0; x -= lambda) prima.unshift(x);
+  return { prima, dopo: Array.from({ length: archi }, (_, k) => (k + 1) * lambda) };
+}
+{
+  const { lambda, centro, alto, pannelli } = DATI_P7B.diffrazione;
+  const prims: Prim[] = [];
+  const sopra = ['fis.p7.fessuraStretta', 'fis.p7.fessuraLarga'];
+  const sotto = ['fis.p7.siAllarga', 'fis.p7.quasiDritta'];
+  const y0 = centro - alto / 2, y1 = centro + alto / 2;
+  pannelli.forEach(({ muro, fessura }, i) => {
+    const { prima, dopo } = frontiDiffrazione(i);
+    for (const x of prima) prims.push(segmento(P(x, y0 + 10), P(x, y1 - 10), 'blu', 1.6));
+    prims.push(segmento(P(muro, y0), P(muro, centro - fessura / 2), 'base', 4));
+    prims.push(segmento(P(muro, centro + fessura / 2), P(muro, y1), 'base', 4));
+    if (i === 0) {
+      // Fessura stretta: semicerchi con il centro nella fessura.
+      for (const r of dopo) prims.push({ t: 'path', d: arcoPath(P(muro, centro), r, -90, 90), bordo: 'blu', spessore: 1.6 });
+    } else {
+      // Fessura larga: fronti dritti larghi come la fessura, con un pezzetto d'arco a ogni bordo.
+      for (const r of dopo) {
+        prims.push(segmento(P(muro + r, centro - fessura / 2), P(muro + r, centro + fessura / 2), 'blu', 1.6));
+        prims.push({ t: 'path', d: arcoPath(P(muro, centro - fessura / 2), r, 0, 30), bordo: 'blu', spessore: 1.6 });
+        prims.push({ t: 'path', d: arcoPath(P(muro, centro + fessura / 2), r, -30, 0), bordo: 'blu', spessore: 1.6 });
+      }
+    }
+    const mezzo = i === 0 ? 100 : 300;
+    prims.push(scritta(mezzo, 18, '', { chiave: sopra[i], corpo: 11 }));
+    prims.push(scritta(mezzo, y1 + 14, '', { chiave: sotto[i], corpo: 10, tinta: 'blu' }));
+  });
+  void lambda;
+  registra('fis-p7-diffrazione', fig(400, 222, prims, 'fis.p7.diffrazioneDid'));
+}
+
+// Onde stazionarie su una corda fissata ai due capi, lunga L: le prime tre armoniche. Ogni riga mostra le due posizioni
+// estreme della corda; i nodi (rossi) stanno fermi, i ventri (ocra) oscillano di più. Con n ventri λ = 2 · L : n e f = n · f₁.
+export function corda(x: number, n: number): number {
+  const { x0, L, a } = DATI_P7B.stazionarie;
+  return a * Math.sin((n * Math.PI * (x - x0)) / L);
+}
+{
+  const { x0, L, righe } = DATI_P7B.stazionarie;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(x0, 30), P(x0, 226), 'base', 4));
+  prims.push(segmento(P(x0 + L, 30), P(x0 + L, 226), 'base', 4));
+  const lambde = ['λ = 2 · L', 'λ = L', ''];
+  righe.forEach((yc, i) => {
+    const n = i + 1;
+    prims.push(segmento(P(x0, yc), P(x0 + L, yc), 'tenue', 0.8, true));
+    const su: Punto[] = [], giu: Punto[] = [];
+    for (let x = x0; x <= x0 + L + 1e-9; x += 2.5) {
+      su.push(P(x, yc - corda(x, n)));
+      giu.push(P(x, yc + corda(x, n)));
+    }
+    prims.push(curva(su, 'blu', 2.2));
+    prims.push({ t: 'poly', punti: giu.map((p) => P(d1(p.x), d1(p.y))), bordo: 'blu', spessore: 1.4, chiusa: false, tratteggio: true });
+    for (let k = 0; k <= n; k++) prims.push(pallino(P(x0 + (k * L) / n, yc), 4, 'rosso', 'rosso'));
+    for (let k = 0; k < n; k++) prims.push(pallino(P(x0 + ((k + 0.5) * L) / n, yc - corda(x0 + ((k + 0.5) * L) / n, n)), 4, 'ocra', 'ocra'));
+    prims.push(scritta(20, yc, `n = ${n}`, { corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+    if (lambde[i]) prims.push(scritta(x0 + L + 12, yc - 8, lambde[i], { corpo: 10, ancora: 'inizio' }));
+    else prims.push(scritta(x0 + L + 12, yc - 8, '', { chiave: 'fis.p7.lambda3', corpo: 10, ancora: 'inizio' }));
+    prims.push(scritta(x0 + L + 12, yc + 9, n === 1 ? 'f₁' : `f = ${n} · f₁`, { corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  });
+  prims.push(pallino(P(46, 244), 4, 'rosso', 'rosso'));
+  prims.push(scritta(56, 244, '', { chiave: 'fis.p7.nodo', corpo: 10, ancora: 'inizio' }));
+  prims.push(pallino(P(236, 244), 4, 'ocra', 'ocra'));
+  prims.push(scritta(246, 244, '', { chiave: 'fis.p7.ventre', corpo: 10, ancora: 'inizio' }));
+  registra('fis-p7-stazionarie', fig(400, 256, prims, 'fis.p7.stazionarieDid'));
+}
+
+// Il suono è un'onda di pressione: la membrana di un altoparlante spinge e tira l'aria. Sopra, le particelle d'aria, più fitte
+// nelle compressioni e più rade nelle rarefazioni; sotto, la pressione lungo la stessa linea: è più alta proprio dove le
+// particelle sono più fitte. Fra due compressioni c'è una lunghezza d'onda.
+export function particelleAria(): number[] {
+  const { x0, passo, quante, lambda, u } = DATI_P7B.pressione;
+  return Array.from({ length: quante }, (_, i) => {
+    const x = x0 + i * passo;
+    return x + u * Math.sin((2 * Math.PI * (x - x0)) / lambda);
+  });
+}
+export function pressioneAria(x: number): number {
+  const { x0, lambda } = DATI_P7B.pressione;
+  return -Math.cos((2 * Math.PI * (x - x0)) / lambda);
+}
+{
+  const { x0, quante, passo, lambda, righe, asse, pxP } = DATI_P7B.pressione;
+  const fine = x0 + (quante - 1) * passo;
+  const prims: Prim[] = [];
+  // L'altoparlante: il magnete e il cono.
+  prims.push({ t: 'poly', punti: [P(26, 64), P(44, 64), P(44, 86), P(26, 86)], riempi: 'pieno', bordo: 'base', spessore: 1.4, chiusa: true });
+  prims.push({ t: 'poly', punti: [P(44, 60), P(58, 40), P(58, 110), P(44, 90)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+  prims.push(scritta(44, 26, '', { chiave: 'fis.p7.altoparlante', corpo: 10, ancora: 'mezzo' }));
+  for (const y of righe) for (const x of particelleAria()) prims.push(pallino(P(x, y), 2.2, 'base', 'base'));
+  prims.push(scritta(x0 + lambda / 2, 40, '', { chiave: 'fis.p7.compressione', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(x0 + lambda, 106, '', { chiave: 'fis.p7.rarefazione', corpo: 10, peso: 'normale' }));
+  // Lunghezza d'onda fra due compressioni, sopra le particelle.
+  prims.push(...doppia(P(x0 + lambda / 2, 24), P(x0 + (3 * lambda) / 2, 24), 'rosso'));
+  prims.push(scritta(x0 + lambda, 12, 'λ', { corpo: 12, tinta: 'rosso' }));
+  prims.push(freccia(P(290, 24), P(372, 24), 'verde'));
+  // Il grafico della pressione.
+  prims.push(freccia(P(x0, asse + 36), P(x0, 120), 'base', 1.4));
+  prims.push(freccia(P(x0, asse), P(fine + 14, asse), 'base', 1.4));
+  prims.push(scritta(x0 - 6, 128, '', { chiave: 'fis.p7.pressioneAria', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(x0 - 6, asse, 'p₀', { corpo: 10, peso: 'normale', ancora: 'fine' }));
+  const punti: Punto[] = [];
+  for (let x = x0; x <= fine + 1e-9; x += 5) punti.push(P(x, asse - pxP * pressioneAria(x)));
+  prims.push(curva(punti, 'rosso', 2.2));
+  prims.push(scritta(x0 + (3 * lambda) / 2, asse - pxP - 9, '', { chiave: 'fis.p7.pressioneAlta', corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(x0 + lambda, asse + pxP + 12, '', { chiave: 'fis.p7.pressioneBassa', corpo: 10, tinta: 'rosso' }));
+  // Le guide tratteggiate: ogni compressione sopra un massimo della pressione.
+  for (let x = x0 + lambda / 2; x <= fine; x += lambda) prims.push(segmento(P(x, righe[2] + 6), P(x, asse - pxP - 18), 'tenue', 0.8, true));
+  registra('fis-p7-pressione', fig(400, 230, prims, 'fis.p7.pressioneDid'));
+}
+
+// La riflessione e la rifrazione. Sopra, un impulso su una corda arriva al muro, dove la corda è fissata, e torna indietro
+// capovolto. Sotto, le onde passano dall'acqua profonda all'acqua bassa: i fronti d'onda (blu) si avvicinano, λ si accorcia,
+// e il raggio (rosso, perpendicolare ai fronti) si piega verso la perpendicolare al confine. Lungo il confine i fronti delle due
+// parti si toccano, perché la frequenza è la stessa: λ1 : sin θ1 = λ2 : sin θ2.
+export function impulso(x: number, riga: number): number {
+  const { centro, h, w } = DATI_P7B.riflessione;
+  const forma = h * Math.exp(-(((x - centro) / w) ** 2));
+  return riga === 0 ? forma : -forma;
+}
+export function angoliRifrazione(): { theta1: number; theta2: number; passo: number } {
+  const { lambda1, lambda2, angolo1 } = DATI_P7B.rifrazione;
+  const theta1 = (angolo1 * Math.PI) / 180;
+  const theta2 = Math.asin((lambda2 / lambda1) * Math.sin(theta1));
+  return { theta1, theta2, passo: lambda1 / Math.sin(theta1) };
+}
+// Il pezzo di una retta (punto p, direzione d) che sta nel rettangolo, oppure null.
+function taglia(p: Punto, d: Punto, x0: number, x1: number, y0: number, y1: number): [Punto, Punto] | null {
+  let t0 = -Infinity, t1 = Infinity;
+  for (const [pp, dd, lo, hi] of [[p.x, d.x, x0, x1], [p.y, d.y, y0, y1]] as [number, number, number, number][]) {
+    if (Math.abs(dd) < 1e-12) { if (pp < lo || pp > hi) return null; continue; }
+    const a = (lo - pp) / dd, b = (hi - pp) / dd;
+    t0 = Math.max(t0, Math.min(a, b));
+    t1 = Math.min(t1, Math.max(a, b));
+  }
+  if (t1 - t0 < 1) return null;
+  return [P(p.x + t0 * d.x, p.y + t0 * d.y), P(p.x + t1 * d.x, p.y + t1 * d.y)];
+}
+export function frontiRifrazione(): { sinistra: [Punto, Punto][]; destra: [Punto, Punto][] } {
+  const { x0, x1, y0, y1, confine } = DATI_P7B.rifrazione;
+  const { theta1, theta2, passo } = angoliRifrazione();
+  const sinistra: [Punto, Punto][] = [], destra: [Punto, Punto][] = [];
+  // Ogni fronte attraversa il confine in un punto; a sinistra scende verso sinistra, a destra sale verso destra.
+  for (let k = -12; k <= 12; k++) {
+    const b = P(confine, (y0 + y1) / 2 + k * passo);
+    const s = taglia(b, P(-Math.sin(theta1), Math.cos(theta1)), x0, confine, y0, y1);
+    const d = taglia(b, P(Math.sin(theta2), -Math.cos(theta2)), confine, x1, y0, y1);
+    if (s) sinistra.push(s);
+    if (d) destra.push(d);
+  }
+  return { sinistra, destra };
+}
+{
+  const { muro, da, righe } = DATI_P7B.riflessione;
+  const { x0, x1, y0, y1, confine, raggio } = DATI_P7B.rifrazione;
+  const prims: Prim[] = [];
+  // La corda e il muro.
+  prims.push(segmento(P(muro, 26), P(muro, 116), 'base', 4));
+  prims.push(scritta(muro, 16, '', { chiave: 'fis.p7.estremoFisso', corpo: 10 }));
+  righe.forEach((yc, r) => {
+    const punti: Punto[] = [];
+    for (let x = da; x <= muro + 1e-9; x += 2.5) punti.push(P(x, yc - impulso(x, r)));
+    prims.push(curva(punti, 'blu', 2));
+    prims.push(scritta(da, yc - 14, '', { chiave: r === 0 ? 'fis.p7.prima' : 'fis.p7.dopo', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  });
+  prims.push(freccia(P(232, righe[0] - 28), P(284, righe[0] - 28), 'rosso'));
+  prims.push(freccia(P(300, righe[1] + 28), P(240, righe[1] + 28), 'rosso'));
+  prims.push(scritta(da + 4, righe[1] + 24, '', { chiave: 'fis.p7.capovolto', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  // La vasca: confine, fronti d'onda e raggio.
+  prims.push(rettangoloVasca(x0, y0, x1, y1));
+  prims.push(segmento(P(confine, y0), P(confine, y1), 'tenue', 1.2, true));
+  const { sinistra, destra } = frontiRifrazione();
+  for (const [a, b] of [...sinistra, ...destra]) prims.push(segmento(a, b, 'blu', 1.4));
+  const { theta1, theta2 } = angoliRifrazione();
+  const b = P(confine, raggio);
+  prims.push(segmento(P(confine - 40, raggio), P(confine + 40, raggio), 'tenue', 0.8, true));
+  prims.push(segmento(P(confine - 64 * Math.cos(theta1), raggio - 64 * Math.sin(theta1)), b, 'rosso', 2.2));
+  prims.push(freccia(b, P(confine + 76 * Math.cos(theta2), raggio + 76 * Math.sin(theta2)), 'rosso', 2.2));
+  prims.push(scritta((x0 + confine) / 2, 140, '', { chiave: 'fis.p7.profonda', corpo: 10 }));
+  prims.push(scritta((confine + x1) / 2, 140, '', { chiave: 'fis.p7.bassa', corpo: 10 }));
+  prims.push(scritta((x0 + confine) / 2, y1 + 13, '', { chiave: 'fis.p7.piuVeloce', corpo: 10, peso: 'normale' }));
+  prims.push(scritta((confine + x1) / 2, y1 + 13, '', { chiave: 'fis.p7.piuLenta', corpo: 10, peso: 'normale' }));
+  registra('fis-p7-riflessione', fig(400, 268, prims, 'fis.p7.riflessioneDid'));
+}
+function rettangoloVasca(x0: number, y0: number, x1: number, y1: number): Prim {
+  return { t: 'poly', punti: [P(x0, y0), P(x1, y0), P(x1, y1), P(x0, y1)], bordo: 'tenue', spessore: 1, chiusa: true };
+}
+
+// La velocità del suono in sette materiali della tabella 17.1 di OpenStax: barre in scala (0,04 punti per m/s), ocra i gas,
+// blu i liquidi, verdi i solidi. La gomma è un solido molto lento; nell'acciaio il suono è circa 18 volte più veloce che
+// nell'aria a 0 °C.
+{
+  const { righe, x0, pxV, y0, passo, alto, asse } = DATI_P7B.velocita;
+  const riempi: Tinta[] = ['pienoOcra', 'pieno', 'pienoVerde'];
+  const bordo: Tinta[] = ['ocra', 'blu', 'verde'];
+  const prims: Prim[] = [];
+  righe.forEach(({ chiave, v, stato }, i) => {
+    const yc = y0 + i * passo;
+    const fine = x0 + v * pxV;
+    prims.push({ t: 'poly', punti: [P(x0, yc - alto / 2), P(d1(fine), yc - alto / 2), P(d1(fine), yc + alto / 2), P(x0, yc + alto / 2)], riempi: riempi[stato], bordo: bordo[stato], spessore: 1.2, chiusa: true });
+    prims.push(scritta(x0 - 8, yc, '', { chiave, corpo: 10, peso: 'normale', ancora: 'fine' }));
+    prims.push(scritta(fine + 6, yc, String(v), { corpo: 10, ancora: 'inizio' }));
+  });
+  prims.push(freccia(P(x0, asse), P(396, asse), 'base', 1.4));
+  prims.push(segmento(P(x0, y0 - passo / 2 - 4), P(x0, asse), 'base', 1.4));
+  for (const v of [0, 2000, 4000, 6000]) {
+    prims.push(segmento(P(x0 + v * pxV, asse), P(x0 + v * pxV, asse + 4), 'base', 1.2));
+    prims.push(scritta(x0 + v * pxV, asse + 13, String(v), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(396, asse + 28, '', { chiave: 'fis.p7.velocitaMs', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  const voci = ['fis.p7.gas', 'fis.p7.liquidi', 'fis.p7.solidi'];
+  voci.forEach((k, i) => {
+    const x = [132, 200, 300][i];
+    prims.push({ t: 'poly', punti: [P(x, 12), P(x + 12, 12), P(x + 12, 24), P(x, 24)], riempi: riempi[i], bordo: bordo[i], spessore: 1.2, chiusa: true });
+    prims.push(scritta(x + 18, 18, '', { chiave: k, corpo: 10, ancora: 'inizio' }));
+  });
+  registra('fis-p7-velocita-suono', fig(400, 272, prims, 'fis.p7.velocitaDid'));
 }

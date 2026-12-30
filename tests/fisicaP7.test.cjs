@@ -212,6 +212,200 @@ test('lunghezza d’onda e velocità: le creste distano 10 m sulla scala dell’
   }
 });
 
+// ---------------------------------------------------------------------------
+// Blocco B (lezioni 706–710)
+// ---------------------------------------------------------------------------
+const DB = FP.DATI_P7B;
+const linee = (nome, tinta) => grezze(nome).filter((q) => q.t === 'linea' && (!tinta || q.tinta === tinta));
+const lungo = (a, b) => Math.hypot(b.x - a.x, b.y - a.y);
+// Gli archi « M x y A r r 0 a v x y » di un path: centro, raggio, estremi.
+const archi = (nome) => grezze(nome).filter((q) => q.t === 'path').map((q) => {
+  const n = q.d.match(/-?\d+(?:\.\d+)?/g).map(Number);
+  return { da: { x: n[0], y: n[1] }, r: n[2], a: { x: n[7], y: n[8] } };
+});
+
+test('la riflessione: sulla corda con l’estremo fisso l’impulso arriva dritto e torna capovolto', () => {
+  const nome = 'fis-p7-riflessione';
+  const { muro, righe, centro, h } = DB.riflessione;
+  const corde = curve(nome, 'blu');
+  assert.equal(corde.length, 2);
+  corde.forEach((c, r) => {
+    const yc = righe[r];
+    const picco = c.punti.reduce((m, p) => (Math.abs(p.y - yc) > Math.abs(m.y - yc) ? p : m));
+    assert.ok(vicino(picco.x, centro, 1.3), `riga ${r + 1}: il picco sta a ${centro}`);
+    assert.ok(vicino(picco.y, r === 0 ? yc - h : yc + h, 0.2), r === 0 ? 'prima: impulso verso l’alto' : 'dopo: impulso capovolto');
+    assert.ok(vicino(c.punti.at(-1).x, muro, 0.1), 'la corda arriva al muro');
+  });
+  const [verso, via] = frecce(nome, 'rosso').sort((a, b) => a.da.y - b.da.y);
+  assert.ok(verso.a.x > verso.da.x && verso.da.y < righe[0], 'prima: va verso il muro');
+  assert.ok(via.a.x < via.da.x && via.da.y > righe[1], 'dopo: torna indietro');
+});
+
+test('la rifrazione: in acqua bassa i fronti sono più vicini (λ più corta) e il raggio si piega verso la perpendicolare, con λ1 : sin θ1 = λ2 : sin θ2', () => {
+  const nome = 'fis-p7-riflessione';
+  const { confine, lambda1, lambda2, y0, raggio } = DB.rifrazione;
+  const blu = linee(nome, 'blu');
+  const sx = blu.filter((q) => Math.max(q.da.x, q.a.x) <= confine + 0.1);
+  const dx = blu.filter((q) => Math.min(q.da.x, q.a.x) >= confine - 0.1);
+  assert.equal(sx.length + dx.length, blu.length);
+  const studia = (gruppo, lambda) => {
+    const lungo0 = gruppo.reduce((m, q) => (lungo(q.da, q.a) > lungo(m.da, m.a) ? q : m));
+    const w = { x: lungo0.a.x - lungo0.da.x, y: lungo0.a.y - lungo0.da.y };
+    const l = Math.hypot(w.x, w.y);
+    const u = { x: w.x / l, y: w.y / l };
+    for (const q of gruppo) {
+      const v = { x: q.a.x - q.da.x, y: q.a.y - q.da.y };
+      assert.ok(Math.abs(u.x * v.y - u.y * v.x) / Math.hypot(v.x, v.y) < 0.02, 'fronti paralleli');
+    }
+    const n = { x: -u.y, y: u.x };
+    const quote = gruppo.map((q) => ((q.da.x + q.a.x) / 2) * n.x + ((q.da.y + q.a.y) / 2) * n.y).sort((a, b) => a - b);
+    for (let i = 1; i < quote.length; i++) assert.ok(vicino(quote[i] - quote[i - 1], lambda, 0.2), `λ: ${quote[i] - quote[i - 1]}`);
+    // L'angolo fra il fronte e il confine verticale è lo stesso fra il raggio e la perpendicolare al confine.
+    return { theta: Math.acos(Math.abs(u.y)), u };
+  };
+  const a = studia(sx, lambda1);
+  const b = studia(dx, lambda2);
+  assert.ok(lambda2 < lambda1 && b.theta < a.theta, 'più lenta, più corta, più vicina alla perpendicolare');
+  assert.ok(vicino(Math.sin(a.theta) / Math.sin(b.theta), lambda1 / lambda2, 0.01));
+  // I fronti delle due parti si toccano sul confine.
+  for (const q of sx) {
+    const p = [q.da, q.a].find((t) => vicino(t.x, confine, 0.1));
+    if (p && p.y > y0 + 1) assert.ok(dx.some((r) => [r.da, r.a].some((t) => vicino(t.x, confine, 0.1) && vicino(t.y, p.y, 0.15))), `fronte spezzato a y = ${p.y}`);
+  }
+  // Il raggio rosso è perpendicolare ai fronti da tutte e due le parti e passa per il confine.
+  const r1 = linee(nome, 'rosso').find((q) => vicino(q.a.x, confine) && vicino(q.a.y, raggio));
+  const [r2] = frecce(nome, 'rosso').filter((f) => vicino(f.da.x, confine) && vicino(f.da.y, raggio));
+  const perpendicolare = (q, u) => Math.abs((q.a.x - q.da.x) * u.x + (q.a.y - q.da.y) * u.y) / lungo(q.da, q.a) < 0.02;
+  assert.ok(r1 && perpendicolare(r1, a.u), 'raggio in acqua profonda');
+  assert.ok(r2 && perpendicolare(r2, b.u) && r2.a.x > r2.da.x, 'raggio in acqua bassa');
+});
+
+test('l’interferenza: la curva rossa è la somma punto per punto delle due onde; in fase ampiezza doppia, in opposizione zero', () => {
+  const nome = 'fis-p7-interferenza';
+  const { colonne, largo, righe, a } = DB.interferenza;
+  const tutte = grezze(nome).filter((q) => q.t === 'poly' && q.chiusa === false);
+  colonne.forEach((x0, c) => {
+    const nella = tutte.filter((q) => q.punti[0].x >= x0 - 0.1 && q.punti.at(-1).x <= x0 + largo + 0.1);
+    const [o1, o2, somma] = righe.map((yc) => nella.find((q) => q.punti.every((p) => Math.abs(p.y - yc) <= 2 * a + 0.2)));
+    assert.equal(o1.bordo, 'blu');
+    assert.equal(o2.bordo, 'verde');
+    assert.equal(somma.bordo, 'rosso');
+    somma.punti.forEach((p, i) => {
+      const s = righe[0] - o1.punti[i].y + (righe[1] - o2.punti[i].y);
+      assert.ok(vicino(righe[2] - p.y, s, 0.15), `colonna ${c + 1}, x = ${p.x}`);
+    });
+    const ampiezza = Math.max(...somma.punti.map((p) => Math.abs(p.y - righe[2])));
+    assert.ok(vicino(ampiezza, c === 0 ? 2 * a : 0, 0.15), `colonna ${c + 1}: ampiezza ${ampiezza}`);
+  });
+});
+
+test('la diffrazione: con una fessura larga λ dietro il muro ci sono semicerchi a λ, 2λ, 3λ…; con una fessura di 5λ fronti dritti larghi come la fessura', () => {
+  const nome = 'fis-p7-diffrazione';
+  const { lambda, centro, pannelli } = DB.diffrazione;
+  const muri = linee(nome, 'base');
+  pannelli.forEach(({ muro, fessura }, i) => {
+    const pezzi = muri.filter((q) => vicino(q.da.x, muro) && vicino(q.a.x, muro));
+    assert.equal(pezzi.length, 2);
+    const buco = Math.max(...pezzi.map((q) => Math.min(q.da.y, q.a.y))) - Math.min(...pezzi.map((q) => Math.max(q.da.y, q.a.y)));
+    assert.ok(vicino(buco, fessura), `pannello ${i + 1}: fessura ${buco}`);
+    // Prima del muro: fronti dritti a λ l'uno dall'altro, l'ultimo a λ dal muro.
+    const prima = linee(nome, 'blu').filter((q) => vicino(q.da.x, q.a.x) && q.da.x < muro && q.da.x > muro - 80).map((q) => q.da.x).sort((a, b) => a - b);
+    for (let k = 1; k < prima.length; k++) assert.ok(vicino(prima[k] - prima[k - 1], lambda));
+    assert.ok(vicino(muro - prima.at(-1), lambda));
+  });
+  assert.equal(pannelli[0].fessura, lambda);
+  assert.equal(pannelli[1].fessura, 5 * lambda);
+  // Fessura stretta: semicerchi con il centro nella fessura, raggi λ, 2λ, ….
+  const m0 = pannelli[0].muro;
+  const semi = archi(nome).filter((q) => vicino(q.da.x, m0, 0.1) && vicino(q.a.x, m0, 0.1));
+  assert.deepEqual(semi.map((q) => Math.round(q.r)), [1, 2, 3, 4, 5].map((k) => k * lambda));
+  for (const q of semi) assert.ok(vicino(lungo(q.da, q.a), 2 * q.r, 0.2) && vicino((q.da.y + q.a.y) / 2, centro, 0.1));
+  // Fessura larga: fronti dritti lunghi quanto la fessura, a λ, 2λ, … dal muro.
+  const m1 = pannelli[1].muro;
+  const dritti = linee(nome, 'blu').filter((q) => q.da.x > m1 && vicino(q.da.x, q.a.x));
+  assert.deepEqual(dritti.map((q) => Math.round(q.da.x - m1)), [1, 2, 3, 4, 5].map((k) => k * lambda));
+  for (const q of dritti) assert.ok(vicino(lungo(q.da, q.a), pannelli[1].fessura));
+});
+
+test('le onde stazionarie: nella riga n ci sono n + 1 nodi a L : n l’uno dall’altro e n ventri, quindi λ = 2 · L : n e f = n · f₁', () => {
+  const nome = 'fis-p7-stazionarie';
+  const { x0, L, righe, a } = DB.stazionarie;
+  const c = cerchi(nome);
+  const t = testi(nome);
+  righe.forEach((yc, i) => {
+    const n = i + 1;
+    const nodi = c.filter((q) => q.bordo === 'rosso' && vicino(q.c.y, yc)).map((q) => q.c.x).sort((u, v) => u - v);
+    assert.equal(nodi.length, n + 1, `riga ${n}: nodi`);
+    nodi.forEach((x, k) => assert.ok(vicino(x, x0 + (k * L) / n, 0.1)));
+    const ventri = c.filter((q) => q.bordo === 'ocra' && Math.abs(q.c.y - yc) <= a + 0.2);
+    assert.equal(ventri.length, n, `riga ${n}: ventri`);
+    for (const v of ventri) assert.ok(vicino(Math.abs(v.c.y - yc), a, 0.15), 'il ventre è il punto più lontano');
+    // La corda: y = yc − a · sin(n · π · (x − x0) : L), ferma agli estremi.
+    const corda = curve(nome, 'blu').find((q) => q.punti.every((p) => Math.abs(p.y - yc) <= a + 0.2));
+    for (const p of corda.punti) assert.ok(vicino(yc - p.y, a * Math.sin((n * Math.PI * (p.x - x0)) / L), 0.08));
+    // Fra due nodi vicini c'è mezza lunghezza d'onda.
+    const lambda = 2 * (nodi[1] - nodi[0]);
+    assert.ok(vicino(lambda, (2 * L) / n, 0.2));
+    assert.ok(t.some((q) => vicino(q.p.y, yc + 9) && q.testo === (n === 1 ? 'f₁' : `f = ${n} · f₁`)));
+  });
+  assert.ok(t.some((q) => q.testo === 'λ = 2 · L') && t.some((q) => q.testo === 'λ = L') && t.some((q) => q.chiave === 'fis.p7.lambda3'));
+  for (const l of LINGUE) assert.deepEqual(numeri('fis.p7.lambda3', l), [2, 3], l);
+});
+
+test('il suono come onda di pressione: le particelle sono più fitte proprio dove la curva rossa della pressione ha i massimi', () => {
+  const nome = 'fis-p7-pressione';
+  const { x0, lambda, righe, quante, asse, pxP } = DB.pressione;
+  const punti = cerchi(nome).filter((q) => q.bordo === 'base');
+  assert.equal(punti.length, righe.length * quante);
+  const riga = punti.filter((q) => vicino(q.c.y, righe[0])).map((q) => q.c.x).sort((u, v) => u - v);
+  assert.equal(riga.length, quante);
+  for (const y of righe) assert.deepEqual(punti.filter((q) => vicino(q.c.y, y)).map((q) => q.c.x).sort((u, v) => u - v), riga);
+  const spazi = riga.slice(1).map((x, i) => ({ mezzo: (x + riga[i]) / 2, d: x - riga[i] }));
+  const min = Math.min(...spazi.map((s) => s.d));
+  const max = Math.max(...spazi.map((s) => s.d));
+  const [curvaP] = curve(nome, 'rosso');
+  for (const p of curvaP.punti) assert.ok(vicino(asse - p.y, pxP * FP.pressioneAria(p.x), 0.06));
+  // Dove la pressione è massima (x0 + λ/2 + k · λ) gli spazi fra le particelle sono i più piccoli.
+  for (let x = x0 + lambda / 2; x < riga.at(-1); x += lambda) {
+    const vicini = spazi.filter((s) => Math.abs(s.mezzo - x) < 6);
+    for (const s of vicini) assert.ok(vicino(s.d, min, 0.3), `compressione a ${x}: ${s.d}`);
+    const alto = curvaP.punti.reduce((m, p) => (Math.abs(p.x - x) < Math.abs(m.x - x) ? p : m));
+    assert.ok(vicino(alto.y, asse - pxP, 0.1), `pressione massima a ${x}`);
+  }
+  for (let x = x0 + lambda; x < riga.at(-1); x += lambda) {
+    for (const s of spazi.filter((q) => Math.abs(q.mezzo - x) < 6)) assert.ok(vicino(s.d, max, 0.3), `rarefazione a ${x}`);
+  }
+  const t = testi(nome);
+  assert.ok(vicino(t.find((q) => q.chiave === 'fis.p7.compressione').p.x, x0 + lambda / 2));
+  assert.ok(vicino(t.find((q) => q.chiave === 'fis.p7.rarefazione').p.x, x0 + lambda));
+  const quota = frecce(nome, 'rosso').map((f) => f.a.x).sort((u, v) => u - v);
+  assert.ok(vicino(quota[1] - quota[0], lambda, 0.1) && vicino(quota[0], x0 + lambda / 2, 0.1), 'λ da compressione a compressione');
+});
+
+test('la velocità del suono: sette barre lunghe quanto i valori della tabella 17.1 di OpenStax, gas ocra, liquidi blu, solidi verdi', () => {
+  const nome = 'fis-p7-velocita-suono';
+  const { righe, x0, pxV, y0, passo, asse } = DB.velocita;
+  // I valori copiati di nuovo dalla tabella 17.1 (gas a 0 °C, acqua dolce a 20 °C, solidi).
+  const tabella = { 'fis.p7.gomma': 54, 'fis.p7.aria0': 331, 'fis.p7.elio0': 965, 'fis.p7.acquaDolce': 1480, 'fis.p7.piombo': 1960, 'fis.p7.alluminio': 5120, 'fis.p7.acciaio': 5960 };
+  assert.deepEqual(Object.fromEntries(righe.map((r) => [r.chiave, r.v])), tabella);
+  const barre = grezze(nome).filter((q) => q.t === 'poly' && q.chiusa && vicino(q.punti[0].x, x0) && q.punti[0].y > 28);
+  assert.equal(barre.length, righe.length);
+  const t = testi(nome);
+  righe.forEach((r, i) => {
+    const yc = y0 + i * passo;
+    const b = barre.find((q) => vicino((q.punti[0].y + q.punti[2].y) / 2, yc));
+    const fine = Math.max(...b.punti.map((p) => p.x));
+    assert.ok(vicino(fine - x0, r.v * pxV, 0.06), `${r.chiave}: barra`);
+    assert.equal(b.bordo, ['ocra', 'blu', 'verde'][r.stato]);
+    assert.ok(t.some((q) => q.testo === String(r.v) && vicino(q.p.y, yc) && q.p.x > fine));
+    assert.ok(t.some((q) => q.chiave === r.chiave && vicino(q.p.y, yc) && q.p.x < x0));
+    if (i > 0) assert.ok(r.v > righe[i - 1].v, 'in ordine di velocità');
+  });
+  for (const v of [0, 2000, 4000, 6000]) assert.ok(t.some((q) => q.testo === String(v) && vicino(q.p.x, x0 + v * pxV) && q.p.y > asse));
+  // Nell'acciaio il suono è circa 18 volte più veloce che nell'aria a 0 °C.
+  assert.equal(Math.round(5960 / 331), 18);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -222,7 +416,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p7.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p7.'));
-  assert.equal(chiavi.length, 30);
+  assert.equal(chiavi.length, 70);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -266,5 +460,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-lunghezza', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-trasversale']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-diffrazione', 'fis-p7-interferenza', 'fis-p7-lunghezza', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-pressione', 'fis-p7-riflessione', 'fis-p7-stazionarie', 'fis-p7-trasversale', 'fis-p7-velocita-suono']);
 });
