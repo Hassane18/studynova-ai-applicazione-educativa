@@ -1033,6 +1033,23 @@ anything that must survive lives here instead.
   (« 'l''energia …' ») and `like any (array[…])` came back « Bad Gateway » twice; the same checks written with `left(id, 10) not in (…)`
   passed. Next: topics 11–15 (rendimento, macchine semplici, leve, carrucole, piano inclinato); « Le leve » (old lesson) and « Il piano
   inclinato » (part 4, lesson 418) already hold those Italian titles.
+  Part 5 lessons 11–15 (positions 511–515: « Il rendimento », « Le macchine semplici », « La leva e il momento di una forza », « Le
+  carrucole », « Il piano inclinato come macchina semplice »; de « Der Wirkungsgrad », « Die einfachen Maschinen », « Der Hebel und das
+  Drehmoment », « Rollen und Flaschenzüge », « Die schiefe Ebene als einfache Maschine ») were loaded on 30 December 2026 (after it: 910
+  lessons, 2730 translations, 910 curriculum rows, 423 lesson_meta, old rows' md5 unchanged). Figures `fis-p5-flusso`, `-macchine`,
+  `-leva`, `-carrucole`, `-rampa` (data `DATI_P5C`). Terms: vantaggio meccanico VM = F resistente : F motrice (fr AM, de « mechanischer
+  Vorteil » = Last : Kraft, en MA = load ÷ effort); moment M = F · b (fr M = F · d, de Drehmoment M = F · r, en M = F · d, OpenStax
+  « torque »); pulleys: count the ropes attached to the moving part, F = P : n, rope = n · h. The it/fr lesson 513 warns that the old
+  « Le leve » / « Les leviers » calls the effort « potenza » / « puissance », which is not the power in watts. Re-reading the sources
+  before loading corrected two attributions: OpenStax Physics 9.3 never says « six simple machines » (it treats inclined plane and
+  wedge as two forms of one machine), and its 5 m × 2 m ramp exercise gives no answer. LESSON LEARNED: on 26.12 the session's cloud
+  container was replaced before the block was committed, and the figures, words, tests, lesson 511 and every scratchpad tool were
+  lost. Since then: commit and push each piece as soon as it passes its checks, and load each finished lesson at once into the
+  token-guarded staging table (`fisica_p5c_import`, function `carica_import_fisica` that replaces rows by id), which survives a
+  container change; the final insert copies from it. The browser check renders the real web build with a fake session and the
+  database answers served from the local copy (`page.route`), because lessons are readable only by logged-in users and the test
+  account no longer exists. The private `.env` was recreated from the Supabase connection (publishable key, never printed or
+  committed; `.gitignore` covers it). Next: the part 5 review `fis-p5-90-ripasso` (position 590).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

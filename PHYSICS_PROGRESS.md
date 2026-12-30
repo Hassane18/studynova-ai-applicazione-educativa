@@ -12,7 +12,7 @@ così una sessione nuova riparte esattamente da qui.
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 5 – Lavoro, energia e potenza | 15 | 10 di 16 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
+| 5 – Lavoro, energia e potenza | 15 | 15 di 16 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,16 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** parte 5, argomenti 11–15 (posizioni 511–515: « Il rendimento », « Le macchine semplici »,
-« Le leve », « Le carrucole », « Il piano inclinato »), poi il ripasso 590. Le lezioni vecchie « Le leve » (11) e « Lavoro e potenza »
-(18) e la lezione 418 « Il piano inclinato » della parte 4 tengono già quei titoli: i titoli italiani nuovi devono essere diversi
-(indice unico nel curriculum) e le lezioni nuove li citano per titolo in ogni lingua e aggiungono qualcosa. La 509 ha già dato la
-definizione del rendimento, la tabella 7.2 di OpenStax e la catena della centrale idroelettrica: la 511 deve andare oltre (per esempio
-rendimenti in serie, energia dispersa, confronti fra apparecchi). La 505 ha mostrato che F∥ · l = P · h (la rampa della parte 4): la
-515 e la 512 possono riprenderlo. Il 26.12.2026 le pagine LEIFIphysik non si sono potute leggere (il lettore web ha avuto 403, e lo
-strumento di estrazione non era permesso in questa sessione): le lezioni 501–510 non le citano. Il filtro per capitolo nella scheda
-Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–10.
+**Prossimo punto da sviluppare:** il ripasso della parte 5 (posizione 590, `fis-p5-90-ripasso`), come i ripassi delle parti
+1–4: mappa dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio svolto che unisce più blocchi e un test di 35
+domande, senza fatti nuovi e con le fonti distinte delle lezioni 501–515. Poi la parte 6. Il filtro per capitolo nella scheda Esercizi
+(problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–15; manca il ripasso.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -147,8 +142,13 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 508 | fis-p5-08-conservazione-energia | Il principio di conservazione dell'energia | 35 | 35 | fis-p5-scivolo |
 | 509 | fis-p5-09-trasformazioni-energia | Le trasformazioni dell'energia | 35 | 35 | fis-p5-trasformazioni |
 | 510 | fis-p5-10-potenza | La potenza | 35 | 35 | fis-p5-potenza |
+| 511 | fis-p5-11-rendimento | Il rendimento | 35 | 35 | fis-p5-flusso |
+| 512 | fis-p5-12-macchine-semplici | Le macchine semplici | 35 | 35 | fis-p5-macchine |
+| 513 | fis-p5-13-leva-momento | La leva e il momento di una forza | 35 | 35 | fis-p5-leva |
+| 514 | fis-p5-14-carrucole | Le carrucole | 35 | 35 | fis-p5-carrucole |
+| 515 | fis-p5-15-piano-inclinato-macchina | Il piano inclinato come macchina semplice | 35 | 35 | fis-p5-rampa |
 
-Parte 5 finora: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
+Parte 5 finora: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -392,6 +392,28 @@ La luce del Sole porta « al massimo » circa 1,3 kW/m² (OpenStax 7.7): anche q
 1 kWh = 3 600 000 J (conto nostro), gli esempi 7.11 (538 W) e 7.12 (36 kWh, 4,32 dollari) e il consiglio di OpenStax di limitare gli
 apparecchi di grande potenza accesi a lungo; i prezzi in centesimi dell'esempio svolto sono dichiarati ipotetici.
 
+Parte 5, lezioni 11–15 (posizioni 511–515, caricate il 30 dicembre 2026). Titoli fr « Le rendement », « Les machines simples », « Le
+levier et le moment d'une force », « Les poulies », « Le plan incliné comme machine simple »; de « Der Wirkungsgrad », « Die einfachen
+Maschinen », « Der Hebel und das Drehmoment », « Rollen und Flaschenzüge », « Die schiefe Ebene als einfache Maschine »; en
+« Efficiency », « Simple machines », « The lever and the moment of a force », « Pulleys », « The inclined plane as a simple machine ».
+La 511 va oltre la 509: rendimento con le potenze (la centrale a carbone di OpenStax 7.7, 2500 MW → 1000 MW elettrici + 1500 MW di
+calore), il diagramma di flusso, il corpo umano con la tabella 7.2, la leva di OpenStax Physics 9.3 (4,4 J, 4,0 J, 91 %), i rendimenti
+in catena che si moltiplicano (con « supponi », ipotetici) e il montacarichi come esempio svolto. La 512 presenta sei macchine
+(OpenStax le tratta tutte e dice che piano inclinato e cuneo sono due forme della stessa macchina: la pagina non dice « sei », e la
+prima stesura che lo attribuiva a OpenStax fu corretta alla rilettura), il vantaggio meccanico VM = F resistente : F motrice (fr AM,
+de « mechanischer Vorteil », en MA), la regola « meno forza, più strada », la pala con VM minore di 1, le tronchesi e la bicicletta
+come macchine composte, le piramidi « probabilmente » costruite con rampe (CP 9.5) e il verricello del pozzo. La 513 introduce il
+momento M = F · b (fr M = F · d, de Drehmoment M = F · r, en M = F · d, « OpenStax calls it torque »), la porta di OpenStax 9.2
+(40 N a 0,800 m = 32 N·m), l'altalena dell'esempio 9.1 (26,0 kg a 1,60 m, 32,0 kg a 1,30 m, 568 N sul fulcro), la carriola
+dell'esempio 9.3 (VM 13,6) e l'avambraccio dell'esempio 9.4 (bicipite a 4,00 cm, 470 N, 7,38 volte 63,7 N); in italiano e in
+francese avverte che la lezione vecchia « Le leve » / « Les leviers » chiama « potenza » / « puissance » la forza applicata, che
+non è la potenza in watt della lezione 10. La 514 dà carrucola fissa (VM 1, cambia la direzione), mobile e paranco, la regola di
+contare le funi attaccate alla parte mobile, F = P : n e fune = n · h (OpenStax Physics 9.3: « to raise a load 1 meter … pull N
+meters of rope »), il peso della carrucola mobile e la gru. La 515 riprende la lezione 418 e ricava F = P · h : l dalla conservazione
+del lavoro, poi l'attrito (500 N, 5 m, 1 m, 125 N, 80 % nella figura), cuneo e vite (una vite con passo 2 mm, conto nostro), i
+tornanti e l'esercizio di OpenStax con la rampa di 5 m e 2 m (la pagina pone la domanda senza dare la soluzione: la prima stesura
+diceva « come trova OpenStax » e fu corretta).
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -572,6 +594,15 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   3 s e Ben in 6 s: 1800 J ciascuno, 600 W e 300 W); costanti esportate `MOLLA`, `MECCANICA`, `velocitaCaduta`, `SCIVOLO`, `CATENA`,
   `SCALE`; 37 chiavi `fis.p5.*` nuove (59 in tutto); 5 test nuovi in `tests/fisicaP5.test.cjs` (16 in tutto). Nessun altro file
   cambiato.
+- Parte 5, lezioni 11–15 (26 e 30 dicembre 2026): in `src/lib/geometry/figureFisicaP5.ts` i dati `DATI_P5C` e cinque figure nuove:
+  `fis-p5-flusso` (due diagrammi di flusso in scala: centrale a carbone 2500 → 1000 + 1500 MW, chi pedala 100 → 20 + 80 J),
+  `fis-p5-macchine` (sei riquadri con la forza in rosso), `fis-p5-leva` (bracci 10 e 40 cm, 40 N e 10 N, la leva che gira:
+  2 cm e 8 cm, 0,8 J da una parte e dall'altra), `fis-p5-carrucole` (400 N con 1, 2 e 4 funi: 400, 200, 100 N; 1, 2, 4 m di fune)
+  e `fis-p5-rampa` (rampa di 5 m alta 1 m a 60 punti per metro, cassa di 500 N, 125 N, 500 J, 625 J, 80 %); costanti esportate
+  `FLUSSO`, `MACCHINE`, `LEVA`, `CARRUCOLE`, `RAMPA`; 29 chiavi `fis.p5.*` nuove (88 in tutto); 5 test nuovi in
+  `tests/fisicaP5.test.cjs` (21 in tutto), che rileggono dal disegno le larghezze dei nastri, i bracci e gli spostamenti della leva,
+  le funi che tengono il carico e la rampa. Il lavoro del 26.12 andò perso con un cambio del contenitore cloud prima del salvataggio
+  e fu rifatto il 30.12 (salvataggio 8ea76d1). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -813,6 +844,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   come fonte, rendimento e tabella 7.2), 7.7 « Power » (P = W/t, watt, esempio 7.11, hp, tabella 7.3, la luce del Sole al massimo circa
   1,3 kW/m², la lampadina da 60 W, E = Pt, kWh, esempio 7.12, il consiglio sugli apparecchi accesi a lungo) e 7.3 (ottovolante, già nel
   database). UFE, comunicato « Energia idroelettrica in Svizzera: statistica 2025 » del 4.5.2026 (già nel database per la parte 1).
+- Parte 5, lezioni 11–15 (lette per intero il 26.12.2026 e rilette per intero il 30.12.2026 prima del caricamento): OpenStax, College
+  Physics 2e, 7.6 (definizione del rendimento, tabella 7.2; il testo dice anche « circa 40 % » per una centrale a carbone, la tabella
+  42: la 511 usa i numeri di 7.7) e 7.7 (centrale da 1000 MW con 2500 MW chimici e 1500 MW di calore; centrale tipica dal 35 al 40 %;
+  « It is never possible to change one form completely into another »), 9.2 « The Second Condition for Equilibrium », 9.5 « Simple
+  Machines », 9.6 « Forces and Torques in Muscles and Joints »; OpenStax, Physics (scuola superiore), 9.3 « Simple Machines ». Alla
+  rilettura due frasi furono corrette (« sei macchine » e « come trova OpenStax », vedi sopra); il rubinetto della 512 non è attribuito
+  a OpenStax, che lo cita solo in una domanda.
 
 ## Test effettuati
 
@@ -1080,6 +1118,16 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   tutte e cinque le lezioni nuove (506 it, 507 fr, 508 de, 509 en, 510 it: 35 schede, calcolatrice, errore tipico, procedimento,
   etichetta del livello, nessun errore JavaScript); schermate guardate (506 it, 509 fr, 507 en con le velocità « 14.1 m/s » in inglese,
   esercizi della 508 in tedesco con la figura dello scivolo).
+- Parte 5, lezioni 11–15 (30 dicembre 2026): `npm run test:math` 1249/1249 (5 test nuovi); `npx tsc --noEmit -p .` pulito; il
+  costruttore (riscritto dopo il cambio di contenitore) senza problemi; 4900 prove di `isCorrect` (risposte con l'altro segno decimale,
+  maiuscole, spazi e meno tipografico accettate; nessun errore tipico accettato), 0 errori. Fogli di prova delle cinque figure nelle
+  quattro lingue guardati. Database: le lezioni sono passate una alla volta da una tabella provvisoria protetta da gettone
+  (`fisica_p5c_import_temporaneo`), impronte md5 uguali alla copia locale; righe vecchie con le stesse impronte prima e dopo;
+  `_pulizia` al primo tentativo (to_regclass nullo, 0 funzioni); dopo: 910 lezioni, 2730 traduzioni, 910 righe di curriculum, 423
+  lesson_meta. Browser (versione web vera, con un accesso finto e le risposte del database prese dalla copia locale, perché l'account
+  di prova non esiste più): 20/20 pagine (5 lezioni × 4 lingue) con ogni riga del testo, la figura e nessun segnaposto o errore
+  JavaScript, e la scheda Esercizi con tutte le 35 domande di ogni lezione; schermate guardate (511 it, figure della 513 in tedesco e
+  della 514 in inglese, esercizi della 512 in francese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
