@@ -13,7 +13,7 @@ così una sessione nuova riparte esattamente da qui.
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
+| 6 – Termologia e termodinamica | 15 | 5 di 16 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,19 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 6, « Termologia e termodinamica » (posizioni 601–615, ripasso 690). Prima di
-scrivere i titoli, controllare nel curriculum che non esistano già fra le 26 lezioni vecchie di fisica (indice unico su materia e
-titolo) e che non ripetano le lezioni 209 « Temperatura e calore » e 208 « I cambiamenti di stato » della parte 2: la parte 6 le cita e
-va oltre. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi.
+**Prossimo punto da sviluppare:** la parte 6, blocco B: argomenti 6–10 (posizioni 606–610: il calore specifico e la capacità
+termica, il calorimetro e la temperatura di equilibrio, la conduzione, la convezione, l'irraggiamento), poi 611–615 e il ripasso 690.
+I titoli vecchi « Calore e temperatura » (posizione 19) e « Conduzione, convezione, irraggiamento » (posizione 20) esistono già: gli
+argomenti 8–10 hanno bisogno di titoli diversi. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
+Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–5.
+
+**Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
+del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
+conduzione, convezione, irraggiamento). Il 30 dicembre 2026 l'utente ha approvato questo elenco: 1 temperatura e calore (energia interna);
+2 termometri e scale di temperatura; 3 equilibrio termico; 4 dilatazione termica dei solidi; 5 dilatazione dei liquidi e l'acqua;
+6 calore specifico e capacità termica; 7 calorimetro e temperatura di equilibrio; 8 conduzione; 9 convezione; 10 irraggiamento;
+11 calore latente nei passaggi di stato; 12 i gas e le loro leggi; 13 primo principio della termodinamica; 14 macchine termiche e
+secondo principio; 15 frigoriferi e pompe di calore.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -148,8 +156,14 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 514 | fis-p5-14-carrucole | Le carrucole | 35 | 35 | fis-p5-carrucole |
 | 515 | fis-p5-15-piano-inclinato-macchina | Il piano inclinato come macchina semplice | 35 | 35 | fis-p5-rampa |
 | 590 | fis-p5-90-ripasso | Ripasso e test finale della parte 5 | 35 | 35 | fis-p5-mappa (+ 8 figure delle lezioni) |
+| 601 | fis-p6-01-energia-interna | Temperatura, calore ed energia interna | 35 | 35 | fis-p6-particelle |
+| 602 | fis-p6-02-termometri | I termometri e le scale di temperatura | 35 | 35 | fis-p6-termometro |
+| 603 | fis-p6-03-equilibrio-termico | L'equilibrio termico | 35 | 35 | fis-p6-equilibrio |
+| 604 | fis-p6-04-dilatazione-solidi | La dilatazione termica dei solidi | 35 | 35 | fis-p6-dilatazione |
+| 605 | fis-p6-05-dilatazione-liquidi | La dilatazione dei liquidi e l'acqua | 35 | 35 | fis-p6-acqua |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
+Parte 6 finora: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -425,6 +439,23 @@ unità, glossario in due righe, un esempio svolto che unisce quattro blocchi (la
 fatto nuovo: le sue 13 fonti sono le pagine distinte citate dalle lezioni 501–515, nell'ordine in cui compaiono. Alla rilettura una
 frase del glossario che diceva che l'attrito « produce » energia termica fu corretta in « trasforma l'energia meccanica in ».
 
+La parte 6 « Termologia e termodinamica » (fr « Partie 6 – Chaleur et thermodynamique », de « Teil 6 – Wärmelehre und Thermodynamik »,
+en « Part 6 – Heat and thermodynamics »; capitolo « 13. Parte 6 – … »; curriculum anno 10, come le lezioni vecchie sul calore) è
+cominciata il 30 dicembre 2026 con le lezioni 601–605 (fr « Température, chaleur et énergie interne », « Les thermomètres et les échelles
+de température », « L'équilibre thermique », « La dilatation thermique des solides », « La dilatation des liquides et l'eau »; de
+« Temperatur, Wärme und innere Energie », « Thermometer und Temperaturskalen », « Das thermische Gleichgewicht », « Die Wärmeausdehnung
+fester Körper », « Die Ausdehnung von Flüssigkeiten und das Wasser »; en « Temperature, heat and internal energy », « Thermometers and
+temperature scales », « Thermal equilibrium », « Thermal expansion of solids », « Expansion of liquids and water »). Partono da dove si era
+fermata la lezione 209 della parte 2 (scale Celsius e Kelvin, equilibrio, kcal) e vanno oltre: l'energia cinetica media (3/2) · k · T e
+l'energia interna, il calore e il lavoro di Joule, la kcal come « kg · °C » per l'acqua (anticipo di Q = m · c · ΔT); come funziona un
+termometro, i punti fissi, il Fahrenheit nei due sensi e le differenze (1 °C = 1,8 °F = 1 K); il principio zero, le panchine di legno e
+di metallo, la media pesata dell'acqua mescolata; Δl = α · l · ΔT con la tabella 13.2, il Golden Gate e i giunti; ΔV = β · V · ΔT, il
+serbatoio di benzina, l'acqua più densa a 4 °C e lo stagno d'inverno. Simboli: t in °C e T in K come nella parte 2; Ec / Ekin / Ek;
+Δl in it/fr/de, ΔL in inglese come OpenStax; α e β anche in tedesco. Le risposte sì/no sono « 1 = sì, 2 = no ». Le frazioni (3/2), 9/5 e
+5/9 del testo sono disegnate impilate dall'app: il controllo nel browser (`vere-fis.cjs`) ora confronta le righe senza spazi e senza la
+barra delle frazioni, altrimenti le segnava mancanti anche se c'erano (verificato con le schermate). Il ghiaccio che galleggia, che
+OpenStax 13.2 non dice, viene dalle lezioni 4 e 15 della parte 2, citate per numero.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -617,6 +648,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Ripasso della parte 5 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP5.ts` la mappa `fis-p5-mappa` (costante `MAPPA_P5`,
   disegnata come le mappe delle parti 1–4), 14 chiavi `fis.p5.*` nuove (102 in tutto), un test nuovo in `tests/fisicaP5.test.cjs`
   (22 in tutto) che rilegge blocchi, lezioni, riquadri e raggi dal disegno.
+- Parte 6, lezioni 1–5 (30 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP6.ts` (dati `DATI_P6A`, figure `fis-p6-particelle`,
+  `-termometro`, `-equilibrio`, `-dilatazione`, `-acqua`), una riga di import in `src/components/geometry/Figura.tsx` e in
+  `src/lib/geometry/figureSvg.ts`, il file e il test nuovi nelle due liste di `package.json`, i prefissi `fis-p6-` / `es-fis-p6-` in
+  `controllata` di `tests/misure.test.cjs`, 37 chiavi `fis.p6.*` nel dizionario e `tests/fisicaP6.test.cjs` (11 test: velocità che crescono
+  con √T, le due scale del termometro, le due curve con media 50 °C, le sbarre lunghe α · 1 m · 100 °C, il serbatoio e lo stagno, le
+  parole e le scritte nelle quattro lingue). Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -865,6 +902,14 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Machines », 9.6 « Forces and Torques in Muscles and Joints »; OpenStax, Physics (scuola superiore), 9.3 « Simple Machines ». Alla
   rilettura due frasi furono corrette (« sei macchine » e « come trova OpenStax », vedi sopra); il rubinetto della 512 non è attribuito
   a OpenStax, che lo cita solo in una domanda.
+- Parte 6, lezioni 1–5 (lette per intero il 30.12.2026): OpenStax, College Physics 2e, 13.1 « Temperature » (definizione operativa,
+  la prova delle due mani, i termometri ad alcol, a lamina bimetallica, a cristalli liquidi e a infrarossi, i punti fissi, le formule
+  della tabella 13.1, la figura 13.7 con −459,67 °F, gli esempi 13.1 e 13.2, il principio zero e le panchine), 13.2 « Thermal Expansion of
+  Solids and Liquids » (tabella 13.2, esempi 13.3, 13.4 e 13.5, l'acqua a 4 °C e lo stagno), 13.4 « Kinetic Theory » (energia cinetica
+  media (3/2) · k · T, esempio 13.10 con 511 m/s) e 14.1 « Heat » (definizione del calore, calore e lavoro, Joule, 1 kcal = 4186 J);
+  OpenStax, Physics (scuola superiore), 11.1 « Temperature and Thermal Energy » (energia interna, energia termica, lo zero assoluto, la
+  gomma strofinata). Non trovati in queste pagine, quindi non attribuiti: le termocoppie, il ghiaccio che galleggia (preso dalla parte 2),
+  la scrivania di piastrelle e la moquette.
 
 ## Test effettuati
 
@@ -1148,6 +1193,12 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   testo, esercizi, obiettivi e 13 fonti uguali alla copia locale; dopo: 911 lezioni, 2733 traduzioni, 911 righe di curriculum, 424
   lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le 5 figure del testo, nessun segnaposto o errore, e le
   35 domande nella scheda Esercizi; schermate guardate (mappa in francese, prima domanda guidata in tedesco).
+- Parte 6, lezioni 1–5 (30 dicembre 2026): `npm run test:math` 1261/1261; costruttore senza problemi; 4900 prove di `isCorrect`, 0 errori.
+  Database: migrazioni `fisica_p6a_import_temporaneo` / `_pulizia` (pulizia al primo tentativo), ogni lezione caricata nella tabella
+  provvisoria appena finita; righe vecchie con le stesse impronte md5 prima e dopo, testi, esercizi, obiettivi e fonti uguali alla copia
+  locale; dopo: 916 lezioni, 2748 traduzioni, 916 righe di curriculum, 429 lesson_meta. Browser (versione web ricostruita): 20/20 pagine
+  con ogni riga, la figura, nessun segnaposto o errore e le 35 domande; schermate guardate (le frazioni impilate della 601 e della 602,
+  lo stagno in francese, la prima domanda guidata in inglese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

@@ -1056,6 +1056,17 @@ anything that must survive lives here instead.
   whose guided questions reuse lesson figures; no new facts, its 13 sources are the distinct pages cited by lessons 501–515. The scratchpad
   builder accepts a `ripasso` flag (28 lines, map on line 5). Part 5 is complete. Next: part 6 « Termologia e termodinamica » (positions
   601–615, review 690); check old titles first, and build on part 2 lessons 208–209.
+  Part 6 « Termologia e termodinamica » (fr « Partie 6 – Chaleur et thermodynamique », de « Teil 6 – Wärmelehre und Thermodynamik », en
+  « Part 6 – Heat and thermodynamics », chapter « 13. … », curriculum school year 10): the user's original list of its 15 topics was LOST
+  with the 26.12 container change (it lived only in that conversation); on 30.12.2026 the user approved a new list, now written in
+  PHYSICS_PROGRESS.md. Lessons 601–605 (internal energy, thermometers and scales, thermal equilibrium, expansion of solids, of liquids and
+  water) were loaded that day with `fisica_p6a_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 916 lessons, 2748
+  translations, 916 curriculum rows, 429 lesson_meta, old rows' md5 unchanged). Figures in the NEW file `figureFisicaP6.ts` (`DATI_P6A`,
+  keys `fis.p6.*`, test `tests/fisicaP6.test.cjs`, prefixes in `controllata`). Sources: OpenStax College Physics 2e 13.1, 13.2, 13.4, 14.1
+  and Physics 11.1, read in full. The scratchpad loader `prepara_fis.py` now picks chapter strings and the sources module by part
+  (`fonti_p6.py`). Lesson text with « 3/2 » or « 9/5 » is rendered as a stacked fraction, so the browser check compares lines without
+  spaces and without the fraction bar. Next: block B, 606–610 (old titles « Calore e temperatura » and « Conduzione, convezione,
+  irraggiamento » are taken).
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
