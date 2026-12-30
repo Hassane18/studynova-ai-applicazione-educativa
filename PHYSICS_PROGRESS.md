@@ -13,7 +13,7 @@ così una sessione nuova riparte esattamente da qui.
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 6 – Termologia e termodinamica | 15 | 10 di 16 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
+| 6 – Termologia e termodinamica | 15 | 15 di 16 (argomenti 1–15) | 525 | 15 | it fr de en | in corso (manca il ripasso) |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
@@ -21,12 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 6, blocco C: argomenti 11–15 (posizioni 611–615: il calore latente nei passaggi di stato,
-i gas e le loro leggi, il primo principio della termodinamica, le macchine termiche e il secondo principio, i frigoriferi e le pompe di
-calore), poi il ripasso 690. Prima controllare i titoli vecchi e quelli della parte 2 (la lezione 208 « I cambiamenti di stato »). La
-migrazione di pulizia `fisica_p6b_import_pulizia` del blocco B aspetta la conferma dell'utente (vedi sotto). Il filtro per capitolo nella
-scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–10.
+**Prossimo punto da sviluppare:** il ripasso della parte 6, `fis-p6-90-ripasso` (posizione 690), come i ripassi delle parti 1–5: mappa
+dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio svolto che unisce quattro blocchi e un test di 35 domande;
+nessun fatto nuovo, fonti = le pagine distinte citate dalle lezioni 601–615. Il filtro per capitolo nella scheda Esercizi (problema
+aperto 1) resta da decidere.
+Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–15.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -167,9 +166,14 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 608 | fis-p6-08-conduzione | La conduzione del calore | 35 | 35 | fis-p6-conduttori |
 | 609 | fis-p6-09-convezione | La convezione | 35 | 35 | fis-p6-convezione |
 | 610 | fis-p6-10-irraggiamento | L'irraggiamento | 35 | 35 | fis-p6-irraggiamento |
+| 611 | fis-p6-11-calore-latente | Il calore latente nei passaggi di stato | 35 | 35 | fis-p6-latente |
+| 612 | fis-p6-12-gas | I gas e le loro leggi | 35 | 35 | fis-p6-gas |
+| 613 | fis-p6-13-primo-principio | Il primo principio della termodinamica | 35 | 35 | fis-p6-primo |
+| 614 | fis-p6-14-macchine-termiche | Le macchine termiche e il secondo principio | 35 | 35 | fis-p6-macchina |
+| 615 | fis-p6-15-pompe-di-calore | I frigoriferi e le pompe di calore | 35 | 35 | fis-p6-pompa |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 6 finora: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
+Parte 6 finora: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -481,6 +485,32 @@ furnace »); il fattore 16 a temperatura doppia è un conto nostro con la legge 
 convezione è un nostro disegno. Due pagine di OpenStax non sono concordi sui freni del camion (9,2 °C contro 91,9 °C), quindi l'esempio non
 è stato usato. Per il calore latente del ghiaccio della borsa frigo la lezione 608 rimanda alla lezione 11.
 
+Le lezioni 611–615 sono state caricate il 30 dicembre 2026 (fr « La chaleur latente des changements d'état », « Les gaz et leurs lois »,
+« Le premier principe de la thermodynamique », « Les moteurs thermiques et le second principe », « Les réfrigérateurs et les pompes à
+chaleur »; de « Die latente Wärme bei Zustandsänderungen », « Die Gase und ihre Gesetze », « Der erste Hauptsatz der Thermodynamik », « Die
+Wärmekraftmaschinen und der zweite Hauptsatz », « Die Kühlschränke und die Wärmepumpen »; en « Latent heat in changes of state », « Gases and
+their laws », « The first law of thermodynamics », « Heat engines and the second law », « Refrigerators and heat pumps »). La 611 parte dalla
+lezione 208 « I cambiamenti di stato » (Q = m · L, 334 e 2256 kJ/kg) e va oltre: il riscaldamento completo di 1 kg da −20 a 120 °C
+(41,8 + 334 + 418,6 + 2256 + 40,4 ≈ 3091 kJ, l'ebollizione quasi tre quarti), la tabella 14.2, la bibita dell'esempio 14.4 (13 °C), il
+sudore a 37 °C (2430 kJ/kg nella nota, 2428 nel testo di OpenStax), la condensa sul tè freddo e le arance; la 612 parte dalla siringa della
+lezione 207: Boyle con p · V = 4000 kPa · mL, le leggi a pressione e a volume costante (OpenStax nomina Boyle e Charles, non Gay-Lussac,
+che quindi non è nominato), la gomma dell'esempio 13.6 (+6 %), p · V = n · R · T, la mole (6,02 · 10²³, esattamente 6,02214076 · 10²³ dal
+2019), 22,4 L, il soggiorno di 5 m × 5 m × 3 m con circa 90 kg d'aria; la 613 è ΔU = Q − L con l'esempio 15.1 (15 J − 6 J = 9 J, e −150 J
+− (−159 J) = 9 J), L = p · ΔV e le quattro trasformazioni della tabella 15.2; la 614 la centrale a carbone dell'esempio 15.3 (40,8 %,
+vicino al 42 % tipico), le due forme del secondo principio, Carnot (1824) e la centrale nucleare dell'esempio 15.4 (47,6 % al massimo,
+circa 35 % in realtà); la 615 Q₁ = Q₂ + L, il COP della pompa (Q₁ : L, circa 2–4) e del frigorifero (Q₂ : L, 2–6), l'esempio 15.5 (5,30),
+i climi molto freddi, e i dati svizzeri dell'UST del 15.9.2026 (25 % degli edifici abitativi con pompa di calore, sei volte più che nel
+2000, tre quarti degli edifici degli ultimi dieci anni). Simboli: lavoro L in italiano e W nelle altre lingue (ΔU = Q − L / Q − W), calore
+dalla sorgente calda Q₁ e alla fredda Q₂ (Qh e Qc in inglese, come OpenStax), rendimento η, COP (it « coefficiente di prestazione », fr
+« coefficient de performance », de « Leistungszahl (COP) », en « coefficient of performance »); German « warmes / kaltes Reservoir »,
+« Wärmekraftmaschine », « Arbeitstakt »; fr « Boyle-Mariotte ». Conti e spiegazioni nostri, e le lezioni lo dicono: il vapore che scotta
+più dell'acqua, la pompa della bicicletta che scalda l'aria, il frigorifero aperto che scalda la cucina, il fluido che evapora e condensa
+nella pompa, il riscaldamento elettrico con COP 1. Rileggendo le pagine prima del carico sono stati corretti: il contenitore della bibita
+(OpenStax dice « foam container », non polistirolo), le arance (temperatura vicina a 0 °C, non « Florida » né « notti di gelo »), la
+pressione delle gomme (i costruttori la indicano per gomme fredde), la legge dei gas « sotto la maggior parte delle condizioni », il 42 %
+(valore tipico delle centrali a carbone, non del calcolo dell'esempio); la frase « l'aria della stanza pesa quanto una persona » è stata tolta
+perché OpenStax dà solo « circa 90 kg ».
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -684,6 +714,12 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   conducibilità su una scala per potenze di dieci, 46 punti per potenza), `-convezione` (la stanza con il termosifone e il giro dell'aria),
   `-irraggiamento` (Sole, Terra e le barre × 1 e × 16); 44 chiavi `fis.p6.*` nuove (81 in tutto) e 5 test nuovi in
   `tests/fisicaP6.test.cjs` (16 in tutto), che rileggono dal disegno le barre, le frecce, i pallini e la scala. Nessun altro file cambiato.
+- Parte 6, lezioni 11–15 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP6.ts` i dati `DATI_P6C`, l'aiuto `banda` (una freccia larga
+  in scala, sette punti) e le figure `fis-p6-latente` (la curva di riscaldamento di 1 kg da −20 a 120 °C, in scala con l'energia),
+  `-gas` (l'iperbole p = 4000 : V con i rettangoli 20 · 200 e 40 · 100), `-primo` (la scatola del sistema, Q = 15 J, L = 6 J, ΔU = +9 J e
+  le due barre uguali), `-macchina` (la centrale a carbone con le bande in scala) e `-pompa` (la pompa di calore 1 + 2 = 3 kWh, COP = 3);
+  30 chiavi `fis.p6.*` nuove (111 in tutto) e 5 test nuovi in `tests/fisicaP6.test.cjs` (21 in tutto), che rileggono dal disegno la curva,
+  i punti della legge di Boyle, le barre e la larghezza delle bande. Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -947,6 +983,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   serra); OpenStax, Physics, 11.2 « Heat, Specific Heat, and Heat Transfer » (capacità termica, i tre modi, l'irraggiamento senza mezzo);
   OpenStax, Chemistry 2e, 5.2 « Calorimetry » (definizioni, il calorimetro di polistirolo, esempio 5.4). Non trovati e quindi non attribuiti:
   la parola « convezione forzata », il raddoppio della temperatura con il fattore 16, il termosifone, il thermos.
+- Parte 6, lezioni 11–15 (lette per intero il 30.12.2026, e 13.3, 14.3 e 15.1–15.5 rilette per intero prima del carico): OpenStax, College
+  Physics 2e, 14.3 « Phase Change and Latent Heat » (tabella 14.2, 79,8 °C, figura 14.8, esempio 14.4 con il « foam container », il sudore
+  2428 kJ/kg nel testo e 2430 nella nota, i climi umidi sotto i 35,0 °C, la neve, la condensa sul tè freddo, le arance, l'energia ceduta
+  nella solidificazione e nella condensazione), 13.3 « The Ideal Gas Law » (Boyle e Charles, esempi 13.6–13.9,
+  6,02 · 10²³ ed esattamente 6,02214076 · 10²³ dal 2019, 22,4 L, 1,28 kg per m³, circa 90 kg d'aria nel soggiorno, il palloncino in
+  frigorifero), 13.2 (la dilatazione dei gas, citata come ripasso della lezione 605), 14.2 (i calori specifici del ghiaccio, dell'acqua e del vapore), 15.1 « The First
+  Law of Thermodynamics » (segni, esempio 15.1, il corpo umano), 15.2 « … and Some Simple Processes » (W = P · ΔV, tabella 15.2, esempio 15.2,
+  il gas uscito da una bombola più freddo), 15.3 « Introduction to the Second Law … » (le due forme, W = Qh − Qc, esempio 15.3, il 42 %, il
+  motore a quattro tempi), 15.4 « Carnot's Perfect Heat Engine … » (1824, Sadi Carnot 1796–1832, esempio 15.4, circa 35 %, 0,7 volte),
+  15.5 « … Heat Pumps and Refrigerators » (Qh = Qc + W, COP, esempio 15.5 con 5,30 e 4,3 J, i valori 2–4 e 2–6, i climi molto freddi); Ufficio
+  federale di statistica, comunicato del 15.9.2026 « Gebäude- und Wohnungsstatistik 2025 » (PDF letto per intero dopo averlo estratto in
+  locale con pdftotext). Non trovati e quindi non attribuiti: Gay-Lussac, la Florida, il polistirolo della bibita, la griglia calda dietro il
+  frigorifero, il rendimento di un motore d'auto.
 
 ## Test effettuati
 
@@ -1240,10 +1289,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   blocco (9800 con 601–605), 0 errori. Database: migrazione `fisica_p6b_import_temporaneo`, ogni lezione caricata nella tabella provvisoria
   appena finita; testi (md5 34534e7a…), obiettivi e fonti uguali alla copia locale, nessuna fonte senza descrizione, nessun titolo o id
   doppio; righe vecchie con le stesse impronte md5 prima e dopo; dopo: 921 lezioni, 2763 traduzioni, 921 righe di curriculum, 434
-  lesson_meta. La pulizia `fisica_p6b_import_pulizia` ha superato il tempo d'attesa della conferma: tabella e funzione provvisorie sono
-  rimaste (innocue: RLS senza regole, gettone cancellato) e vanno tolte con la conferma dell'utente. Browser (versione web ricostruita):
+  lesson_meta. La pulizia `fisica_p6b_import_pulizia` la prima volta ha superato il tempo d'attesa della conferma ed è stata applicata
+  più tardi lo stesso giorno, dopo il « Continua la parte 6 » dell'utente (to_regclass nullo, 0 funzioni). Browser (versione web ricostruita):
   20/20 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande; schermate guardate (irraggiamento in tedesco,
   conducibilità in inglese).
+- Parte 6, lezioni 11–15 (30 dicembre 2026): `npm run test:math` 1271/1271; costruttore senza problemi per ogni lezione; 4900 prove di
+  `isCorrect` per il blocco (5880 con la 610 ricostruita insieme), 0 errori. Database: migrazione `fisica_p6c_import_temporaneo`, ogni
+  lezione caricata nella tabella provvisoria appena finita (ricaricare una lezione sostituisce le sue righe); md5 dei testi di ogni lezione
+  uguale alla copia locale, nessuna fonte senza descrizione, nessun titolo, id o slot doppio; righe vecchie con le stesse impronte md5 prima e
+  dopo (921 lezioni, 2763 traduzioni, 921 righe di curriculum, 434 lesson_meta); righe nuove uguali alla tabella provvisoria; dopo: 926
+  lezioni, 2778 traduzioni, 926 righe di curriculum, 439 lesson_meta. Pulizia `fisica_p6c_import_pulizia` al primo tentativo (to_regclass
+  nullo, 0 funzioni), gettone cancellato. Browser (versione web ricostruita): 20/20 pagine con ogni riga, la figura, nessun segnaposto o
+  errore e le 35 domande; schermate guardate (curva di riscaldamento e primo principio in italiano, centrale in tedesco, pompa di calore in
+  francese, Boyle in inglese, prima domanda guidata della 611).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

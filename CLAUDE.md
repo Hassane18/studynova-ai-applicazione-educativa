@@ -1069,12 +1069,24 @@ anything that must survive lives here instead.
   irraggiamento » are taken).
   Lessons 606–610 (specific heat and heat capacity, the calorimeter, « La conduzione del calore », « La convezione », « L'irraggiamento »)
   were loaded on 30.12.2026 with `fisica_p6b_import_temporaneo` (after it: 921 lessons, 2763 translations, 921 curriculum rows, 434
-  lesson_meta, old rows' md5 unchanged); the cleanup `fisica_p6b_import_pulizia` timed out waiting for the user's confirmation, so the
-  temporary table and function are still there (harmless, token deleted) until the user confirms. Figures `fis-p6-calorespecifico`,
+  lesson_meta, old rows' md5 unchanged); the cleanup `fisica_p6b_import_pulizia` timed out the first time waiting for the user's
+  confirmation and was applied later the same day (to_regclass null, 0 functions). Figures `fis-p6-calorespecifico`,
   `-calorimetro`, `-conduttori`, `-convezione`, `-irraggiamento` (`DATI_P6B`, `CALORE`, `CALORIMETRO`, `CONDUTTORI`, `CONVEZIONE`,
   `IRRAGGIAMENTO`). Sources: OpenStax College Physics 2e 14.2, 14.4–14.7, Physics 11.2 and Chemistry 2e 5.2, read in full. Formulas with
   a fraction are written with « : » (÷ in English): Q : t = k · A · (T₂ − T₁) : d; German says many books write λ for k. The factor 16
-  at twice the temperature, « convezione forzata » and the radiator are ours, and the lessons say so. Next: block C, 611–615.
+  at twice the temperature, « convezione forzata » and the radiator are ours, and the lessons say so.
+  Lessons 611–615 (« Il calore latente nei passaggi di stato », « I gas e le loro leggi », « Il primo principio della termodinamica »,
+  « Le macchine termiche e il secondo principio », « I frigoriferi e le pompe di calore ») were loaded on 30.12.2026 with
+  `fisica_p6c_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 926 lessons, 2778 translations, 926 curriculum rows,
+  439 lesson_meta, old rows' md5 unchanged). Figures `fis-p6-latente`, `-gas`, `-primo`, `-macchina`, `-pompa` (`DATI_P6C`, the band
+  helper `banda`, `LATENTE`, `GAS`, `PRIMO`, `SCHEMA`). Symbols: work L in Italian and W elsewhere (ΔU = Q − L / Q − W, as in part 5);
+  heat from the hot reservoir Q₁ and to the cold one Q₂ (Qh and Qc in English, as OpenStax); efficiency η; COP (de « Leistungszahl »).
+  Sources: OpenStax College Physics 2e 13.3, 14.2, 14.3, 15.1–15.5 and the FSO press release of 15.9.2026 (building and dwelling
+  statistics 2025: 25 % of residential buildings with a heat pump), read in full, and the cited pages re-read before loading, which
+  corrected five details (OpenStax says « foam container », not polystyrene; the orange growers are not said to be in Florida; tyre
+  pressure is specified for cold tyres; the ideal gas law holds « under most conditions »; the 42 % is the typical coal-station value).
+  OpenStax names Boyle and Charles, not Gay-Lussac, so no lesson names Gay-Lussac. Re-staging one lesson into the token-guarded table
+  replaces its rows. Next: the part 6 review 690.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
