@@ -1067,6 +1067,14 @@ anything that must survive lives here instead.
   (`fonti_p6.py`). Lesson text with « 3/2 » or « 9/5 » is rendered as a stacked fraction, so the browser check compares lines without
   spaces and without the fraction bar. Next: block B, 606–610 (old titles « Calore e temperatura » and « Conduzione, convezione,
   irraggiamento » are taken).
+  Lessons 606–610 (specific heat and heat capacity, the calorimeter, « La conduzione del calore », « La convezione », « L'irraggiamento »)
+  were loaded on 30.12.2026 with `fisica_p6b_import_temporaneo` (after it: 921 lessons, 2763 translations, 921 curriculum rows, 434
+  lesson_meta, old rows' md5 unchanged); the cleanup `fisica_p6b_import_pulizia` timed out waiting for the user's confirmation, so the
+  temporary table and function are still there (harmless, token deleted) until the user confirms. Figures `fis-p6-calorespecifico`,
+  `-calorimetro`, `-conduttori`, `-convezione`, `-irraggiamento` (`DATI_P6B`, `CALORE`, `CALORIMETRO`, `CONDUTTORI`, `CONVEZIONE`,
+  `IRRAGGIAMENTO`). Sources: OpenStax College Physics 2e 14.2, 14.4–14.7, Physics 11.2 and Chemistry 2e 5.2, read in full. Formulas with
+  a fraction are written with « : » (÷ in English): Q : t = k · A · (T₂ − T₁) : d; German says many books write λ for k. The factor 16
+  at twice the temperature, « convezione forzata » and the radiator are ours, and the lessons say so. Next: block C, 611–615.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

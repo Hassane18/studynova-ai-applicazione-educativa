@@ -13,7 +13,7 @@ così una sessione nuova riparte esattamente da qui.
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 6 – Termologia e termodinamica | 15 | 5 di 16 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
+| 6 – Termologia e termodinamica | 15 | 10 di 16 (argomenti 1–10) | 350 | 10 | it fr de en | in corso |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,12 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 6, blocco B: argomenti 6–10 (posizioni 606–610: il calore specifico e la capacità
-termica, il calorimetro e la temperatura di equilibrio, la conduzione, la convezione, l'irraggiamento), poi 611–615 e il ripasso 690.
-I titoli vecchi « Calore e temperatura » (posizione 19) e « Conduzione, convezione, irraggiamento » (posizione 20) esistono già: gli
-argomenti 8–10 hanno bisogno di titoli diversi. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–5.
+**Prossimo punto da sviluppare:** la parte 6, blocco C: argomenti 11–15 (posizioni 611–615: il calore latente nei passaggi di stato,
+i gas e le loro leggi, il primo principio della termodinamica, le macchine termiche e il secondo principio, i frigoriferi e le pompe di
+calore), poi il ripasso 690. Prima controllare i titoli vecchi e quelli della parte 2 (la lezione 208 « I cambiamenti di stato »). La
+migrazione di pulizia `fisica_p6b_import_pulizia` del blocco B aspetta la conferma dell'utente (vedi sotto). Il filtro per capitolo nella
+scheda Esercizi (problema aperto 1) resta da decidere.
+Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–10.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -161,9 +162,14 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 603 | fis-p6-03-equilibrio-termico | L'equilibrio termico | 35 | 35 | fis-p6-equilibrio |
 | 604 | fis-p6-04-dilatazione-solidi | La dilatazione termica dei solidi | 35 | 35 | fis-p6-dilatazione |
 | 605 | fis-p6-05-dilatazione-liquidi | La dilatazione dei liquidi e l'acqua | 35 | 35 | fis-p6-acqua |
+| 606 | fis-p6-06-calore-specifico | Il calore specifico e la capacità termica | 35 | 35 | fis-p6-calorespecifico |
+| 607 | fis-p6-07-calorimetro | Il calorimetro e la temperatura di equilibrio | 35 | 35 | fis-p6-calorimetro |
+| 608 | fis-p6-08-conduzione | La conduzione del calore | 35 | 35 | fis-p6-conduttori |
+| 609 | fis-p6-09-convezione | La convezione | 35 | 35 | fis-p6-convezione |
+| 610 | fis-p6-10-irraggiamento | L'irraggiamento | 35 | 35 | fis-p6-irraggiamento |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 6 finora: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
+Parte 6 finora: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -456,6 +462,25 @@ serbatoio di benzina, l'acqua più densa a 4 °C e lo stagno d'inverno. Simboli:
 barra delle frazioni, altrimenti le segnava mancanti anche se c'erano (verificato con le schermate). Il ghiaccio che galleggia, che
 OpenStax 13.2 non dice, viene dalle lezioni 4 e 15 della parte 2, citate per numero.
 
+Le lezioni 606–610 sono state caricate il 30 dicembre 2026 (fr « La capacité thermique massique et la capacité thermique », « Le
+calorimètre et la température d'équilibre », « La conduction thermique », « La convection », « Le rayonnement thermique »; de « Die
+spezifische Wärmekapazität und die Wärmekapazität », « Das Kalorimeter und die Mischungstemperatur », « Die Wärmeleitung », « Die
+Konvektion », « Die Wärmestrahlung »; en « Specific heat capacity and heat capacity », « The calorimeter and the equilibrium temperature »,
+« Heat conduction », « Convection », « Thermal radiation »). Gli argomenti 8–10 hanno titoli nuovi perché « Calore e temperatura » e
+« Conduzione, convezione, irraggiamento » appartengono alle lezioni vecchie 19 e 20. Contenuti: Q = m · c · ΔT con la tabella 14.1 di
+OpenStax, la capacità termica C = m · c (Physics 11.2), la pentola con l'acqua dell'esempio 14.1; il calorimetro di polistirolo di
+OpenStax Chemistry 5.2, « ceduto = ricevuto », la media pesata con m · c, la pentola a 150 °C che arriva a 59,1 °C (esempio 14.3) e il
+metallo riconosciuto come rame (Chemistry, esempio 5.4); la conduzione con Q : t = k · A · (T₂ − T₁) : d, la tabella 14.3, la borsa frigo
+(13,3 W, 3,44 kg di ghiaccio) e la piastrella che sembra fredda; la convezione naturale e forzata, il giro dell'aria in una casa, l'aria
+che isola solo se ferma (doppi vetri di circa 1 cm), il vento a 15,0 m/s come −18 °C e la casa dell'esempio 14.7 (4,64 kW);
+l'irraggiamento nel vuoto, l'infrarosso, P = σ · e · A · T⁴, le emissività, il nero e il bianco, la persona dell'esempio 14.9 (99 W).
+Simboli: c calore specifico (fr « capacité thermique massique », de « spezifische Wärmekapazität », en « specific heat »), C capacità
+termica; la conducibilità è k come in OpenStax, e la lezione tedesca dice che molti libri scrivono λ. Le formule con frazione sono scritte
+con « : » (÷ in inglese), come nelle parti precedenti. « Convezione forzata » è un termine nostro (OpenStax dice solo « forced-air
+furnace »); il fattore 16 a temperatura doppia è un conto nostro con la legge (OpenStax non lo scrive); il termosifone della figura della
+convezione è un nostro disegno. Due pagine di OpenStax non sono concordi sui freni del camion (9,2 °C contro 91,9 °C), quindi l'esempio non
+è stato usato. Per il calore latente del ghiaccio della borsa frigo la lezione 608 rimanda alla lezione 11.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -654,6 +679,11 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `controllata` di `tests/misure.test.cjs`, 37 chiavi `fis.p6.*` nel dizionario e `tests/fisicaP6.test.cjs` (11 test: velocità che crescono
   con √T, le due scale del termometro, le due curve con media 50 °C, le sbarre lunghe α · 1 m · 100 °C, il serbatoio e lo stagno, le
   parole e le scritte nelle quattro lingue). Nessun altro file cambiato.
+- Parte 6, lezioni 6–10 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP6.ts` i dati `DATI_P6B` e le figure `fis-p6-calorespecifico`
+  (sei barre ΔT = 4186 J : c), `-calorimetro` (la pentola di OpenStax, 59,1 °C, due barre uguali di circa 40,9 kJ), `-conduttori` (dieci
+  conducibilità su una scala per potenze di dieci, 46 punti per potenza), `-convezione` (la stanza con il termosifone e il giro dell'aria),
+  `-irraggiamento` (Sole, Terra e le barre × 1 e × 16); 44 chiavi `fis.p6.*` nuove (81 in tutto) e 5 test nuovi in
+  `tests/fisicaP6.test.cjs` (16 in tutto), che rileggono dal disegno le barre, le frecce, i pallini e la scala. Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -910,6 +940,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   OpenStax, Physics (scuola superiore), 11.1 « Temperature and Thermal Energy » (energia interna, energia termica, lo zero assoluto, la
   gomma strofinata). Non trovati in queste pagine, quindi non attribuiti: le termocoppie, il ghiaccio che galleggia (preso dalla parte 2),
   il pavimento di piastrelle e la moquette.
+- Parte 6, lezioni 6–10 (lette per intero il 30.12.2026): OpenStax, College Physics 2e, 14.2 « Temperature Change and Heat Capacity »
+  (Q = m · c · ΔT, tabella 14.1, esempi 14.1 e 14.3, la domanda dei 25 kJ, l'esperimento della sabbia e dell'acqua), 14.4 « Heat Transfer
+  Methods », 14.5 « Conduction » (tabella 14.3, esempi 14.5 e 14.6, la piastrella e il tappeto), 14.6 « Convection » (la casa, la pentola,
+  il vento, i doppi vetri, esempio 14.7), 14.7 « Radiation » (Stefan-Boltzmann, emissività, il nero e il bianco, esempio 14.9, l'effetto
+  serra); OpenStax, Physics, 11.2 « Heat, Specific Heat, and Heat Transfer » (capacità termica, i tre modi, l'irraggiamento senza mezzo);
+  OpenStax, Chemistry 2e, 5.2 « Calorimetry » (definizioni, il calorimetro di polistirolo, esempio 5.4). Non trovati e quindi non attribuiti:
+  la parola « convezione forzata », il raddoppio della temperatura con il fattore 16, il termosifone, il thermos.
 
 ## Test effettuati
 
@@ -1199,6 +1236,14 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   locale; dopo: 916 lezioni, 2748 traduzioni, 916 righe di curriculum, 429 lesson_meta. Browser (versione web ricostruita): 20/20 pagine
   con ogni riga, la figura, nessun segnaposto o errore e le 35 domande; schermate guardate (le frazioni impilate della 601 e della 602,
   lo stagno in francese, la prima domanda guidata in inglese).
+- Parte 6, lezioni 6–10 (30 dicembre 2026): `npm run test:math` 1266/1266; costruttore senza problemi; 4900 prove di `isCorrect` per il
+  blocco (9800 con 601–605), 0 errori. Database: migrazione `fisica_p6b_import_temporaneo`, ogni lezione caricata nella tabella provvisoria
+  appena finita; testi (md5 34534e7a…), obiettivi e fonti uguali alla copia locale, nessuna fonte senza descrizione, nessun titolo o id
+  doppio; righe vecchie con le stesse impronte md5 prima e dopo; dopo: 921 lezioni, 2763 traduzioni, 921 righe di curriculum, 434
+  lesson_meta. La pulizia `fisica_p6b_import_pulizia` ha superato il tempo d'attesa della conferma: tabella e funzione provvisorie sono
+  rimaste (innocue: RLS senza regole, gettone cancellato) e vanno tolte con la conferma dell'utente. Browser (versione web ricostruita):
+  20/20 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande; schermate guardate (irraggiamento in tedesco,
+  conducibilità in inglese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
