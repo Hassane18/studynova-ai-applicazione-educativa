@@ -909,7 +909,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   media (3/2) · k · T, esempio 13.10 con 511 m/s) e 14.1 « Heat » (definizione del calore, calore e lavoro, Joule, 1 kcal = 4186 J);
   OpenStax, Physics (scuola superiore), 11.1 « Temperature and Thermal Energy » (energia interna, energia termica, lo zero assoluto, la
   gomma strofinata). Non trovati in queste pagine, quindi non attribuiti: le termocoppie, il ghiaccio che galleggia (preso dalla parte 2),
-  la scrivania di piastrelle e la moquette.
+  il pavimento di piastrelle e la moquette.
 
 ## Test effettuati
 
