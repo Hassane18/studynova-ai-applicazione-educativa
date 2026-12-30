@@ -12,7 +12,7 @@ così una sessione nuova riparte esattamente da qui.
 | 2 – La materia e le sue proprietà | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 17 + 1 riusata | it fr de en | completata |
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
-| 5 – Lavoro, energia e potenza | 15 | 15 di 16 (argomenti 1–15) | 525 | 15 | it fr de en | in corso |
+| 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 0 | 0 | 0 | – | da fare |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 5 (posizione 590, `fis-p5-90-ripasso`), come i ripassi delle parti
-1–4: mappa dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio svolto che unisce più blocchi e un test di 35
-domande, senza fatti nuovi e con le fonti distinte delle lezioni 501–515. Poi la parte 6. Il filtro per capitolo nella scheda Esercizi
-(problema aperto 1) resta da decidere con l'utente.
-Le parti 1, 2, 3 e 4 sono complete: 21 + 16 + 21 + 21 lezioni, ripassi compresi. Della parte 5 sono caricate le lezioni 1–15; manca il ripasso.
+**Prossimo punto da sviluppare:** la parte 6, « Termologia e termodinamica » (posizioni 601–615, ripasso 690). Prima di
+scrivere i titoli, controllare nel curriculum che non esistano già fra le 26 lezioni vecchie di fisica (indice unico su materia e
+titolo) e che non ripetano le lezioni 209 « Temperatura e calore » e 208 « I cambiamenti di stato » della parte 2: la parte 6 le cita e
+va oltre. Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere con l'utente.
+Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi.
 
 ### Lezioni caricate (database, 4 lingue)
 
@@ -147,8 +147,9 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 513 | fis-p5-13-leva-momento | La leva e il momento di una forza | 35 | 35 | fis-p5-leva |
 | 514 | fis-p5-14-carrucole | Le carrucole | 35 | 35 | fis-p5-carrucole |
 | 515 | fis-p5-15-piano-inclinato-macchina | Il piano inclinato come macchina semplice | 35 | 35 | fis-p5-rampa |
+| 590 | fis-p5-90-ripasso | Ripasso e test finale della parte 5 | 35 | 35 | fis-p5-mappa (+ 8 figure delle lezioni) |
 
-Parte 5 finora: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
+Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -414,6 +415,16 @@ del lavoro, poi l'attrito (500 N, 5 m, 1 m, 125 N, 80 % nella figura), cuneo e v
 tornanti e l'esercizio di OpenStax con la rampa di 5 m e 2 m (la pagina pone la domanda senza dare la soluzione: la prima stesura
 diceva « come trova OpenStax » e fu corretta).
 
+Il ripasso della parte 5 (posizione 590, caricato il 30 dicembre 2026; fr « Révision et test final de la partie 5 », de « Repetition
+und Schlusstest von Teil 5 », en « Review and final test of part 5 ») segue i ripassi delle parti 1–4: 28 righe con la mappa
+`fis-p5-mappa` (sei blocchi: lavoro 1–2, forme di energia 3–6, conservazione 7–9, potenza e rendimento 10–11, macchine e leve 12–13,
+carrucole e rampe 14–15), un riassunto per blocco con tre figure delle lezioni (`fis-p5-cinetica`, `-meccanica`, `-leva`), formulario,
+unità, glossario in due righe, un esempio svolto che unisce quattro blocchi (la cassa di 60 kg spinta con 200 N lungo una rampa di
+4 m fino a 1,2 m: 720 J utili, 800 J fatti, 90 %, 180 N ideali, 100 W) e un test di 35 domande; le cinque guidate riusano le figure
+`fis-p5-potenziale`, `-scivolo`, `-potenza`, `-flusso` e `-carrucole` e chiedono un passo in più di quello che la figura scrive. Nessun
+fatto nuovo: le sue 13 fonti sono le pagine distinte citate dalle lezioni 501–515, nell'ordine in cui compaiono. Alla rilettura una
+frase del glossario che diceva che l'attrito « produce » energia termica fu corretta in « trasforma l'energia meccanica in ».
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -603,6 +614,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `tests/fisicaP5.test.cjs` (21 in tutto), che rileggono dal disegno le larghezze dei nastri, i bracci e gli spostamenti della leva,
   le funi che tengono il carico e la rampa. Il lavoro del 26.12 andò perso con un cambio del contenitore cloud prima del salvataggio
   e fu rifatto il 30.12 (salvataggio 8ea76d1). Nessun altro file cambiato.
+- Ripasso della parte 5 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP5.ts` la mappa `fis-p5-mappa` (costante `MAPPA_P5`,
+  disegnata come le mappe delle parti 1–4), 14 chiavi `fis.p5.*` nuove (102 in tutto), un test nuovo in `tests/fisicaP5.test.cjs`
+  (22 in tutto) che rilegge blocchi, lezioni, riquadri e raggi dal disegno.
 
 ## Fonti consultate (verificate online)
 
@@ -1128,6 +1142,12 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   di prova non esiste più): 20/20 pagine (5 lezioni × 4 lingue) con ogni riga del testo, la figura e nessun segnaposto o errore
   JavaScript, e la scheda Esercizi con tutte le 35 domande di ogni lezione; schermate guardate (511 it, figure della 513 in tedesco e
   della 514 in inglese, esercizi della 512 in francese).
+- Ripasso della parte 5 (30 dicembre 2026): `npm run test:math` 1250/1250; costruttore senza problemi (accetta ora anche il formato
+  dei ripassi, 28 righe con la mappa alla riga 5); 980 prove di `isCorrect` per il ripasso, 0 errori. Database: migrazioni
+  `fisica_p5d_import_temporaneo` / `_pulizia` (pulizia al primo tentativo), righe vecchie con le stesse impronte md5 prima e dopo,
+  testo, esercizi, obiettivi e 13 fonti uguali alla copia locale; dopo: 911 lezioni, 2733 traduzioni, 911 righe di curriculum, 424
+  lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le 5 figure del testo, nessun segnaposto o errore, e le
+  35 domande nella scheda Esercizi; schermate guardate (mappa in francese, prima domanda guidata in tedesco).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

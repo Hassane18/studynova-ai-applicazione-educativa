@@ -1049,7 +1049,13 @@ anything that must survive lives here instead.
   container change; the final insert copies from it. The browser check renders the real web build with a fake session and the
   database answers served from the local copy (`page.route`), because lessons are readable only by logged-in users and the test
   account no longer exists. The private `.env` was recreated from the Supabase connection (publishable key, never printed or
-  committed; `.gitignore` covers it). Next: the part 5 review `fis-p5-90-ripasso` (position 590).
+  committed; `.gitignore` covers it).
+  The part 5 review `fis-p5-90-ripasso` (position 590, 30 December 2026, migrations `fisica_p5d_import_temporaneo` / `_pulizia`, cleanup
+  passed first time; after it: 911 lessons, 2733 translations, 911 curriculum rows, 424 lesson_meta, old rows' md5 unchanged) mirrors the
+  part 1–4 reviews: map `fis-p5-mappa` (`MAPPA_P5`, six blocks 1–2, 3–6, 7–9, 10–11, 12–13, 14–15), 28 body lines, a 35-question test
+  whose guided questions reuse lesson figures; no new facts, its 13 sources are the distinct pages cited by lessons 501–515. The scratchpad
+  builder accepts a `ripasso` flag (28 lines, map on line 5). Part 5 is complete. Next: part 6 « Termologia e termodinamica » (positions
+  601–615, review 690); check old titles first, and build on part 2 lessons 208–209.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
