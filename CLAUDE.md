@@ -1094,6 +1094,19 @@ anything that must survive lives here instead.
   part 7 « Onde e suono » (14 topics, positions 701–714, review 790): its topic list is NOT written anywhere (lost like part 6's), so
   propose one to the user and get it approved first. The scratchpad `fis/figure.json` (the builder's list of known figures) must be
   rebuilt after `require('.math-build/geometry/figureSvg.js')`, which registers every figure; `figure.js` alone gives an empty list.
+  Part 7 « Onde e suono » (fr « Partie 7 – Ondes et son », de « Teil 7 – Wellen und Schall », en « Part 7 – Waves and sound », chapter
+  « 14. … », curriculum school year 11 like the old sound lesson): lessons 701–705 (oscillations: period and frequency; the pendulum and the
+  spring; what a wave is; transverse and longitudinal waves; wavelength, frequency and wave speed) were loaded on 30.12.2026 with
+  `fisica_p7a_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 932 lessons, 2796 translations, 932 curriculum rows, 445
+  lesson_meta, old rows' md5 unchanged). Figures in the NEW file `figureFisicaP7.ts` (`DATI_P7A`, keys `fis.p7.*`, test
+  `tests/fisicaP7.test.cjs`, prefixes in `controllata`): `fis-p7-periodo`, `-pendolo-molla`, `-onda`, `-trasversale`, `-lunghezza` (OpenStax
+  example 16.8, λ = 10 m, T = 5 s, v = 2 m/s). Symbols: T, f in Hz, amplitude A (OpenStax writes X, the lessons say so), λ, v (German notes
+  that many books write c; French « célérité »), spring constant k (D in German). Square-root formulas are written T = 2π · √(L : g); the
+  Python checks use ** 0.5 and π written out, since the builder's eval allows only round/abs/min/max. Sources: OpenStax College Physics 2e
+  16.2, 16.3, 16.4, 16.5, 16.9, read in full and re-read before loading (every attributed sentence confirmed; the « push felt in the sea is
+  energy » holds « far from the shore », and lesson 703 now says so; 16.9 does not say whether P or S waves are faster). The old sound lesson
+  « Il suono e la sua propagazione » (340 m/s in air, 1500 m/s in water, 20–20 000 Hz) is quoted by title. Next: block B, 706–710; the old
+  lessons at positions 21–23 hold the natural titles on reflection, refraction and sound.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

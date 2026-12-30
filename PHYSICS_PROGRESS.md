@@ -14,16 +14,18 @@ così una sessione nuova riparte esattamente da qui.
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
+| 7 – Onde e suono | 14 | 5 di 15 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 7 « Onde e suono » (posizioni 701–714, ripasso 790), con l'elenco approvato dall'utente il
-30.12.2026 (vedi sotto). Prima di scrivere controllare nel curriculum i titoli delle lezioni vecchie sulle onde e sul suono. Il filtro per
-capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
+**Prossimo punto da sviluppare:** la parte 7 « Onde e suono », blocco B: argomenti 6–10 (posizioni 706–710: riflessione e rifrazione,
+interferenza e diffrazione, onde stazionarie e risonanza, il suono come onda di pressione, la velocità del suono), poi 711–714 e il ripasso
+790. Le lezioni vecchie « Il suono e la sua propagazione » (posizione 23), « La luce e la riflessione » (21) e « La rifrazione e le lenti »
+(22) hanno già i titoli naturali: le lezioni nuove ne useranno altri e le citeranno. Il filtro per capitolo nella scheda Esercizi
+(problema aperto 1) resta da decidere.
 Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
@@ -178,9 +180,15 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 614 | fis-p6-14-macchine-termiche | Le macchine termiche e il secondo principio | 35 | 35 | fis-p6-macchina |
 | 615 | fis-p6-15-pompe-di-calore | I frigoriferi e le pompe di calore | 35 | 35 | fis-p6-pompa |
 | 690 | fis-p6-90-ripasso | Ripasso e test finale della parte 6 | 35 | 35 | fis-p6-mappa (+ 8 figure delle lezioni) |
+| 701 | fis-p7-01-oscillazioni | Il moto oscillatorio: periodo e frequenza | 35 | 35 | fis-p7-periodo |
+| 702 | fis-p7-02-pendolo-molla | Il pendolo e la molla che oscilla | 35 | 35 | fis-p7-pendolo-molla |
+| 703 | fis-p7-03-onde | Che cos'è un'onda: energia che viaggia senza trasportare materia | 35 | 35 | fis-p7-onda |
+| 704 | fis-p7-04-trasversali-longitudinali | Onde trasversali e onde longitudinali | 35 | 35 | fis-p7-trasversale |
+| 705 | fis-p7-05-velocita-onde | Lunghezza d'onda, frequenza e velocità di un'onda | 35 | 35 | fis-p7-lunghezza |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
+Parte 7, fin qui: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -529,6 +537,25 @@ fondo e convezione nell'acqua; con 2000 W circa 335 s) e un test di 35 domande; 
 fonti sono le pagine distinte citate dalle lezioni 601–615, nell'ordine in cui compaiono. La prima stesura superava 8000 caratteri in
 it, fr e de: sono state accorciate le stesse frasi nelle quattro lingue.
 
+La parte 7 « Onde e suono » (fr « Partie 7 – Ondes et son », de « Teil 7 – Wellen und Schall », en « Part 7 – Waves and sound »,
+capitolo « 14. … », anno scolastico 11 come la lezione vecchia sul suono). Lezioni 1–5 (posizioni 701–705, caricate il 30 dicembre 2026):
+fr « Le mouvement oscillatoire : période et fréquence », « Le pendule et le ressort qui oscille », « Qu'est-ce qu'une onde ? De l'énergie qui
+voyage sans transporter de matière », « Ondes transversales et ondes longitudinales », « Longueur d'onde, fréquence et vitesse d'une onde »;
+de « Die Schwingung: Periodendauer und Frequenz », « Das Fadenpendel und das Federpendel », « Was ist eine Welle? Energie, die sich ohne
+Materie ausbreitet », « Transversalwellen und Longitudinalwellen », « Wellenlänge, Frequenz und Geschwindigkeit einer Welle »; en « Oscillating
+motion: period and frequency », « The pendulum and the oscillating spring », « What is a wave? Energy that travels without carrying matter »,
+« Transverse waves and longitudinal waves », « Wavelength, frequency and wave speed ». Simboli: periodo T, frequenza f in hertz, ampiezza A
+(OpenStax scrive X, e le lezioni lo dicono), lunghezza d'onda λ, velocità v (in tedesco si dice che molti libri scrivono c; in francese
+« célérité »); costante della molla k, D in tedesco come nella parte 4; periodo « Periodendauer » in tedesco; creste e valli = crêtes / creux
+= Wellenberge / Wellentäler = crests / troughs; compressioni e rarefazioni = compressions / raréfactions = Verdichtungen / Verdünnungen =
+compressions / rarefactions; la ola è « La-Ola-Welle » in tedesco e « Mexican wave » in inglese. Le formule con la radice sono scritte
+T = 2π · √(L : g) e T = 2π · √(m : k) (÷ in inglese); gli esercizi chiedono di usare la calcolatrice e i controlli in Python usano ** 0.5 e
+π scritto per esteso. Le lezioni citano per titolo le lezioni vecchie: parte 1, lezioni 10 e 20; parte 3, lezione 7 (il pendolo di 0,75 s);
+parte 4, lezione 8 (Hooke); parte 5, lezione 6 (l'energia elastica); parte 6, lezione 10 (le onde elettromagnetiche); « Il suono e la sua
+propagazione » (340 m/s nell'aria, 1500 m/s nell'acqua, da 20 a 20 000 Hz). Rileggendo le pagine prima del carico (tutte le frasi attribuite
+confermate) è stata aggiunta una precisazione: OpenStax dice che la spinta sentita in mare è energia « lontano dalla riva », e la lezione 703
+ora lo dice; la pagina 16.9 non dice quale fra onde P e S sia più veloce, e le lezioni non lo dicono.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -741,6 +768,17 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Ripasso della parte 6 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP6.ts` i dati `MAPPA_P6` e la figura `fis-p6-mappa` (sei
   riquadri attorno all'ellisse « Parte 6 », come `fis-p5-mappa`); 14 chiavi `fis.p6.*` nuove (125 in tutto) e un test nuovo in
   `tests/fisicaP6.test.cjs` (22 in tutto) che rilegge la mappa dal disegno. Nessun altro file cambiato.
+- Parte 7, lezioni 1–5 (30 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP7.ts` (dati `DATI_P7A`, aiuti `posizioneOscillazione`,
+  `periodoPendolo`, `periodoMolla`, `zigzag`, `quotaOnda`, `puntoCorda`, `spire`, `quotaGabbiano`; figure `fis-p7-periodo`, il grafico
+  x = 2 cm · cos(2π · t : 2 s) con T e A segnati; `-pendolo-molla`, il pendolo di 1 m a 12° e il corpo di 1 kg su una molla con k = 100 N/m
+  spostato fino a +A; `-onda`, la stessa onda in tre istanti a un quarto di periodo con il tappo fermo sulla sua verticale; `-trasversale`,
+  la corda e la molla con compressioni e rarefazioni; `-lunghezza`, l'onda dell'esempio 16.8 di OpenStax con λ = 10 m e v = 2 m/s), collegato
+  con una riga d'importazione in `Figura.tsx` e in `figureSvg.ts`; il file e `tests/fisicaP7.test.cjs` aggiunti alle due liste di
+  `test:math` in `package.json`; i prefissi `fis-p7-` / `es-fis-p7-` in `controllata` di `tests/misure.test.cjs`; 30 chiavi `fis.p7.*` nel
+  dizionario. I 12 test rileggono dal disegno la curva (scala dai numeri degli assi), il filo e la pallina, la molla e la freccia verso
+  l'equilibrio, le creste delle tre righe che avanzano di λ : 4 e il tappo con alzate +A, 0, −A, le spire più fitte dove sta la scritta della
+  compressione, λ con la scala dell'asse; più le parole nelle quattro lingue, le sovrapposizioni, i contorni, i colori pieni e il bordo della
+  figura. Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -1018,6 +1056,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   locale con pdftotext). Non trovati e quindi non attribuiti: Gay-Lussac, la Florida, il polistirolo della bibita, la griglia calda dietro il
   frigorifero, il rendimento di un motore d'auto.
 - Ripasso della parte 6: nessuna fonte nuova; le 21 fonti sono quelle delle lezioni 601–615.
+- Parte 7, lezioni 1–5 (lette per intero il 30 dicembre 2026 e rilette prima del carico): OpenStax, College Physics 2e, 16.2 « Period and
+  Frequency in Oscillations » (moto periodico, T, f, hertz, f = 1 : T, esempio 16.3 con gli ultrasuoni di 0,400 µs e il do centrale di
+  264 Hz, 3,79 ms), 16.3 « Simple Harmonic Motion » (forza che segue Hooke, ampiezza X, T = 2π · √(m : k), nessuna dipendenza
+  dall'ampiezza, esempio 16.4 con l'auto di 900 kg, 1,36 Hz e 0,738 s, il trampolino, la corda di chitarra, la biglia nella scodella, il
+  banjo), 16.4 « The Simple Pendulum » (sotto circa 15°, T = 2π · √(L : g), indipendente dalla massa, esempio 16.5 con 75,000 cm, 1,7357 s e
+  9,8281 m/s², le masse di 10 e 100 kg, gli orologi, le carte di g per le placche e il petrolio), 16.5 « Energy and the Simple Harmonic
+  Oscillator » (energia che passa avanti e indietro, somma costante, vmax = X · √(k : m)) e 16.9 « Waves » (disturbo che si propaga, onda
+  semplice periodica, λ, vw = f · λ per tutte le onde, ampiezza indipendente dalla velocità, esempio 16.8 del gabbiano, l'idea sbagliata
+  dell'acqua che corre, onde trasversali o di taglio e longitudinali o di compressione, la molla, corde e luce trasversali, suono nei fluidi
+  longitudinale, onde dell'acqua combinate, onde P e S a velocità diverse, la corda di chitarra e il foglio, il sasso, l'altoparlante, le onde
+  radio, il tappo nella ciotola). La lezione 703 riusa la voce già presente di OpenStax 14.7 (onde elettromagnetiche senza mezzo). Non trovato
+  e quindi non detto: quale fra onde P e S sia più veloce.
 
 ## Test effettuati
 
@@ -1330,6 +1380,16 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   stesse impronte md5 prima e dopo (926 lezioni, 2778 traduzioni, 926 righe di curriculum, 439 lesson_meta); dopo: 927 lezioni, 2781
   traduzioni, 927 righe di curriculum, 440 lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le figure, nessun
   segnaposto o errore e le 35 domande; schermate guardate (mappa in italiano, prima domanda guidata in inglese).
+- Parte 7, lezioni 1–5 (30 dicembre 2026): `npm run test:math` 1284/1284 (12 test nuovi in `tests/fisicaP7.test.cjs`, passati al primo
+  colpo); figure guardate nelle quattro lingue su fogli di prova (una freccia spostata accanto alla formula, l'etichetta 12° messa a mano
+  fuori dall'arco, le scritte di compressione e rarefazione rimesse dove le spire sono davvero più fitte e più rade). Costruttore senza
+  problemi per ogni lezione; 980 prove di `isCorrect` per lezione, 0 errori. Database: migrazioni `fisica_p7a_import_temporaneo` / `_pulizia`
+  (pulizia al primo tentativo, gettone cancellato); ogni lezione caricata nella tabella provvisoria appena finita, md5 uguali alla copia locale
+  (0c661d39…, 94ba1bc8…, b958785f…, 3f5301c3…, 4830ff14…), 15 fonti di cui nessuna senza descrizione, nessun titolo, id, slot o posizione
+  doppi; righe vecchie con le stesse impronte md5 prima e dopo (927 lezioni, 2781 traduzioni, 927 righe di curriculum, 440 lesson_meta); righe
+  nuove uguali alla tabella provvisoria (8b78fa51…); dopo: 932 lezioni, 2796 traduzioni, 932 righe di curriculum, 445 lesson_meta, anno
+  scolastico 11. Browser (versione web ricostruita): 20/20 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande;
+  schermate guardate (pendolo e molla in tedesco, prima domanda guidata della 701 in tedesco).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
