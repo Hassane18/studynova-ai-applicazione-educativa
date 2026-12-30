@@ -21,9 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 7 « Onde e suono » (14 argomenti, posizioni 701–714, ripasso 790). L'elenco dei suoi 14
-argomenti NON è scritto in questo file (come per la parte 6, l'originale del 24.12 è andato perso): prima di scrivere bisogna proporre un
-elenco all'utente e farlo approvare, poi controllare nel curriculum i titoli delle lezioni vecchie sulle onde e sul suono. Il filtro per
+**Prossimo punto da sviluppare:** la parte 7 « Onde e suono » (posizioni 701–714, ripasso 790), con l'elenco approvato dall'utente il
+30.12.2026 (vedi sotto). Prima di scrivere controllare nel curriculum i titoli delle lezioni vecchie sulle onde e sul suono. Il filtro per
 capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
 
@@ -34,6 +33,13 @@ conduzione, convezione, irraggiamento). Il 30 dicembre 2026 l'utente ha approvat
 6 calore specifico e capacità termica; 7 calorimetro e temperatura di equilibrio; 8 conduzione; 9 convezione; 10 irraggiamento;
 11 calore latente nei passaggi di stato; 12 i gas e le loro leggi; 13 primo principio della termodinamica; 14 macchine termiche e
 secondo principio; 15 frigoriferi e pompe di calore.
+
+**Gli argomenti della parte 7 « Onde e suono ».** Anche questo elenco originale era andato perso; il 30 dicembre 2026 l'utente ha approvato
+questo: 1 il moto oscillatorio: periodo e frequenza; 2 il pendolo e la molla che oscilla; 3 che cos'è un'onda: energia che viaggia senza
+trasportare materia; 4 onde trasversali e onde longitudinali; 5 lunghezza d'onda, frequenza e velocità (v = λ · f); 6 riflessione e
+rifrazione delle onde; 7 interferenza e diffrazione; 8 onde stazionarie e risonanza; 9 il suono, un'onda di pressione; 10 la velocità del
+suono; 11 altezza, intensità e timbro; 12 i decibel e la protezione dell'udito; 13 l'eco e gli ultrasuoni (sonar, ecografia); 14 l'effetto
+Doppler; poi il ripasso 790.
 
 ### Lezioni caricate (database, 4 lingue)
 
