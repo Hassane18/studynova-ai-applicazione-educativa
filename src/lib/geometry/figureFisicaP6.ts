@@ -405,3 +405,179 @@ export const xConduttore = (k: number): number => d1(CONDUTTORI.x0 + (Math.log10
   });
   registra('fis-p6-conduttori', fig(400, fondo + 8, prims, 'fis.p6.conduttoriDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–15 (posizioni 611–615)
+// ---------------------------------------------------------------------------
+
+// Fonti: OpenStax, College Physics 2e, 14.3 (Q = m · Lf e Q = m · Lv; per l'acqua Lf = 334 kJ/kg e Lv = 2256 kJ/kg; la
+// figura 14.8, temperatura contro energia data, con i lunghi tratti fermi a 0 °C e a 100 °C) e 14.2 (tabella 14.1: ghiaccio
+// 2090, acqua 4186, vapore a 100 °C 2020 J/(kg · °C) a pressione costante); 15.1 (esempio 15.1: in tutto entrano 15,00 J di
+// calore ed escono 6,00 J di lavoro, quindi ΔU = 9,00 J); 15.3 (esempio 15.3: una centrale a carbone in un giorno prende
+// 2,50 · 10¹⁴ J, ne cede 1,48 · 10¹⁴ J all'ambiente e fa 1,02 · 10¹⁴ J di lavoro, rendimento 40,8 %); 15.5 (Q₁ = Q₂ + L; i COP
+// delle pompe di calore vanno da circa 2 a 4). La siringa della legge di Boyle e la pompa con COP = 3 sono esempi nostri.
+export const DATI_P6C = {
+  latente: { da: -20, a: 120, cGhiaccio: 2090, lf: 334, cAcqua: 4186, lv: 2256, cVapore: 2020, pxKJ: 0.1, pxGrado: 1.2 },
+  gas: { pV: 4000, punti: [10, 20, 40], vMax: 50, pxML: 6, pxKPa: 0.4 },
+  primo: { q: 15, l: 6, pxJ: 14 },
+  macchina: { q1: 2.5, l: 1.02, q2: 1.48, px: 4 },
+  pompa: { l: 1, q2: 2, q1: 3, px: 5 },
+};
+
+// Una freccia larga (una « banda »), con la larghezza in proporzione all'energia: un poligono con la punta.
+export function banda(da: Punto, a: Punto, largo: number, riempi: Tinta, bordo: Tinta): Prim {
+  const L = Math.hypot(a.x - da.x, a.y - da.y);
+  const ux = (a.x - da.x) / L, uy = (a.y - da.y) / L;
+  const nx = -uy, ny = ux;
+  const punta = Math.min(14, L / 2);
+  const m = largo / 2, t = largo / 2 + 6;
+  const q = (s: number, n: number): Punto => P(d1(da.x + ux * s + nx * n), d1(da.y + uy * s + ny * n));
+  return { t: 'poly', punti: [q(0, -m), q(L - punta, -m), q(L - punta, -t), q(L, 0), q(L - punta, t), q(L - punta, m), q(0, m)], riempi, bordo, spessore: 1.2, chiusa: true };
+}
+
+// Il calore latente: 1 kg di ghiaccio a −20 °C riceve calore fino a diventare vapore a 120 °C. Sull'asse orizzontale il
+// calore dato, in scala (0,1 punti per kJ); sull'asse verticale la temperatura (1,2 punti per grado). I due tratti fermi
+// sono la fusione (334 kJ) e l'ebollizione (2256 kJ): quasi tre quarti di tutto il calore servono a far bollire l'acqua.
+export const LATENTE = { x0: 60, yBase: 196, asse: 204 };
+export function puntiLatente(): { q: number; t: number }[] {
+  const { da, a, cGhiaccio, lf, cAcqua, lv, cVapore } = DATI_P6C.latente;
+  const q1 = (cGhiaccio * (0 - da)) / 1000;
+  const q2 = q1 + lf;
+  const q3 = q2 + (cAcqua * 100) / 1000;
+  const q4 = q3 + lv;
+  const q5 = q4 + (cVapore * (a - 100)) / 1000;
+  return [{ q: 0, t: da }, { q: q1, t: 0 }, { q: q2, t: 0 }, { q: q3, t: 100 }, { q: q4, t: 100 }, { q: q5, t: a }];
+}
+{
+  const { da, pxKJ, pxGrado } = DATI_P6C.latente;
+  const { x0, yBase, asse } = LATENTE;
+  const X = (q: number): number => d1(x0 + q * pxKJ);
+  const Y = (t: number): number => d1(yBase - (t - da) * pxGrado);
+  const pt = puntiLatente();
+  const prims: Prim[] = [];
+  prims.push(freccia(P(x0, asse), P(384, asse), 'base', 1.4));
+  prims.push(freccia(P(x0, asse), P(x0, 16), 'base', 1.4));
+  for (const t of [-20, 0, 50, 100]) {
+    prims.push(segmento(P(x0 - 4, Y(t)), P(x0, Y(t)), 'base', 1.2));
+    prims.push(scritta(x0 - 8, Y(t), t < 0 ? `−${-t}` : String(t), { corpo: 10, peso: 'normale', ancora: 'fine' }));
+  }
+  for (const q of [0, 1000, 2000, 3000]) {
+    prims.push(segmento(P(X(q), asse), P(X(q), asse + 4), 'base', 1.2));
+    prims.push(scritta(X(q), asse + 13, String(q), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(x0 + 6, 12, '', { chiave: 'fis.p6.temperaturaC', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(384, asse + 28, '', { chiave: 'fis.p6.caloreKJ', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(x0, Y(100)), P(X(pt[3].q), Y(100)), 'tenue', 1, true));
+  prims.push({ t: 'poly', punti: pt.map((p) => P(X(p.q), Y(p.t))), bordo: 'rosso', spessore: 2.4, chiusa: false });
+  prims.push(scritta(X(pt[2].q) + 3, Y(0) + 14, '', { chiave: 'fis.p6.fonde334', corpo: 10, ancora: 'inizio' }));
+  prims.push(scritta(X(pt[2].q) + 30, Y(55), '', { chiave: 'fis.p6.acqua', corpo: 10, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta((X(pt[3].q) + X(pt[4].q)) / 2, Y(100) + 14, '', { chiave: 'fis.p6.bolle2256', corpo: 10 }));
+  prims.push(scritta(X(pt[4].q) - 8, Y(118), '', { chiave: 'fis.p6.vapore', corpo: 10, ancora: 'fine' }));
+  registra('fis-p6-latente', fig(400, 240, prims, 'fis.p6.latenteDid'));
+}
+
+// La legge di Boyle: una siringa chiusa, a temperatura costante. Con 40 mL la pressione è 100 kPa, con 20 mL 200 kPa, con
+// 10 mL 400 kPa: p · V resta 4000 kPa · mL. La curva è p = 4000 : V; i due rettangoli tratteggiati hanno la stessa area.
+export const GAS = { x0: 64, y0: 206 };
+{
+  const { pV, punti, vMax, pxML, pxKPa } = DATI_P6C.gas;
+  const { x0, y0 } = GAS;
+  const X = (v: number): number => d1(x0 + v * pxML);
+  const Y = (p: number): number => d1(y0 - p * pxKPa);
+  const prims: Prim[] = [];
+  prims.push(freccia(P(x0, y0), P(384, y0), 'base', 1.4));
+  prims.push(freccia(P(x0, y0), P(x0, 18), 'base', 1.4));
+  for (let v = 10; v <= vMax; v += 10) {
+    prims.push(segmento(P(X(v), y0), P(X(v), y0 + 4), 'base', 1.2));
+    prims.push(scritta(X(v), y0 + 13, String(v), { corpo: 10, peso: 'normale' }));
+  }
+  for (const p of [100, 200, 300, 400]) {
+    prims.push(segmento(P(x0 - 4, Y(p)), P(x0, Y(p)), 'base', 1.2));
+    prims.push(scritta(x0 - 8, Y(p), String(p), { corpo: 10, peso: 'normale', ancora: 'fine' }));
+  }
+  prims.push(scritta(x0 + 6, 10, '', { chiave: 'fis.p6.pressioneKPa', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(384, y0 + 28, '', { chiave: 'fis.p6.volumeML', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(384, 28, '', { chiave: 'fis.p6.boyle', corpo: 10, ancora: 'fine' }));
+  const curva: Punto[] = [];
+  for (let v = punti[0]; v <= vMax + 1e-9; v += 1) curva.push(P(X(v), Y(pV / v)));
+  prims.push({ t: 'poly', punti: curva, bordo: 'rosso', spessore: 2.2, chiusa: false });
+  const [, v2, v3] = punti;
+  prims.push(rettangolo(x0, Y(pV / v2), d1(v2 * pxML), d1((pV / v2) * pxKPa), undefined, 'verde', 1.4, true));
+  prims.push(rettangolo(x0, Y(pV / v3), d1(v3 * pxML), d1((pV / v3) * pxKPa), undefined, 'ocra', 1.4, true));
+  prims.push(scritta((x0 + X(v2)) / 2, (Y(pV / v2) + Y(pV / v3)) / 2, `${v2} · ${pV / v2} = ${pV}`, { corpo: 10, tinta: 'verde' }));
+  prims.push(scritta((X(v2) + X(v3)) / 2, (Y(pV / v3) + y0) / 2, `${v3} · ${pV / v3} = ${pV}`, { corpo: 10, tinta: 'ocra' }));
+  for (const v of punti) {
+    prims.push({ t: 'cerchio', c: P(X(v), Y(pV / v)), r: 4, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+    prims.push(scritta(X(v) + 10, Y(pV / v) - (v === punti[0] ? 0 : 8), `p = ${pV / v} kPa`, { corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  }
+  registra('fis-p6-gas', fig(400, 240, prims, 'fis.p6.gasDid'));
+}
+
+// Il primo principio: nell'esempio di OpenStax entrano in tutto 15 J di calore ed escono 6 J di lavoro, quindi l'energia
+// interna aumenta di 9 J. Sotto, la barra del calore è lunga quanto quella del lavoro più quella di ΔU (14 punti per joule).
+export const PRIMO = { scatola: { x: 140, y: 40, largo: 110, alto: 70 }, barre: { x: 110, righe: [150, 180], alto: 14 } };
+{
+  const { q, l, pxJ } = DATI_P6C.primo;
+  const { scatola: s, barre: b } = PRIMO;
+  const du = q - l;
+  const mezzo = s.y + s.alto / 2;
+  const prims: Prim[] = [];
+  prims.push(scritta(s.x + s.largo / 2, 16, '', { chiave: 'fis.p6.primoFormula', corpo: 12 }));
+  prims.push(rettangolo(s.x, s.y, s.largo, s.alto, 'pienoOcra', 'ocra', 1.6));
+  prims.push(scritta(s.x + s.largo / 2, s.y + 22, '', { chiave: 'fis.p6.sistema', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(s.x + s.largo / 2, s.y + 48, `ΔU = +${du} J`, { corpo: 11 }));
+  prims.push(freccia(P(30, mezzo), P(s.x - 4, mezzo), 'rosso', 2.4));
+  prims.push(scritta((30 + s.x) / 2, mezzo - 12, `Q = ${q} J`, { corpo: 10, tinta: 'rosso' }));
+  prims.push(freccia(P(s.x + s.largo + 4, mezzo), P(366, mezzo), 'blu', 2.4));
+  prims.push(scritta((s.x + s.largo + 366) / 2, mezzo - 12, '', { chiave: 'fis.p6.lavoro6', corpo: 10, tinta: 'blu' }));
+  const [y1, y2] = b.righe;
+  prims.push(scritta(b.x - 8, y1, '', { chiave: 'fis.p6.rigaQ', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(rettangolo(b.x, y1 - b.alto / 2, q * pxJ, b.alto, 'pienoRosso', 'rosso', 1.2));
+  prims.push(scritta(b.x + q * pxJ + 8, y1, `${q} J`, { corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(b.x - 8, y2, '', { chiave: 'fis.p6.rigaLdu', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(rettangolo(b.x, y2 - b.alto / 2, l * pxJ, b.alto, 'pieno', 'blu', 1.2));
+  prims.push(rettangolo(b.x + l * pxJ, y2 - b.alto / 2, du * pxJ, b.alto, 'pienoOcra', 'ocra', 1.2));
+  prims.push(scritta(b.x + q * pxJ + 8, y2, `${l} J + ${du} J`, { corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p6-primo', fig(400, 200, prims, 'fis.p6.primoDid'));
+}
+
+// La macchina termica e la pompa di calore, disegnate allo stesso modo: in alto la sorgente calda, in basso quella fredda,
+// in mezzo la macchina; ogni banda è larga in proporzione all'energia che porta.
+export const SCHEMA = { cx: 140, alto: { y: 12, h: 30 }, basso: { y: 172, h: 30 }, largo: 170, r: 24, cy: 104, lavoro: 246 };
+function cornice(prims: Prim[], chiaveAlto: string, chiaveBasso: string, chiaveMacchina: string): void {
+  const { cx, alto, basso, largo, r, cy } = SCHEMA;
+  prims.push(rettangolo(cx - largo / 2, alto.y, largo, alto.h, 'pienoRosso', 'rosso', 1.4));
+  prims.push(scritta(cx, alto.y + alto.h / 2, '', { chiave: chiaveAlto, corpo: 10 }));
+  prims.push(rettangolo(cx - largo / 2, basso.y, largo, basso.h, 'pieno', 'blu', 1.4));
+  prims.push(scritta(cx, basso.y + basso.h / 2, '', { chiave: chiaveBasso, corpo: 10 }));
+  prims.push({ t: 'cerchio', c: P(cx, cy), r, riempi: 'pienoVerde', bordo: 'verde', spessore: 1.6 });
+  prims.push(scritta(cx - r - 8, cy, '', { chiave: chiaveMacchina, corpo: 10, ancora: 'fine' }));
+}
+{
+  const { q1, l, q2, px } = DATI_P6C.macchina;
+  const { cx, alto, basso, r, cy, lavoro } = SCHEMA;
+  const prims: Prim[] = [];
+  cornice(prims, 'fis.p6.sorgenteCalda', 'fis.p6.sorgenteFredda', 'fis.p6.macchinaTermica');
+  prims.push(banda(P(cx, alto.y + alto.h + 2), P(cx, cy - r - 2), q1 * px, 'pienoRosso', 'rosso'));
+  prims.push(banda(P(cx, cy + r + 2), P(cx, basso.y - 2), q2 * px, 'pieno', 'blu'));
+  prims.push(banda(P(cx + r + 2, cy), P(lavoro, cy), l * px, 'pienoVerde', 'verde'));
+  prims.push(scritta(cx + 16, (alto.y + alto.h + cy - r) / 2, '', { chiave: 'fis.p6.q1Carbone', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(cx + 16, (cy + r + basso.y) / 2, '', { chiave: 'fis.p6.q2Carbone', corpo: 10, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(lavoro + 6, cy, '', { chiave: 'fis.p6.lCarbone', corpo: 10, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(lavoro + 6, cy + 22, '', { chiave: 'fis.p6.eta408', corpo: 11, ancora: 'inizio' }));
+  registra('fis-p6-macchina', fig(400, 210, prims, 'fis.p6.macchinaDid'));
+}
+{
+  const { q1, l, q2, px } = DATI_P6C.pompa;
+  const { cx, alto, basso, r, cy, lavoro } = SCHEMA;
+  const prims: Prim[] = [];
+  cornice(prims, 'fis.p6.dentroCasa', 'fis.p6.ariaEsterna', 'fis.p6.pompaCalore');
+  prims.push(banda(P(cx, cy - r - 2), P(cx, alto.y + alto.h + 2), q1 * px, 'pienoRosso', 'rosso'));
+  prims.push(banda(P(cx, basso.y - 2), P(cx, cy + r + 2), q2 * px, 'pieno', 'blu'));
+  prims.push(banda(P(lavoro, cy), P(cx + r + 2, cy), l * px, 'pienoVerde', 'verde'));
+  prims.push(scritta(cx + 20, (alto.y + alto.h + cy - r) / 2 + 4, '', { chiave: 'fis.p6.q1Pompa', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(cx + 20, (cy + r + basso.y) / 2 + 4, '', { chiave: 'fis.p6.q2Pompa', corpo: 10, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(lavoro + 6, cy, '', { chiave: 'fis.p6.lPompa', corpo: 10, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(lavoro + 6, cy + 22, `COP = ${q1 / l}`, { corpo: 11, ancora: 'inizio' }));
+  registra('fis-p6-pompa', fig(400, 210, prims, 'fis.p6.pompaDid'));
+}

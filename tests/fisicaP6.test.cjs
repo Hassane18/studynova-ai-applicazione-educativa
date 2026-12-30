@@ -292,6 +292,132 @@ test('l’irraggiamento: le frecce vanno dal Sole alla Terra; a 600 K la barra �
   for (const l of LINGUE) assert.ok(DICT[l]['fis.p6.stefan'].includes('T⁴'), l);
 });
 
+test('il calore latente: la curva va da −20 a 120 °C, i tratti fermi a 0 e 100 °C sono lunghi 334 e 2256 kJ (0,1 punti per kJ)', () => {
+  const { da, a, cGhiaccio, lf, cAcqua, lv, cVapore, pxKJ, pxGrado } = FP.DATI_P6C.latente;
+  // I valori delle tabelle 14.1 e 14.2 di OpenStax, in J/(kg · °C) e kJ/kg.
+  assert.deepEqual([cGhiaccio, lf, cAcqua, lv, cVapore], [2090, 334, 4186, 2256, 2020]);
+  const { x0, yBase } = FP.LATENTE;
+  const curva = grezze('fis-p6-latente').find((q) => q.t === 'poly' && q.chiusa === false);
+  const letti = curva.punti.map((p) => ({ q: (p.x - x0) / pxKJ, t: da + (yBase - p.y) / pxGrado }));
+  // Il conto rifatto qui, tratto per tratto: ghiaccio, fusione, acqua, ebollizione, vapore.
+  const attesi = [[0, da]];
+  let q = 0;
+  for (const [dq, t] of [[(cGhiaccio * -da) / 1000, 0], [lf, 0], [(cAcqua * 100) / 1000, 100], [lv, 100], [(cVapore * (a - 100)) / 1000, a]]) {
+    q += dq;
+    attesi.push([q, t]);
+  }
+  assert.equal(letti.length, attesi.length);
+  letti.forEach((p, i) => assert.ok(vicino(p.q, attesi[i][0], 0.6) && vicino(p.t, attesi[i][1], 0.1), `punto ${i}: ${p.q}, ${p.t}`));
+  assert.ok(vicino(letti[2].q - letti[1].q, lf, 0.6) && vicino(letti[4].q - letti[3].q, lv, 0.6));
+  assert.ok(lv / attesi[5][0] > 0.7, 'l’ebollizione prende più del 70 % del calore');
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p6.fonde334'], l), [lf], l);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p6.bolle2256'], l), [lv], l);
+  }
+  for (const v of [0, 1000, 2000, 3000]) assert.ok(testi('fis-p6-latente').some((t) => t.testo === String(v) && vicino((t.p.x - x0) / pxKJ, v, 0.6)));
+});
+
+test('la legge di Boyle: i tre punti e la curva hanno p · V = 4000 kPa · mL letti dagli assi, e i due rettangoli hanno la stessa area', () => {
+  const { pV, punti, pxML, pxKPa } = FP.DATI_P6C.gas;
+  const { x0, y0 } = FP.GAS;
+  const V = (x) => (x - x0) / pxML;
+  const p = (y) => (y0 - y) / pxKPa;
+  const pallini = grezze('fis-p6-gas').filter((q) => q.t === 'cerchio');
+  assert.deepEqual(pallini.map((d) => Math.round(V(d.c.x))).sort((x, y) => x - y), punti);
+  for (const d of pallini) {
+    assert.ok(vicino(V(d.c.x) * p(d.c.y), pV, 0.003 * pV));
+    assert.ok(testi('fis-p6-gas').some((t) => t.testo === `p = ${Math.round(p(d.c.y))} kPa` && vicino(t.p.y, d.c.y, 9)));
+  }
+  // Metà volume, pressione doppia.
+  assert.equal(pV / punti[1], 2 * (pV / punti[2]));
+  const curva = grezze('fis-p6-gas').find((q) => q.t === 'poly' && q.chiusa === false);
+  for (const c of curva.punti) assert.ok(vicino(V(c.x) * p(c.y), pV, 0.003 * pV), `${V(c.x)} · ${p(c.y)}`);
+  const rett = scatole('fis-p6-gas').filter((b) => b.tratteggio);
+  assert.equal(rett.length, 2);
+  for (const b of rett) {
+    assert.ok(vicino(b.punti[0].x, x0) && vicino(b.punti[2].y, y0));
+    assert.ok(vicino(((b.punti[1].x - b.punti[0].x) / pxML) * ((b.punti[2].y - b.punti[0].y) / pxKPa), pV, 0.003 * pV));
+  }
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p6.boyle'], l), [pV], l);
+});
+
+test('il primo principio: entrano Q = 15 J, escono 6 J di lavoro, ΔU = 9 J; la barra del calore è lunga quanto lavoro + ΔU', () => {
+  const { q, l, pxJ } = FP.DATI_P6C.primo;
+  // L'esempio 15.1 di OpenStax: 15,00 J di calore netto, 6,00 J di lavoro netto.
+  assert.deepEqual([q, l], [15, 6]);
+  const s = FP.PRIMO.scatola;
+  const [fQ] = frecce('fis-p6-primo', 'rosso');
+  const [fL] = frecce('fis-p6-primo', 'blu');
+  assert.ok(fQ.da.x < fQ.a.x && fQ.a.x <= s.x && fQ.a.x > s.x - 10, 'il calore entra nel sistema');
+  assert.ok(fL.da.x >= s.x + s.largo && fL.da.x < s.x + s.largo + 10 && fL.a.x > fL.da.x, 'il lavoro esce dal sistema');
+  assert.ok(testi('fis-p6-primo').some((t) => t.testo === `Q = ${q} J`));
+  assert.ok(testi('fis-p6-primo').some((t) => t.testo === `ΔU = +${q - l} J`));
+  const barre = scatole('fis-p6-primo').filter((b) => vicino(b.punti[2].y - b.punti[0].y, FP.PRIMO.barre.alto));
+  const largo = (b) => b.punti[1].x - b.punti[0].x;
+  const [y1, y2] = FP.PRIMO.barre.righe;
+  const riga1 = barre.filter((b) => vicino((b.punti[0].y + b.punti[2].y) / 2, y1));
+  const riga2 = barre.filter((b) => vicino((b.punti[0].y + b.punti[2].y) / 2, y2)).sort((a, b) => a.punti[0].x - b.punti[0].x);
+  assert.equal(riga1.length, 1);
+  assert.equal(riga2.length, 2);
+  assert.ok(vicino(largo(riga1[0]), q * pxJ) && vicino(largo(riga2[0]), l * pxJ) && vicino(largo(riga2[1]), (q - l) * pxJ));
+  assert.ok(vicino(riga2[0].punti[1].x, riga2[1].punti[0].x), 'le due barre sono una dopo l’altra');
+  assert.ok(vicino(largo(riga2[0]) + largo(riga2[1]), largo(riga1[0])));
+  // Il lavoro si scrive L in italiano e W nelle altre lingue.
+  for (const lg of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[lg]['fis.p6.lavoro6'], lg), [l]);
+    assert.ok(DICT[lg]['fis.p6.lavoro6'].startsWith(lg === 'it' ? 'L' : 'W'), lg);
+    assert.ok(DICT[lg]['fis.p6.primoFormula'].endsWith(lg === 'it' ? 'Q − L' : 'Q − W'), lg);
+  }
+});
+
+const bande = (nome) => grezze(nome).filter((q) => q.t === 'poly' && q.chiusa && q.punti.length === 7);
+const larghezzaBanda = (b) => Math.hypot(b.punti[6].x - b.punti[0].x, b.punti[6].y - b.punti[0].y);
+const codaBanda = (b) => ({ x: (b.punti[0].x + b.punti[6].x) / 2, y: (b.punti[0].y + b.punti[6].y) / 2 });
+
+test('la macchina termica: Q₁ = L + Q₂ (2,50 = 1,02 + 1,48 · 10¹⁴ J), bande larghe in proporzione e nel verso giusto, η = 40,8 %', () => {
+  const { q1, l, q2, px } = FP.DATI_P6C.macchina;
+  const { cx, alto, basso, cy, r } = FP.SCHEMA;
+  assert.ok(vicino(q1, l + q2, 1e-9));
+  const b = bande('fis-p6-macchina');
+  const rossa = b.find((x) => x.bordo === 'rosso');
+  const blu = b.find((x) => x.bordo === 'blu');
+  const verde = b.find((x) => x.bordo === 'verde');
+  assert.equal(b.length, 3);
+  for (const [banda, e] of [[rossa, q1], [blu, q2], [verde, l]]) assert.ok(vicino(larghezzaBanda(banda), e * px, 0.15));
+  // Q₁ scende dalla sorgente calda alla macchina, Q₂ dalla macchina alla sorgente fredda, il lavoro esce di lato.
+  assert.ok(codaBanda(rossa).y >= alto.y + alto.h && rossa.punti[3].y <= cy - r && rossa.punti[3].y > codaBanda(rossa).y);
+  assert.ok(codaBanda(blu).y >= cy + r && blu.punti[3].y <= basso.y && blu.punti[3].y > codaBanda(blu).y);
+  assert.ok(codaBanda(verde).x >= cx + r && verde.punti[3].x > codaBanda(verde).x);
+  const eta = Math.round((1000 * l) / q1) / 10;
+  assert.equal(eta, 40.8);
+  for (const lg of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[lg]['fis.p6.eta408'], lg), [eta], lg);
+    for (const [k, v] of [['fis.p6.q1Carbone', q1], ['fis.p6.q2Carbone', q2], ['fis.p6.lCarbone', l]]) assert.deepEqual(A.numeriIn(DICT[lg][k], lg), [v, 10], `${k} (${lg})`);
+  }
+});
+
+test('la pompa di calore: con L = 1 kWh porta in casa Q₁ = 3 kWh, di cui Q₂ = 2 kWh presi fuori; COP = 3, nel campo da 2 a 4 di OpenStax', () => {
+  const { q1, l, q2, px } = FP.DATI_P6C.pompa;
+  const { cx, alto, basso, cy, r } = FP.SCHEMA;
+  assert.ok(vicino(q1, q2 + l));
+  assert.ok(q1 / l >= 2 && q1 / l <= 4);
+  const b = bande('fis-p6-pompa');
+  const rossa = b.find((x) => x.bordo === 'rosso');
+  const blu = b.find((x) => x.bordo === 'blu');
+  const verde = b.find((x) => x.bordo === 'verde');
+  for (const [banda, e] of [[rossa, q1], [blu, q2], [verde, l]]) assert.ok(vicino(larghezzaBanda(banda), e * px, 0.15));
+  // Tutto va verso la casa: Q₂ sale dall'aria esterna alla pompa, Q₁ dalla pompa alla casa, il lavoro entra di lato.
+  assert.ok(codaBanda(blu).y <= basso.y && blu.punti[3].y >= cy + r && blu.punti[3].y < codaBanda(blu).y);
+  assert.ok(codaBanda(rossa).y <= cy - r && rossa.punti[3].y >= alto.y + alto.h && rossa.punti[3].y < codaBanda(rossa).y);
+  assert.ok(verde.punti[3].x >= cx + r && verde.punti[3].x < codaBanda(verde).x);
+  assert.ok(testi('fis-p6-pompa').some((t) => t.testo === `COP = ${q1 / l}`));
+  for (const lg of LINGUE) {
+    for (const [k, v] of [['fis.p6.q1Pompa', q1], ['fis.p6.q2Pompa', q2], ['fis.p6.lPompa', l]]) assert.deepEqual(A.numeriIn(DICT[lg][k], lg), [v], `${k} (${lg})`);
+    assert.ok(DICT[lg]['fis.p6.lPompa'].startsWith(lg === 'it' ? 'L' : 'W'));
+    assert.ok(DICT[lg]['fis.p6.q1Pompa'].startsWith(lg === 'en' ? 'Qh' : 'Q₁'));
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -302,7 +428,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p6.* nelle quattro lingue, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p6.'));
-  assert.equal(chiavi.length, 81);
+  assert.equal(chiavi.length, 111);
   for (const k of chiavi) for (const l of LINGUE) assert.ok(DICT[l][k], `${k} (${l})`);
   for (const nome of NOMI) {
     const did = F.figura(nome).didascaliaChiave;
@@ -331,5 +457,5 @@ test('nessuna scritta sta su un colore pieno', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p6-acqua', 'fis-p6-calorespecifico', 'fis-p6-calorimetro', 'fis-p6-conduttori', 'fis-p6-convezione', 'fis-p6-dilatazione', 'fis-p6-equilibrio', 'fis-p6-irraggiamento', 'fis-p6-particelle', 'fis-p6-termometro']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p6-acqua', 'fis-p6-calorespecifico', 'fis-p6-calorimetro', 'fis-p6-conduttori', 'fis-p6-convezione', 'fis-p6-dilatazione', 'fis-p6-equilibrio', 'fis-p6-gas', 'fis-p6-irraggiamento', 'fis-p6-latente', 'fis-p6-macchina', 'fis-p6-particelle', 'fis-p6-pompa', 'fis-p6-primo', 'fis-p6-termometro']);
 });
