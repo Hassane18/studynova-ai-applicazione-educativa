@@ -222,3 +222,186 @@ export const trabocco = (): number => {
   prims.push({ t: 'poly', punti: [P(pesce.x + 8, pesce.y), P(pesce.x + 15, pesce.y - 4), P(pesce.x + 15, pesce.y + 4)], riempi: 'pienoVerde', bordo: 'verde', spessore: 1, chiusa: true });
   registra('fis-p6-acqua', fig(400, 240, prims, 'fis.p6.acquaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 606–610)
+// ---------------------------------------------------------------------------
+
+// La convezione in una stanza: il termosifone scalda l'aria vicina, che diventa meno densa e sale; arrivata al soffitto
+// si sposta verso la parete opposta, si raffredda, diventa più densa e scende; lungo il pavimento torna al termosifone.
+// Le frecce rosse sono l'aria calda, le blu l'aria fredda: insieme fanno un giro chiuso.
+export const CONVEZIONE = { stanza: { x: 20, y: 20, largo: 290, alto: 196 }, termosifone: { x: 250, largo: 36, alto: 42 }, giro: { sx: 52, dx: 270, su: 44, giu: 198 } };
+{
+  const { stanza: s, termosifone: t, giro: g } = CONVEZIONE;
+  const prims: Prim[] = [];
+  const pavimento = s.y + s.alto;
+  prims.push({ t: 'poly', punti: [P(s.x, pavimento), P(s.x, s.y), P(s.x + s.largo, s.y), P(s.x + s.largo, pavimento)], bordo: 'base', spessore: 2, chiusa: false });
+  prims.push(segmento(P(s.x - 8, pavimento), P(s.x + s.largo + 8, pavimento), 'base', 2.4));
+  const ty = pavimento - 6 - t.alto;
+  prims.push(rettangolo(t.x, ty, t.largo, t.alto, 'pienoRosso', 'rosso', 1.4));
+  for (let k = 1; k < 6; k++) prims.push(segmento(P(t.x + (k * t.largo) / 6, ty + 4), P(t.x + (k * t.largo) / 6, ty + t.alto - 4), 'rosso', 1));
+  // Il giro dell'aria: su (rossa), a sinistra lungo il soffitto (rossa), giù (blu), a destra lungo il pavimento (blu).
+  prims.push(freccia(P(g.dx, ty - 8), P(g.dx, g.su + 10), 'rosso', 2.4));
+  prims.push(freccia(P(g.dx - 12, g.su), P(g.sx + 12, g.su), 'rosso', 2.4));
+  prims.push(freccia(P(g.sx, g.su + 10), P(g.sx, g.giu - 10), 'blu', 2.4));
+  prims.push(freccia(P(g.sx + 12, g.giu), P(t.x - 12, g.giu), 'blu', 2.4));
+  prims.push(scritta(g.dx - 14, (g.su + ty) / 2 - 10, '', { chiave: 'fis.p6.ariaCalda', corpo: 10, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta(g.dx - 14, (g.su + ty) / 2 + 8, '', { chiave: 'fis.p6.menoDensa', corpo: 9, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(g.sx + 14, (g.su + g.giu) / 2 - 10, '', { chiave: 'fis.p6.ariaFredda', corpo: 10, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(g.sx + 14, (g.su + g.giu) / 2 + 8, '', { chiave: 'fis.p6.piuDensaScende', corpo: 9, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(t.x + t.largo / 2, pavimento + 14, '', { chiave: 'fis.p6.termosifone', corpo: 10 }));
+  registra('fis-p6-convezione', fig(330, pavimento + 24, prims, 'fis.p6.convezioneDid'));
+}
+
+// L'irraggiamento: dal Sole alla Terra l'energia attraversa il vuoto, dove non ci sono né conduzione né convezione.
+// Sotto, la legge di Stefan-Boltzmann: la potenza irradiata è proporzionale a T⁴ (T in kelvin); a temperatura doppia,
+// 600 K contro 300 K, la potenza è 2⁴ = 16 volte più grande. Barre in scala: 10 punti per la potenza a 300 K.
+export const IRRAGGIAMENTO = { sole: { x: 52, y: 64, r: 28 }, terra: { x: 352, y: 64, r: 12 }, barre: { x: 96, righe: [168, 198], alto: 14, px: 10 }, temperature: [300, 600] };
+{
+  const { sole, terra, barre, temperature } = IRRAGGIAMENTO;
+  const prims: Prim[] = [];
+  prims.push({ t: 'cerchio', c: P(sole.x, sole.y), r: sole.r, riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.6 });
+  for (let k = 0; k < 8; k++) {
+    const a = (k * Math.PI) / 4 + Math.PI / 8;
+    prims.push(segmento(P(sole.x + (sole.r + 4) * Math.cos(a), sole.y + (sole.r + 4) * Math.sin(a)), P(sole.x + (sole.r + 11) * Math.cos(a), sole.y + (sole.r + 11) * Math.sin(a)), 'ocra', 1.6));
+  }
+  prims.push({ t: 'cerchio', c: P(terra.x, terra.y), r: terra.r, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+  for (const dy of [-12, 0, 12]) prims.push(freccia(P(sole.x + sole.r + 18, sole.y + dy), P(terra.x - terra.r - 8, terra.y + dy * 0.6), 'arancio', 1.8));
+  prims.push(scritta(sole.x, sole.y + sole.r + 24, '', { chiave: 'fis.p6.sole', corpo: 10 }));
+  prims.push(scritta(terra.x, terra.y + terra.r + 24, '', { chiave: 'fis.p6.terra', corpo: 10 }));
+  prims.push(scritta(200, 30, '', { chiave: 'fis.p6.vuoto', corpo: 10 }));
+  prims.push(scritta(200, 136, '', { chiave: 'fis.p6.stefan', corpo: 11 }));
+  temperature.forEach((T, i) => {
+    const y = barre.righe[i];
+    const quante = (T / temperature[0]) ** 4;
+    prims.push(scritta(barre.x - 8, y, `${T} K`, { corpo: 11, ancora: 'fine' }));
+    prims.push(rettangolo(barre.x, y - barre.alto / 2, d1(quante * barre.px), barre.alto, 'pienoRosso', 'rosso', 1.2));
+    prims.push(scritta(barre.x + d1(quante * barre.px) + 8, y, `× ${quante}`, { corpo: 11, ancora: 'inizio' }));
+  });
+  registra('fis-p6-irraggiamento', fig(400, 216, prims, 'fis.p6.irraggiamentoDid'));
+}
+
+// Fonti delle figure 606–608: OpenStax, College Physics 2e, 14.2 (Q = m · c · ΔT; tabella 14.1 dei calori specifici:
+// acqua 4186, alluminio 900, vetro 840, ferro e acciaio 452, rame 387, piombo 128 J/(kg · °C); esempio 14.3: una pentola
+// d'alluminio di 0,500 kg a 150 °C con 0,250 kg d'acqua a 20,0 °C arriva a 59,1 °C) e 14.5 (tabella 14.3 delle
+// conducibilità termiche vicino a 0 °C, in J/(s · m · °C) = W/(m · °C)). Il kilogrammo che riceve 4186 J è un conto nostro.
+export const DATI_P6B = {
+  calore: {
+    joule: 4186,
+    massa: 1,
+    pxGrado: 6.5,
+    materiali: [
+      { chiave: 'fis.p6.acqua', c: 4186, gradi: 'fis.p6.g10' },
+      { chiave: 'fis.p6.alluminio', c: 900, gradi: 'fis.p6.g47' },
+      { chiave: 'fis.p6.vetroC', c: 840, gradi: 'fis.p6.g50' },
+      { chiave: 'fis.p6.ferro', c: 452, gradi: 'fis.p6.g93' },
+      { chiave: 'fis.p6.rame', c: 387, gradi: 'fis.p6.g108' },
+      { chiave: 'fis.p6.piombo', c: 128, gradi: 'fis.p6.g327' },
+    ],
+  },
+  pentola: { mAl: 0.5, cAl: 900, tAl: 150, mAcqua: 0.25, cAcqua: 4186, tAcqua: 20, pxGrado: 1.2, pxKJ: 2.4 },
+  conduttori: {
+    min: -2,
+    max: 3,
+    pxDecade: 46,
+    materiali: [
+      { chiave: 'fis.p6.kRame', k: 390 },
+      { chiave: 'fis.p6.kAlluminio', k: 220 },
+      { chiave: 'fis.p6.kFerro', k: 80 },
+      { chiave: 'fis.p6.kInox', k: 14 },
+      { chiave: 'fis.p6.kGhiaccio', k: 2.2 },
+      { chiave: 'fis.p6.kVetro', k: 0.84 },
+      { chiave: 'fis.p6.kAcqua', k: 0.6 },
+      { chiave: 'fis.p6.kLana', k: 0.04 },
+      { chiave: 'fis.p6.kAria', k: 0.023 },
+      { chiave: 'fis.p6.kPolistirolo', k: 0.01 },
+    ],
+  },
+};
+
+// Il calore specifico: ogni materiale, 1 kg, riceve 4186 J (1 kcal). Ogni barra è lunga quanto il suo ΔT = Q : (m · c):
+// l'acqua sale di 1 °C, il piombo di quasi 33 °C.
+export const CALORE = { nomi: 12, x0: 118, righe: [48, 76, 104, 132, 160, 188], alto: 14 };
+export const salitaGradi = (c: number): number => DATI_P6B.calore.joule / (DATI_P6B.calore.massa * c);
+{
+  const { materiali, pxGrado } = DATI_P6B.calore;
+  const { nomi, x0, righe, alto } = CALORE;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 16, '', { chiave: 'fis.p6.caloreDati', corpo: 11 }));
+  prims.push(segmento(P(x0, righe[0] - 16), P(x0, righe[righe.length - 1] + 16), 'base', 1.6));
+  materiali.forEach((m, i) => {
+    const y = righe[i];
+    const lungo = d1(salitaGradi(m.c) * pxGrado);
+    prims.push(scritta(nomi, y, '', { chiave: m.chiave, corpo: 11, ancora: 'inizio' }));
+    prims.push(rettangolo(x0, y - alto / 2, lungo, alto, i === 0 ? 'pieno' : 'pienoRosso', i === 0 ? 'blu' : 'rosso', 1.2));
+    prims.push(scritta(x0 + lungo + 8, y, '', { chiave: m.gradi, corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  });
+  registra('fis-p6-calorespecifico', fig(400, 210, prims, 'fis.p6.caloreDid'));
+}
+
+// Il calorimetro: l'esempio 14.3 di OpenStax. La pentola d'alluminio scende da 150 °C, l'acqua sale da 20 °C, e si
+// incontrano a tf = (mAl · cAl · 150 + mA · cA · 20) : (mAl · cAl + mA · cA) ≈ 59,1 °C. A destra il calore ceduto e
+// quello ricevuto: due barre lunghe uguali, circa 40,9 kJ.
+export const CALORIMETRO = { asse: 60, base: 214, frecce: [112, 160], barre: { x: 236, righe: [80, 112], alto: 14 } };
+export const temperaturaFinale = (): number => {
+  const { mAl, cAl, tAl, mAcqua, cAcqua, tAcqua } = DATI_P6B.pentola;
+  return (mAl * cAl * tAl + mAcqua * cAcqua * tAcqua) / (mAl * cAl + mAcqua * cAcqua);
+};
+{
+  const { mAl, cAl, tAl, mAcqua, cAcqua, tAcqua, pxGrado, pxKJ } = DATI_P6B.pentola;
+  const { asse, base, frecce, barre } = CALORIMETRO;
+  const Y = (t: number): number => d1(base - t * pxGrado);
+  const tf = temperaturaFinale();
+  const prims: Prim[] = [];
+  prims.push(freccia(P(asse, base + 4), P(asse, Y(165)), 'base', 1.4));
+  for (const t of [0, 50, 100, 150]) {
+    prims.push(segmento(P(asse - 4, Y(t)), P(asse, Y(t)), 'base', 1.2));
+    prims.push(scritta(asse - 8, Y(t), String(t), { corpo: 10, peso: 'normale', ancora: 'fine' }));
+  }
+  prims.push(scritta(asse - 8, Y(165) - 4, '°C', { corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(asse, Y(tf)), P(388, Y(tf)), 'tenue', 1.2, true));
+  prims.push(scritta(388, Y(tf) - 12, '', { chiave: 'fis.p6.tFinale', corpo: 10, ancora: 'fine' }));
+  prims.push(freccia(P(frecce[0], Y(tAl)), P(frecce[0], Y(tf) - 3), 'rosso', 2.4));
+  prims.push(freccia(P(frecce[1], Y(tAcqua)), P(frecce[1], Y(tf) + 3), 'blu', 2.4));
+  prims.push({ t: 'cerchio', c: P(frecce[0], Y(tAl)), r: 4, riempi: 'rosso', bordo: 'rosso', spessore: 1 });
+  prims.push({ t: 'cerchio', c: P(frecce[1], Y(tAcqua)), r: 4, riempi: 'blu', bordo: 'blu', spessore: 1 });
+  prims.push(scritta(frecce[0] + 12, Y(tAl), '', { chiave: 'fis.p6.pentola', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(frecce[1] + 12, Y(tAcqua), '', { chiave: 'fis.p6.acquaPentola', corpo: 10, tinta: 'blu', ancora: 'inizio' }));
+  const ceduto = (mAl * cAl * (tAl - tf)) / 1000;
+  const ricevuto = (mAcqua * cAcqua * (tf - tAcqua)) / 1000;
+  [ceduto, ricevuto].forEach((kj, i) => {
+    const y = barre.righe[i];
+    prims.push(scritta(barre.x - 8, y, '', { chiave: i === 0 ? 'fis.p6.ceduto' : 'fis.p6.ricevuto', corpo: 10, peso: 'normale', ancora: 'fine' }));
+    prims.push(rettangolo(barre.x, y - barre.alto / 2, d1(kj * pxKJ), barre.alto, i === 0 ? 'pienoRosso' : 'pieno', i === 0 ? 'rosso' : 'blu', 1.2));
+    prims.push(scritta(barre.x + d1(kj * pxKJ) + 6, y, '', { chiave: 'fis.p6.kj409', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  });
+  registra('fis-p6-calorimetro', fig(400, 232, prims, 'fis.p6.calorimetroDid'));
+}
+
+// La conducibilità termica di dieci materiali, su una scala per potenze di dieci (46 punti per ogni potenza): dal rame,
+// 390 W/(m · °C), al polistirolo espanso, 0,010. In rosso i buoni conduttori (k ≥ 10), in blu gli isolanti e i cattivi
+// conduttori.
+export const CONDUTTORI = { nomi: 12, x0: 152, alto: 36, righe0: 58, passo: 18 };
+export const xConduttore = (k: number): number => d1(CONDUTTORI.x0 + (Math.log10(k) - DATI_P6B.conduttori.min) * DATI_P6B.conduttori.pxDecade);
+{
+  const { min, max, materiali } = DATI_P6B.conduttori;
+  const { nomi, x0, alto, righe0, passo } = CONDUTTORI;
+  const prims: Prim[] = [];
+  const fondo = righe0 + passo * (materiali.length - 1) + 10;
+  prims.push(scritta(200, 14, '', { chiave: 'fis.p6.conduttoriDati', corpo: 11 }));
+  const decimali: Record<number, string> = { [-2]: 'fis.p6.k001', [-1]: 'fis.p6.k01' };
+  for (let e = min; e <= max; e++) {
+    const x = xConduttore(10 ** e);
+    prims.push(segmento(P(x, alto + 8), P(x, fondo), 'tenue', 1, true));
+    prims.push(scritta(x, alto, e < 0 ? '' : String(10 ** e), { chiave: decimali[e], corpo: 10, peso: 'normale' }));
+  }
+  materiali.forEach((m, i) => {
+    const y = righe0 + passo * i;
+    const x = xConduttore(m.k);
+    const buono = m.k >= 10;
+    prims.push(scritta(nomi, y, '', { chiave: m.chiave, corpo: 10, peso: 'normale', ancora: 'inizio' }));
+    if (x - x0 > 6) prims.push(segmento(P(x0, y), P(x - 4.5, y), buono ? 'rosso' : 'blu', 2));
+    prims.push({ t: 'cerchio', c: P(x, y), r: 4.5, riempi: buono ? 'rosso' : 'blu', bordo: buono ? 'rosso' : 'blu', spessore: 1 });
+  });
+  registra('fis-p6-conduttori', fig(400, fondo + 8, prims, 'fis.p6.conduttoriDid'));
+}
