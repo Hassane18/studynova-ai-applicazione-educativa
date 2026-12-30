@@ -13,7 +13,7 @@ così una sessione nuova riparte esattamente da qui.
 | 3 – Cinematica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 6 – Termologia e termodinamica | 15 | 15 di 16 (argomenti 1–15) | 525 | 15 | it fr de en | in corso (manca il ripasso) |
+| 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 0 | 0 | 0 | – | da fare |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
@@ -21,11 +21,11 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 6, `fis-p6-90-ripasso` (posizione 690), come i ripassi delle parti 1–5: mappa
-dei blocchi, riassunto per blocco, formulario, unità, glossario, un esempio svolto che unisce quattro blocchi e un test di 35 domande;
-nessun fatto nuovo, fonti = le pagine distinte citate dalle lezioni 601–615. Il filtro per capitolo nella scheda Esercizi (problema
-aperto 1) resta da decidere.
-Le parti 1, 2, 3, 4 e 5 sono complete: 21 + 16 + 21 + 21 + 16 lezioni, ripassi compresi. Della parte 6 sono caricate le lezioni 1–15.
+**Prossimo punto da sviluppare:** la parte 7 « Onde e suono » (14 argomenti, posizioni 701–714, ripasso 790). L'elenco dei suoi 14
+argomenti NON è scritto in questo file (come per la parte 6, l'originale del 24.12 è andato perso): prima di scrivere bisogna proporre un
+elenco all'utente e farlo approvare, poi controllare nel curriculum i titoli delle lezioni vecchie sulle onde e sul suono. Il filtro per
+capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
+Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -171,9 +171,10 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 613 | fis-p6-13-primo-principio | Il primo principio della termodinamica | 35 | 35 | fis-p6-primo |
 | 614 | fis-p6-14-macchine-termiche | Le macchine termiche e il secondo principio | 35 | 35 | fis-p6-macchina |
 | 615 | fis-p6-15-pompe-di-calore | I frigoriferi e le pompe di calore | 35 | 35 | fis-p6-pompa |
+| 690 | fis-p6-90-ripasso | Ripasso e test finale della parte 6 | 35 | 35 | fis-p6-mappa (+ 8 figure delle lezioni) |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 6 finora: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
+Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -511,6 +512,17 @@ pressione delle gomme (i costruttori la indicano per gomme fredde), la legge dei
 (valore tipico delle centrali a carbone, non del calcolo dell'esempio); la frase « l'aria della stanza pesa quanto una persona » è stata tolta
 perché OpenStax dà solo « circa 90 kg ».
 
+Il ripasso della parte 6 (posizione 690, caricato il 30 dicembre 2026; fr « Révision et test final de la partie 6 », de « Repetition
+und Schlusstest von Teil 6 », en « Review and final test of part 6 ») segue i ripassi delle parti 1–5: 28 righe con la mappa
+`fis-p6-mappa` (sei blocchi: temperatura e calore 1–3, dilatazione 4–5, calore specifico e calorimetro 6–7, trasmissione del calore 8–10,
+passaggi di stato e gas 11–12, termodinamica 13–15; de « die Wärmeübertragung » e it « trasmissione del calore » come nelle lezioni 609–610),
+un riassunto per blocco con tre figure delle lezioni (`fis-p6-acqua`, `-calorespecifico`, `-latente`), formulario, unità, glossario in due
+righe, un esempio svolto che unisce quattro blocchi (2 kg d'acqua da 20 a 100 °C: 669 760 J; 0,5 kg fatti bollire: 1128 kJ; conduzione dal
+fondo e convezione nell'acqua; con 2000 W circa 335 s) e un test di 35 domande; le cinque guidate riusano `fis-p6-termometro`,
+`-calorimetro`, `-conduttori`, `-gas` e `-macchina` e chiedono un passo in più di quello che la figura scrive. Nessun fatto nuovo: le sue 21
+fonti sono le pagine distinte citate dalle lezioni 601–615, nell'ordine in cui compaiono. La prima stesura superava 8000 caratteri in
+it, fr e de: sono state accorciate le stesse frasi nelle quattro lingue.
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -720,6 +732,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   le due barre uguali), `-macchina` (la centrale a carbone con le bande in scala) e `-pompa` (la pompa di calore 1 + 2 = 3 kWh, COP = 3);
   30 chiavi `fis.p6.*` nuove (111 in tutto) e 5 test nuovi in `tests/fisicaP6.test.cjs` (21 in tutto), che rileggono dal disegno la curva,
   i punti della legge di Boyle, le barre e la larghezza delle bande. Nessun altro file cambiato.
+- Ripasso della parte 6 (30 dicembre 2026): in `src/lib/geometry/figureFisicaP6.ts` i dati `MAPPA_P6` e la figura `fis-p6-mappa` (sei
+  riquadri attorno all'ellisse « Parte 6 », come `fis-p5-mappa`); 14 chiavi `fis.p6.*` nuove (125 in tutto) e un test nuovo in
+  `tests/fisicaP6.test.cjs` (22 in tutto) che rilegge la mappa dal disegno. Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -996,6 +1011,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   federale di statistica, comunicato del 15.9.2026 « Gebäude- und Wohnungsstatistik 2025 » (PDF letto per intero dopo averlo estratto in
   locale con pdftotext). Non trovati e quindi non attribuiti: Gay-Lussac, la Florida, il polistirolo della bibita, la griglia calda dietro il
   frigorifero, il rendimento di un motore d'auto.
+- Ripasso della parte 6: nessuna fonte nuova; le 21 fonti sono quelle delle lezioni 601–615.
 
 ## Test effettuati
 
@@ -1302,6 +1318,12 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   nullo, 0 funzioni), gettone cancellato. Browser (versione web ricostruita): 20/20 pagine con ogni riga, la figura, nessun segnaposto o
   errore e le 35 domande; schermate guardate (curva di riscaldamento e primo principio in italiano, centrale in tedesco, pompa di calore in
   francese, Boyle in inglese, prima domanda guidata della 611).
+- Ripasso della parte 6 (30 dicembre 2026): `npm run test:math` 1272/1272; costruttore senza problemi (dopo aver accorciato il testo sotto
+  gli 8000 caratteri); 980 prove di `isCorrect`, 0 errori. Database: migrazioni `fisica_p6d_import_temporaneo` / `_pulizia` (pulizia al
+  primo tentativo, gettone cancellato), testi uguali alla copia locale (md5 99d3ab81…), 21 fonti tutte già presenti; righe vecchie con le
+  stesse impronte md5 prima e dopo (926 lezioni, 2778 traduzioni, 926 righe di curriculum, 439 lesson_meta); dopo: 927 lezioni, 2781
+  traduzioni, 927 righe di curriculum, 440 lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le figure, nessun
+  segnaposto o errore e le 35 domande; schermate guardate (mappa in italiano, prima domanda guidata in inglese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

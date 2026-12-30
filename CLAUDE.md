@@ -1086,7 +1086,14 @@ anything that must survive lives here instead.
   corrected five details (OpenStax says « foam container », not polystyrene; the orange growers are not said to be in Florida; tyre
   pressure is specified for cold tyres; the ideal gas law holds « under most conditions »; the 42 % is the typical coal-station value).
   OpenStax names Boyle and Charles, not Gay-Lussac, so no lesson names Gay-Lussac. Re-staging one lesson into the token-guarded table
-  replaces its rows. Next: the part 6 review 690.
+  replaces its rows.
+  The part 6 review `fis-p6-90-ripasso` (position 690, 30.12.2026, migrations `fisica_p6d_import_temporaneo` / `_pulizia`, cleanup passed
+  first time; after it: 927 lessons, 2781 translations, 927 curriculum rows, 440 lesson_meta, old rows' md5 unchanged) mirrors the part 1–5
+  reviews: map `fis-p6-mappa` (`MAPPA_P6`, six blocks 1–3, 4–5, 6–7, 8–10, 11–12, 13–15), 28 body lines, a 35-question test whose guided
+  questions reuse lesson figures; no new facts, its 21 sources are the distinct pages cited by lessons 601–615. Part 6 is complete. Next:
+  part 7 « Onde e suono » (14 topics, positions 701–714, review 790): its topic list is NOT written anywhere (lost like part 6's), so
+  propose one to the user and get it approved first. The scratchpad `fis/figure.json` (the builder's list of known figures) must be
+  rebuilt after `require('.math-build/geometry/figureSvg.js')`, which registers every figure; `figure.js` alone gives an empty list.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
