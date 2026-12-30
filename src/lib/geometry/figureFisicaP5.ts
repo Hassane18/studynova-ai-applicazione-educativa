@@ -686,3 +686,44 @@ export const RAMPA = { A: { x: 40, y: 210 }, testo: { x: 16, righe: [20, 38, 56,
   chiavi.forEach((k, i) => prims.push(scritta(testo.x, testo.righe[i], '', { chiave: k, corpo: 11, peso: i === 4 ? 'forte' : 'normale', ancora: 'inizio' })));
   registra('fis-p5-rampa', fig(400, 226, prims, 'fis.p5.rampaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Ripasso della parte 5 (posizione 590): la mappa dei sei blocchi, come quelle delle parti 1–4 (riquadri larghi 176;
+// ogni nome di blocco ha al massimo 24 caratteri in ogni lingua).
+// ---------------------------------------------------------------------------
+
+export const MAPPA_P5 = {
+  blocchi: [
+    { chiave: 'fis.p5.bLavoro', lezioni: 'fis.p5.lezLavoro', numeri: [1, 2], riempi: 'pienoVerde', bordo: 'verde' },
+    { chiave: 'fis.p5.bForme', lezioni: 'fis.p5.lezForme', numeri: [3, 4, 5, 6], riempi: 'pieno', bordo: 'blu' },
+    { chiave: 'fis.p5.bConservazione', lezioni: 'fis.p5.lezConservazione', numeri: [7, 8, 9], riempi: 'pienoOcra', bordo: 'ocra' },
+    { chiave: 'fis.p5.bPotenza', lezioni: 'fis.p5.lezPotenza', numeri: [10, 11], riempi: 'pienoRosso', bordo: 'rosso' },
+    { chiave: 'fis.p5.bMacchine', lezioni: 'fis.p5.lezMacchine', numeri: [12, 13], riempi: 'pienoViola', bordo: 'viola' },
+    { chiave: 'fis.p5.bCarrucole', lezioni: 'fis.p5.lezCarrucole', numeri: [14, 15], riempi: 'pieno', bordo: 'celeste' },
+  ] as { chiave: string; lezioni: string; numeri: number[]; riempi: Tinta; bordo: Tinta }[],
+  centri: [[200, 32], [308, 110], [308, 230], [200, 308], [92, 230], [92, 110]] as [number, number][],
+  largo: 176,
+  alto: 44,
+  centro: { x: 200, y: 170, rx: 46, ry: 21 },
+};
+{
+  const { blocchi, centri, largo, alto, centro } = MAPPA_P5;
+  const prims: Prim[] = [];
+  centri.forEach((c) => {
+    const l = Math.hypot(c[0] - centro.x, c[1] - centro.y);
+    const v = P((c[0] - centro.x) / l, (c[1] - centro.y) / l);
+    // Dal bordo dell'ellisse al bordo del riquadro.
+    const te = 1 / Math.hypot(v.x / centro.rx, v.y / centro.ry);
+    const tr = Math.min(largo / 2 / Math.abs(v.x || 1e-9), alto / 2 / Math.abs(v.y || 1e-9));
+    prims.push(segmento(P(centro.x + v.x * te, centro.y + v.y * te), P(c[0] - v.x * tr, c[1] - v.y * tr), 'tenue', 1.6));
+  });
+  prims.push({ t: 'ellisse', c: P(centro.x, centro.y), rx: centro.rx, ry: centro.ry, riempi: 'pieno', bordo: 'base', spessore: 1.8 });
+  prims.push(scritta(centro.x, centro.y, '', { chiave: 'fis.p5.mappaCentro', corpo: 15 }));
+  blocchi.forEach((b, i) => {
+    const [x, y] = centri[i];
+    prims.push(rettangolo(x - largo / 2, y - alto / 2, largo, alto, b.riempi, b.bordo, 1.6));
+    prims.push(scritta(x, y - 8, String(i + 1), { chiave: b.chiave, corpo: 12 }));
+    prims.push(scritta(x, y + 10, '', { chiave: b.lezioni, corpo: 11, peso: 'normale' }));
+  });
+  registra('fis-p5-mappa', fig(400, 340, prims, 'fis.p5.mappaDid'));
+}
