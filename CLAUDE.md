@@ -1181,6 +1181,21 @@ anything that must survive lives here instead.
   titles are « Repetition und Schlusstest von Teil N » (the first upload said « Wiederholung … » and was fixed in that one row). Part 8 is
   complete. Next: part 9 « Elettricità » (18 topics, positions 901–918, review 990): its topic list is NOT written anywhere, so propose one
   to the user and get it approved first; the old chapter « 7. Elettricità e magnetismo » holds the natural titles.
+  Part 9 « Elettricità » (fr « Partie 9 – Électricité », de « Teil 9 – Elektrizität », en « Part 9 – Electricity », chapter « 16. … »,
+  curriculum school year 11 like the old electricity lessons): the 18-topic list was approved by the user on 31.12.2026 and is written in
+  PHYSICS_PROGRESS.md. SOURCES CHANGE: OpenStax pages say the book « may not be used in the training of large language models or otherwise
+  be ingested into large language models or generative AI offerings without OpenStax's prior written permission » (the notice was already
+  on the pages saved for part 8). From part 9 on OpenStax is NOT read or cited: sources are Wikipedia (fetched as normal /wiki/ pages with
+  curl; the API answers with an error page, and some pages need two or three tries), BIPM, NIST and Swiss offices. Parts 1–8 stay as they
+  are; what to do about them is the user's decision (open question 5 in PHYSICS_PROGRESS.md). Lessons 901–905 (electric charge; charging by
+  rubbing, contact and induction with the electroscope; conductors and insulators; Coulomb's law; the electric field and field lines) were
+  loaded that day with `fisica_p9a_import_temporaneo` / `_pulizia` (cleanup passed first time; after it: 962 lessons, 2886 translations, 962
+  curriculum rows, 475 lesson_meta, old rows' md5 unchanged). Figures in the NEW file `figureFisicaP9.ts` (`DATI_P9A`, keys `fis.p9.*`, test
+  `tests/fisicaP9.test.cjs`, prefixes in `controllata`): `fis-p9-cariche`, `-strofinio`, `-elettroscopio` (902 has two figure lines),
+  `-conduttori`, `-coulomb`, `-linee`. The + and − signs are drawn LINES (`segno`, `carica`), never text, so they can sit inside coloured
+  circles without breaking the « no label on a solid fill » test; field lines are traced by `lineaDiCampo` and the test re-derives the field
+  and checks every segment within 6°. Two figures first exceeded 12 000 SVG characters and were lightened. Terms: induction = influence
+  (fr) = Influenz (de); k ≈ 9 · 10⁹ N · m²/C²; E = F : q in N/C = V/m. Next: block B, 906–910.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

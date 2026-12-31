@@ -16,13 +16,20 @@ così una sessione nuova riparte esattamente da qui.
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
+| 9 – Elettricità | 18 | 5 di 19 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 9 « Elettricità » (18 argomenti, posizioni 901–918, ripasso 990), blocco A (901–905).
-L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto.
+**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco B (906–910: l'elettrostatica intorno a noi con fulmini,
+parafulmini e gabbia di Faraday; la tensione e il volt; il condensatore; la corrente e l'ampere; gli schemi dei circuiti). Il blocco A
+(901–905) è caricato. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. I dati svizzeri sui
+fulmini vanno verificati su fonti ufficiali prima della lezione 906.
+**Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
+or otherwise be ingested into large language models or generative AI offerings without OpenStax's prior written permission » (c'era già
+nelle copie scaricate per la parte 8). Dalla parte 9 OpenStax non si usa più: le fonti sono Wikipedia, BIPM, NIST e gli uffici svizzeri.
+Le parti 1–8, già caricate, restano come sono (sono scritte con parole nostre e citano OpenStax come fonte); la decisione su di esse è
+dell'utente (problema aperto 5).
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–8 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 + 15 lezioni, ripassi compresi.
 
@@ -238,11 +245,25 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 813 | fis-p8-13-strumenti-ottici | Gli strumenti ottici: lente d'ingrandimento, microscopio e telescopio | 35 | 35 | fis-p8-strumenti |
 | 814 | fis-p8-14-luce-onda | La luce come onda: lunghezza d'onda, interferenza e polarizzazione | 35 | 35 | fis-p8-onda-luce |
 | 890 | fis-p8-90-ripasso | Ripasso e test finale della parte 8 | 35 | 35 | fis-p8-mappa (+ 6 figure delle lezioni) |
+| 901 | fis-p9-01-carica-elettrica | La carica elettrica: positiva e negativa, attrazione e repulsione | 35 | 35 | fis-p9-cariche |
+| 902 | fis-p9-02-elettrizzazione | Come si elettrizza un corpo: strofinio, contatto, induzione ed elettroscopio | 35 | 35 | fis-p9-strofinio, fis-p9-elettroscopio |
+| 903 | fis-p9-03-conduttori-isolanti | Conduttori e isolanti | 35 | 35 | fis-p9-conduttori |
+| 904 | fis-p9-04-legge-coulomb | La legge di Coulomb: la forza fra due cariche | 35 | 35 | fis-p9-coulomb |
+| 905 | fis-p9-05-campo-elettrico | Il campo elettrico e le linee di campo | 35 | 35 | fis-p9-linee |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
+Parte 9 (finora lezioni 1–5): 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua. Titoli: fr « La charge
+électrique : positive et négative, attraction et répulsion », « Comment électriser un corps : frottement, contact, influence et
+électroscope », « Conducteurs et isolants », « La loi de Coulomb : la force entre deux charges », « Le champ électrique et les lignes de
+champ »; de « Die elektrische Ladung: positiv und negativ, Anziehung und Abstossung », « Wie man einen Körper elektrisch auflädt: Reibung,
+Berührung, Influenz und Elektroskop », « Leiter und Isolatoren », « Das Coulombsche Gesetz: die Kraft zwischen zwei Ladungen », « Das
+elektrische Feld und die Feldlinien »; en « Electric charge: positive and negative, attraction and repulsion », « How to charge a body:
+rubbing, contact, induction and the electroscope », « Conductors and insulators », « Coulomb's law: the force between two charges », « The
+electric field and field lines ». Termini: induzione = influence (fr) = Influenz (de) = induction (en); elettroscopio con pomello e
+foglioline (boule / feuilles, Kugel / Blättchen, ball / leaves); k ≈ 9 · 10⁹ N · m²/C²; E = F : q in N/C (= V/m).
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -1016,6 +1037,15 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
 - Ripasso della parte 8 (31 dicembre 2026): in `src/lib/geometry/figureFisicaP8.ts` i dati `MAPPA_P8` e la figura `fis-p8-mappa` (sei
   riquadri attorno all'ellisse « Parte 8 », come `fis-p7-mappa`); 14 chiavi `fis.p8.*` nuove (105 in tutto) e un test nuovo in
   `tests/fisicaP8.test.cjs` che rilegge la mappa dal disegno, copiato da quello della parte 7. Nessun altro file cambiato.
+- Parte 9, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP9.ts` (dati `DATI_P9A`; aiuti esportati `segno` e
+  `carica`, che disegnano il + e il − come linee, così stanno anche dentro i cerchi colorati; `campo` e `lineaDiCampo`, che segue una linea
+  di campo con passi di Runge-Kutta del secondo ordine) con sei figure: `fis-p9-cariche` (tre coppie con le frecce verdi e un atomo di elio),
+  `fis-p9-strofinio` (vetro e seta prima e dopo: 2 elettroni passano alla seta), `fis-p9-elettroscopio` (scarico e per induzione con una
+  bacchetta negativa), `fis-p9-conduttori` (ioni fermi ed elettroni liberi nel metallo, elettroni legati nell'isolante; il filo con l'anima
+  di rame; 9 atomi per parte perché con 12 il disegno superava i 12 000 caratteri), `fis-p9-coulomb` (frecce 48, 12 e 96 per r, 2r e 2q),
+  `fis-p9-linee` (carica +, carica − e la coppia + e −, con 10 linee calcolate; quelle a ±150° sono state tolte perché il disegno superava i
+  12 000 caratteri). 34 chiavi `fis.p9.*` nelle quattro lingue (« Influenz », « stossen sich ab », F : 4 e F ÷ 4 in inglese). Registrato in
+  `figureSvg.ts`, aggiunto alle liste di `package.json` e a `controllata` (`fis-p9-`, `es-fis-p9-`); test nuovo `tests/fisicaP9.test.cjs`.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1373,6 +1403,16 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   delle prescrizioni, i prismi dei cannocchiali, i colori delle bolle di sapone, i nomi dei colori accanto alle lunghezze d'onda, il
   daltonismo, i nomi Kepler, Newton (telescopio), Hubble e Webb, gli occhiali 3D. La pagina ch.ch sull'esame della vista per la patente non
   si è lasciata leggere (404 ed errori del proxy): l'esame della vista non è citato.
+- Parte 9, lezioni 1–5 (lette il 31 dicembre 2026; nessuna pagina di OpenStax, per la nota sull'intelligenza artificiale): Wikipedia
+  (English) « Electric charge », « Static electricity », « Triboelectric effect », « Electrostatic induction », « Electroscope », « Electrical
+  conductor », « Insulator (electricity) », « Coulomb's law », « Charles-Augustin de Coulomb », « Electric field », « Field line »;
+  it.wikipedia « Carica elettrica » ed « Elettroscopio » (voce breve senza fonti, usata solo per i nomi delle parti); BIPM « SI base unit:
+  ampere »; NIST CODATA 2022 (carica elementare, permittività del vuoto, masse dell'elettrone e del protone, costante di gravitazione), con k
+  e il rapporto 2,3 · 10³⁹ calcolati da noi. Le pagine si scaricano con curl (la API di Wikipedia rifiuta, la pagina normale no; alcune vanno
+  richieste due o tre volte). Lette per intero le sezioni citate nelle schede delle fonti. Rilette prima del carico: tolte o corrette 6 frasi
+  che dicevano più della fonte (i fili di seta di Gray, il maglione, « liquidi » invece di « fluidi » per du Fay, i fili di casa, « molti »
+  invece di « alcuni » libri con k = 9 · 10⁹, il perché della carica di prova piccola, ora detto come spiegazione nostra). Date discordanti
+  non usate: l'elettroscopio a foglie d'oro di Bennet (1787 in en.wikipedia, 1786 in it.wikipedia) è detto « alla fine del Settecento ».
 
 ## Test effettuati
 
@@ -1767,6 +1807,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   2868 traduzioni 18ad6778…, 956 righe di curriculum 35e0483a…, 469 lesson_meta c166c0d6…); righe nuove uguali alla tabella provvisoria
   (0700be4c…); dopo: 957 lezioni, 2871 traduzioni, 957 righe di curriculum, 470 lesson_meta. Browser: 4/4 pagine con ogni riga, 5 disegni,
   nessun segnaposto o errore e le 35 domande; schermata guardata (formulario e figura dei difetti in italiano).
+- Parte 9, lezioni 1–5 (31 dicembre 2026): `npm run test:math` 1334/1334 (13 test nuovi in `tests/fisicaP9.test.cjs`: segni + e − letti
+  linea per linea, frecce che si allontanano o si avvicinano e lunghe uguali, atomo di elio 2 + 2 + 2, carica totale conservata nello
+  strofinio, foglioline aperte con segni opposti a pomello e foglie, elettroni liberi lontani dagli ioni e legati vicini, frecce di Coulomb
+  proporzionali a q₁ · q₂ : r², linee di campo tangenti al campo ricalcolato nel test entro 6°, mai incrociate, con le linee fino a 60°
+  che arrivano al − e le altre che escono dal disegno). Al primo giro due errori (figura dei conduttori troppo pesante, 12 498 caratteri;
+  test delle linee troppo ottimista sul numero di linee che arrivano al −), corretti. Fogli di prova guardati in italiano, tedesco e
+  francese. Costruttore senza problemi (testi italiani da 5113 a 5456 caratteri); 980 prove di `isCorrect` per lezione, 0 errori.
+  Database: tabella provvisoria `fisica_p9a_import` riempita lezione per lezione mentre si scriveva (migrazione `fisica_p9a_import_
+  temporaneo`, poi `_pulizia` al primo tentativo; to_regclass null, 0 funzioni, gettone cancellato); testi uguali alla copia locale (md5
+  1b0a60f7…), nessun titolo, id, slot o posizione doppi; righe vecchie con le stesse impronte prima e dopo (957 lezioni 70c411de…, 2871
+  traduzioni 4db96fa2…, 957 righe di curriculum 1f8a0186…, 470 lesson_meta cc432ac0…; formula md5 nuova, uguale prima e dopo); righe nuove
+  uguali alla tabella provvisoria (2266764d…); curriculum `tradotta`, anno 11; tutte le fonti con il titolo; dopo: 962 lezioni, 2886
+  traduzioni, 962 righe di curriculum, 475 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun
+  segnaposto o errore e le 35 domande; schermata guardata (la formula di Coulomb con q₁, r², N · m²/C² e la figura).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
@@ -1781,3 +1835,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
    usate, da chiedere all'utente.
 4. **Riassunto, formulario, glossario, mappa e test di 30 domande** di fine parte: previsti come lezione di
    ripasso alla posizione `100·N + 90` di ogni parte.
+5. **OpenStax e l'intelligenza artificiale.** Le pagine di OpenStax dicono che il libro non va dato a modelli di intelligenza artificiale
+   senza il loro permesso scritto. Le parti 1–8 sono state scritte leggendo OpenStax (con parole nostre e con la citazione); dalla parte 9
+   si usano altre fonti. Da chiedere all'utente se lasciare le parti 1–8 come sono, chiedere il permesso a OpenStax con il loro modulo, o
+   rileggere i fatti delle parti 1–8 su altre fonti.
