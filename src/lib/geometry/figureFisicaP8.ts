@@ -465,7 +465,7 @@ export function percorsiPrisma(): { n: number; entra: V; esce: V; dir: V; dentro
   prims.push(arco(pr.esce, 62, 180, aR + 360));
   prims.push(scritta(pr.esce.x - 92, pr.esce.y + 14, '≈ 42°', { corpo: 10, tinta: 'ocra' }));
   prims.push(scritta(vRosso.x, vRosso.y + 12, '', { chiave: 'fis.p8.rosso', corpo: 10, tinta: 'rosso' }));
-  prims.push(scritta(172, pr.entra.y + 13, '', { chiave: 'fis.p8.luceSole', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(150, pr.entra.y + 13, '', { chiave: 'fis.p8.luceSole', corpo: 10, peso: 'normale', ancora: 'inizio' }));
   prims.push(scritta(g.c.x + 16, g.c.y - g.r - 12, '', { chiave: 'fis.p8.goccia', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
   registra('fis-p8-dispersione', fig(400, 352, prims, 'fis.p8.dispersioneDid'));
 }
