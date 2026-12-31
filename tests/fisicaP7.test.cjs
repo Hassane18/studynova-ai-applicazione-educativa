@@ -505,6 +505,51 @@ test('la scala dei decibel: gli esempi della tabella 17.2 di OpenStax a 2 punti 
   }
 });
 
+test('la mappa del ripasso: sei blocchi con le loro lezioni, ogni lezione in un solo blocco, un raggio per blocco', () => {
+  const nome = 'fis-p7-mappa';
+  const { blocchi, centri, largo, alto, centro } = FP.MAPPA_P7;
+  const t = testi(nome);
+  // Le lezioni dei blocchi coprono 1…14, ognuna una volta sola.
+  assert.deepEqual(blocchi.flatMap((b) => b.numeri).sort((a, b) => a - b), Array.from({ length: 14 }, (_, i) => i + 1));
+  // In ogni lingua, i numeri scritti sotto il nome del blocco sono proprio le sue lezioni.
+  const espandi = (s) => {
+    const r = s.match(/(\d+)–(\d+)/);
+    if (r) return Array.from({ length: Number(r[2]) - Number(r[1]) + 1 }, (_, i) => Number(r[1]) + i);
+    return (s.match(/\d+/g) || []).map(Number);
+  };
+  blocchi.forEach((b, i) => {
+    const [x, y] = centri[i];
+    const titolo = t.find((q) => q.chiave === b.chiave);
+    assert.equal(titolo.testo, String(i + 1), `${b.chiave}: numerato ${i + 1}`);
+    assert.ok(vicino(titolo.p.x, x) && vicino(titolo.p.y, y - 8), `${b.chiave}: nel suo riquadro`);
+    const lez = t.find((q) => q.chiave === b.lezioni);
+    assert.ok(vicino(lez.p.x, x) && vicino(lez.p.y, y + 10), `${b.lezioni}: sotto il nome`);
+    for (const l of LINGUE) assert.deepEqual(espandi(DICT[l][b.lezioni]), b.numeri, `${b.lezioni} (${l})`);
+    const r = grezze(nome).find((q) => q.t === 'poly' && q.riempi === b.riempi && vicino(q.punti[0].x, x - largo / 2) && vicino(q.punti[0].y, y - alto / 2));
+    assert.ok(r, `${b.chiave}: il riquadro`);
+    assert.ok(x - largo / 2 >= 2 && x + largo / 2 <= 398, `${b.chiave}: dentro la figura`);
+    // Il nome del blocco ci sta nel riquadro in ogni lingua, con almeno 6 punti d'aria per parte.
+    for (const l of LINGUE) assert.ok(DICT[l][b.chiave].length * 12 * 0.55 <= largo - 12, `${b.chiave} (${l}): troppo lungo`);
+  });
+  // Sei raggi: ognuno parte dal bordo dell'ellisse e arriva al bordo di un riquadro diverso.
+  const raggi = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'tenue');
+  assert.equal(raggi.length, 6);
+  const sullEllisse = (p) => vicino(((p.x - centro.x) / centro.rx) ** 2 + ((p.y - centro.y) / centro.ry) ** 2, 1, 0.03);
+  const sulRiquadro = (p, [x, y]) => {
+    const dx = Math.abs(p.x - x) - largo / 2, dy = Math.abs(p.y - y) - alto / 2;
+    return (Math.abs(dx) <= 0.06 && dy <= 0.06) || (Math.abs(dy) <= 0.06 && dx <= 0.06);
+  };
+  const toccati = raggi.map((q) => {
+    assert.ok(sullEllisse(q.da), 'il raggio parte dall’ellisse');
+    const i = centri.findIndex((c) => sulRiquadro(q.a, c));
+    assert.ok(i >= 0, 'il raggio arriva a un riquadro');
+    return i;
+  });
+  assert.deepEqual(toccati.sort(), [0, 1, 2, 3, 4, 5]);
+  assert.ok(t.some((q) => q.chiave === 'fis.p7.mappaCentro' && vicino(q.p.x, centro.x) && vicino(q.p.y, centro.y)));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p7.mappaCentro'], l), [7], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -515,7 +560,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p7.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p7.'));
-  assert.equal(chiavi.length, 109);
+  assert.equal(chiavi.length, 123);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -559,5 +604,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-decibel', 'fis-p7-diffrazione', 'fis-p7-doppler', 'fis-p7-eco', 'fis-p7-interferenza', 'fis-p7-lunghezza', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-pressione', 'fis-p7-riflessione', 'fis-p7-stazionarie', 'fis-p7-timbro', 'fis-p7-trasversale', 'fis-p7-velocita-suono']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-decibel', 'fis-p7-diffrazione', 'fis-p7-doppler', 'fis-p7-eco', 'fis-p7-interferenza', 'fis-p7-lunghezza', 'fis-p7-mappa', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-pressione', 'fis-p7-riflessione', 'fis-p7-stazionarie', 'fis-p7-timbro', 'fis-p7-trasversale', 'fis-p7-velocita-suono']);
 });
