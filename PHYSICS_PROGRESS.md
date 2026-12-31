@@ -21,9 +21,8 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 9 « Elettricità » (18 argomenti, posizioni 901–918, ripasso 990). Il suo elenco di
-argomenti NON è scritto da nessuna parte (come quelli delle parti 6, 7 e 8): va proposto all'utente e approvato prima di scrivere. Le
-lezioni vecchie del capitolo « 7. Elettricità e magnetismo » hanno già i titoli naturali: i titoli nuovi devono essere diversi.
+**Prossimo punto da sviluppare:** la parte 9 « Elettricità » (18 argomenti, posizioni 901–918, ripasso 990), blocco A (901–905).
+L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto.
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–8 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 + 15 lezioni, ripassi compresi.
 
@@ -52,6 +51,25 @@ una lente forma un'immagine; 10 l'occhio umano; 11 i difetti della vista e gli o
 d'ingrandimento, microscopio e telescopio; 14 la luce come onda: colori, interferenza e polarizzazione; poi il ripasso 890. Posizioni
 801–814 e 890, capitolo « 15. Parte 8 – Ottica » (fr « Partie 8 – Optique », de « Teil 8 – Optik », en « Part 8 – Optics »), anno
 scolastico 11 come le lezioni vecchie sulla luce; blocchi A 801–805, B 806–810, C 811–814.
+
+**Gli argomenti della parte 9 « Elettricità ».** Anche questo elenco non era scritto da nessuna parte; il 31 dicembre 2026 l'utente ha
+approvato questo, costruito sull'indice dei capitoli 18 (« Electric Charge and Electric Field »), 19 (« Electric Potential and Electric
+Field »), 20 (« Electric Current, Resistance, and Ohm's Law ») e 21 (« Circuits and DC Instruments ») di OpenStax College Physics 2e e
+sulle lezioni vecchie « Il circuito elettrico » e « La legge di Ohm », che restano come sono e vengono citate per titolo (il magnetismo,
+con « Magneti ed elettromagnetismo », resta per la parte 10). Il Piano di studio ticinese (Scienze naturali, pagine 180–185) nomina
+soltanto « l'energia associata a fenomeni elettrici », i dispositivi, l'efficienza e il rendimento, senza un elenco di argomenti.
+Blocco A (901–905, le cariche ferme): 1 la carica elettrica: positiva e negativa, attrazione e repulsione; 2 come si elettrizza un corpo:
+strofinio, contatto, induzione ed elettroscopio; 3 conduttori e isolanti; 4 la legge di Coulomb: la forza fra due cariche; 5 il campo
+elettrico e le linee di campo. Blocco B (906–910): 6 l'elettrostatica intorno a noi: fulmini, parafulmini e gabbia di Faraday; 7 la
+tensione elettrica e il volt; 8 il condensatore: immagazzinare carica ed energia; 9 la corrente elettrica e l'ampere; 10 gli schemi dei
+circuiti: generatore, utilizzatore, interruttore e simboli. Blocco C (911–915): 11 la resistenza elettrica e i materiali; 12 tensione,
+corrente e resistenza: U = R · I nei problemi; 13 le resistenze in serie; 14 le resistenze in parallelo e i circuiti misti; 15 pile e
+batterie: tensione e resistenza interna. Blocco D (916–918): 16 misurare tensione e corrente: voltmetro e amperometro; 17 la potenza
+elettrica e l'energia: watt, kilowattora e bolletta; 18 corrente continua e alternata, la rete di casa e la sicurezza elettrica; poi il
+ripasso 990. Capitolo « 16. Parte 9 – Elettricità » (fr « Partie 9 – Électricité », de « Teil 9 – Elektrizität », en « Part 9 –
+Electricity »), anno scolastico 11 come le lezioni vecchie sull'elettricità (curriculum, posizioni 24–25). Nessuno dei 18 titoli c'è già
+nel curriculum (controllato il 31.12.2026). I dati svizzeri (tensione e frequenza della rete, prezzo dell'elettricità, interruttore
+differenziale, fulmini) vanno verificati su fonti ufficiali prima di scrivere le lezioni che li usano.
 
 ### Lezioni caricate (database, 4 lingue)
 
