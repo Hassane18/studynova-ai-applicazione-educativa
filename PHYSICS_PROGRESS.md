@@ -14,18 +14,18 @@ così una sessione nuova riparte esattamente da qui.
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 7 – Onde e suono | 14 | 14 di 15 (argomenti 1–14) | 490 | 15 | it fr de en | in corso |
+| 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 7 « Onde e suono » (posizione 790, `fis-p7-90-ripasso`): mappa dei blocchi,
-riassunto, formulario, glossario, un esempio svolto e un test di 35 domande, senza fatti nuovi, con le fonti distinte delle lezioni 701–714.
-Poi la parte 8 « Ottica », il cui elenco di argomenti va proposto all'utente e approvato prima di scrivere. Il filtro per
+**Prossimo punto da sviluppare:** la parte 8 « Ottica » (14 argomenti, posizioni 801–814, ripasso 890). Il suo elenco di argomenti non è
+scritto da nessuna parte (perso come quelli delle parti 6 e 7): va proposto all'utente e approvato prima di scrivere. Le lezioni vecchie
+« La luce e la riflessione » e « La rifrazione e le lenti » hanno già i titoli naturali, quindi le nuove ne avranno di diversi. Il filtro per
 capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
+Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -193,10 +193,11 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 712 | fis-p7-12-decibel-udito | I decibel e la protezione dell'udito | 35 | 35 | fis-p7-decibel |
 | 713 | fis-p7-13-eco-ultrasuoni | L'eco e gli ultrasuoni | 35 | 35 | fis-p7-eco |
 | 714 | fis-p7-14-effetto-doppler | L'effetto Doppler | 35 | 35 | fis-p7-doppler |
+| 790 | fis-p7-90-ripasso | Ripasso e test finale della parte 7 | 35 | 35 | fis-p7-mappa (+ 6 figure delle lezioni) |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 7, fin qui: 490 attività per lingua (1960 nelle quattro lingue), 490 errori tipici per lingua.
+Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -602,6 +603,18 @@ uditivo; i pipistrelli che forse sentono la velocità delle prede non sono nella
 sono state corrette due frasi: lo 0,3 % della 711 (OpenStax scrive « di solito distinguiamo due suoni se le frequenze differiscono dello
 0,3 % o più », non « la maggior parte delle persone ») e i tappi della 712 (la pagina dell'UFSP lega la soglia di 93 dB(A) ai tappi solo per
 le manifestazioni senza amplificazione: la lezione dice ora che l'organizzatore deve offrire protezioni gratis, senza soglia).
+Dopo il carico la descrizione della fonte OpenStax 17.6 salvata in `lesson_meta` per le lezioni 711–713 ripeteva ancora « la maggior parte
+delle persone distingue … 0,3 % »: è stata corretta in « di solito distinguiamo due suoni se le loro frequenze differiscono dello 0,3 % o più »
+con una sola sostituzione su quelle tre righe (e in `fonti_p7.py`), perché sono righe nuove di questo blocco.
+Il ripasso della parte 7 (posizione 790, caricato il 31 dicembre 2026; fr « Révision et test final de la partie 7 », de « Repetition und
+Schlusstest von Teil 7 », en « Review and final test of part 7 ») segue i ripassi delle parti 1–6: 28 righe con la mappa `fis-p7-mappa` (sei
+blocchi: le oscillazioni 1–2, le onde 3–5, i fenomeni delle onde 6–8, il suono 9–10, come sentiamo il suono 11–12, eco ed effetto Doppler
+13–14; de « Wellenphänomene », en « how waves behave »), un riassunto per blocco con tre figure delle lezioni (`fis-p7-lunghezza`,
+`-stazionarie`, `-decibel`), formulario, unità, glossario in due righe, un esempio svolto che usa quattro blocchi (una cassa di 340 Hz con il
+suono a 340 m/s: periodo, λ = 1 m, − 20 dB per un'intensità 100 volte più piccola, eco da 170 m dopo 1 s) e un test di 35 domande; le domande
+guidate riusano le figure `fis-p7-periodo`, `-lunghezza`, `-velocita-suono`, `-eco` e `-decibel` e chiedono un passo in più di quello che la
+figura scrive. Nessun fatto nuovo: le sue 23 fonti sono le pagine distinte citate dalle lezioni 701–714, nell'ordine in cui compaiono; il
+paragone della ola e il tappo vengono dalla lezione 703, la corda di 0,65 m con 286 m/s dalla 708, il do centrale di 264 Hz dalle 701 e 705.
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -845,6 +858,10 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `tests/fisicaP7.test.cjs` 4 test nuovi (23 in tutto) che rileggono dal disegno le tre onde con periodi e ampiezze, l'eco con 2 · d : v,
   la distanza dei fronti davanti e dietro (1 ∓ 0,4) · λ e la posizione di ogni esempio e limite sulla scala dei decibel. Nessun altro file
   cambiato.
+- Ripasso della parte 7 (31 dicembre 2026): in `src/lib/geometry/figureFisicaP7.ts` i dati `MAPPA_P7` e la figura `fis-p7-mappa` (sei
+  riquadri attorno all'ellisse « Parte 7 », come `fis-p6-mappa`, con un piccolo aiuto `rettangolo` nel file); 14 chiavi `fis.p7.*` nuove (123 in
+  tutto) e un test nuovo in `tests/fisicaP7.test.cjs` (24 in tutto) che rilegge la mappa dal disegno: le lezioni dei blocchi coprono 1–14
+  una volta sola, i numeri scritti nelle quattro lingue sono quelli del blocco, sei raggi dall'ellisse ai riquadri. Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -1159,6 +1176,7 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   nella diagnostica, ecografia Doppler, sonar 30–100 kHz, sensori di porte, luci e rubinetti, ali degli aerei); 17.5 per gli spettri di
   armoniche; UFSP « Schall: Anforderungen gemäss V-NISSG » e il volantino « Gehörschutz für Kinder und Jugendliche » (PDF, letto per intero);
   Suva « Lärm am Arbeitsplatz » e « Wichtige Kriterien bei der Wahl des Gehörschutzes ».
+- Ripasso della parte 7: nessuna fonte nuova; le 23 fonti sono quelle delle lezioni 701–714.
 
 ## Test effettuati
 
@@ -1505,6 +1523,14 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   `fisica_p7c_import_pulizia` al primo tentativo (to_regclass nullo, 0 funzioni, gettone cancellato). Browser (versione web ricostruita):
   16/16 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande, ricontrollate dopo le due correzioni; schermate
   guardate (eco in italiano, Doppler in tedesco).
+- Ripasso della parte 7 (31 dicembre 2026): `npm run test:math` 1296/1296 (1 test nuovo, passato al primo colpo); mappa guardata in italiano
+  e in tedesco su fogli di prova. Costruttore senza problemi (testo italiano 6796 caratteri, sotto gli 8000); 980 prove di `isCorrect`, 0
+  errori. Database: migrazioni `fisica_p7d_import_temporaneo` / `_pulizia` (pulizia al primo tentativo, gettone cancellato); ricaricato una
+  volta dopo aver scritto « eingestrichene C » con la maiuscola, come le lezioni tedesche; testi uguali alla copia locale (md5 4e8c5ee5…), 23
+  fonti tutte già presenti, nessun titolo, id, slot o posizione doppi; righe vecchie con le stesse impronte md5 prima e dopo (941 lezioni, 2823
+  traduzioni, 941 righe di curriculum, 454 lesson_meta); riga nuova uguale alla tabella provvisoria (0e9a8fb0…); dopo: 942 lezioni, 2826
+  traduzioni, 942 righe di curriculum, 455 lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le figure, nessun
+  segnaposto o errore e le 35 domande; schermate guardate (mappa in francese, prima domanda guidata in inglese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

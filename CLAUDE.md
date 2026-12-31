@@ -1133,7 +1133,15 @@ anything that must survive lives here instead.
   0.3 % of 711 is « typically we can discriminate … 0.3 % or more », and the FOPH page ties the 93 dB(A) threshold for free earplugs only to
   unamplified events, so 712 states the duty without a threshold). OpenStax 17.3 does NOT say that + 10 dB sounds twice as loud: 712 does
   not say it. Section numbers such as « 17.1 » in it/fr text are refused by the builder (decimal point): write « la tabella della lezione 10 ».
-  Next: the part 7 review 790.
+  After loading, the OpenStax 17.6 description stored in `lesson_meta` for 711–713 still said « most people distinguish … 0.3 % »; it was
+  replaced in those three new rows (and in `fonti_p7.py`) by « typically we can tell two sounds apart if their frequencies differ by 0.3 % or more ».
+  The part 7 review `fis-p7-90-ripasso` (position 790, 31.12.2026, migrations `fisica_p7d_import_temporaneo` / `_pulizia`, cleanup passed first
+  time; after it: 942 lessons, 2826 translations, 942 curriculum rows, 455 lesson_meta, old rows' md5 unchanged) mirrors the part 1–6 reviews:
+  map `fis-p7-mappa` (`MAPPA_P7`, six blocks 1–2, 3–5, 6–8, 9–10, 11–12, 13–14), 28 body lines with three lesson figures, a 35-question test
+  whose guided questions reuse lesson figures; no new facts, its 23 sources are the distinct pages cited by lessons 701–714. German lessons
+  write « eingestrichene C » with a capital C. Part 7 is complete. Next: part 8 « Ottica » (14 topics, positions 801–814, review 890): its
+  topic list is NOT written anywhere, so propose one to the user and get it approved first; the old lessons « La luce e la riflessione » and
+  « La rifrazione e le lenti » hold the natural titles.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
