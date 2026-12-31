@@ -14,16 +14,16 @@ così una sessione nuova riparte esattamente da qui.
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 7 – Onde e suono | 14 | 10 di 15 (argomenti 1–10) | 350 | 11 | it fr de en | in corso |
+| 7 – Onde e suono | 14 | 14 di 15 (argomenti 1–14) | 490 | 15 | it fr de en | in corso |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 7 « Onde e suono », blocco C: argomenti 11–14 (posizioni 711–714: altezza, intensità e
-timbro; decibel e protezione dell'udito; eco e ultrasuoni; effetto Doppler), poi il ripasso 790. La lezione vecchia « Il suono e la sua
-propagazione » (posizione 23) parla già di altezza, intensità, timbro ed eco: le lezioni nuove la citeranno e aggiungeranno. Il filtro per
+**Prossimo punto da sviluppare:** il ripasso della parte 7 « Onde e suono » (posizione 790, `fis-p7-90-ripasso`): mappa dei blocchi,
+riassunto, formulario, glossario, un esempio svolto e un test di 35 domande, senza fatti nuovi, con le fonti distinte delle lezioni 701–714.
+Poi la parte 8 « Ottica », il cui elenco di argomenti va proposto all'utente e approvato prima di scrivere. Il filtro per
 capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
 
@@ -189,10 +189,14 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 708 | fis-p7-08-stazionarie-risonanza | Onde stazionarie e risonanza | 35 | 35 | fis-p7-stazionarie |
 | 709 | fis-p7-09-suono-pressione | Il suono, un'onda di pressione | 35 | 35 | fis-p7-pressione |
 | 710 | fis-p7-10-velocita-suono | La velocità del suono | 35 | 35 | fis-p7-velocita-suono |
+| 711 | fis-p7-11-altezza-intensita-timbro | Altezza, intensità e timbro del suono | 35 | 35 | fis-p7-timbro |
+| 712 | fis-p7-12-decibel-udito | I decibel e la protezione dell'udito | 35 | 35 | fis-p7-decibel |
+| 713 | fis-p7-13-eco-ultrasuoni | L'eco e gli ultrasuoni | 35 | 35 | fis-p7-eco |
+| 714 | fis-p7-14-effetto-doppler | L'effetto Doppler | 35 | 35 | fis-p7-doppler |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 7, fin qui: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
+Parte 7, fin qui: 490 attività per lingua (1960 nelle quattro lingue), 490 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -578,6 +582,26 @@ vale passando dai gas ai liquidi e ai solidi, ma che conta soprattutto la rigidi
 veloce, la gomma vulcanizzata, solida, molto più lenta. Rileggendo le pagine prima del carico (52 frasi attribuite su 53 confermate) è
 stata corretta una frase della 709: OpenStax non dice che il timpano vibra « perché dietro c'è la pressione atmosferica », ma che lo
 muove la differenza fra la pressione dell'onda e quella atmosferica dietro di esso.
+Lezioni 11–14 (posizioni 711–714, caricate il 31 dicembre 2026): fr « Hauteur, intensité et timbre du son », « Les décibels et la protection
+de l'ouïe », « L'écho et les ultrasons », « L'effet Doppler »; de « Tonhöhe, Lautstärke und Klangfarbe », « Dezibel und Gehörschutz », « Das
+Echo und der Ultraschall », « Der Dopplereffekt »; en « Pitch, loudness and timbre », « Decibels and hearing protection », « Echoes and
+ultrasound », « The Doppler effect ». Termini: altezza / intensità / timbro = hauteur / intensité / timbre = Tonhöhe / Lautstärke (Intensität
+per la grandezza fisica) / Klangfarbe = pitch / loudness (intensity) / timbre; armoniche = harmoniques = Harmonische (Obertöne) = harmonics;
+ultrasuoni = ultrasons = Ultraschall = ultrasound; ecografia = échographie = Ultraschalluntersuchung = ultrasound scan; bang sonico = bang
+supersonique = Überschallknall = sonic boom. Formule: I = P : A in W/m², ampiezza × 2 → intensità × 4; β = 10 · log(I : I₀) con
+I₀ = 10⁻¹² W/m² (0 dB), × 10 → + 10 dB, intensità doppia → circa + 3 dB; eco t = 2 · d : v e d = v · t : 2; λ = v : f; Doppler con chi
+ascolta fermo f = fs · v : (v − vs) in avvicinamento e f = fs · v : (v + vs) in allontanamento (÷ in inglese). Le regole svizzere della 712
+sono quelle dell'UFSP (V-NISSG: livello orario medio di 93, 96 o 100 dB(A) a scelta dell'organizzatore, mai oltre 125 dB(A), protezioni per
+l'udito gratis, zona di recupero sopra 96 dB(A) e 3 ore; 93 dB(A) per le manifestazioni per ragazzi fino a 16 anni) e della Suva (da
+LEX ≥ 85 dB(A) l'udito è in pericolo; l'ovatta è quasi inutile); la figura `fis-p7-decibel` mette gli esempi della tabella 17.2 di OpenStax
+accanto ai limiti 85, 93, 100 e 125. La lezione vecchia « Il suono e la sua propagazione » è citata per titolo nelle quattro lingue. Fatti
+nostri e detti come nostri: il telefono, la palla contro il muro, il bambino che lancia palline, i piani del grattacielo, gli esempi svolti
+(ecografia a 0,0001 s, ambulanza di 700 Hz a 72 km/h: 744 e 661 Hz) e gli altri numeri degli esercizi. Non detto perché non trovato nelle
+pagine lette: che + 10 dB suoni « due volte più forte » (lo dice una lezione di matematica, non OpenStax 17.3), i numeri del condotto
+uditivo; i pipistrelli che forse sentono la velocità delle prede non sono nella pagina 17.4, e la 714 li cita dalla 17.7. Rileggendo le pagine prima del carico (47 frasi attribuite: 45 confermate, 2 in parte)
+sono state corrette due frasi: lo 0,3 % della 711 (OpenStax scrive « di solito distinguiamo due suoni se le frequenze differiscono dello
+0,3 % o più », non « la maggior parte delle persone ») e i tappi della 712 (la pagina dell'UFSP lega la soglia di 93 dB(A) ai tappi solo per
+le manifestazioni senza amplificazione: la lezione dice ora che l'organizzatore deve offrire protezioni gratis, senza soglia).
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -813,6 +837,14 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   l'impulso capovolto, λ e l'angolo dei fronti con la legge dei seni, la somma punto per punto delle onde, i semicerchi e i fronti dritti,
   nodi e ventri, la pressione massima dove le particelle sono più fitte e le barre contro i valori della tabella copiati di nuovo nel test.
   Nessun altro file cambiato.
+- Parte 7, lezioni 11–14 (31 dicembre 2026): in `figureFisicaP7.ts` i dati `DATI_P7C` (timbro, eco, doppler, decibel), gli aiuti
+  `ondaTimbro`, `massimoArmoniche`, `tempoEco`, `frontiDoppler`, e quattro figure: `fis-p7-timbro` (tre righe: due frequenze, due ampiezze,
+  la stessa nota con le armoniche 1, 0,5 e 0,3), `-eco` (sorgente a 340 m da una parete di roccia, andata e ritorno, asse del tempo con l'eco
+  a 2 s), `-doppler` (sorgente a 0,4 volte la velocità del suono, quattro fronti con i centri spostati, due ascoltatori) e `-decibel` (scala
+  da 0 a 140 dB con gli esempi di OpenStax e i limiti svizzeri 85, 93, 100 e 125 in rosso); 39 chiavi `fis.p7.*` nuove (109 in tutto). In
+  `tests/fisicaP7.test.cjs` 4 test nuovi (23 in tutto) che rileggono dal disegno le tre onde con periodi e ampiezze, l'eco con 2 · d : v,
+  la distanza dei fronti davanti e dietro (1 ∓ 0,4) · λ e la posizione di ogni esempio e limite sulla scala dei decibel. Nessun altro file
+  cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -1115,6 +1147,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   la banda, ottavino e tuba, il foglio di carta); University Physics vol. 1, 16.6 « Standing Waves and Resonance » (λₙ = 2L : n, fₙ = n · f₁,
   l'altalena). Non trovati in queste pagine e quindi non attribuiti: la frequenza di risonanza del condotto uditivo, i numeri dei pipistrelli,
   il tuono (citato dalla lezione vecchia), un intervallo numerico della pressione dei suoni.
+- Parte 7, lezioni 11–14 (lette per intero il 31 dicembre 2026 e rilette prima del carico): OpenStax, College Physics 2e, 17.3 « Sound
+  Intensity and Sound Level » (I = P : A, I = Δp² : (2ρv), β = 10 · log(I : I₀), la tabella 17.2, × 2 → 3 dB, 90 contro 60 dB = 1000 volte,
+  56 dB doppio di 53 dB, 85 dB per 8 ore senza protezione, esempio 17.2), 17.4 « Doppler Effect and Sonic Booms » (definizione, Doppler
+  1803–1853 con i musicisti sul treno, f = fs · v : (v ∓ vs), esempio 17.4 con 150 Hz, 35,0 m/s, 167 e 136 Hz, spostamento non simmetrico, il
+  macchinista a 150 Hz, il bang sonico e i due bang di un aereo, radar della polizia e meteorologico, ecografia del sangue, spostamento verso
+  il rosso), 17.6 « Hearing » (20–20 000 Hz, cani 30 000, pipistrelli e delfini 100 000 Hz; altezza come percezione della frequenza; 0,3 %;
+  3 dB facili da notare; più sensibile fra 2000 e 5000 Hz; timbro di violino e pianoforte; calo vicino a 4000 Hz) e 17.7 « Ultrasound »
+  (sopra 20 kHz e fino a oltre 1 GHz, antifurti, pulizia a circa 40 kHz, pipistrelli, cristallo piezoelettrico, tempo dell'eco proporzionale
+  alla distanza, 7 MHz con 1540 m/s → λ 0,22 mm, dettagli di circa 1 mm, circa 500 λ = 0,11 m, grasso e muscolo 1,4 %, nessun rischio noto
+  nella diagnostica, ecografia Doppler, sonar 30–100 kHz, sensori di porte, luci e rubinetti, ali degli aerei); 17.5 per gli spettri di
+  armoniche; UFSP « Schall: Anforderungen gemäss V-NISSG » e il volantino « Gehörschutz für Kinder und Jugendliche » (PDF, letto per intero);
+  Suva « Lärm am Arbeitsplatz » e « Wichtige Kriterien bei der Wahl des Gehörschutzes ».
 
 ## Test effettuati
 
@@ -1445,10 +1489,22 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   bd118eee…, 563b55a0…, 33104224… dopo la correzione del timpano, 52179337…), nessuna fonte senza descrizione, nessun titolo, id, slot o
   posizione doppi; righe vecchie con le stesse impronte md5 prima e dopo (932 lezioni, 2796 traduzioni, 932 righe di curriculum, 445
   lesson_meta); righe nuove uguali alla tabella provvisoria (56749562…); dopo: 937 lezioni, 2811 traduzioni, 937 righe di curriculum, 450
-  lesson_meta, anno scolastico 11. La pulizia `fisica_p7b_import_pulizia` è andata in attesa della conferma dell'utente e non è arrivata
-  risposta: tabella e funzione restano (senza permessi di lettura, gettone già cancellato), da togliere quando l'utente lo chiede. Browser
+  lesson_meta, anno scolastico 11. La pulizia `fisica_p7b_import_pulizia` la prima volta è andata in attesa della conferma dell'utente
+  senza risposta; è stata applicata il 31 dicembre quando l'utente l'ha chiesto (« Togli e continua »): to_regclass nullo, 0 funzioni. Browser
   (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande, più la 709 corretta nelle
   quattro lingue; schermate guardate (interferenza in italiano, prima domanda guidata della 706 in tedesco).
+- Parte 7, lezioni 11–14 (31 dicembre 2026): `npm run test:math` 1295/1295 (4 test nuovi; la prima volta il conteggio delle chiavi
+  aspettava 110 invece di 109, perché `fis.p7.tempoS` c'era già; il titolo della scala dei decibel toccava la scritta 140 e alcune scritte
+  dell'eco toccavano linee: spostate); figure guardate in italiano e in francese su fogli di prova. Costruttore senza problemi per ogni
+  lezione (dopo aver scritto a parole due numeri di sezione con il punto nella 713); 980 prove di `isCorrect` per lezione, 0 errori.
+  Database: migrazione `fisica_p7c_import_temporaneo` (andata in timeout la prima volta, riuscita quando l'utente ha chiesto di riprovare);
+  ogni lezione caricata nella tabella provvisoria appena finita e ricaricata dopo le correzioni, md5 uguali alla copia locale (50ea40e6…,
+  5cfcd6ec…, f71f30e9…, fbafd816…), nessuna fonte senza descrizione, nessun titolo, id, slot o posizione doppi; righe vecchie con le stesse
+  impronte md5 prima e dopo (937 lezioni, 2811 traduzioni, 937 righe di curriculum, 450 lesson_meta); righe nuove uguali alla tabella
+  provvisoria (abef99e3…); dopo: 941 lezioni, 2823 traduzioni, 941 righe di curriculum, 454 lesson_meta, anno scolastico 11. Pulizia
+  `fisica_p7c_import_pulizia` al primo tentativo (to_regclass nullo, 0 funzioni, gettone cancellato). Browser (versione web ricostruita):
+  16/16 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande, ricontrollate dopo le due correzioni; schermate
+  guardate (eco in italiano, Doppler in tedesco).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

@@ -1110,7 +1110,7 @@ anything that must survive lives here instead.
   Lessons 706–710 (« Riflessione e rifrazione delle onde », « Interferenza e diffrazione », « Onde stazionarie e risonanza », « Il suono,
   un'onda di pressione », « La velocità del suono ») were loaded on 31.12.2026 with `fisica_p7b_import_temporaneo` (after it: 937 lessons,
   2811 translations, 937 curriculum rows, 450 lesson_meta, old rows' md5 unchanged); the cleanup `fisica_p7b_import_pulizia` timed out
-  waiting for the user's confirmation, so the staging table and function are still there (no read policy, token deleted) until the user asks.
+  the first time waiting for the user's confirmation and was applied the same day at the user's request (to_regclass null, 0 functions).
   Figures `fis-p7-riflessione`, `-interferenza`, `-diffrazione` (707 has two figure lines), `-stazionarie`, `-pressione`, `-velocita-suono`
   (`DATI_P7B`; the speed chart copies seven rows of OpenStax table 17.1, and its test re-types the values). Terms: Schwebung with symbol fS in
   German, fB elsewhere; Beugung; Knoten / Bauch; Eigenfrequenz; nœud / ventre; fréquence propre. Sources: OpenStax Physics 13.3, College
@@ -1118,8 +1118,22 @@ anything that must survive lives here instead.
   attributed sentences confirmed; the eardrum sentence of 709 was corrected: OpenStax says the DIFFERENCE between the wave's pressure and the
   atmospheric pressure behind the eardrum moves it). The 709 figure's loudspeaker is ours (OpenStax uses a vibrating string), and 710 says
   that the old lesson's « faster where particles are closer » holds from gases to liquids to solids, while rigidity counts most (helium,
-  rubber). Next: block C, 711–714 (pitch, loudness and timbre; decibels and hearing protection; echo and ultrasound; Doppler effect), then
-  the review 790.
+  rubber).
+  Lessons 711–714 (« Altezza, intensità e timbro del suono », « I decibel e la protezione dell'udito », « L'eco e gli ultrasuoni », « L'effetto
+  Doppler »; de « Tonhöhe, Lautstärke und Klangfarbe », « Dezibel und Gehörschutz », « Das Echo und der Ultraschall », « Der Dopplereffekt »;
+  en « Pitch, loudness and timbre », « Decibels and hearing protection », « Echoes and ultrasound », « The Doppler effect ») were loaded on
+  31.12.2026 with `fisica_p7c_import_temporaneo` (timed out once, passed when retried at the user's request) / `_pulizia` (cleanup passed first
+  time; after it: 941 lessons, 2823 translations, 941 curriculum rows, 454 lesson_meta, old rows' md5 unchanged). Figures `fis-p7-timbro`,
+  `-eco`, `-doppler`, `-decibel` (`DATI_P7C`; the decibel scale puts OpenStax table 17.2 examples beside the Swiss limits 85, 93, 100, 125).
+  Formulas: β = 10 · log(I : I₀) with I₀ = 10⁻¹² W/m²; echo t = 2 · d : v; Doppler with the listener at rest f = fs · v : (v ∓ vs), minus when
+  the source approaches. Swiss rules: FOPH page « Schall: Anforderungen gemäss V-NISSG » (hourly level 93, 96 or 100 dB(A) chosen by the
+  organiser, never above 125 dB(A), free hearing protection, recovery zone above 96 dB(A) and 3 hours) and its leaflet for events for under-16s
+  (93 dB(A)); Suva (LEX ≥ 85 dB(A) hearing at risk; cotton wool useless). Sources: OpenStax College Physics 2e 17.3, 17.4, 17.5, 17.6, 17.7,
+  the FOPH page and leaflet, two Suva pages, read in full and re-read before loading (47 attributed sentences: 45 confirmed, 2 corrected: the
+  0.3 % of 711 is « typically we can discriminate … 0.3 % or more », and the FOPH page ties the 93 dB(A) threshold for free earplugs only to
+  unamplified events, so 712 states the duty without a threshold). OpenStax 17.3 does NOT say that + 10 dB sounds twice as loud: 712 does
+  not say it. Section numbers such as « 17.1 » in it/fr text are refused by the builder (decimal point): write « la tabella della lezione 10 ».
+  Next: the part 7 review 790.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
