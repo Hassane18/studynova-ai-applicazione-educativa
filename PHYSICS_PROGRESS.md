@@ -21,9 +21,10 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 8 « Ottica » (14 argomenti, posizioni 801–814, ripasso 890). Il suo elenco di argomenti non è
-scritto da nessuna parte (perso come quelli delle parti 6 e 7): va proposto all'utente e approvato prima di scrivere. Le lezioni vecchie
-« La luce e la riflessione » e « La rifrazione e le lenti » hanno già i titoli naturali, quindi le nuove ne avranno di diversi. Il filtro per
+**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco A: argomenti 1–5 (posizioni 801–805: la luce in linea retta, ombre ed
+eclissi, riflessione e specchio piano, specchi curvi, rifrazione e indice di rifrazione). L'elenco dei 14 argomenti, approvato dall'utente il
+31 dicembre 2026, è scritto più sotto. Le lezioni vecchie « La luce e la riflessione » e « La rifrazione e le lenti » hanno già i titoli
+naturali, quindi le nuove ne hanno di diversi e le citano. Il filtro per
 capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi.
 
@@ -41,6 +42,17 @@ trasportare materia; 4 onde trasversali e onde longitudinali; 5 lunghezza d'onda
 rifrazione delle onde; 7 interferenza e diffrazione; 8 onde stazionarie e risonanza; 9 il suono, un'onda di pressione; 10 la velocità del
 suono; 11 altezza, intensità e timbro; 12 i decibel e la protezione dell'udito; 13 l'eco e gli ultrasuoni (sonar, ecografia); 14 l'effetto
 Doppler; poi il ripasso 790.
+
+**Gli argomenti della parte 8 « Ottica ».** Anche questo elenco non era scritto da nessuna parte; il 31 dicembre 2026 l'utente ha approvato
+questo, costruito sull'indice dei capitoli 25 (« Geometric Optics »), 26 (« Vision and Optical Instruments ») e 27 (« Wave Optics ») di
+OpenStax College Physics 2e e sulle lezioni vecchie « La luce e la riflessione » e « La rifrazione e le lenti », che restano come sono e
+vengono citate per titolo: 1 la luce viaggia in linea retta: sorgenti, raggi e velocità; 2 ombre, penombre, eclissi e camera oscura; 3 la
+legge della riflessione e lo specchio piano; 4 gli specchi curvi: concavi e convessi; 5 la rifrazione e l'indice di rifrazione; 6 la
+riflessione totale e le fibre ottiche; 7 la dispersione: il prisma e l'arcobaleno; 8 le lenti: fuoco, distanza focale e diottrie; 9 come
+una lente forma un'immagine; 10 l'occhio umano; 11 i difetti della vista e gli occhiali; 12 i colori; 13 gli strumenti ottici: lente
+d'ingrandimento, microscopio e telescopio; 14 la luce come onda: colori, interferenza e polarizzazione; poi il ripasso 890. Posizioni
+801–814 e 890, capitolo « 15. Parte 8 – Ottica » (fr « Partie 8 – Optique », de « Teil 8 – Optik », en « Part 8 – Optics »), anno
+scolastico 11 come le lezioni vecchie sulla luce; blocchi A 801–805, B 806–810, C 811–814.
 
 ### Lezioni caricate (database, 4 lingue)
 
