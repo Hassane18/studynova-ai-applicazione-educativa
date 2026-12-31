@@ -21,14 +21,13 @@ così una sessione nuova riparte esattamente da qui.
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco C: argomenti 11–14 (posizioni 811–814: i difetti della vista e gli
-occhiali; i colori; gli strumenti ottici: lente d'ingrandimento, microscopio e telescopio; la luce come onda: colori, interferenza e
-polarizzazione), poi il ripasso 890. La lezione 810 annuncia i difetti della vista per la lezione 11 e spiega già la presbiopia con gli
-occhiali da lettura (1,0–3,5 D, OpenStax 26.1); la 808 dice che la lente divergente corregge la miopia, come la lezione vecchia « La
-rifrazione e le lenti »; la parte 7 (lezione 707) ha già interferenza e diffrazione delle onde, da citare. Fonti da leggere per intero:
-OpenStax College Physics 2e 26.2–26.6 e 27.1–27.8.
+**Prossimo punto da sviluppare:** caricare nel database le lezioni 811–814 della parte 8 « Ottica » (blocco C), già scritte e
+controllate: il 31.12.2026 la migrazione `fisica_p8c_import_temporaneo` ha atteso la conferma dell'utente ed è scaduta senza risposta, quindi
+nel database non c'è ancora nulla del blocco C (controllato: nessuna tabella `fisica_p8c_import`, nessuna funzione `carica_import_fisica`).
+Le figure, le parole e i test del blocco C sono già nel repository (commit fc51399 e 5e75d7f). Le lezioni stanno nel blocco note della
+sessione (`fis/lezioni_p8_11.py` … `_14.py`): se il contenitore cambia, vanno riscritte dalle note qui sotto. Poi il ripasso 890.
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–810.
+Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–810; le 811–814 sono scritte e controllate, non ancora caricate.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -671,6 +670,31 @@ pellicole in genere, e l'UFSP dice di « evitare » il fai da te (la frase di si
 « lo specchio curvo del faro », non « dietro la lampadina ». Prima del carico è stato corretto anche il titolo tedesco della lezione vecchia
 citato nella 801 (« Das Licht und die Spiegelung », non « … Reflexion »), controllato nel database insieme alle sue parole (« leuchtende » e
 « beleuchtete », in inglese « luminous » e « illuminated »).
+
+Le lezioni 811–814 della parte 8 (« I difetti della vista e gli occhiali », « I colori della luce e degli oggetti », « Gli strumenti ottici:
+lente d'ingrandimento, microscopio e telescopio », « La luce come onda: lunghezza d'onda, interferenza e polarizzazione »; fr « Les défauts de la
+vue et les lunettes », « Les couleurs de la lumière et des objets », « Les instruments d'optique : loupe, microscope et lunette », « La lumière
+comme onde : longueur d'onde, interférences et polarisation »; de « Sehfehler und Brillen », « Die Farben des Lichts und der Gegenstände »,
+« Optische Instrumente: Lupe, Mikroskop und Fernrohr », « Licht als Welle: Wellenlänge, Interferenz und Polarisation »; en « Sight defects and
+glasses », « The colours of light and of objects », « Optical instruments: magnifying glass, microscope and telescope », « Light as a wave:
+wavelength, interference and polarisation ») sono state scritte e controllate il 31 dicembre 2026 (35 attività ciascuna, 980 prove per lezione
+senza errori, 16 pagine su 16 nel browser con le schermate guardate) ma NON sono ancora nel database: la migrazione della tabella provvisoria è
+scaduta in attesa della conferma dell'utente. Figure `fis-p8-difetti` (occhio miope e ipermetrope con e senza lente, f della lente ricalcolata
+dai punti remoto e prossimo), `fis-p8-colori` (luce bianca e luce rossa su un oggetto blu, rosso + verde = giallo, i tre = bianco),
+`fis-p8-strumenti` (microscopio con obiettivo ×3 e oculare ×5, telescopio 150 : 30 = 5), `fis-p8-onda-luce` (doppia fenditura con la frangia
+trovata per bisezione esatta: differenza di cammino = λ; due filtri incrociati), dati `DATI_P8C`; 28 parole nuove `fis.p8.*` (la chiave
+`fis.p8.schermo` c'era già dal blocco A, con le stesse parole: 91 chiavi per lingua). In francese il telescopio a lenti è « lunette » nella
+lezione e nella figura (« télescope » è quello a specchio). Fonti lette per intero e rilette prima di caricare: OpenStax College Physics 2e
+26.2, 26.3, 26.4, 26.5, 27.1, 27.3, 27.8 (più 26.1 per la cornea). La rilettura ha fatto correggere: il bianco dei tre puntini « si può
+vedere » (OpenStax: « may be sensed »); il rosa « può venire » da un debole assorbimento; quando è molto buio « si perdono i colori ma si
+distinguono i grigi »; l'immagine dell'obiettivo è « come nel caso 1 della lezione 9 » (OpenStax dice solo « case 1 image larger than the
+object »); lo specchio concavo « può fare da obiettivo » (OpenStax non dice « i grandi telescopi »); le molecole lunghe allineate sono dei
+filtri polarizzatori in generale, Edwin Land inventò i materiali Polaroid. Tolte prima della rilettura perché non lette in nessuna fonte: i
+« quarti di diottria » delle prescrizioni, i prismi dei cannocchiali, i colori delle bolle di sapone. Esempi nostri, detti come tali: il
+proiettore, gli occhiali appoggiati sull'occhio (P = −1 : punto remoto, P = 1 : 0,25 − 1 : punto prossimo, detta semplificazione), il setaccio,
+il foglio verde, le tempere, la staffetta, il telescopio da 120 cm e 2 cm, i sassi nello stagno, l'esperimento con gli occhiali davanti a uno
+schermo LCD. Simboli: f_ob, f_oc, m_ob, m_oc con « ob = obiettivo, oc = oculare » spiegato nella lezione; M = −f_ob : f_oc; d · sin θ = m · λ;
+I = I₀ · cos² θ (I₀ si vede bene nella versione web, schermata guardata).
 
 Le lezioni 806–810 della parte 8 (« La riflessione totale e le fibre ottiche », « La dispersione: il prisma e l'arcobaleno », « Le lenti:
 fuoco, distanza focale e diottrie », « Come una lente forma un'immagine », « L'occhio umano »; fr « La réflexion totale et les fibres
