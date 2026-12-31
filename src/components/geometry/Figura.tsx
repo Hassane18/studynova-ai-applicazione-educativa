@@ -59,6 +59,7 @@ import '../../lib/geometry/figureFisicaP4';
 import '../../lib/geometry/figureFisicaP5';
 import '../../lib/geometry/figureFisicaP6';
 import '../../lib/geometry/figureFisicaP7';
+import '../../lib/geometry/figureFisicaP8';
 import '../../lib/geometry/figureCantoni';
 
 // I colori didattici, uno per ruolo. Nel tema scuro vengono schiariti, come già
