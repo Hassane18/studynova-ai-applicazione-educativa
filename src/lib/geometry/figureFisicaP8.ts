@@ -286,3 +286,329 @@ export function angoloRifratto(): number {
   prims.push(scritta((foro.x + xScatola) / 2, basso + 16, '', { chiave: 'fis.p8.capovolta', corpo: 11, peso: 'normale' }));
   registra('fis-p8-camera', fig(400, 206, prims, 'fis.p8.cameraDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 806–810)
+// ---------------------------------------------------------------------------
+// Fonti: OpenStax, College Physics 2e, 25.4 (angolo limite sin θc = n₂ : n₁; acqua-aria 48,6°; polistirene n = 1,49 e 42,2°;
+// fibre ottiche), 25.5 (tabella 25.2: indici per colore; il violetto si piega più del rosso; arcobaleno da rifrazione e riflessione
+// nella goccia), 25.6 (lenti convergenti e divergenti, P = 1 : f, regole dei raggi, 1 : d₀ + 1 : dᵢ = 1 : f), 26.1 (cornea e
+// cristallino come una lente sola, immagine reale e capovolta sulla retina); SRF Meteo (arcobaleno a circa 42°).
+
+export const DATI_P8B = {
+  // 806: una lampada nell'acqua (n = 1,333) manda tre raggi verso l'aria: 25° (esce), l'angolo limite (radente), 62° (torna giù).
+  totale: { lampada: { x: 40, y: 210 }, superficie: 110, n1: 1.333, n2: 1.0, angoli: [25, 0, 62], fondo: 230 },
+  // La fibra: un raggio che rimbalza sulle pareti con 70° dalla perpendicolare (più dei 42,2° del polistirene).
+  fibra: { x0: 20, x1: 380, alto: 252, basso: 282, angolo: 70, nFibra: 1.49 },
+  // 807: un prisma di vetro crown con 60° al vertice; gli indici della tabella 25.2 (rosso 660 nm … violetto 410 nm) e quelli
+  // disegnati, con le differenze moltiplicate per 8 perché i colori si vedano separati (la figura lo scrive).
+  prisma: {
+    vertice: { x: 190, y: 26 }, lato: 150, incidenza: 50, esagera: 8,
+    crown: [1.512, 1.514, 1.518, 1.519, 1.524, 1.53],
+    tinte: ['rosso', 'arancio', 'giallo', 'verde', 'blu', 'viola'] as Tinta[],
+  },
+  // La goccia: luce del Sole orizzontale; indici veri dell'acqua per il rosso (1,331) e il violetto (1,342); il raggio entra
+  // all'altezza che per il rosso dà la deviazione minima, cos² i = (n² − 1) : 3.
+  goccia: { c: { x: 300, y: 226 }, r: 40, nRosso: 1.331, nViola: 1.342, lunghezza: 84 },
+  // 808: lenti sottili con f = 80 (come la figura degli specchi curvi).
+  lenti: { x: 200, conv: 78, div: 226, f: 80, altezze: [-40, -22, 22, 40], x0: 16 },
+  // 809: lente convergente con f = 60, oggetto a d₀ = 150 alto 60: 1 : dᵢ = 1 : 60 − 1 : 150, dᵢ = 100, immagine alta 40, capovolta.
+  immagine: { x: 200, asse: 150, f: 60, d0: 150, h0: 60 },
+  // 810: l'occhio come una lente sola (cornea e cristallino) a x = 166; la retina sul bulbo (cerchio di raggio 92).
+  occhio: { bulbo: { x: 240, y: 130, r: 88 }, lente: 160, oggetto: { x: 40, cima: 96 } },
+};
+
+type V = { x: number; y: number };
+const somma = (a: V, b: V, k = 1): V => ({ x: a.x + k * b.x, y: a.y + k * b.y });
+const unita = (a: V): V => { const l = Math.hypot(a.x, a.y); return { x: a.x / l, y: a.y / l }; };
+const scal = (a: V, b: V): number => a.x * b.x + a.y * b.y;
+// Rifrazione con la legge di Snell in forma di vettori: d direzione del raggio, nrm normale verso il mezzo da cui arriva,
+// eta = n₁ : n₂. Restituisce null se c'è riflessione totale.
+export function rifrangi(d: V, nrm: V, eta: number): V | null {
+  const cosi = -scal(d, nrm);
+  const k = 1 - eta * eta * (1 - cosi * cosi);
+  if (k < 0) return null;
+  return unita(somma({ x: eta * d.x, y: eta * d.y }, nrm, eta * cosi - Math.sqrt(k)));
+}
+export function rifletti(d: V, nrm: V): V {
+  return somma(d, nrm, -2 * scal(d, nrm));
+}
+// Dove la semiretta p + s · d (s > 0) incontra il segmento ab.
+function suSegmento(p: V, d: V, a: V, b: V): V {
+  const e = { x: b.x - a.x, y: b.y - a.y };
+  const den = d.x * e.y - d.y * e.x;
+  const s = ((a.x - p.x) * e.y - (a.y - p.y) * e.x) / den;
+  return somma(p, d, s);
+}
+// Dove la semiretta p + s · d, partita dentro il cerchio, esce dal cerchio.
+function esceDalCerchio(p: V, d: V, c: V, r: number): V {
+  const q = { x: p.x - c.x, y: p.y - c.y };
+  const b = scal(q, d);
+  const s = -b + Math.sqrt(b * b - (scal(q, q) - r * r));
+  return somma(p, d, s);
+}
+const gradi = (a: number): number => (a * Math.PI) / 180;
+const dirGradi = (a: number): V => ({ x: Math.cos(gradi(a)), y: Math.sin(gradi(a)) });
+
+// Gli angoli dei tre raggi della figura della riflessione totale (il secondo è l'angolo limite).
+export function angoliTotale(): number[] {
+  const { n1, n2, angoli } = DATI_P8B.totale;
+  const limite = (Math.asin(n2 / n1) * 180) / Math.PI;
+  return angoli.map((a) => (a === 0 ? limite : a));
+}
+
+// La riflessione totale e la fibra ottica.
+{
+  const { lampada, superficie, n1, n2, fondo } = DATI_P8B.totale;
+  const L = P(lampada.x, lampada.y);
+  const h = lampada.y - superficie;
+  const [a1, ac, a3] = angoliTotale();
+  const colpo = (a: number): Punto => P(lampada.x + h * Math.tan(gradi(a)), superficie);
+  const prims: Prim[] = [];
+  prims.push(rettangolo(10, superficie, 390, fondo, 'pieno'));
+  prims.push(segmento(P(10, superficie), P(390, superficie), 'base', 1.6));
+  const A = colpo(a1);
+  const B = colpo(ac);
+  const C = colpo(a3);
+  for (const X of [A, B, C]) prims.push(segmento(P(X.x, superficie - 30), P(X.x, superficie + 30), 'tenue', 1, true));
+  // Raggio 1: esce nell'aria, più lontano dalla perpendicolare; una parte debole torna giù.
+  prims.push(freccia(L, A, 'arancio', 2));
+  const t1 = (Math.asin((n1 * Math.sin(gradi(a1))) / n2) * 180) / Math.PI;
+  prims.push(freccia(A, P(A.x + 70 * Math.tan(gradi(t1)), superficie - 70), 'arancio', 2));
+  prims.push(freccia(A, P(A.x + 50 * Math.tan(gradi(a1)), superficie + 50), 'arancio', 1, ));
+  // Raggio 2: all'angolo limite esce radente alla superficie.
+  prims.push(freccia(L, B, 'arancio', 2));
+  prims.push(freccia(B, P(B.x + 44, superficie - 2), 'arancio', 2));
+  // Raggio 3: oltre l'angolo limite torna tutto nell'acqua.
+  prims.push(freccia(L, C, 'rosso', 2));
+  prims.push(freccia(C, P(C.x + 80 * Math.tan(gradi(a3)), superficie + 80), 'rosso', 2));
+  prims.push(arco(B, 24, 270 - ac, 270));
+  prims.push(pallino(L, 7, 'giallo', 'ocra'));
+  prims.push(scritta(20, 70, '', { chiave: 'fis.p8.ariaN', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(386, 214, '', { chiave: 'fis.p8.acquaN', corpo: 11, ancora: 'fine' }));
+  prims.push(scritta(B.x - 6, 160, '', { chiave: 'fis.p8.angoloLimite', corpo: 10, tinta: 'ocra', ancora: 'inizio' }));
+  prims.push(scritta(390, 94, '', { chiave: 'fis.p8.totale', corpo: 11, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta(A.x + 48, 34, '', { chiave: 'fis.p8.esce', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  // La fibra ottica.
+  const { x0, x1, alto, basso, angolo } = DATI_P8B.fibra;
+  prims.push(rettangolo(x0, alto, x1, basso, 'pienoOcra', 'ocra'));
+  const passo = (basso - alto) * Math.tan(gradi(angolo));
+  const punti: Punto[] = [P(x0, (alto + basso) / 2)];
+  let x = x0 + (passo / 2);
+  let giu = false;
+  while (x < x1) { punti.push(P(d1(x), giu ? basso : alto)); giu = !giu; x += passo; }
+  const ultimo = punti[punti.length - 1];
+  const fine = allaX(ultimo, P(ultimo.x + passo, giu ? basso : alto), x1 - 4);
+  for (let i = 0; i + 1 < punti.length; i++) prims.push(segmento(punti[i], punti[i + 1], 'rosso', 1.8));
+  prims.push(freccia(ultimo, fine, 'rosso', 1.8));
+  prims.push(scritta(200, 296, '', { chiave: 'fis.p8.fibra', corpo: 11 }));
+  registra('fis-p8-riflessione-totale', fig(400, 306, prims, 'fis.p8.totaleDid'));
+}
+
+// I percorsi dei colori nel prisma: entrata, punto di uscita e direzione d'uscita, con gli indici disegnati.
+export function percorsiPrisma(): { n: number; entra: V; esce: V; dir: V; dentro: V }[] {
+  const { vertice, lato, incidenza, esagera, crown } = DATI_P8B.prisma;
+  const h = (lato * Math.sqrt(3)) / 2;
+  const S = P(vertice.x - lato / 2, vertice.y + h);
+  const D = P(vertice.x + lato / 2, vertice.y + h);
+  const entra = P((S.x + vertice.x) / 2, (S.y + vertice.y) / 2);
+  const nSx = { x: -Math.sqrt(3) / 2, y: -0.5 }; // normale verso l'esterno della faccia sinistra
+  const nDx = { x: Math.sqrt(3) / 2, y: -0.5 }; // normale verso l'esterno della faccia destra
+  const d = dirGradi(30 - incidenza);
+  return crown.map((nv) => {
+    const n = 1.512 + esagera * (nv - 1.512);
+    const dentro = rifrangi(d, nSx, 1 / n) as V;
+    const esce = suSegmento(entra, dentro, vertice, D);
+    const dir = rifrangi(dentro, { x: -nDx.x, y: -nDx.y }, n) as V;
+    return { n, entra, esce, dir, dentro };
+  });
+}
+
+// La dispersione: il prisma e la goccia di pioggia.
+{
+  const { vertice, lato, incidenza, tinte } = DATI_P8B.prisma;
+  const h = (lato * Math.sqrt(3)) / 2;
+  const S = P(vertice.x - lato / 2, vertice.y + h);
+  const D = P(vertice.x + lato / 2, vertice.y + h);
+  const prims: Prim[] = [];
+  prims.push({ t: 'poly', punti: [P(vertice.x, vertice.y), P(d1(D.x), d1(D.y)), P(d1(S.x), d1(S.y))], riempi: 'pieno', bordo: 'blu', spessore: 1.6, chiusa: true });
+  const percorsi = percorsiPrisma();
+  const E = percorsi[0].entra;
+  const d = dirGradi(30 - incidenza);
+  prims.push(freccia(somma(E, d, -130), E, 'base', 2.6));
+  percorsi.forEach((p, i) => {
+    prims.push(segmento(p.entra, p.esce, tinte[i], 1.2));
+    prims.push(freccia(p.esce, somma(p.esce, p.dir, 80), tinte[i], 2));
+  });
+  const fineR = somma(percorsi[0].esce, percorsi[0].dir, 80);
+  const fineV = somma(percorsi[5].esce, percorsi[5].dir, 80);
+  prims.push(scritta(fineR.x + 6, fineR.y, '', { chiave: 'fis.p8.rosso', corpo: 10, ancora: 'inizio', tinta: 'rosso' }));
+  prims.push(scritta(fineV.x + 6, fineV.y + 4, '', { chiave: 'fis.p8.violetto', corpo: 10, ancora: 'inizio', tinta: 'viola' }));
+  prims.push(scritta(70, 162, '', { chiave: 'fis.p8.luceBianca', corpo: 11, ancora: 'mezzo' }));
+  prims.push(scritta(vertice.x, S.y + 14, '', { chiave: 'fis.p8.prisma', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(396, 14, '', { chiave: 'fis.p8.esagerato', corpo: 9, peso: 'normale', tinta: 'tenue', ancora: 'fine' }));
+  // La goccia: entra, si riflette sul retro, esce; rosso e violetto con gli indici veri.
+  const g = DATI_P8B.goccia;
+  for (const [n, tinta] of [[g.nRosso, 'rosso'], [g.nViola, 'viola']] as [number, Tinta][]) {
+    const p = percorsoGoccia(n);
+    prims.push(segmento(p.entra, p.retro, tinta, 1.2));
+    prims.push(segmento(p.retro, p.esce, tinta, 1.2));
+    prims.push(freccia(p.esce, somma(p.esce, p.dir, g.lunghezza), tinta, 2));
+  }
+  const pr = percorsoGoccia(g.nRosso);
+  prims.push(freccia(P(170, pr.entra.y), pr.entra, 'base', 2.6));
+  prims.push({ t: 'cerchio', c: P(g.c.x, g.c.y), r: g.r, bordo: 'blu', spessore: 1.6 });
+  // L'angolo fra la luce del Sole e il raggio rosso che esce: circa 42° (SRF Meteo).
+  const vRosso = somma(pr.esce, pr.dir, g.lunghezza);
+  prims.push(segmento(pr.esce, P(pr.esce.x - 116, pr.esce.y), 'tenue', 1, true));
+  const aR = (Math.atan2(-pr.dir.y, pr.dir.x) * 180) / Math.PI;
+  prims.push(arco(pr.esce, 62, 180, aR + 360));
+  prims.push(scritta(pr.esce.x - 92, pr.esce.y + 14, '≈ 42°', { corpo: 10, tinta: 'ocra' }));
+  prims.push(scritta(vRosso.x, vRosso.y + 12, '', { chiave: 'fis.p8.rosso', corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(172, pr.entra.y + 13, '', { chiave: 'fis.p8.luceSole', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(g.c.x + 16, g.c.y - g.r - 12, '', { chiave: 'fis.p8.goccia', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  registra('fis-p8-dispersione', fig(400, 352, prims, 'fis.p8.dispersioneDid'));
+}
+
+// Il percorso di un colore nella goccia: la luce arriva orizzontale da sinistra all'altezza della deviazione minima del rosso.
+export function percorsoGoccia(n: number): { entra: V; retro: V; esce: V; dir: V } {
+  const { c, r, nRosso } = DATI_P8B.goccia;
+  const cosI = Math.sqrt((nRosso * nRosso - 1) / 3);
+  const b = r * Math.sqrt(1 - cosI * cosI);
+  const entra = P(c.x - Math.sqrt(r * r - b * b), c.y - b);
+  const d = { x: 1, y: 0 };
+  const nE = unita({ x: entra.x - c.x, y: entra.y - c.y });
+  const dentro = rifrangi(d, nE, 1 / n) as V;
+  const retro = esceDalCerchio(entra, dentro, c, r);
+  const nR = unita({ x: c.x - retro.x, y: c.y - retro.y });
+  const dopo = rifletti(dentro, nR);
+  const esce = esceDalCerchio(retro, dopo, c, r);
+  const nU = unita({ x: c.x - esce.x, y: c.y - esce.y });
+  const dir = rifrangi(dopo, nU, n) as V;
+  return { entra, retro, esce, dir };
+}
+
+// Le lenti: convergente e divergente, con f = 80.
+{
+  const { x, conv, div, f, altezze, x0 } = DATI_P8B.lenti;
+  const prims: Prim[] = [];
+  // Lente convergente: più spessa al centro.
+  prims.push(segmento(P(x0, conv), P(384, conv), 'tenue', 1.2));
+  prims.push({ t: 'ellisse', c: P(x, conv), rx: 9, ry: 54, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+  for (const hh of altezze) {
+    const H = P(x, conv + hh);
+    prims.push(freccia(P(x0, conv + hh), H, 'arancio', 1.8));
+    const F2 = P(x + f, conv);
+    prims.push(freccia(H, allaX(H, F2, x + 1.7 * f), 'arancio', 1.6));
+  }
+  // Lente divergente: più sottile al centro.
+  prims.push(segmento(P(x0, div), P(384, div), 'tenue', 1.2));
+  const t = div - 54;
+  const b = div + 54;
+  prims.push({ t: 'path', d: `M ${x - 11} ${t} L ${x + 11} ${t} Q ${x + 1} ${div} ${x + 11} ${b} L ${x - 11} ${b} Q ${x - 1} ${div} ${x - 11} ${t} Z`, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+  for (const hh of altezze) {
+    const H = P(x, div + hh);
+    prims.push(freccia(P(x0, div + hh), H, 'arancio', 1.8));
+    const Fd = P(x - f, div);
+    const u = unita({ x: H.x - Fd.x, y: H.y - Fd.y });
+    prims.push(freccia(H, somma(H, u, 0.9 * f), 'arancio', 1.6));
+    prims.push(segmento(Fd, H, 'tenue', 1, true));
+  }
+  for (const [yy, segni] of [[conv, [1, -1]], [div, [-1, 1]]] as [number, number[]][]) {
+    for (const s of segni) {
+      prims.push(pallino(P(x + s * f, yy), 3.2, 'rosso', 'rosso'));
+    }
+  }
+  prims.push(scritta(x + f, conv + 11, "F′", { corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(x - f, conv + 11, 'F', { corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(x - f - 8, div + 11, 'F', { corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(x + f, div + 11, "F′", { corpo: 10, tinta: 'rosso' }));
+  prims.push(...doppia(P(x, conv + 66), P(x + f, conv + 66), 'tenue'));
+  prims.push(scritta(x + f / 2, conv + 78, 'f', { corpo: 11 }));
+  prims.push(scritta(16, 12, '', { chiave: 'fis.p8.convergente', corpo: 12, ancora: 'inizio' }));
+  prims.push(scritta(16, 158, '', { chiave: 'fis.p8.divergente', corpo: 12, ancora: 'inizio' }));
+  prims.push(scritta(384, 12, '', { chiave: 'fis.p8.potenza', corpo: 11, peso: 'normale', ancora: 'fine' }));
+  registra('fis-p8-lenti', fig(400, 306, prims, 'fis.p8.lentiDid'));
+}
+
+// Dove si forma l'immagine della lente convergente (equazione delle lenti sottili).
+export function immagineLente(): { di: number; hi: number } {
+  const { f, d0, h0 } = DATI_P8B.immagine;
+  const di = 1 / (1 / f - 1 / d0);
+  return { di, hi: (-h0 * di) / d0 };
+}
+// Come una lente forma un'immagine: tre raggi dalla cima dell'oggetto.
+{
+  const { x, asse, f, d0, h0 } = DATI_P8B.immagine;
+  const { di, hi } = immagineLente();
+  const T = P(x - d0, asse - h0);
+  const I = P(x + di, asse - hi);
+  const prims: Prim[] = [];
+  prims.push(segmento(P(12, asse), P(388, asse), 'tenue', 1.2));
+  prims.push({ t: 'ellisse', c: P(x, asse), rx: 8, ry: 72, riempi: 'pieno', bordo: 'blu', spessore: 1.6 });
+  // Raggio 1: parallelo all'asse, poi per F′.
+  const H1 = P(x, T.y);
+  prims.push(segmento(T, H1, 'arancio', 1.8));
+  prims.push(freccia(H1, allaX(H1, I, x + di + 36), 'arancio', 1.8));
+  // Raggio 2: per il centro, dritto.
+  prims.push(freccia(T, allaX(T, I, x + di + 36), 'verde', 1.8));
+  // Raggio 3: per F, poi parallelo all'asse.
+  const H3 = allaX(T, P(x - f, asse), x);
+  prims.push(segmento(T, H3, 'viola', 1.8));
+  prims.push(freccia(H3, P(x + di + 36, H3.y), 'viola', 1.8));
+  prims.push(freccia(P(T.x, asse), T, 'rosso', 3));
+  prims.push(freccia(P(I.x, asse), I, 'rosso', 3));
+  for (const s of [-1, 1]) prims.push(pallino(P(x + s * f, asse), 3.2, 'rosso', 'rosso'));
+  prims.push(scritta(x - f, asse - 12, 'F', { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(x + f + 12, asse - 11, "F′", { corpo: 11, tinta: 'rosso' }));
+  prims.push(...doppia(P(T.x, 236), P(x, 236), 'tenue'));
+  prims.push(...doppia(P(x, 236), P(I.x, 236), 'tenue'));
+  prims.push(scritta((T.x + x) / 2, 248, 'd₀', { corpo: 11 }));
+  prims.push(scritta((x + I.x) / 2, 248, 'dᵢ', { corpo: 11 }));
+  prims.push(scritta(T.x, T.y - 12, '', { chiave: 'fis.p8.oggetto', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(322, 112, '', { chiave: 'fis.p8.immagineReale', corpo: 11, peso: 'normale', ancora: 'mezzo' }));
+  prims.push(segmento(P(318, 120), P(I.x + 4, asse + 12), 'tenue', 1));
+  registra('fis-p8-immagine-lente', fig(400, 258, prims, 'fis.p8.immagineDid'));
+}
+
+// L'occhio: cornea e cristallino lavorano come una sola lente e formano sulla retina un'immagine reale e capovolta.
+export function puntoRetina(): { Q: V; asse: V } {
+  const { bulbo, lente, oggetto } = DATI_P8B.occhio;
+  const Cc = P(lente, bulbo.y);
+  const T = P(oggetto.x, oggetto.cima);
+  const Q = esceDalCerchio(Cc, unita({ x: Cc.x - T.x, y: Cc.y - T.y }), bulbo, bulbo.r);
+  return { Q, asse: P(bulbo.x + bulbo.r, bulbo.y) };
+}
+{
+  const { bulbo, lente, oggetto } = DATI_P8B.occhio;
+  const { Q, asse: R0 } = puntoRetina();
+  const T = P(oggetto.x, oggetto.cima);
+  const Cc = P(lente, bulbo.y);
+  const prims: Prim[] = [];
+  prims.push({ t: 'cerchio', c: P(bulbo.x, bulbo.y), r: bulbo.r, riempi: 'pienoViola', bordo: 'base', spessore: 1.6 });
+  prims.push(arco(P(bulbo.x, bulbo.y), bulbo.r, -58, 58, 'rosso', 4));
+  prims.push(arco(P(lente + 22, bulbo.y), 36, 130, 230, 'blu', 2.4));
+  prims.push({ t: 'ellisse', c: Cc, rx: 10, ry: 26, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+  prims.push(segmento(P(lente - 4, bulbo.y - 46), P(lente - 4, bulbo.y - 30), 'inchiostroTenue', 4));
+  prims.push(segmento(P(lente - 4, bulbo.y + 30), P(lente - 4, bulbo.y + 46), 'inchiostroTenue', 4));
+  prims.push(rettangolo(bulbo.x + bulbo.r - 2, bulbo.y + 8, 394, bulbo.y + 22, 'ocra'));
+  // Due raggi dalla cima dell'oggetto: uno per il centro della lente, uno per il bordo; si incontrano sulla retina.
+  const H = P(lente, bulbo.y - 20);
+  prims.push(segmento(T, Cc, 'arancio', 1.6));
+  prims.push(segmento(Cc, Q, 'arancio', 1.6));
+  prims.push(segmento(T, H, 'arancio', 1.6));
+  prims.push(segmento(H, Q, 'arancio', 1.6));
+  prims.push(freccia(P(T.x, bulbo.y), T, 'verde', 3));
+  prims.push(freccia(R0, Q, 'verde', 3));
+  prims.push(scritta(T.x, bulbo.y + 14, '', { chiave: 'fis.p8.oggetto', corpo: 11, peso: 'normale' }));
+  prims.push(scritta(lente - 30, 40, '', { chiave: 'fis.p8.cornea', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(lente - 28, 46), P(lente - 15, 98), 'tenue', 1));
+  prims.push(scritta(lente + 14, 24, '', { chiave: 'fis.p8.iride', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  prims.push(segmento(P(lente + 6, 30), P(lente - 3, 82), 'tenue', 1));
+  prims.push(scritta(lente - 20, 222, '', { chiave: 'fis.p8.cristallino', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  prims.push(segmento(P(lente - 16, 214), P(lente - 2, 157), 'tenue', 1));
+  prims.push(scritta(bulbo.x + 64, 28, '', { chiave: 'fis.p8.retina', corpo: 10, peso: 'normale', tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(scritta(394, bulbo.y + 36, '', { chiave: 'fis.p8.nervoOttico', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(bulbo.x + 20, 240, '', { chiave: 'fis.p8.capovolta', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  registra('fis-p8-occhio', fig(400, 252, prims, 'fis.p8.occhioDid'));
+}
