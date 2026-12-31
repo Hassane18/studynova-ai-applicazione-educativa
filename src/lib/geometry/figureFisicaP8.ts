@@ -54,6 +54,9 @@ export const DATI_P8A = {
   // separano ombra e penombra. Sotto, un'eclissi di Sole non in scala.
   ombra: { xSorgente: 44, sorgente: [80, 110] as [number, number], xCorpo: 170, corpo: [65, 125] as [number, number], xSchermo: 300 },
   eclissi: { y: 272, sole: { x: 50, r: 38 }, luna: { x: 205, r: 9 }, terra: { x: 345, r: 34 } },
+  // 802: la camera oscura (esempio nostro): l'oggetto alto 100 a 160 dal foro, la parete di fondo a 132 dietro il foro;
+  // i raggi dalla cima e dal piede dell'oggetto passano per il foro e si incrociano: l'immagine è capovolta e alta 100 · 132 : 160 = 82,5.
+  camera: { xOggetto: 60, cima: 70, piede: 170, foro: { x: 220, y: 120 }, xFondo: 352, alto: 60, basso: 180, xScatola: 360 },
   // 803: specchio piano; l'oggetto è a 90 a sinistra, l'immagine a 90 a destra; il raggio arriva con 20° e riparte con 20°.
   specchio: { x: 200, alto: 24, basso: 232, xOggetto: 110, base: 200, cima: 130, angolo: 20, xOcchio: 40 },
   // 804: specchio concavo e convesso con R = 160, quindi f = 80; i raggi paralleli all'asse vicini all'asse.
@@ -256,4 +259,30 @@ export function angoloRifratto(): number {
   prims.push(scritta(O.x, 22, '', { chiave: 'fis.p8.perpendicolare', corpo: 10, peso: 'normale', tinta: 'tenue' }));
   prims.push(scritta(396, 100, '', { chiave: 'fis.p8.luceRiflessa', corpo: 10, peso: 'normale', tinta: 'tenue', ancora: 'fine' }));
   registra('fis-p8-rifrazione', fig(400, 262, prims, 'fis.p8.rifrazioneDid'));
+}
+
+// La camera oscura: i raggi passano dal foro in linea retta e si incrociano, l'immagine sulla parete di fondo è capovolta.
+{
+  const { xOggetto, cima, piede, foro, xFondo, alto, basso, xScatola } = DATI_P8A.camera;
+  const T = P(xOggetto, cima);
+  const B = P(xOggetto, piede);
+  const iCima = allaX(T, foro, xFondo);
+  const iPiede = allaX(B, foro, xFondo);
+  const prims: Prim[] = [];
+  prims.push(rettangolo(foro.x, alto, xScatola, basso, 'pienoViola'));
+  prims.push(segmento(P(foro.x, alto), P(foro.x, foro.y - 3), 'base', 3));
+  prims.push(segmento(P(foro.x, foro.y + 3), P(foro.x, basso), 'base', 3));
+  prims.push(segmento(P(foro.x, alto), P(xScatola, alto), 'base', 2));
+  prims.push(segmento(P(foro.x, basso), P(xScatola, basso), 'base', 2));
+  prims.push(segmento(P(xScatola, alto), P(xScatola, basso), 'base', 3));
+  prims.push(segmento(T, iCima, 'arancio', 1.6));
+  prims.push(segmento(B, iPiede, 'arancio', 1.6));
+  prims.push(freccia(B, T, 'rosso', 3));
+  prims.push(freccia(iPiede, iCima, 'rosso', 3));
+  prims.push(scritta((foro.x + xScatola) / 2, alto - 14, '', { chiave: 'fis.p8.cameraOscura', corpo: 12 }));
+  prims.push(scritta(196, 90, '', { chiave: 'fis.p8.foro', corpo: 11, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(199, 97), P(214, 113), 'tenue', 1));
+  prims.push(scritta(xOggetto, piede + 16, '', { chiave: 'fis.p8.oggetto', corpo: 11, peso: 'normale' }));
+  prims.push(scritta((foro.x + xScatola) / 2, basso + 16, '', { chiave: 'fis.p8.capovolta', corpo: 11, peso: 'normale' }));
+  registra('fis-p8-camera', fig(400, 206, prims, 'fis.p8.cameraDid'));
 }

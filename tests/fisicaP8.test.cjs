@@ -101,6 +101,28 @@ test('ombra e penombra: i quattro raggi partono dai bordi della sorgente e passa
   assert.ok(Math.abs(Math.hypot(punta.x - terra.x, punta.y - y) - terra.r) <= 1.2, 'la punta dell’ombra tocca la Terra');
 });
 
+test('la camera oscura: i raggi dalla cima e dal piede dell’oggetto passano per il foro, e l’immagine sul fondo è capovolta e più piccola nella proporzione giusta', () => {
+  const nome = 'fis-p8-camera';
+  const { xOggetto, cima, piede, foro, xFondo } = D.camera;
+  const raggi = linee(nome, 'arancio');
+  assert.equal(raggi.length, 2);
+  for (const r of raggi) {
+    assert.ok(vicino(r.da.x, xOggetto), 'parte dall’oggetto');
+    assert.ok(inFila(r.da, foro, r.a, 0.1), 'passa per il foro');
+    assert.ok(vicino(r.a.x, xFondo), 'arriva al fondo');
+  }
+  const [ogg, imm] = [frecce(nome, 'rosso').find((q) => vicino(q.da.x, xOggetto)), frecce(nome, 'rosso').find((q) => vicino(q.da.x, xFondo))];
+  assert.ok(ogg.a.y < ogg.da.y, 'l’oggetto punta in su');
+  assert.ok(imm.a.y > imm.da.y, 'l’immagine punta in giù: è capovolta');
+  // L'altezza dell'immagine: altezza dell'oggetto · profondità : distanza (triangoli simili con il vertice nel foro).
+  const atteso = (piede - cima) * (xFondo - foro.x) / (foro.x - xOggetto);
+  assert.ok(Math.abs(Math.abs(imm.a.y - imm.da.y) - atteso) < 0.15, `${Math.abs(imm.a.y - imm.da.y)} invece di ${atteso}`);
+  // Il foro: un'apertura nella parete davanti, proprio dove passano i raggi.
+  const parete = linee(nome, 'base').filter((q) => vicino(q.da.x, foro.x) && vicino(q.a.x, foro.x));
+  assert.equal(parete.length, 2);
+  assert.ok(parete.some((q) => q.a.y < foro.y) && parete.some((q) => q.da.y > foro.y), 'la parete si apre attorno al foro');
+});
+
 test('lo specchio piano: angolo di riflessione uguale all’angolo di incidenza (20°), immagine dietro lo specchio alla stessa distanza e alta uguale', () => {
   const nome = 'fis-p8-specchio';
   const { x, xOggetto, base, cima, angolo } = D.specchio;
@@ -187,7 +209,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p8.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p8.'));
-  assert.equal(chiavi.length, 35);
+  assert.equal(chiavi.length, 39);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -228,5 +250,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p8-ombra', 'fis-p8-raggi', 'fis-p8-rifrazione', 'fis-p8-specchi-curvi', 'fis-p8-specchio']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p8-camera', 'fis-p8-ombra', 'fis-p8-raggi', 'fis-p8-rifrazione', 'fis-p8-specchi-curvi', 'fis-p8-specchio']);
 });
