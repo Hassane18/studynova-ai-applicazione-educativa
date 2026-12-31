@@ -15,19 +15,17 @@ così una sessione nuova riparte esattamente da qui.
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 8 – Ottica | 14 | 10 di 15 (argomenti 1–10) | 350 | 11 | it fr de en | in corso |
+| 8 – Ottica | 14 | 14 di 15 (argomenti 1–14) | 490 | 11 | it fr de en | in corso |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** caricare nel database le lezioni 811–814 della parte 8 « Ottica » (blocco C), già scritte e
-controllate: il 31.12.2026 la migrazione `fisica_p8c_import_temporaneo` ha atteso la conferma dell'utente ed è scaduta senza risposta, quindi
-nel database non c'è ancora nulla del blocco C (controllato: nessuna tabella `fisica_p8c_import`, nessuna funzione `carica_import_fisica`).
-Le figure, le parole e i test del blocco C sono già nel repository (commit fc51399 e 5e75d7f). Le lezioni stanno nel blocco note della
-sessione (`fis/lezioni_p8_11.py` … `_14.py`): se il contenitore cambia, vanno riscritte dalle note qui sotto. Poi il ripasso 890.
+**Prossimo punto da sviluppare:** il ripasso della parte 8 « Ottica », `fis-p8-90-ripasso` (posizione 890), come i ripassi delle
+parti 1–7: mappa a blocchi, un riassunto per blocco, formulario, unità, glossario, un esempio che unisce quattro blocchi e un test di 35
+domande che riusa le figure delle lezioni; nessun fatto nuovo, fonti = le pagine distinte citate dalle lezioni 801–814.
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–810; le 811–814 sono scritte e controllate, non ancora caricate.
+Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–814 (manca il ripasso 890).
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -217,11 +215,15 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 808 | fis-p8-08-lenti-diottrie | Le lenti: fuoco, distanza focale e diottrie | 35 | 35 | fis-p8-lenti |
 | 809 | fis-p8-09-immagine-lente | Come una lente forma un'immagine | 35 | 35 | fis-p8-immagine-lente |
 | 810 | fis-p8-10-occhio | L'occhio umano | 35 | 35 | fis-p8-occhio |
+| 811 | fis-p8-11-difetti-vista | I difetti della vista e gli occhiali | 35 | 35 | fis-p8-difetti |
+| 812 | fis-p8-12-colori | I colori della luce e degli oggetti | 35 | 35 | fis-p8-colori |
+| 813 | fis-p8-13-strumenti-ottici | Gli strumenti ottici: lente d'ingrandimento, microscopio e telescopio | 35 | 35 | fis-p8-strumenti |
+| 814 | fis-p8-14-luce-onda | La luce come onda: lunghezza d'onda, interferenza e polarizzazione | 35 | 35 | fis-p8-onda-luce |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 8 (finora, lezioni 801–810): 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
+Parte 8 (finora, lezioni 801–814): 490 attività per lingua (1960 nelle quattro lingue), 490 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -678,8 +680,9 @@ comme onde : longueur d'onde, interférences et polarisation »; de « Sehfehler
 « Optische Instrumente: Lupe, Mikroskop und Fernrohr », « Licht als Welle: Wellenlänge, Interferenz und Polarisation »; en « Sight defects and
 glasses », « The colours of light and of objects », « Optical instruments: magnifying glass, microscope and telescope », « Light as a wave:
 wavelength, interference and polarisation ») sono state scritte e controllate il 31 dicembre 2026 (35 attività ciascuna, 980 prove per lezione
-senza errori, 16 pagine su 16 nel browser con le schermate guardate) ma NON sono ancora nel database: la migrazione della tabella provvisoria è
-scaduta in attesa della conferma dell'utente. Figure `fis-p8-difetti` (occhio miope e ipermetrope con e senza lente, f della lente ricalcolata
+senza errori, 16 pagine su 16 nel browser con le schermate guardate) e caricate lo stesso giorno con `fisica_p8c_import_temporaneo` /
+`_pulizia`: la prima creazione della tabella provvisoria era scaduta in attesa della conferma dell'utente, la seconda è passata su sua
+richiesta; pulizia al primo tentativo. Figure `fis-p8-difetti` (occhio miope e ipermetrope con e senza lente, f della lente ricalcolata
 dai punti remoto e prossimo), `fis-p8-colori` (luce bianca e luce rossa su un oggetto blu, rosso + verde = giallo, i tre = bianco),
 `fis-p8-strumenti` (microscopio con obiettivo ×3 e oculare ×5, telescopio 150 : 30 = 5), `fis-p8-onda-luce` (doppia fenditura con la frangia
 trovata per bisezione esatta: differenza di cammino = λ; due filtri incrociati), dati `DATI_P8C`; 28 parole nuove `fis.p8.*` (la chiave
@@ -1329,6 +1332,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   « Regenbogenwetter: Wieso im Sommer am Mittag kein Regenbogen zu sehen ist » (21.6.2019); per la retina e il Sole la pagina UFSP dell'eclissi
   già citata nella 802. Non usati perché non trovati nelle fonti: l'angolo dell'arcobaleno in OpenStax, Newton nella 25.5, l'ordine dei colori
   del secondo arco in OpenStax (lo dà SRF), la camera oscura in University Physics 2.6.
+- Parte 8, lezioni 11–14 (lette per intero il 31 dicembre 2026 e rilette prima del carico): OpenStax, College Physics 2e, 26.2 « Vision
+  Correction » (esempi 26.3 e 26.4, astigmatismo, lenti a contatto, LASIK), 26.3 « Color and Color Vision », 26.4 « Microscopes » (esempio
+  26.5), 26.5 « Telescopes », 27.1 « The Wave Aspect of Light: Interference », 27.3 « Young's Double Slit Experiment » (esempio 27.1), 27.8
+  « Polarization » (esempio 27.8); per la cornea anche 26.1, già citata. Non usati perché non trovati nelle fonti lette: i quarti di diottria
+  delle prescrizioni, i prismi dei cannocchiali, i colori delle bolle di sapone, i nomi dei colori accanto alle lunghezze d'onda, il
+  daltonismo, i nomi Kepler, Newton (telescopio), Hubble e Webb, gli occhiali 3D. La pagina ch.ch sull'esame della vista per la patente non
+  si è lasciata leggere (404 ed errori del proxy): l'esame della vista non è citato.
 
 ## Test effettuati
 
@@ -1704,6 +1714,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   952 lezioni, 2856 traduzioni, 952 righe di curriculum, 465 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le
   figure, nessun segnaposto o errore e le 35 domande; schermate guardate (figura della lente in italiano, occhio in tedesco, testo con d₀,
   dᵢ e hᵢ, che il browser mostra bene).
+- Parte 8, lezioni 11–14 (31 dicembre 2026): `npm run test:math` 1320/1320 (6 test nuovi in `tests/fisicaP8.test.cjs`: lenti degli
+  occhiali ricalcolate dai punti remoto e prossimo, raggi del miope e dell'ipermetrope con e senza lente, frecce dei colori, microscopio
+  ×3 e ×5, pendenze del telescopio, differenza di cammino della frangia uguale a λ e a ½ λ dove c'è scuro, filtri incrociati); fogli di
+  prova guardati in italiano e tedesco. Costruttore senza problemi per tutte e quattro (testi italiani da 5136 a 5641 caratteri); 980 prove
+  di `isCorrect` per lezione, 0 errori. Fonti rilette con quattro letture separate: 6 frasi riformulate con la prudenza della fonte, 3 tolte
+  perché non lette in nessuna fonte. Database: migrazioni `fisica_p8c_import_temporaneo` (la prima volta scaduta in attesa della conferma,
+  la seconda passata su richiesta dell'utente) / `_pulizia` (al primo tentativo; to_regclass null, 0 funzioni, gettone cancellato); testi
+  uguali alla copia locale (md5 59a92650…), nessun titolo, id, slot o posizione doppi; righe vecchie con le stesse impronte md5 prima e
+  dopo (952 lezioni 9525c764…, 2856 traduzioni 2856a8d6…, 952 righe di curriculum 952b1539…, 465 lesson_meta 4653c198…, le prime cifre
+  sono il conteggio); righe nuove uguali alla tabella provvisoria (0e172233…); dopo: 956 lezioni, 2868 traduzioni, 956 righe di curriculum,
+  469 lesson_meta. Browser (versione web ricostruita): 16/16 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande;
+  schermate guardate (strumenti in francese con « lunette », onda in tedesco, testo con I₀ e cos² θ, testo del microscopio).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

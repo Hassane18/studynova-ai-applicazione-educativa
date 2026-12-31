@@ -1170,9 +1170,10 @@ anything that must survive lives here instead.
   same, though a fainter, image » and « the paper may start to burn »). Next: block C, 811–814 (vision defects and glasses, colours, optical
   instruments, light as a wave), then the review 890; lesson 810 already announces lesson 11 and covers presbyopia and reading glasses.
   Block C (811–814) was written and checked on 31.12.2026 (figures `fis-p8-difetti`, `-colori`, `-strumenti`, `-onda-luce`, data
-  `DATI_P8C`, committed; French says « lunette » for the lens telescope in the lesson and the figure) but is NOT yet in the database: the
-  migration `fisica_p8c_import_temporaneo` timed out waiting for the user's confirmation. Details and the corrections from the source
-  re-read are in PHYSICS_PROGRESS.md.
+  `DATI_P8C`, committed; French says « lunette » for the lens telescope in the lesson and the figure) and loaded the same day with
+  `fisica_p8c_import_temporaneo` (timed out once, passed when retried at the user's request) / `_pulizia` (cleanup passed first time;
+  after it: 956 lessons, 2868 translations, 956 curriculum rows, 469 lesson_meta, old rows' md5 unchanged). Details and the corrections
+  from the source re-read are in PHYSICS_PROGRESS.md. Next: the part 8 review 890.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
