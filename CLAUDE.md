@@ -1142,6 +1142,22 @@ anything that must survive lives here instead.
   write « eingestrichene C » with a capital C. Part 7 is complete. Next: part 8 « Ottica » (14 topics, positions 801–814, review 890): its
   topic list is NOT written anywhere, so propose one to the user and get it approved first; the old lessons « La luce e la riflessione » and
   « La rifrazione e le lenti » hold the natural titles.
+  Part 8 « Ottica » (fr « Partie 8 – Optique », de « Teil 8 – Optik », en « Part 8 – Optics », chapter « 15. … », curriculum school year 11):
+  the 14-topic list was approved by the user on 31.12.2026 and is written in PHYSICS_PROGRESS.md. Lessons 801–805 (light in straight lines with
+  sources, rays and speed; shadows, penumbras, eclipses and the camera obscura; the law of reflection and the plane mirror; concave and convex
+  mirrors; refraction and the index of refraction) were loaded that day with `fisica_p8a_import_temporaneo` / `_pulizia` (cleanup passed first
+  time; after it: 947 lessons, 2841 translations, 947 curriculum rows, 460 lesson_meta, old rows' md5 unchanged). Figures in the NEW file
+  `figureFisicaP8.ts` (`DATI_P8A`, keys `fis.p8.*`, test `tests/fisicaP8.test.cjs`, prefixes in `controllata`): `fis-p8-raggi`, `-ombra`,
+  `-camera` (802 has two figure lines), `-specchio`, `-specchi-curvi`, `-rifrazione`. Sources: OpenStax College Physics 2e 25.1, 25.2, 25.3,
+  25.7, Astronomy 2e 4.7, NASA Earth and Moon fact sheets, the FOPH page on the 12.8.2026 eclipse (Italian) and SRF « Himmelsereignisse 2026 »,
+  read in full and re-read before loading (34 of 37 attributed sentences confirmed; corrected: OpenStax says objects « several times as large as »
+  the wavelength; Astronomy 4.7 warns against « completely exposed colour film », and the FOPH says to « avoid » home-made glasses and foils;
+  OpenStax speaks of « the curved mirror behind the headlight », not behind the bulb). The camera obscura is our own example (University Physics
+  vol. 3 2.6 does not treat it). The German title of the old lesson is « Das Licht und die Spiegelung » (not « … Reflexion »), with « leuchtende »
+  and « beleuchtete » bodies; English « luminous » and « illuminated ». The app's calculator has sin, cos, tan and DEG but NO inverse sine:
+  lesson 805 says so and finds angles by trying sines; never tell students to press sin⁻¹. Next: block B, 806–810 (total internal reflection and
+  optical fibres, dispersion, lenses, image formation by a lens, the human eye); the old « La rifrazione e le lenti » already covers converging and
+  diverging lenses, the crystalline lens, the prism and the rainbow.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

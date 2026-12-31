@@ -15,18 +15,18 @@ così una sessione nuova riparte esattamente da qui.
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
+| 8 – Ottica | 14 | 5 di 15 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco A: argomenti 1–5 (posizioni 801–805: la luce in linea retta, ombre ed
-eclissi, riflessione e specchio piano, specchi curvi, rifrazione e indice di rifrazione). L'elenco dei 14 argomenti, approvato dall'utente il
-31 dicembre 2026, è scritto più sotto. Le lezioni vecchie « La luce e la riflessione » e « La rifrazione e le lenti » hanno già i titoli
-naturali, quindi le nuove ne hanno di diversi e le citano. Il filtro per
-capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi.
+**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco B: argomenti 6–10 (posizioni 806–810: la riflessione totale e le fibre
+ottiche, la dispersione con il prisma e l'arcobaleno, le lenti con fuoco, distanza focale e diottrie, come una lente forma un'immagine,
+l'occhio umano). La lezione vecchia « La rifrazione e le lenti » parla già di lenti convergenti e divergenti, del cristallino, del prisma e
+dell'arcobaleno: le nuove la citano e aggiungono. La lezione 805 annuncia la riflessione totale (un seno che supererebbe 1) per la lezione 6.
+Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
+Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–805.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -206,10 +206,16 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 713 | fis-p7-13-eco-ultrasuoni | L'eco e gli ultrasuoni | 35 | 35 | fis-p7-eco |
 | 714 | fis-p7-14-effetto-doppler | L'effetto Doppler | 35 | 35 | fis-p7-doppler |
 | 790 | fis-p7-90-ripasso | Ripasso e test finale della parte 7 | 35 | 35 | fis-p7-mappa (+ 6 figure delle lezioni) |
+| 801 | fis-p8-01-luce-linea-retta | La luce viaggia in linea retta: sorgenti, raggi e velocità | 35 | 35 | fis-p8-raggi |
+| 802 | fis-p8-02-ombre-eclissi | Ombre, penombre, eclissi e camera oscura | 35 | 35 | fis-p8-ombra, fis-p8-camera |
+| 803 | fis-p8-03-riflessione-specchio | La legge della riflessione e lo specchio piano | 35 | 35 | fis-p8-specchio |
+| 804 | fis-p8-04-specchi-curvi | Gli specchi curvi: concavi e convessi | 35 | 35 | fis-p8-specchi-curvi |
+| 805 | fis-p8-05-rifrazione-indice | La rifrazione e l'indice di rifrazione | 35 | 35 | fis-p8-rifrazione |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
+Parte 8 (finora, lezioni 801–805): 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -628,6 +634,37 @@ guidate riusano le figure `fis-p7-periodo`, `-lunghezza`, `-velocita-suono`, `-e
 figura scrive. Nessun fatto nuovo: le sue 23 fonti sono le pagine distinte citate dalle lezioni 701–714, nell'ordine in cui compaiono; il
 paragone della ola e il tappo vengono dalla lezione 703, la corda di 0,65 m con 286 m/s dalla 708, il do centrale di 264 Hz dalle 701 e 705.
 
+La parte 8 « Ottica » (fr « Partie 8 – Optique », de « Teil 8 – Optik », en « Part 8 – Optics », capitolo « 15. … », anno scolastico 11 come
+la parte 7): le lezioni 801–805 (« La luce viaggia in linea retta: sorgenti, raggi e velocità », « Ombre, penombre, eclissi e camera oscura »,
+« La legge della riflessione e lo specchio piano », « Gli specchi curvi: concavi e convessi », « La rifrazione e l'indice di rifrazione »; fr
+« La lumière va en ligne droite : sources, rayons et vitesse », « Ombres, pénombres, éclipses et chambre noire », « La loi de la réflexion et le
+miroir plan », « Les miroirs courbes : concaves et convexes », « La réfraction et l'indice de réfraction »; de « Licht breitet sich geradlinig
+aus: Quellen, Strahlen und Geschwindigkeit », « Schatten, Halbschatten, Finsternisse und Lochkamera », « Das Reflexionsgesetz und der ebene
+Spiegel », « Gewölbte Spiegel: Hohlspiegel und Wölbspiegel », « Die Brechung und der Brechungsindex »; en « Light travels in straight lines:
+sources, rays and speed », « Shadows, penumbras, eclipses and the camera obscura », « The law of reflection and the plane mirror », « Curved
+mirrors: concave and convex », « Refraction and the index of refraction ») sono state caricate il 31 dicembre 2026 con
+`fisica_p8a_import_temporaneo` / `_pulizia` (pulizia al primo tentativo). Citano per titolo le lezioni vecchie « La luce e la riflessione »
+(de « Das Licht und die Spiegelung »: luminosi e illuminati, 300 000 km/s, ombra netta, angoli uguali, immagine virtuale e simmetrica,
+riflessione diffusa) e « La rifrazione e le lenti » (de « Die Brechung und die Linsen »: matita, piscina, pesce) e aggiungono: il modello dei
+raggi e il suo limite, c = 299 792 458 m/s, i tempi della luce dal Sole (circa 499 s) e dalla Luna (circa 1,3 s) ricalcolati dalle distanze
+della NASA; ombra e penombra trovate con quattro raggi, le eclissi di Sole e di Luna con i numeri di OpenStax Astronomy, l'eclissi parziale del
+12 agosto 2026 in Svizzera (fino al 90 %, massimo verso le 20:15–20:20) e la Luna al 96 % il 28 agosto (UFSP e SRF), le regole di sicurezza
+dell'UFSP (occhiali ISO 12312-2 con marchio CE; evitare occhiali fatti in casa, pellicole e lenti colorate) e la camera oscura come esempio
+nostro con altezza immagine = altezza oggetto · profondità : distanza; gli angoli misurati dalla perpendicolare, 2 · θi fra i raggi, l'immagine
+dello specchio piano a 2 · d da chi guarda; centro C, fuoco F, f = R : 2, le due regole dei raggi, concavo convergente e convesso divergente,
+immagini reali e virtuali (cucchiaio, specchi per il trucco e del dentista, specchi di sicurezza, faro, stufette, impianti solari in California);
+n = c : v, la tabella 25.1 di OpenStax, la legge di Snell n₁ · sin θ₁ = n₂ · sin θ₂ (Snell 1591–1626, Ibn Sahl 984; il francese aggiunge « lois
+de Snell-Descartes »). Simboli e parole: θi / θr dalla perpendicolare (de « Einfallslot », en « normal »); de Kernschatten / Halbschatten,
+Lochkamera, Hohlspiegel / Wölbspiegel, Brennpunkt / Brennweite, Krümmungsmittelpunkt C (« viele Bücher schreiben M »), Brechungsgesetz von
+Snellius; fr ombre / pénombre, chambre noire, foyer, distance focale; en umbra / penumbra, camera obscura. La calcolatrice dell'app ha sin, cos,
+tan e il modo DEG ma NON il seno inverso: la lezione 805 lo dice e fa trovare l'angolo provando alcuni valori con il tasto sin. La rilettura di
+tutte le fonti prima del carico ha confermato 34 affermazioni su 37 e ne ha fatte correggere 3 (più una parola): OpenStax 25.1 dice « several
+times as large as » la lunghezza d'onda, non « molto più grandi »; Astronomy 4.7 parla di pellicola a colori « completamente esposta », non di
+pellicole in genere, e l'UFSP dice di « evitare » il fai da te (la frase di sicurezza della 802 ora separa UFSP e OpenStax); OpenStax 25.7 dice
+« lo specchio curvo del faro », non « dietro la lampadina ». Prima del carico è stato corretto anche il titolo tedesco della lezione vecchia
+citato nella 801 (« Das Licht und die Spiegelung », non « … Reflexion »), controllato nel database insieme alle sue parole (« leuchtende » e
+« beleuchtete », in inglese « luminous » e « illuminated »).
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -874,6 +911,18 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   riquadri attorno all'ellisse « Parte 7 », come `fis-p6-mappa`, con un piccolo aiuto `rettangolo` nel file); 14 chiavi `fis.p7.*` nuove (123 in
   tutto) e un test nuovo in `tests/fisicaP7.test.cjs` (24 in tutto) che rilegge la mappa dal disegno: le lezioni dei blocchi coprono 1–14
   una volta sola, i numeri scritti nelle quattro lingue sono quelli del blocco, sei raggi dall'ellisse ai riquadri. Nessun altro file cambiato.
+- Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
+  `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
+  da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
+  un'eclissi di Sole non in scala), `fis-p8-camera` (camera oscura: i due raggi si incrociano nel foro, immagine capovolta alta 100 · 132 : 160),
+  `fis-p8-specchio` (oggetto a 90, immagine a 90 dietro, raggio a 20° e 20°), `fis-p8-specchi-curvi` (R = 160, f = 80, quattro raggi paralleli
+  per concavo e convesso), `fis-p8-rifrazione` (50° nell'aria, θ₂ calcolato con n = 1,333); 39 chiavi `fis.p8.*` (i numeri come li scrive ogni
+  lingua: 1,3 / 1.3, 300 000 / 300,000, n = 1,33 / 1.33, f = R : 2 / f = R ÷ 2); il test nuovo `tests/fisicaP8.test.cjs` (12 test) rilegge ogni
+  figura dal disegno: fori sul raggio e tempi ricalcolati dalle distanze NASA, i quattro raggi per i bordi di sorgente e corpo e le fasce
+  ombra/penombra fra le loro intersezioni, la punta dell'ombra della Luna sulla Terra, raggi della camera oscura per il foro e altezza
+  dell'immagine dai triangoli simili, angoli uguali e immagine alla stessa distanza, raggi riflessi per F con f = R : 2, legge di Snell con
+  gli n disegnati; più i controlli delle scritte nelle quattro lingue. Collegato in `Figura.tsx`, `figureSvg.ts`, nelle due liste di
+  `package.json` e in `controllata` di `tests/misure.test.cjs`.
 
 ## Fonti consultate (verificate online)
 
@@ -1189,6 +1238,11 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   armoniche; UFSP « Schall: Anforderungen gemäss V-NISSG » e il volantino « Gehörschutz für Kinder und Jugendliche » (PDF, letto per intero);
   Suva « Lärm am Arbeitsplatz » e « Wichtige Kriterien bei der Wahl des Gehörschutzes ».
 - Ripasso della parte 7: nessuna fonte nuova; le 23 fonti sono quelle delle lezioni 701–714.
+- Parte 8, lezioni 1–5 (lette per intero il 31 dicembre 2026 e rilette prima del carico): OpenStax, College Physics 2e, 25.1 « The Ray Aspect
+  of Light », 25.2 « The Law of Reflection », 25.3 « The Law of Refraction » (tabella 25.1, esempi 25.1–25.3), 25.7 « Image Formation by
+  Mirrors » (esempio 25.9); OpenStax, Astronomy 2e, 4.7 « Eclipses of the Sun and Moon »; NASA NSSDC « Earth Fact Sheet » e « Moon Fact
+  Sheet »; UFSP « Eclissi solare del 12 agosto 2026 » (pagina italiana); SRF « Himmelsereignisse 2026 » (27.1.2026). University Physics vol. 3
+  2.6 è stata letta ma non parla della camera oscura, quindi non è citata: la camera oscura è un esempio nostro e la lezione lo dice.
 
 ## Test effettuati
 
@@ -1543,6 +1597,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   traduzioni, 941 righe di curriculum, 454 lesson_meta); riga nuova uguale alla tabella provvisoria (0e9a8fb0…); dopo: 942 lezioni, 2826
   traduzioni, 942 righe di curriculum, 455 lesson_meta. Browser (versione web ricostruita): 4/4 pagine con ogni riga, le figure, nessun
   segnaposto o errore e le 35 domande; schermate guardate (mappa in francese, prima domanda guidata in inglese).
+- Parte 8, lezioni 1–5 (31 dicembre 2026): `npm run test:math` 1309/1309 (12 test nuovi in `tests/fisicaP8.test.cjs`; al primo giro 2
+  fallivano: scritte francesi e tedesche sovrapposte nella figura dei raggi e cinque scritte su una linea, spostate); fogli di prova guardati in
+  italiano, tedesco e francese. Costruttore senza problemi per tutte e cinque (testi italiani da 4175 a 5233 caratteri); 980 prove di
+  `isCorrect` per lezione, 0 errori (la 802 aveva all'inizio 36 esercizi, uno tolto). Database: migrazioni `fisica_p8a_import_temporaneo` /
+  `_pulizia` (pulizia al primo tentativo, gettone cancellato); ogni lezione caricata nella tabella provvisoria appena finita, 801, 802 e 804
+  ricaricate dopo le correzioni; testi uguali alla copia locale (md5 24bec4f4…, a13a3e4f…, 78757667…, 1e63ec84…, 0ad37b02…), 18 fonti tutte
+  risolte, nessun titolo, id, slot o posizione doppi; righe vecchie con le stesse impronte md5 prima e dopo (942 lezioni, 2826 traduzioni, 942
+  righe di curriculum, 455 lesson_meta); righe nuove uguali alla tabella provvisoria (39ab8166…); dopo: 947 lezioni, 2841 traduzioni, 947 righe
+  di curriculum, 460 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure (2 o 3 disegni per pagina),
+  nessun segnaposto o errore e le 35 domande, ricontrollate dopo le correzioni (12/12); schermate guardate (ombra ed eclissi e prima domanda
+  in inglese).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
