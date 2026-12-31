@@ -612,3 +612,279 @@ export function puntoRetina(): { Q: V; asse: V } {
   prims.push(scritta(bulbo.x + 20, 240, '', { chiave: 'fis.p8.capovolta', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
   registra('fis-p8-occhio', fig(400, 252, prims, 'fis.p8.occhioDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Blocco C (lezioni 811–814)
+// ---------------------------------------------------------------------------
+// Fonti: OpenStax, College Physics 2e, 26.2 (l'occhio miope fa incrociare i raggi di un oggetto lontano davanti alla retina e si
+// corregge con una lente divergente; l'occhio ipermetrope non fa incontrare sulla retina i raggi di un oggetto vicino e si corregge
+// con una lente convergente; gli occhiali stanno poco davanti all'occhio), 26.3 (un oggetto blu sotto luce rossa pura sembra nero;
+// rosso e verde danno il giallo, tutti e tre il bianco), 26.4 (microscopio: l'obiettivo dà un'immagine reale, capovolta e più
+// grande, l'oculare fa da lente d'ingrandimento), 26.5 (telescopio: M = −f_ob : f_oc), 27.3 (doppia fenditura: chiaro dove i due
+// cammini differiscono di un numero intero di lunghezze d'onda, scuro a metà), 27.8 (due filtri perpendicolari non lasciano passare
+// la luce).
+export const DATI_P8C = {
+  // 811: occhi schematici: bulbo di raggio 40, lente 32 prima del centro, quindi 72 dalla lente alla retina; occhiali 14 prima della
+  // lente. Miopia: anche rilassato l'occhio ha f = 50, troppo poco; ipermetropia: anche con tutto l'accomodamento f = 62, e l'oggetto
+  // vicino sta a 100 dalla lente.
+  difetti: { r: 40, lente: 32, occhiali: 14, alto: 18, colonne: [150, 350], righe: [80, 212], fMiope: 50, fIper: 62, vicino: 100 },
+  // 812: luce bianca (rosso, verde, blu) su un oggetto blu, poi luce rossa sullo stesso oggetto; sotto, luci colorate sommate.
+  colori: { oggetti: [100, 300], cima: 130, largo: 54, alto: 30, file: 228 },
+  // 813: microscopio con obiettivo f = 30 e oggetto a 40 (immagine a 120, alta tre volte tanto), oculare f = 50 a 40 dall'immagine;
+  // telescopio con obiettivo f = 150 e oculare f = 30: M = 150 : 30 = 5.
+  microscopio: { asse: 72, oggetto: 70, h0: 8, obiettivo: 110, fOb: 30, oculare: 270, fOc: 50, fine: 338 },
+  telescopio: { asse: 222, obiettivo: 60, fOb: 150, fOc: 30, pendenza: 0.12, altezze: [-20, 0, 20], fine: 278 },
+  // 814: doppia fenditura con λ = 12, fenditure a d = 40, schermo a 200 dalle fenditure; sotto, due filtri incrociati.
+  onda: { lambda: 12, d: 40, barriera: 120, centro: 110, schermo: 320, archi: 8, mezzo: 95 },
+  filtri: { asse: 290, primo: 116, secondo: 226 },
+};
+
+// Una lente sottile cambia la pendenza m di un raggio che la attraversa a distanza s dall'asse: m' = m − s : f.
+export const lenteSottile = (s: number, m: number, f: number): number => m - s / f;
+
+// 811: i due occhi del disegno e le lenti degli occhiali che li correggono.
+export function occhialiDifetti(): { retina: number; remoto: number; fDiv: number; prossimo: number; fConv: number } {
+  const { lente, occhiali, fMiope, fIper, vicino, r } = DATI_P8C.difetti;
+  const retina = lente + r;
+  const remoto = 1 / (1 / fMiope - 1 / retina);
+  const prossimo = 1 / (1 / fIper - 1 / retina);
+  const fDiv = -(remoto - occhiali);
+  const fConv = 1 / (1 / (vicino - occhiali) - 1 / (prossimo - occhiali));
+  return { retina, remoto, fDiv, prossimo, fConv };
+}
+// I punti di un raggio (sopra o sotto l'asse) dall'inizio alla retina.
+export function raggioOcchio(cx: number, cy: number, miope: boolean, conOcchiali: boolean, segno: 1 | -1): V[] {
+  const { r, lente, occhiali, alto, fMiope, fIper, vicino } = DATI_P8C.difetti;
+  const { fDiv, fConv } = occhialiDifetti();
+  const L = cx - lente;
+  const G = L - occhiali;
+  const punti: V[] = [];
+  let s: number;
+  let m: number;
+  if (miope) {
+    punti.push(P(cx - 140, cy + segno * alto));
+    s = segno * alto;
+    m = 0;
+    if (conOcchiali) {
+      punti.push(P(G, cy + s));
+      m = lenteSottile(s, m, fDiv);
+      s += m * occhiali;
+    }
+  } else {
+    const S = P(L - vicino, cy);
+    punti.push(S);
+    if (conOcchiali) {
+      s = segno * alto;
+      m = s / (vicino - occhiali);
+      punti.push(P(G, cy + s));
+      m = lenteSottile(s, m, fConv);
+      s += m * occhiali;
+    } else {
+      s = segno * alto;
+      m = s / vicino;
+    }
+  }
+  punti.push(P(L, cy + s));
+  m = lenteSottile(s, m, miope ? fMiope : fIper);
+  punti.push(esceDalCerchio(P(L, cy + s), unita({ x: 1, y: m }), P(cx, cy), r));
+  return punti;
+}
+// Miopia e ipermetropia, senza e con gli occhiali.
+{
+  const { r, lente, occhiali, colonne, righe } = DATI_P8C.difetti;
+  const prims: Prim[] = [];
+  righe.forEach((cy, riga) => {
+    const miope = riga === 0;
+    colonne.forEach((cx, colonna) => {
+      const con = colonna === 1;
+      const L = cx - lente;
+      const G = L - occhiali;
+      prims.push({ t: 'cerchio', c: P(cx, cy), r, riempi: 'pienoViola', bordo: 'base', spessore: 1.4 });
+      prims.push(arco(P(cx, cy), r, -50, 50, 'rosso', 3.5));
+      prims.push({ t: 'ellisse', c: P(L, cy), rx: 5, ry: 20, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+      if (con) {
+        const t = cy - 26;
+        const b = cy + 26;
+        if (miope) prims.push({ t: 'path', d: `M ${G - 6} ${t} L ${G + 6} ${t} Q ${G + 1} ${cy} ${G + 6} ${b} L ${G - 6} ${b} Q ${G - 1} ${cy} ${G - 6} ${t} Z`, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+        else prims.push({ t: 'ellisse', c: P(G, cy), rx: 6, ry: 26, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+        prims.push(scritta(G, cy - 48, '', { chiave: miope ? 'fis.p8.divergente' : 'fis.p8.convergente', corpo: 10, peso: 'normale' }));
+      }
+      for (const segno of [-1, 1] as const) {
+        const punti = raggioOcchio(cx, cy, miope, con, segno);
+        for (let i = 0; i + 1 < punti.length; i++) prims.push(segmento(punti[i], punti[i + 1], 'arancio', 1.6));
+      }
+      if (!miope) prims.push(pallino(P(L - DATI_P8C.difetti.vicino, cy), 3.2, 'rosso', 'rosso'));
+    });
+    prims.push(scritta(200, cy + 56, '', { chiave: miope ? 'fis.p8.miopia' : 'fis.p8.ipermetropia', corpo: 11 }));
+  });
+  prims.push(scritta(100, 12, '', { chiave: 'fis.p8.senzaOcchiali', corpo: 11 }));
+  prims.push(scritta(300, 12, '', { chiave: 'fis.p8.conOcchiali', corpo: 11 }));
+  registra('fis-p8-difetti', fig(400, 280, prims, 'fis.p8.difettiDid'));
+}
+
+// 812: il colore di un oggetto dipende da quello che riflette e dalla luce che lo illumina.
+{
+  const { oggetti, cima, largo, alto, file } = DATI_P8C.colori;
+  const prims: Prim[] = [];
+  const dir = unita({ x: 1, y: 2.2 });
+  oggetti.forEach((ox, i) => {
+    const bianca = i === 0;
+    const lampada = P(ox - 66, 50);
+    prims.push(pallino(lampada, 12, bianca ? 'giallo' : 'rosso', bianca ? 'ocra' : 'rosso'));
+    prims.push(scritta(ox - 50, 24, '', { chiave: bianca ? 'fis.p8.luceBianca' : 'fis.p8.luceRossa', corpo: 10, peso: 'normale' }));
+    const tinte: Tinta[] = bianca ? ['rosso', 'verde', 'blu'] : ['rosso'];
+    tinte.forEach((tinta, k) => {
+      const arrivo = P(ox - 20 + 12 * k, cima - 2);
+      prims.push(freccia(somma(arrivo, dir, -70), arrivo, tinta, 2));
+    });
+    prims.push(rettangolo(ox - largo / 2, cima, ox + largo / 2, cima + alto, bianca ? 'blu' : 'inchiostro', 'base', 1.4));
+    prims.push(...occhio(P(ox + 76, 70)));
+    if (bianca) prims.push(freccia(P(ox + 14, cima - 2), P(ox + 62, 80), 'blu', 2));
+    prims.push(scritta(ox, cima + alto + 16, '', { chiave: bianca ? 'fis.p8.sembraBlu' : 'fis.p8.sembraNero', corpo: 10 }));
+  });
+  prims.push(scritta(200, file - 28, '', { chiave: 'fis.p8.mescolare', corpo: 11 }));
+  const gruppi: [number, Tinta[]][] = [[40, ['rosso', 'verde', 'giallo']], [190, ['rosso', 'verde', 'blu', 'chiaro']]];
+  for (const [x0, tinte] of gruppi) {
+    tinte.forEach((tinta, k) => {
+      const x = x0 + 48 * k;
+      prims.push(pallino(P(x, file), 11, tinta, tinta === 'chiaro' ? 'inchiostroTenue' : tinta));
+      if (k > 0) prims.push(scritta(x - 24, file, k === tinte.length - 1 ? '=' : '+', { corpo: 16 }));
+    });
+  }
+  registra('fis-p8-colori', fig(400, 250, prims, 'fis.p8.coloriDid'));
+}
+
+// 813: il microscopio (obiettivo e oculare) e il telescopio (M = f_ob : f_oc).
+export function microscopio(): { di: number; hi: number; d0e: number; die: number; mo: number; me: number } {
+  const { oggetto, h0, obiettivo, fOb, oculare, fOc } = DATI_P8C.microscopio;
+  const d0 = obiettivo - oggetto;
+  const di = 1 / (1 / fOb - 1 / d0);
+  const hi = (-h0 * di) / d0;
+  const d0e = oculare - (obiettivo + di);
+  const die = 1 / (1 / fOc - 1 / d0e);
+  return { di, hi, d0e, die, mo: -di / d0, me: -die / d0e };
+}
+export function raggiTelescopio(): { punti: V[]; uscita: number }[] {
+  const { asse, obiettivo, fOb, fOc, pendenza, altezze, fine } = DATI_P8C.telescopio;
+  const oculare = obiettivo + fOb + fOc;
+  return altezze.map((h) => {
+    const H = P(obiettivo, asse + h);
+    const inizio = P(10, asse + h - pendenza * (obiettivo - 10));
+    const m1 = lenteSottile(h, pendenza, fOb);
+    const E = P(oculare, H.y + m1 * (oculare - obiettivo));
+    const m2 = lenteSottile(E.y - asse, m1, fOc);
+    return { punti: [inizio, H, E, P(fine, E.y + m2 * (fine - oculare))], uscita: m2 };
+  });
+}
+{
+  const M = DATI_P8C.microscopio;
+  const { di, hi, d0e, die, me } = microscopio();
+  const prims: Prim[] = [];
+  const a = M.asse;
+  prims.push(segmento(P(20, a), P(330, a), 'tenue', 1.2));
+  prims.push({ t: 'ellisse', c: P(M.obiettivo, a), rx: 6, ry: 22, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+  prims.push({ t: 'ellisse', c: P(M.oculare, a), rx: 6, ry: 40, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+  const T = P(M.oggetto, a - M.h0);
+  const I = P(M.obiettivo + di, a - hi);
+  const V0 = P(M.oculare + die, a - hi * me);
+  const H1 = P(M.obiettivo, T.y);
+  for (const [primo, dopo] of [[H1, I], [T, I]] as [V, V][]) {
+    if (primo !== T) prims.push(segmento(T, primo, 'arancio', 1.6));
+    const E = allaX(primo, dopo, M.oculare);
+    prims.push(segmento(primo, E, 'arancio', 1.6));
+    prims.push(freccia(E, allaX(V0, E, M.fine), 'arancio', 1.6));
+  }
+  void d0e;
+  prims.push(freccia(P(T.x, a), T, 'rosso', 2.6));
+  prims.push(freccia(P(I.x, a), I, 'rosso', 2.6));
+  prims.push(...occhio(P(M.fine + 12, 76)));
+  prims.push(scritta(12, 14, '', { chiave: 'fis.p8.microscopio', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(M.obiettivo, 40, '', { chiave: 'fis.p8.obiettivo', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(M.oculare, 22, '', { chiave: 'fis.p8.oculare', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(T.x, a + 14, '', { chiave: 'fis.p8.oggetto', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(I.x, a + 52, '', { chiave: 'fis.p8.immagineReale', corpo: 10, peso: 'normale' }));
+  // Il telescopio.
+  const Tl = DATI_P8C.telescopio;
+  const oculare = Tl.obiettivo + Tl.fOb + Tl.fOc;
+  const b = Tl.asse;
+  prims.push(segmento(P(20, b), P(Tl.fine - 4, b), 'tenue', 1.2));
+  prims.push({ t: 'ellisse', c: P(Tl.obiettivo, b), rx: 6, ry: 30, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+  prims.push({ t: 'ellisse', c: P(oculare, b), rx: 5, ry: 30, riempi: 'pieno', bordo: 'blu', spessore: 1.4 });
+  for (const { punti } of raggiTelescopio()) {
+    prims.push(segmento(punti[0], punti[1], 'giallo', 1.6));
+    prims.push(segmento(punti[1], punti[2], 'giallo', 1.6));
+    prims.push(freccia(punti[2], punti[3], 'giallo', 1.6));
+  }
+  prims.push(...occhio(P(Tl.fine + 12, b)));
+  prims.push(scritta(12, 158, '', { chiave: 'fis.p8.telescopio', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(Tl.obiettivo, 182, '', { chiave: 'fis.p8.obiettivo', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(oculare, 182, '', { chiave: 'fis.p8.oculare', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(12, 268, '', { chiave: 'fis.p8.stellaLontana', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  const fuoco = Tl.obiettivo + Tl.fOb;
+  prims.push(...doppia(P(Tl.obiettivo, 284), P(fuoco, 284), 'tenue'));
+  prims.push(...doppia(P(fuoco, 284), P(oculare, 284), 'tenue'));
+  prims.push(scritta((Tl.obiettivo + fuoco) / 2, 296, String(Tl.fOb), { corpo: 11 }));
+  prims.push(scritta((fuoco + oculare) / 2, 296, String(Tl.fOc), { corpo: 11 }));
+  prims.push(scritta(330, 296, '', { chiave: 'fis.p8.ingrandTel', corpo: 11 }));
+  registra('fis-p8-strumenti', fig(400, 306, prims, 'fis.p8.strumentiDid'));
+}
+
+// 814: dove i due cammini dalle fenditure differiscono di k lunghezze d'onda (k intero: chiaro; k e mezzo: scuro). Calcolo esatto,
+// senza l'approssimazione d · sin θ = m · λ: restituisce l'altezza del punto dello schermo sopra il centro.
+export function frangia(k: number): number {
+  const { lambda, d, barriera, centro, schermo } = DATI_P8C.onda;
+  const L = schermo - barriera;
+  const diff = (y: number) => Math.hypot(L, y - (centro + d / 2)) - Math.hypot(L, y - (centro - d / 2));
+  let alto = centro - 400;
+  let basso = centro;
+  for (let i = 0; i < 80; i++) {
+    const m = (alto + basso) / 2;
+    if (diff(m) > k * lambda) alto = m;
+    else basso = m;
+  }
+  return (alto + basso) / 2;
+}
+{
+  const { lambda, d, barriera, centro, schermo, archi, mezzo } = DATI_P8C.onda;
+  const prims: Prim[] = [];
+  const s1 = P(barriera, centro - d / 2);
+  const s2 = P(barriera, centro + d / 2);
+  for (let j = 1; j <= 6; j++) prims.push(segmento(P(barriera - lambda * j, centro - 40), P(barriera - lambda * j, centro + 40), 'rosso', 1.2));
+  prims.push(segmento(P(barriera, 30), P(barriera, s1.y - 4), 'base', 3));
+  prims.push(segmento(P(barriera, s1.y + 4), P(barriera, s2.y - 4), 'base', 3));
+  prims.push(segmento(P(barriera, s2.y + 4), P(barriera, 190), 'base', 3));
+  for (const s of [s1, s2]) for (let k = 1; k <= archi; k++) prims.push(arco(s, lambda * k, -55, 55, 'rosso', 1));
+  prims.push(rettangolo(schermo, centro - mezzo, schermo + 10, centro + mezzo, 'inchiostro', 'base', 1));
+  const chiaro1 = frangia(1);
+  const scuro = frangia(0.5);
+  for (const y of [chiaro1, centro, 2 * centro - chiaro1]) prims.push(rettangolo(schermo, y - 9, schermo + 10, y + 9, 'rosso', 'rosso', 1));
+  prims.push(segmento(s1, P(schermo, chiaro1), 'tenue', 1, true));
+  prims.push(segmento(s2, P(schermo, chiaro1), 'tenue', 1, true));
+  prims.push(scritta(8, 20, '', { chiave: 'fis.p8.unColore', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(barriera, 204, '', { chiave: 'fis.p8.fenditure', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(schermo + 5, centro + mezzo + 12, '', { chiave: 'fis.p8.schermo', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(schermo + 16, chiaro1, '', { chiave: 'fis.p8.chiaro', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(schermo + 16, scuro, '', { chiave: 'fis.p8.scuro', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  // Due filtri incrociati.
+  const { asse, primo, secondo } = DATI_P8C.filtri;
+  const stella = P(40, asse);
+  for (const ang of [0, 45, 90, 135]) {
+    const v = dirGradi(ang);
+    prims.push(...doppia(somma(stella, v, -15), somma(stella, v, 15), 'arancio', 1.6));
+  }
+  prims.push(freccia(P(62, asse), P(primo - 8, asse), 'arancio', 1.6));
+  prims.push(freccia(P(primo + 8, asse), P(secondo - 8, asse), 'arancio', 1.6));
+  prims.push(...doppia(P(170, asse - 16), P(170, asse + 16), 'arancio', 1.6));
+  for (const [x, verticale] of [[primo, true], [secondo, false]] as [number, boolean][]) {
+    prims.push(rettangolo(x - 6, asse - 28, x + 6, asse + 28, 'pienoOcra', 'ocra', 1.2));
+    for (const k of [-1, 0, 1]) {
+      if (verticale) prims.push(segmento(P(x + 3 * k, asse - 24), P(x + 3 * k, asse + 24), 'ocra', 1));
+      else prims.push(segmento(P(x - 3, asse + 12 * k), P(x + 3, asse + 12 * k), 'ocra', 1));
+    }
+    prims.push(scritta(x, asse + 42, '', { chiave: verticale ? 'fis.p8.filtroV' : 'fis.p8.filtroO', corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(8, asse - 40, '', { chiave: 'fis.p8.nonPolarizzata', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(170, asse - 28, '', { chiave: 'fis.p8.polarizzata', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(300, asse, '', { chiave: 'fis.p8.nessunaLuce', corpo: 10, peso: 'normale' }));
+  registra('fis-p8-onda-luce', fig(400, 344, prims, 'fis.p8.ondaDid'));
+}
