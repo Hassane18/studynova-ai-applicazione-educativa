@@ -14,18 +14,17 @@ così una sessione nuova riparte esattamente da qui.
 | 4 – Dinamica | 20 | 21 di 21 (argomenti 1–20 e ripasso) | 735 | 21 | it fr de en | completata |
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
-| 7 – Onde e suono | 14 | 5 di 15 (argomenti 1–5) | 175 | 5 | it fr de en | in corso |
+| 7 – Onde e suono | 14 | 10 di 15 (argomenti 1–10) | 350 | 11 | it fr de en | in corso |
 | 8 – Ottica | 14 | 0 | 0 | 0 | – | da fare |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 7 « Onde e suono », blocco B: argomenti 6–10 (posizioni 706–710: riflessione e rifrazione,
-interferenza e diffrazione, onde stazionarie e risonanza, il suono come onda di pressione, la velocità del suono), poi 711–714 e il ripasso
-790. Le lezioni vecchie « Il suono e la sua propagazione » (posizione 23), « La luce e la riflessione » (21) e « La rifrazione e le lenti »
-(22) hanno già i titoli naturali: le lezioni nuove ne useranno altri e le citeranno. Il filtro per capitolo nella scheda Esercizi
-(problema aperto 1) resta da decidere.
+**Prossimo punto da sviluppare:** la parte 7 « Onde e suono », blocco C: argomenti 11–14 (posizioni 711–714: altezza, intensità e
+timbro; decibel e protezione dell'udito; eco e ultrasuoni; effetto Doppler), poi il ripasso 790. La lezione vecchia « Il suono e la sua
+propagazione » (posizione 23) parla già di altezza, intensità, timbro ed eco: le lezioni nuove la citeranno e aggiungeranno. Il filtro per
+capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
 Le parti 1–6 sono complete: 21 + 16 + 21 + 21 + 16 + 16 lezioni, ripassi compresi.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
@@ -185,10 +184,15 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 703 | fis-p7-03-onde | Che cos'è un'onda: energia che viaggia senza trasportare materia | 35 | 35 | fis-p7-onda |
 | 704 | fis-p7-04-trasversali-longitudinali | Onde trasversali e onde longitudinali | 35 | 35 | fis-p7-trasversale |
 | 705 | fis-p7-05-velocita-onde | Lunghezza d'onda, frequenza e velocità di un'onda | 35 | 35 | fis-p7-lunghezza |
+| 706 | fis-p7-06-riflessione-rifrazione | Riflessione e rifrazione delle onde | 35 | 35 | fis-p7-riflessione |
+| 707 | fis-p7-07-interferenza-diffrazione | Interferenza e diffrazione | 35 | 35 | fis-p7-interferenza, fis-p7-diffrazione |
+| 708 | fis-p7-08-stazionarie-risonanza | Onde stazionarie e risonanza | 35 | 35 | fis-p7-stazionarie |
+| 709 | fis-p7-09-suono-pressione | Il suono, un'onda di pressione | 35 | 35 | fis-p7-pressione |
+| 710 | fis-p7-10-velocita-suono | La velocità del suono | 35 | 35 | fis-p7-velocita-suono |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
-Parte 7, fin qui: 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
+Parte 7, fin qui: 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -555,6 +559,25 @@ parte 4, lezione 8 (Hooke); parte 5, lezione 6 (l'energia elastica); parte 6, le
 propagazione » (340 m/s nell'aria, 1500 m/s nell'acqua, da 20 a 20 000 Hz). Rileggendo le pagine prima del carico (tutte le frasi attribuite
 confermate) è stata aggiunta una precisazione: OpenStax dice che la spinta sentita in mare è energia « lontano dalla riva », e la lezione 703
 ora lo dice; la pagina 16.9 non dice quale fra onde P e S sia più veloce, e le lezioni non lo dicono.
+Lezioni 6–10 (posizioni 706–710, caricate il 31 dicembre 2026): fr « Réflexion et réfraction des ondes », « Interférence et diffraction »,
+« Ondes stationnaires et résonance », « Le son, une onde de pression », « La vitesse du son »; de « Reflexion und Brechung von Wellen »,
+« Interferenz und Beugung », « Stehende Wellen und Resonanz », « Der Schall, eine Druckwelle », « Die Schallgeschwindigkeit »; en
+« Reflection and refraction of waves », « Interference and diffraction », « Standing waves and resonance », « Sound, a pressure wave », « The
+speed of sound ». I titoli naturali sono presi dalle lezioni vecchie « La luce e la riflessione », « La rifrazione e le lenti » e « Il suono e
+la sua propagazione », che sono citate per titolo nelle quattro lingue. Termini: estremo fisso / libero = extrémité fixe / libre = festes /
+freies Ende = fixed / free end; sovrapposizione = superposition = Superposition (Überlagerung) = superposition; battimenti = battements =
+Schwebung (simbolo fS in tedesco, fB nelle altre lingue) = beats; diffrazione = diffraction = Beugung = diffraction; nodo / ventre = nœud /
+ventre = Knoten / Bauch = node / antinode; frequenza naturale = fréquence propre = Eigenfrequenz = natural frequency; smorzamento =
+amortissement = Dämpfung = damping; compressione / rarefazione = Verdichtung / Verdünnung. Formule: λₙ = 2 · L : n e fₙ = n · f₁ per la corda
+fissata ai due capi; λ = 4 · L per il tubo chiuso da una parte (solo armoniche dispari), fₙ = n · v : (2 · L) per il tubo aperto ai due capi;
+v = 331 m/s · √(T : 273 K) per l'aria (÷ in inglese). Fatti nostri e detti come nostri: la fila di persone, le due persone che spingono
+l'auto, l'altoparlante della figura 709 (OpenStax usa una corda che vibra), la corda di chitarra di 0,65 m con 286 m/s, i numeri del
+terremoto (6 e 4 km/s, dentro gli intervalli di OpenStax), il tubo d'acciaio di 596 m e i 15 °C a cui corrispondono i 340 m/s della lezione
+vecchia, calcolati con la formula. La lezione 710 dice che la lezione vecchia (« il suono è più veloce dove le particelle sono più vicine »)
+vale passando dai gas ai liquidi e ai solidi, ma che conta soprattutto la rigidità: l'elio, più leggero dell'aria, è quasi tre volte più
+veloce, la gomma vulcanizzata, solida, molto più lenta. Rileggendo le pagine prima del carico (52 frasi attribuite su 53 confermate) è
+stata corretta una frase della 709: OpenStax non dice che il timpano vibra « perché dietro c'è la pressione atmosferica », ma che lo
+muove la differenza fra la pressione dell'onda e quella atmosferica dietro di esso.
 
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
@@ -779,6 +802,17 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   l'equilibrio, le creste delle tre righe che avanzano di λ : 4 e il tappo con alzate +A, 0, −A, le spire più fitte dove sta la scritta della
   compressione, λ con la scala dell'asse; più le parole nelle quattro lingue, le sovrapposizioni, i contorni, i colori pieni e il bordo della
   figura. Nessun altro file cambiato.
+- Parte 7, lezioni 6–10 (30–31 dicembre 2026): in `figureFisicaP7.ts` i dati `DATI_P7B` (riflessione, rifrazione, interferenza, diffrazione,
+  stazionarie, pressione e la tabella 17.1 di OpenStax in `velocita`), gli aiuti `impulso`, `angoliRifrazione`, `frontiRifrazione`,
+  `ondaInterferenza`, `frontiDiffrazione`, `corda`, `particelleAria`, `pressioneAria`, e sei figure: `fis-p7-riflessione` (l'impulso che torna
+  capovolto dall'estremo fisso; le onde che passano dall'acqua profonda all'acqua bassa con λ 28 → 17, fronti che si toccano sul confine e
+  raggio perpendicolare ai fronti, λ₁ : sin θ₁ = λ₂ : sin θ₂), `-interferenza` (in fase e in opposizione, con la somma rossa), `-diffrazione`
+  (fessura di circa λ con semicerchi, fessura di 5 · λ con fronti dritti), `-stazionarie` (n = 1, 2, 3 con nodi e ventri), `-pressione`
+  (altoparlante, tre righe di particelle, grafico della pressione con p₀) e `-velocita-suono` (sette barre in scala); `arcoPath` importato da
+  `./figure`; 40 chiavi `fis.p7.*` nuove (70 in tutto). In `tests/fisicaP7.test.cjs` 7 test nuovi (19 in tutto) che rileggono dal disegno
+  l'impulso capovolto, λ e l'angolo dei fronti con la legge dei seni, la somma punto per punto delle onde, i semicerchi e i fronti dritti,
+  nodi e ventri, la pressione massima dove le particelle sono più fitte e le barre contro i valori della tabella copiati di nuovo nel test.
+  Nessun altro file cambiato.
 
 ## Fonti consultate (verificate online)
 
@@ -1068,6 +1102,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   longitudinale, onde dell'acqua combinate, onde P e S a velocità diverse, la corda di chitarra e il foglio, il sasso, l'altoparlante, le onde
   radio, il tappo nella ciotola). La lezione 703 riusa la voce già presente di OpenStax 14.7 (onde elettromagnetiche senza mezzo). Non trovato
   e quindi non detto: quale fra onde P e S sia più veloce.
+- Parte 7, lezioni 6–10 (lette per intero il 30 dicembre 2026 e rilette il 31 prima del carico): OpenStax, Physics, 13.3 « Wave Interaction:
+  Superposition and Interference » (riflessione capovolta all'estremo fisso, non capovolta all'estremo libero; rifrazione che cambia
+  direzione, velocità e lunghezza d'onda, la piscina; casi puri rari); College Physics 2e, 27.2 « Huygens's Principle: Diffraction »
+  (Huygens 1629–1695, piccole onde, riflessione e rifrazione, diffrazione per tutte le onde e più forte con aperture piccole, la porta e il
+  suono di 1000 Hz con λ = 0,33 m), 16.10 « Superposition and Interference » (costruttiva e distruttiva, lo stereo, i battimenti con il
+  diapason di 256 Hz, onde stazionarie sulla corda, la tensione che accorda), 16.8 « Forced Oscillations and Resonance » (frequenza naturale,
+  risonanza, smorzamento, pianoforte, radio, altalena, Tacoma Narrows 1940, Millennium Bridge, il bicchiere), 17.5 « Sound Interference and
+  Resonance: Standing Waves in Air Columns » (cuffie antirumore, 30 dB o più; tubo chiuso e aperto; esempio 17.5 con 0,672 m; temperatura e
+  strumenti a fiato), 17.1 « Sound » (disturbo della materia, compressioni e rarefazioni, pressione che cambia di poco, il timpano,
+  ultrasuoni) e 17.2 « Speed of Sound, Frequency, and Wavelength » (tabella 17.1, rigidità e densità, onde P e S, v = 331 m/s · √(T : 273 K),
+  la banda, ottavino e tuba, il foglio di carta); University Physics vol. 1, 16.6 « Standing Waves and Resonance » (λₙ = 2L : n, fₙ = n · f₁,
+  l'altalena). Non trovati in queste pagine e quindi non attribuiti: la frequenza di risonanza del condotto uditivo, i numeri dei pipistrelli,
+  il tuono (citato dalla lezione vecchia), un intervallo numerico della pressione dei suoni.
 
 ## Test effettuati
 
@@ -1390,6 +1437,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   nuove uguali alla tabella provvisoria (8b78fa51…); dopo: 932 lezioni, 2796 traduzioni, 932 righe di curriculum, 445 lesson_meta, anno
   scolastico 11. Browser (versione web ricostruita): 20/20 pagine con ogni riga, la figura, nessun segnaposto o errore e le 35 domande;
   schermate guardate (pendolo e molla in tedesco, prima domanda guidata della 701 in tedesco).
+- Parte 7, lezioni 6–10 (30–31 dicembre 2026): `npm run test:math` 1291/1291 (7 test nuovi; al primo giro 4 fallivano: la figura della
+  pressione superava 12000 caratteri, curva campionata ogni 5 punti invece di 2,5; quattro scritte toccavano una linea in italiano o in
+  inglese e sono state spostate; due letture dei test erano sbagliate e sono state corrette); figure guardate nelle quattro lingue su fogli di
+  prova. Costruttore senza problemi per ogni lezione; 980 prove di `isCorrect` per lezione, 0 errori. Database: migrazione
+  `fisica_p7b_import_temporaneo`; ogni lezione caricata nella tabella provvisoria appena finita, md5 uguali alla copia locale (435c2fe6…,
+  bd118eee…, 563b55a0…, 33104224… dopo la correzione del timpano, 52179337…), nessuna fonte senza descrizione, nessun titolo, id, slot o
+  posizione doppi; righe vecchie con le stesse impronte md5 prima e dopo (932 lezioni, 2796 traduzioni, 932 righe di curriculum, 445
+  lesson_meta); righe nuove uguali alla tabella provvisoria (56749562…); dopo: 937 lezioni, 2811 traduzioni, 937 righe di curriculum, 450
+  lesson_meta, anno scolastico 11. La pulizia `fisica_p7b_import_pulizia` è andata in attesa della conferma dell'utente e non è arrivata
+  risposta: tabella e funzione restano (senza permessi di lettura, gettone già cancellato), da togliere quando l'utente lo chiede. Browser
+  (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande, più la 709 corretta nelle
+  quattro lingue; schermate guardate (interferenza in italiano, prima domanda guidata della 706 in tedesco).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

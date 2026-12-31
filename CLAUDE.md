@@ -1107,6 +1107,19 @@ anything that must survive lives here instead.
   energy » holds « far from the shore », and lesson 703 now says so; 16.9 does not say whether P or S waves are faster). The old sound lesson
   « Il suono e la sua propagazione » (340 m/s in air, 1500 m/s in water, 20–20 000 Hz) is quoted by title. Next: block B, 706–710; the old
   lessons at positions 21–23 hold the natural titles on reflection, refraction and sound.
+  Lessons 706–710 (« Riflessione e rifrazione delle onde », « Interferenza e diffrazione », « Onde stazionarie e risonanza », « Il suono,
+  un'onda di pressione », « La velocità del suono ») were loaded on 31.12.2026 with `fisica_p7b_import_temporaneo` (after it: 937 lessons,
+  2811 translations, 937 curriculum rows, 450 lesson_meta, old rows' md5 unchanged); the cleanup `fisica_p7b_import_pulizia` timed out
+  waiting for the user's confirmation, so the staging table and function are still there (no read policy, token deleted) until the user asks.
+  Figures `fis-p7-riflessione`, `-interferenza`, `-diffrazione` (707 has two figure lines), `-stazionarie`, `-pressione`, `-velocita-suono`
+  (`DATI_P7B`; the speed chart copies seven rows of OpenStax table 17.1, and its test re-types the values). Terms: Schwebung with symbol fS in
+  German, fB elsewhere; Beugung; Knoten / Bauch; Eigenfrequenz; nœud / ventre; fréquence propre. Sources: OpenStax Physics 13.3, College
+  Physics 2e 16.8, 16.10, 17.1, 17.2, 17.5, 27.2 and University Physics vol. 1 16.6, read in full and re-read before loading (52 of 53
+  attributed sentences confirmed; the eardrum sentence of 709 was corrected: OpenStax says the DIFFERENCE between the wave's pressure and the
+  atmospheric pressure behind the eardrum moves it). The 709 figure's loudspeaker is ours (OpenStax uses a vibrating string), and 710 says
+  that the old lesson's « faster where particles are closer » holds from gases to liquids to solids, while rigidity counts most (helium,
+  rubber). Next: block C, 711–714 (pitch, loudness and timbre; decibels and hearing protection; echo and ultrasound; Doppler effect), then
+  the review 790.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
