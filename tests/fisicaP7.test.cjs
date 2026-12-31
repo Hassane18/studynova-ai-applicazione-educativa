@@ -406,6 +406,105 @@ test('la velocità del suono: sette barre lunghe quanto i valori della tabella 1
   assert.equal(Math.round(5960 / 331), 18);
 });
 
+// ---------------------------------------------------------------------------
+// Blocco C (lezioni 711–714)
+// ---------------------------------------------------------------------------
+const DC = FP.DATI_P7C;
+
+test('altezza, intensità e timbro: periodi, ampiezze e forma delle sei onde letti dal disegno', () => {
+  const nome = 'fis-p7-timbro';
+  const { colonne, largo, righe, a, piccola } = DC.timbro;
+  const tutte = grezze(nome).filter((q) => q.t === 'poly' && q.chiusa === false);
+  const onda = (r, c) => tutte.find((q) => vicino(q.punti[0].x, colonne[c], 0.1) && q.punti.every((p) => Math.abs(p.y - righe[r]) <= a + 0.2));
+  // Il numero di periodi: quante volte la curva sale passando per la linea di mezzo.
+  const salite = (q, yc) => q.punti.filter((p, i) => i > 0 && q.punti[i - 1].y > yc + 1e-9 && p.y <= yc + 1e-9).length;
+  const ampiezza = (q, yc) => Math.max(...q.punti.map((p) => Math.abs(p.y - yc)));
+  const g = onda(0, 0), ac = onda(0, 1);
+  assert.equal(salite(g, righe[0]) * 2, salite(ac, righe[0]), 'l’acuto ha frequenza doppia del grave');
+  assert.ok(vicino(ampiezza(g, righe[0]), a, 0.1) && vicino(ampiezza(ac, righe[0]), a, 0.1), 'stessa ampiezza');
+  const pi = onda(1, 0), fo = onda(1, 1);
+  assert.equal(salite(pi, righe[1]), salite(fo, righe[1]), 'piano e forte: stessa frequenza');
+  assert.ok(vicino(ampiezza(pi, righe[1]), piccola, 0.1) && vicino(ampiezza(fo, righe[1]), a, 0.1) && piccola < a);
+  const pu = onda(2, 0), ar = onda(2, 1);
+  assert.equal(salite(pu, righe[2]), salite(ar, righe[2]), 'timbro: stesso periodo');
+  assert.ok(vicino(ampiezza(pu, righe[2]), a, 0.1) && vicino(ampiezza(ar, righe[2]), a, 0.2), 'timbro: stessa ampiezza');
+  // La forma è diversa: la curva con le armoniche si allontana dalla sinusoide di almeno 3 punti.
+  const scarto = Math.max(...ar.punti.map((p, i) => Math.abs(p.y - pu.punti[i].y)));
+  assert.ok(scarto > 3, `scarto ${scarto}`);
+  // Ogni onda con le armoniche torna uguale dopo un periodo.
+  const n = ar.punti.length - 1;
+  for (let i = 0; i <= n / 2; i++) assert.ok(vicino(ar.punti[i].y, ar.punti[i + n / 2].y, 0.15));
+  assert.equal(largo % 2, 0);
+});
+
+test('l’eco: il suono fa andata e ritorno, 2 · 340 m a 340 m/s, e sull’asse del tempo l’eco cade a 2 s', () => {
+  const nome = 'fis-p7-eco';
+  const { x0, parete, d, v, pxS, asse } = DC.eco;
+  assert.equal(FP.tempoEco(), (2 * d) / v);
+  assert.equal(FP.tempoEco(), 2);
+  const t = testi(nome);
+  assert.ok(t.some((q) => q.testo === `d = ${d} m`) && t.some((q) => q.testo === `v = ${v} m/s`));
+  const [andata] = frecce(nome, 'rosso');
+  const [ritorno] = frecce(nome, 'blu');
+  assert.ok(andata.a.x > andata.da.x && ritorno.a.x < ritorno.da.x, 'andata verso la parete, ritorno verso la sorgente');
+  // La tacca di ogni secondo sta a pxS punti; le barre del grido e dell'eco a 0 e 2 s.
+  for (let s = 0; s <= 2; s++) assert.ok(t.some((q) => q.testo === String(s) && vicino(q.p.x, x0 + s * pxS) && q.p.y > asse));
+  const barre = grezze(nome).filter((q) => q.t === 'linea' && q.spessore === 3);
+  const rossa = barre.find((q) => q.tinta === 'rosso'), blu = barre.find((q) => q.tinta === 'blu');
+  assert.ok(vicino(rossa.da.x, x0) && vicino(blu.da.x, x0 + 2 * pxS));
+  // La quota d va dalla sorgente alla parete.
+  const quota = frecce(nome, 'base').filter((f) => vicino(f.da.y, f.a.y) && f.da.y < asse).map((f) => f.a.x).sort((p, q) => p - q);
+  assert.deepEqual(quota, [x0, parete]);
+  for (const l of LINGUE) assert.deepEqual(numeri('fis.p7.tempoEco', l), [2, 2], l);
+});
+
+test('l’effetto Doppler: cerchi con centri che avanzano con la sorgente; davanti i fronti distano (1 − 0,4) · λ, dietro (1 + 0,4) · λ', () => {
+  const nome = 'fis-p7-doppler';
+  const { yc, lambda, rapporto, fronti, ascoltatori } = DC.doppler;
+  const blu = cerchi(nome).filter((q) => q.bordo === 'blu' && !q.riempi).sort((p, q) => q.r - p.r);
+  assert.equal(blu.length, fronti);
+  blu.forEach((q, i) => {
+    assert.ok(vicino(q.r, (fronti - i) * lambda), `raggio ${i}`);
+    if (i > 0) assert.ok(vicino(q.c.x - blu[i - 1].c.x, rapporto * lambda, 0.05), 'il centro avanza di vs · T');
+    assert.ok(vicino(q.c.y, yc));
+  });
+  const davanti = blu.map((q) => q.c.x + q.r);
+  const dietro = blu.map((q) => q.c.x - q.r);
+  for (let i = 1; i < fronti; i++) {
+    assert.ok(vicino(davanti[i - 1] - davanti[i], (1 - rapporto) * lambda, 0.05), 'davanti più fitti');
+    assert.ok(vicino(dietro[i] - dietro[i - 1], (1 + rapporto) * lambda, 0.05), 'dietro più radi');
+  }
+  // La sorgente è dentro il cerchio più piccolo e la freccia rossa va verso destra.
+  const sorgente = cerchi(nome).find((q) => q.riempi === 'rosso');
+  assert.ok(vicino(sorgente.c.x - blu.at(-1).c.x, rapporto * lambda, 0.05));
+  const [mossa] = frecce(nome, 'rosso');
+  assert.ok(mossa.a.x > mossa.da.x);
+  const verdi = cerchi(nome).filter((q) => q.riempi === 'verde').map((q) => q.c.x).sort((p, q) => p - q);
+  assert.deepEqual(verdi, ascoltatori);
+  assert.ok(verdi[0] < Math.min(...dietro) && verdi[1] > Math.max(...davanti), 'gli ascoltatori stanno fuori da tutti i fronti');
+});
+
+test('la scala dei decibel: gli esempi della tabella 17.2 di OpenStax a 2 punti per dB e i limiti svizzeri in rosso al loro livello', () => {
+  const nome = 'fis-p7-decibel';
+  const { esempi, limiti, asse, y0, pxDb } = DC.decibel;
+  // I valori copiati di nuovo dalle fonti: OpenStax tabella 17.2; Suva 85; V-NISSG 93, 100 e 125.
+  assert.deepEqual(esempi.map((e) => e[0]), [0, 20, 40, 60, 80, 100, 120, 140]);
+  assert.deepEqual(limiti.map((e) => e[0]), [85, 93, 100, 125]);
+  const t = testi(nome);
+  for (const [db, chiave] of esempi) {
+    const n = t.find((q) => q.testo === String(db) && q.p.x > asse);
+    assert.ok(n && vicino(n.p.y, y0 - db * pxDb), `${db} dB`);
+    assert.ok(t.some((q) => q.chiave === chiave && vicino(q.p.y, n.p.y) && q.p.x > n.p.x));
+  }
+  const rosse = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'rosso');
+  for (const [db, chiave] of limiti) {
+    assert.ok(rosse.some((q) => vicino(q.da.y, y0 - db * pxDb) && vicino(q.a.x, asse)), `${db} dB(A)`);
+    const s = t.find((q) => q.chiave === chiave);
+    assert.ok(vicino(s.p.y, y0 - db * pxDb) && s.p.x < asse);
+    for (const l of LINGUE) assert.equal(numeri(chiave, l)[0], db, `${chiave} ${l}`);
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -416,7 +515,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p7.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p7.'));
-  assert.equal(chiavi.length, 70);
+  assert.equal(chiavi.length, 109);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -460,5 +559,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-diffrazione', 'fis-p7-interferenza', 'fis-p7-lunghezza', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-pressione', 'fis-p7-riflessione', 'fis-p7-stazionarie', 'fis-p7-trasversale', 'fis-p7-velocita-suono']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p7-decibel', 'fis-p7-diffrazione', 'fis-p7-doppler', 'fis-p7-eco', 'fis-p7-interferenza', 'fis-p7-lunghezza', 'fis-p7-onda', 'fis-p7-pendolo-molla', 'fis-p7-periodo', 'fis-p7-pressione', 'fis-p7-riflessione', 'fis-p7-stazionarie', 'fis-p7-timbro', 'fis-p7-trasversale', 'fis-p7-velocita-suono']);
 });

@@ -549,3 +549,148 @@ function rettangoloVasca(x0: number, y0: number, x1: number, y1: number): Prim {
   });
   registra('fis-p7-velocita-suono', fig(400, 272, prims, 'fis.p7.velocitaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–14 (posizioni 711–714)
+// ---------------------------------------------------------------------------
+
+// Altezza, intensità e timbro: sei onde disegnate da noi. Altezza: stessa ampiezza, 2 oppure 4 periodi nella stessa
+// larghezza (frequenza doppia). Intensità: stessi 3 periodi, ampiezza piccola o grande. Timbro: stesso periodo, una
+// sinusoide pura e un'onda con armoniche, sin θ + 0,5 · sin 2θ + 0,3 · sin 3θ, riportata alla stessa ampiezza.
+// Eco: la sorgente a 340 m da una parete di roccia, v = 340 m/s, l'eco arriva dopo 2 · d : v = 2 s.
+// Doppler: una sorgente che va a destra con 0,4 volte la velocità del suono; i fronti partiti 4, 3, 2 e 1 periodi fa sono
+// cerchi con il centro dove stava la sorgente quando sono partiti. Davanti la distanza fra i fronti è (1 − 0,4) · λ, dietro
+// (1 + 0,4) · λ.
+export const DATI_P7C = {
+  timbro: { colonne: [25, 215], largo: 160, righe: [54, 136, 218], a: 16, periodi: [[2, 4], [3, 3], [2, 2]], piccola: 7, armoniche: [1, 0.5, 0.3] },
+  eco: { x0: 40, parete: 330, suolo: 124, d: 340, v: 340, asse: 206, pxS: 120 },
+  doppler: { x0: 170, yc: 140, lambda: 30, rapporto: 0.4, fronti: 4, ascoltatori: [28, 330] },
+  // La scala dei decibel. A destra otto righe della tabella 17.2 di OpenStax (College Physics 2e, 17.3); a sinistra i limiti
+  // svizzeri in dB(A): 85 dalla Suva (« Ab einem Lärmexpositionspegel LEX ≥ 85 dB(A) ist das Gehör gefährdet »), 93 per le
+  // manifestazioni per ragazzi fino a 16 anni (V-NISSG, art. 19 cpv. 2, volantino dell'UFSP), 100 il livello orario più alto
+  // ammesso e 125 il livello che non va mai superato, nemmeno per un istante (UFSP, « Anforderungen gemäss V-NISSG »).
+  decibel: {
+    esempi: [[0, 'fis.p7.db0'], [20, 'fis.p7.db20'], [40, 'fis.p7.db40'], [60, 'fis.p7.db60'], [80, 'fis.p7.db80'], [100, 'fis.p7.db100'], [120, 'fis.p7.db120'], [140, 'fis.p7.db140']] as [number, string][],
+    limiti: [[85, 'fis.p7.lim85'], [93, 'fis.p7.lim93'], [100, 'fis.p7.lim100'], [125, 'fis.p7.lim125']] as [number, string][],
+    asse: 150, y0: 308, pxDb: 2,
+  },
+};
+
+export function ondaTimbro(x: number, colonna: number, riga: number): number {
+  const { colonne, largo, a, periodi, piccola, armoniche } = DATI_P7C.timbro;
+  const theta = (2 * Math.PI * periodi[riga][colonna] * (x - colonne[colonna])) / largo;
+  if (riga === 1) return (colonna === 0 ? piccola : a) * Math.sin(theta);
+  if (riga === 2 && colonna === 1) return (a * armoniche.reduce((s, c, k) => s + c * Math.sin((k + 1) * theta), 0)) / massimoArmoniche();
+  return a * Math.sin(theta);
+}
+// Il massimo di sin θ + 0,5 · sin 2θ + 0,3 · sin 3θ su un periodo, cercato a passi di un millesimo di periodo.
+export function massimoArmoniche(): number {
+  const { armoniche } = DATI_P7C.timbro;
+  let m = 0;
+  for (let i = 0; i < 1000; i++) {
+    const t = (2 * Math.PI * i) / 1000;
+    m = Math.max(m, Math.abs(armoniche.reduce((s, c, k) => s + c * Math.sin((k + 1) * t), 0)));
+  }
+  return m;
+}
+{
+  const { colonne, largo, righe, a } = DATI_P7C.timbro;
+  const prims: Prim[] = [];
+  const titoli = ['fis.p7.altezza', 'fis.p7.intensita', 'fis.p7.timbro'];
+  const sotto = [['fis.p7.grave', 'fis.p7.acuto'], ['fis.p7.piano', 'fis.p7.forte'], ['fis.p7.puro', 'fis.p7.conArmoniche']];
+  const tinte: Tinta[][] = [['blu', 'rosso'], ['blu', 'rosso'], ['blu', 'verde']];
+  righe.forEach((yc, r) => {
+    prims.push(scritta(200, yc - a - 14, '', { chiave: titoli[r], corpo: 11 }));
+    colonne.forEach((x0, c) => {
+      prims.push(segmento(P(x0, yc), P(x0 + largo, yc), 'tenue', 0.8, true));
+      const punti: Punto[] = [];
+      for (let x = x0; x <= x0 + largo + 1e-9; x += 2) punti.push(P(x, yc - ondaTimbro(x, c, r)));
+      prims.push(curva(punti, tinte[r][c], 2));
+      prims.push(scritta(x0 + largo / 2, yc + a + 11, '', { chiave: sotto[r][c], corpo: 10, peso: 'normale' }));
+    });
+  });
+  registra('fis-p7-timbro', fig(400, 252, prims, 'fis.p7.timbroDid'));
+}
+
+// L'eco: il suono va dalla sorgente alla parete (d) e torna (d); sotto, l'asse del tempo con il grido a 0 s e l'eco a 2 s.
+export function tempoEco(): number {
+  const { d, v } = DATI_P7C.eco;
+  return (2 * d) / v;
+}
+{
+  const { x0, parete, suolo, d, v, asse, pxS } = DATI_P7C.eco;
+  const prims: Prim[] = [];
+  prims.push({ t: 'poly', punti: [P(parete, suolo), P(parete, 34), P(parete + 22, 22), P(parete + 48, 30), P(parete + 56, suolo)], riempi: 'pienoOcra', bordo: 'ocra', spessore: 1.4, chiusa: true });
+  prims.push(scritta(396, 10, '', { chiave: 'fis.p7.roccia', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(20, suolo), P(parete, suolo), 'base', 1.4));
+  prims.push(pallino(P(x0, suolo - 16), 7, 'rosso', 'rosso'));
+  prims.push(scritta(x0 + 12, suolo - 16, '', { chiave: 'fis.p7.sorgente', corpo: 10, ancora: 'inizio' }));
+  prims.push(freccia(P(x0 + 16, 58), P(parete - 8, 58), 'rosso'));
+  prims.push(scritta((x0 + parete) / 2, 46, '', { chiave: 'fis.p7.andata', corpo: 10, tinta: 'rosso' }));
+  prims.push(freccia(P(parete - 8, 84), P(x0 + 16, 84), 'blu'));
+  prims.push(scritta((x0 + parete) / 2, 96, '', { chiave: 'fis.p7.ritorno', corpo: 10, tinta: 'blu' }));
+  prims.push(...doppia(P(x0, suolo + 12), P(parete, suolo + 12), 'base', 1.2));
+  prims.push(scritta((x0 + parete) / 2, suolo + 24, `d = ${d} m`, { corpo: 10 }));
+  // L'asse del tempo.
+  const X = (t: number): number => x0 + t * pxS;
+  const fine = X(tempoEco()) + 70;
+  prims.push(freccia(P(x0, asse), P(fine, asse), 'base', 1.4));
+  for (let t = 0; t <= tempoEco(); t++) {
+    prims.push(segmento(P(X(t), asse), P(X(t), asse + 4), 'base', 1.2));
+    prims.push(scritta(X(t), asse + 13, String(t), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(fine, asse + 13, '', { chiave: 'fis.p7.tempoS', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(segmento(P(X(0), asse - 22), P(X(0), asse), 'rosso', 3));
+  prims.push(scritta(X(0) + 6, asse - 26, '', { chiave: 'fis.p7.grido', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(segmento(P(X(tempoEco()), asse - 22), P(X(tempoEco()), asse), 'blu', 3));
+  prims.push(scritta(X(tempoEco()) - 6, asse - 26, '', { chiave: 'fis.p7.eco', corpo: 10, tinta: 'blu', ancora: 'fine' }));
+  prims.push(scritta(X(1), asse - 36, '', { chiave: 'fis.p7.tempoEco', corpo: 10 }));
+  prims.push(scritta(parete + 30, asse - 36, `v = ${v} m/s`, { corpo: 10, peso: 'normale' }));
+  registra('fis-p7-eco', fig(400, 232, prims, 'fis.p7.ecoDid'));
+}
+
+// L'effetto Doppler: i fronti d'onda di una sorgente in moto. Il fronte k è partito k periodi prima della fine (k = 1 … 4),
+// quando la sorgente stava k periodi più indietro; il suo raggio è k · λ.
+export function frontiDoppler(): { c: Punto; r: number }[] {
+  const { x0, yc, lambda, rapporto, fronti } = DATI_P7C.doppler;
+  const out: { c: Punto; r: number }[] = [];
+  for (let i = 0; i < fronti; i++) out.push({ c: P(x0 + i * rapporto * lambda, yc), r: (fronti - i) * lambda });
+  return out;
+}
+{
+  const { x0, yc, lambda, rapporto, fronti, ascoltatori } = DATI_P7C.doppler;
+  const prims: Prim[] = [];
+  for (const { c, r } of frontiDoppler()) prims.push({ t: 'cerchio', c, r, bordo: 'blu', spessore: 1.6 });
+  const sorgente = P(x0 + fronti * rapporto * lambda, yc);
+  prims.push(pallino(sorgente, 5, 'rosso', 'rosso'));
+  prims.push(freccia(P(sorgente.x - 30, 10), P(sorgente.x + 30, 10), 'rosso', 2));
+  prims.push(scritta(sorgente.x + 38, 10, '', { chiave: 'fis.p7.sorgenteMoto', corpo: 10, tinta: 'rosso', ancora: 'inizio' }));
+  for (const x of ascoltatori) prims.push(pallino(P(x, yc), 5, 'verde', 'verde'));
+  prims.push(scritta(100, 278, '', { chiave: 'fis.p7.dietro1', corpo: 10 }));
+  prims.push(scritta(100, 292, '', { chiave: 'fis.p7.dietro2', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(300, 278, '', { chiave: 'fis.p7.davanti1', corpo: 10 }));
+  prims.push(scritta(300, 292, '', { chiave: 'fis.p7.davanti2', corpo: 10, peso: 'normale' }));
+  registra('fis-p7-doppler', fig(400, 302, prims, 'fis.p7.dopplerDid'));
+}
+
+// La scala dei decibel: un asse verticale da 0 a 140 dB, due punti per decibel. A destra gli esempi di OpenStax ogni 20 dB, a
+// sinistra, in rosso, i limiti svizzeri.
+{
+  const { esempi, limiti, asse, y0, pxDb } = DATI_P7C.decibel;
+  const Y = (db: number): number => y0 - db * pxDb;
+  const prims: Prim[] = [];
+  prims.push(freccia(P(asse, y0), P(asse, 8), 'base', 1.6));
+  prims.push(scritta(asse - 8, 12, 'dB', { corpo: 10, ancora: 'fine' }));
+  prims.push(scritta(70, 12, '', { chiave: 'fis.p7.svizzera', corpo: 10, tinta: 'rosso' }));
+  prims.push(scritta(275, 12, '', { chiave: 'fis.p7.esempiDb', corpo: 10 }));
+  for (const [db, chiave] of esempi) {
+    prims.push(segmento(P(asse, Y(db)), P(asse + 4, Y(db)), 'base', 1.2));
+    prims.push(scritta(asse + 8, Y(db), String(db), { corpo: 10, ancora: 'inizio' }));
+    prims.push(scritta(asse + 32, Y(db), '', { chiave, corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  }
+  for (const [db, chiave] of limiti) {
+    prims.push(segmento(P(asse - 8, Y(db)), P(asse, Y(db)), 'rosso', 2));
+    prims.push(scritta(asse - 12, Y(db), '', { chiave, corpo: 10, tinta: 'rosso', ancora: 'fine' }));
+  }
+  registra('fis-p7-decibel', fig(400, 320, prims, 'fis.p7.decibelDid'));
+}
