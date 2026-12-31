@@ -15,18 +15,20 @@ così una sessione nuova riparte esattamente da qui.
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 8 – Ottica | 14 | 5 di 15 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
+| 8 – Ottica | 14 | 10 di 15 (argomenti 1–10) | 350 | 11 | it fr de en | in corso |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco B: argomenti 6–10 (posizioni 806–810: la riflessione totale e le fibre
-ottiche, la dispersione con il prisma e l'arcobaleno, le lenti con fuoco, distanza focale e diottrie, come una lente forma un'immagine,
-l'occhio umano). La lezione vecchia « La rifrazione e le lenti » parla già di lenti convergenti e divergenti, del cristallino, del prisma e
-dell'arcobaleno: le nuove la citano e aggiungono. La lezione 805 annuncia la riflessione totale (un seno che supererebbe 1) per la lezione 6.
+**Prossimo punto da sviluppare:** la parte 8 « Ottica », blocco C: argomenti 11–14 (posizioni 811–814: i difetti della vista e gli
+occhiali; i colori; gli strumenti ottici: lente d'ingrandimento, microscopio e telescopio; la luce come onda: colori, interferenza e
+polarizzazione), poi il ripasso 890. La lezione 810 annuncia i difetti della vista per la lezione 11 e spiega già la presbiopia con gli
+occhiali da lettura (1,0–3,5 D, OpenStax 26.1); la 808 dice che la lente divergente corregge la miopia, come la lezione vecchia « La
+rifrazione e le lenti »; la parte 7 (lezione 707) ha già interferenza e diffrazione delle onde, da citare. Fonti da leggere per intero:
+OpenStax College Physics 2e 26.2–26.6 e 27.1–27.8.
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–805.
+Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–810.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -211,11 +213,16 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 803 | fis-p8-03-riflessione-specchio | La legge della riflessione e lo specchio piano | 35 | 35 | fis-p8-specchio |
 | 804 | fis-p8-04-specchi-curvi | Gli specchi curvi: concavi e convessi | 35 | 35 | fis-p8-specchi-curvi |
 | 805 | fis-p8-05-rifrazione-indice | La rifrazione e l'indice di rifrazione | 35 | 35 | fis-p8-rifrazione |
+| 806 | fis-p8-06-riflessione-totale | La riflessione totale e le fibre ottiche | 35 | 35 | fis-p8-riflessione-totale |
+| 807 | fis-p8-07-dispersione | La dispersione: il prisma e l'arcobaleno | 35 | 35 | fis-p8-dispersione |
+| 808 | fis-p8-08-lenti-diottrie | Le lenti: fuoco, distanza focale e diottrie | 35 | 35 | fis-p8-lenti |
+| 809 | fis-p8-09-immagine-lente | Come una lente forma un'immagine | 35 | 35 | fis-p8-immagine-lente |
+| 810 | fis-p8-10-occhio | L'occhio umano | 35 | 35 | fis-p8-occhio |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 8 (finora, lezioni 801–805): 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua.
+Parte 8 (finora, lezioni 801–810): 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -665,6 +672,43 @@ pellicole in genere, e l'UFSP dice di « evitare » il fai da te (la frase di si
 citato nella 801 (« Das Licht und die Spiegelung », non « … Reflexion »), controllato nel database insieme alle sue parole (« leuchtende » e
 « beleuchtete », in inglese « luminous » e « illuminated »).
 
+Le lezioni 806–810 della parte 8 (« La riflessione totale e le fibre ottiche », « La dispersione: il prisma e l'arcobaleno », « Le lenti:
+fuoco, distanza focale e diottrie », « Come una lente forma un'immagine », « L'occhio umano »; fr « La réflexion totale et les fibres
+optiques », « La dispersion : le prisme et l'arc-en-ciel », « Les lentilles : foyer, distance focale et dioptries », « Comment une lentille
+forme une image », « L'œil humain »; de « Die Totalreflexion und die Glasfasern », « Die Dispersion: das Prisma und der Regenbogen », « Die
+Linsen: Brennpunkt, Brennweite und Dioptrien », « Wie eine Linse ein Bild erzeugt », « Das menschliche Auge »; en « Total internal
+reflection and optical fibres », « Dispersion: the prism and the rainbow », « Lenses: focal point, focal length and dioptres », « How a
+lens forms an image », « The human eye ») sono state caricate il 31 dicembre 2026 con `fisica_p8b_import_temporaneo` / `_pulizia` (pulizia
+al primo tentativo). Citano per titolo la lezione vecchia « La rifrazione e le lenti » (de « Die Brechung und die Linsen », fr « La réfraction
+et les lentilles », en « Refraction and lenses »: lente convergente per la presbiopia, divergente per la miopia, il cristallino, il prisma,
+la goccia come piccolo prisma) e aggiungono: l'angolo limite con sin θc = n₂ : n₁ e i valori di OpenStax (acqua 48,6°, polistirene 42,2°,
+diamante 24,4°, flint–crown 66,3°), trovati provando i seni perché la calcolatrice dell'app non ha il seno inverso; fibre di vetro o
+plastica con rivestimento, telefono, internet, televisione via cavo, endoscopi, diamanti e catarifrangenti; la dispersione con la tabella
+25.2 (rosso 660 nm, violetto 410 nm; acqua, diamante, crown, flint), la goccia con rifrazione, riflessione sul retro e rifrazione, al-Farisi
+(1267–1319) e la sua « enorme goccia d'acqua » in una camera oscura, il laser nelle fibre; i 42° fra il Sole e l'arcobaleno, l'arco sotto
+l'orizzonte con il Sole sopra i 42° e il secondo arco più grande, invertito e meno luminoso (SRF Meteo); fuoco, distanza focale, P = 1 : f in
+diottrie (non watt), f e P negativi per le lenti divergenti, la lente d'ingrandimento di OpenStax (Sole concentrato a 8,00 cm → 12,5 D,
+la carta può bruciare), fari e semafori; le tre regole dei raggi, immagini reali e virtuali, 1 : d₀ + 1 : dᵢ = 1 : f e m = −dᵢ : d₀ con i
+tre esempi e la tabella 25.3 di OpenStax, mezza lente che dà la stessa immagine più debole; l'occhio come una sola lente sottile, la
+cornea con circa due terzi della potenza, la tabella 26.1 degli indici, fovea, pupilla, nervo ottico, accomodamento, 25 cm–infinito,
+2,00 cm fino alla retina, 50 D e 54 D (8 %, tipico verso i 40 anni), presbiopia e occhiali da lettura 1,0–3,5 D, il capello di OpenStax
+(−4,00 · 10⁻⁴ cm), Ibn al-Haytham. Esempi nostri, detti come tali: la piscina vista da sotto, i sei corridori sulla sabbia, i prismi
+impilati, i tre amici e la piazza, la camera oscura con la lente, gli indici dell'aria e dell'acqua per spiegare la cornea e la vista
+sfocata sott'acqua, il proiettore, l'albero sulla retina, la somma delle diottrie di una lente da lettura (detta approssimazione). Simboli
+e parole: d₀ e dᵢ come nella figura (il tedesco aggiunge « viele Bücher schreiben g und b »; il francese « grandissement, souvent noté γ »);
+potenza P (it, fr, en) e Brechkraft D con unità dpt in tedesco (« OpenStax schreibt P »); de Totalreflexion, Grenzwinkel, Glasfaser,
+Sammellinse / Zerstreuungslinse, reelles / virtuelles Bild, Hornhaut, Linse, Netzhaut, Sehnerv, Ziliarmuskel, Akkommodation,
+Alterssichtigkeit; fr réflexion totale, angle limite, cornée, cristallin, rétine, presbytie. La rilettura di tutte le fonti prima del carico
+(OpenStax 25.4, 25.5, 25.6, 26.1 e le due pagine SRF Meteo, lette per intero; per la coda di 25.6 la pagina è stata scaricata e cercata) ha
+confermato quasi tutto e ha fatto correggere: l'angolo di 42° è « fra il Sole e l'arcobaleno » (SRF), non « l'angolo a cui lo vediamo »;
+Ibn al-Haytham « riconobbe » che la luce riflessa dagli oggetti entra nell'occhio, senza capirne fino in fondo i meccanismi; OpenStax scrive
+l'immagine del capello −4,00 · 10⁻⁴ cm, con il meno; cornea e cristallino sono « una sola lente sottile » (l'immagine come quella di una lente
+convergente); la lenticchia « somiglia » a una lente convergente; occhiali e lenti a contatto « si prescrivono » in diottrie (OpenStax dice
+optometristi, non ottici); la lente d'ingrandimento « relativamente » potente. Già prima della rilettura erano state tolte, perché non lette
+nelle fonti: « in Persia » per al-Farisi e « così capì che… », gli arcobaleni nelle cascate attribuiti a OpenStax, la riflessione che « non
+disperde » attribuita a OpenStax in generale (OpenStax lo dice solo per il retro della goccia; la lezione ora lo ricava dalla legge della
+riflessione della lezione 3), « en français on parle de vergence » (non verificato).
+
 La lezione di ripasso ha: la mappa dei sei blocchi della parte (fisica e materia 1–3, grandezze e unità 4–9, numeri
 in fisica 10, 11 e 16, formule 12, 13 e 17, misure ed errori 14 e 15, grafici e metodo 18–20), un riassunto per
 blocco, il formulario, le unità da sapere, un glossario in due righe (lezioni 1–10 e 11–20), un esempio svolto che usa
@@ -923,6 +967,17 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   dell'immagine dai triangoli simili, angoli uguali e immagine alla stessa distanza, raggi riflessi per F con f = R : 2, legge di Snell con
   gli n disegnati; più i controlli delle scritte nelle quattro lingue. Collegato in `Figura.tsx`, `figureSvg.ts`, nelle due liste di
   `package.json` e in `controllata` di `tests/misure.test.cjs`.
+- Parte 8, lezioni 6–10 (31 dicembre 2026): nello stesso `figureFisicaP8.ts` i dati `DATI_P8B` e gli aiuti esportati `rifangi`, `rifletti`,
+  `angoliTotale`, `percorsiPrisma`, `percorsoGoccia`, `immagineLente`, `puntoRetina`, con cinque figure: `fis-p8-riflessione-totale`
+  (lampada nell'acqua, n 1,333 → 1,0, raggi a 25°, all'angolo limite e a 62°, sotto una fibra con n = 1,49), `fis-p8-dispersione` (prisma di
+  vetro crown con i sei indici della tabella 25.2, la differenza fra i colori esagerata 8 volte e scritta come tale; sotto la goccia con gli
+  indici veri dell'acqua 1,331 e 1,342 e l'arco dei 42°), `fis-p8-lenti` (convergente e divergente con f = 80, quattro raggi paralleli, F e
+  F′, i prolungamenti tratteggiati), `fis-p8-immagine-lente` (f = 60, d₀ = 150, quindi dᵢ = 100 e immagine capovolta alta 40, tre raggi),
+  `fis-p8-occhio` (bulbo, cornea, iride e pupilla, cristallino, retina in rosso, nervo ottico, due raggi che si incontrano sulla retina);
+  25 chiavi nuove `fis.p8.*` (64 in tutto; « P = 1 : f » in it/fr, « D = 1 : f » in tedesco, « P = 1 ÷ f » in inglese; angolo limite ≈ 48,6° /
+  48.6°). Il test (18 in tutto, 6 nuovi) rilegge ogni figura: Snell e angoli uguali nella riflessione totale e nella fibra, i sei colori del
+  prisma con gli indici disegnati e il violetto più deviato, la goccia e i suoi 42°, i raggi delle lenti per F′ o da F alla stessa distanza,
+  i tre raggi della lente che si incontrano dove dice l'equazione, i due raggi dell'occhio sulla retina sotto l'asse.
 
 ## Fonti consultate (verificate online)
 
@@ -1243,6 +1298,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   Mirrors » (esempio 25.9); OpenStax, Astronomy 2e, 4.7 « Eclipses of the Sun and Moon »; NASA NSSDC « Earth Fact Sheet » e « Moon Fact
   Sheet »; UFSP « Eclissi solare del 12 agosto 2026 » (pagina italiana); SRF « Himmelsereignisse 2026 » (27.1.2026). University Physics vol. 3
   2.6 è stata letta ma non parla della camera oscura, quindi non è citata: la camera oscura è un esempio nostro e la lezione lo dice.
+- Parte 8, lezioni 6–10 (lette per intero il 31 dicembre 2026 e rilette prima del carico): OpenStax, College Physics 2e, 25.4 « Total
+  Internal Reflection », 25.5 « Dispersion: The Rainbow and Prisms » (tabella 25.2), 25.6 « Image Formation by Lenses » (esempi 25.5–25.8,
+  tabella 25.3, l'esperimento « Concentrating Sunlight » e l'avviso « Misconception Alert » sulla mezza lente), 26.1 « Physics of the Eye »
+  (tabella 26.1, esempi 26.1 e 26.2, gli occhiali da lettura); SRF Meteo « Lichtspektakel am Himmel: doppelter Regenbogen » (17.5.2021) e
+  « Regenbogenwetter: Wieso im Sommer am Mittag kein Regenbogen zu sehen ist » (21.6.2019); per la retina e il Sole la pagina UFSP dell'eclissi
+  già citata nella 802. Non usati perché non trovati nelle fonti: l'angolo dell'arcobaleno in OpenStax, Newton nella 25.5, l'ordine dei colori
+  del secondo arco in OpenStax (lo dà SRF), la camera oscura in University Physics 2.6.
 
 ## Test effettuati
 
@@ -1608,6 +1670,16 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   di curriculum, 460 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure (2 o 3 disegni per pagina),
   nessun segnaposto o errore e le 35 domande, ricontrollate dopo le correzioni (12/12); schermate guardate (ombra ed eclissi e prima domanda
   in inglese).
+- Parte 8, lezioni 6–10 (31 dicembre 2026): `npm run test:math` 1314/1314 (6 test nuovi in `tests/fisicaP8.test.cjs`); fogli di prova
+  guardati in italiano e tedesco. Costruttore senza problemi per tutte e cinque (testi italiani da 4565 a 5531 caratteri); 980 prove di
+  `isCorrect` per lezione, 0 errori; 4 esercizi guidati che parlavano della figura senza mostrarla l'hanno avuta prima del carico. Database:
+  migrazioni `fisica_p8b_import_temporaneo` / `_pulizia` (pulizia al primo tentativo, gettone cancellato); ogni lezione caricata nella tabella
+  provvisoria appena finita e ricaricata dopo le correzioni; testi uguali alla copia locale (md5 9e41e5f3…), 16 fonti tutte risolte, nessun
+  titolo, id, slot o posizione doppi; righe vecchie con le stesse impronte md5 prima e dopo (947 lezioni 4a6dc253…, 2841 traduzioni
+  4f675461…, 947 righe di curriculum 8a331e1a…, 460 lesson_meta cecc93e0…); righe nuove uguali alla tabella provvisoria (2730480f…); dopo:
+  952 lezioni, 2856 traduzioni, 952 righe di curriculum, 465 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le
+  figure, nessun segnaposto o errore e le 35 domande; schermate guardate (figura della lente in italiano, occhio in tedesco, testo con d₀,
+  dᵢ e hᵢ, che il browser mostra bene).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

@@ -1155,9 +1155,20 @@ anything that must survive lives here instead.
   OpenStax speaks of « the curved mirror behind the headlight », not behind the bulb). The camera obscura is our own example (University Physics
   vol. 3 2.6 does not treat it). The German title of the old lesson is « Das Licht und die Spiegelung » (not « … Reflexion »), with « leuchtende »
   and « beleuchtete » bodies; English « luminous » and « illuminated ». The app's calculator has sin, cos, tan and DEG but NO inverse sine:
-  lesson 805 says so and finds angles by trying sines; never tell students to press sin⁻¹. Next: block B, 806–810 (total internal reflection and
-  optical fibres, dispersion, lenses, image formation by a lens, the human eye); the old « La rifrazione e le lenti » already covers converging and
-  diverging lenses, the crystalline lens, the prism and the rainbow.
+  lesson 805 says so and finds angles by trying sines; never tell students to press sin⁻¹.
+  Lessons 806–810 (« La riflessione totale e le fibre ottiche », « La dispersione: il prisma e l'arcobaleno », « Le lenti: fuoco, distanza focale e
+  diottrie », « Come una lente forma un'immagine », « L'occhio umano ») were loaded the same day with `fisica_p8b_import_temporaneo` / `_pulizia`
+  (cleanup passed first time; after it: 952 lessons, 2856 translations, 952 curriculum rows, 465 lesson_meta, old rows' md5 unchanged). Figures
+  `fis-p8-riflessione-totale`, `-dispersione` (crown-glass prism with the colour spread exaggerated 8 times and labelled so; the drop uses the true
+  water indices and shows the 42°), `-lenti`, `-immagine-lente` (f 60, d₀ 150 → dᵢ 100, image 40 inverted), `-occhio` (`DATI_P8B`). All five cite the
+  old « La rifrazione e le lenti » by title. Symbols: d₀ and dᵢ (they render in the web build, screenshot checked), m = −dᵢ : d₀; power P in it/fr/en,
+  Brechkraft D with unit dpt in German (the lesson says OpenStax writes P); German also gives g and b. Sources: OpenStax College Physics 2e 25.4, 25.5,
+  25.6, 26.1 and SRF Meteo (17.5.2021, 21.6.2019), read in full and re-read before loading; corrections made: SRF's 42° is the angle BETWEEN THE SUN
+  AND THE RAINBOW; Ibn al-Haytham « recognised » that light reflected from objects enters the eye, without fully understanding it; OpenStax's hair
+  image is −4.00 × 10⁻⁴ cm; cornea plus lens act as « a single thin lens »; OpenStax says « optometrists »; « no dispersion by reflection » is said only
+  for the back of the drop. When a web-fetch read is cut off, download the page with curl and search it (that confirmed « half a lens will form the
+  same, though a fainter, image » and « the paper may start to burn »). Next: block C, 811–814 (vision defects and glasses, colours, optical
+  instruments, light as a wave), then the review 890; lesson 810 already announces lesson 11 and covers presbyopia and reading glasses.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
