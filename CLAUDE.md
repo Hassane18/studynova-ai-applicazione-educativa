@@ -1173,7 +1173,14 @@ anything that must survive lives here instead.
   `DATI_P8C`, committed; French says « lunette » for the lens telescope in the lesson and the figure) and loaded the same day with
   `fisica_p8c_import_temporaneo` (timed out once, passed when retried at the user's request) / `_pulizia` (cleanup passed first time;
   after it: 956 lessons, 2868 translations, 956 curriculum rows, 469 lesson_meta, old rows' md5 unchanged). Details and the corrections
-  from the source re-read are in PHYSICS_PROGRESS.md. Next: the part 8 review 890.
+  from the source re-read are in PHYSICS_PROGRESS.md.
+  The part 8 review `fis-p8-90-ripasso` (position 890, 31.12.2026, migrations `fisica_p8d_import_temporaneo` / `_pulizia`, cleanup passed first
+  time; after it: 957 lessons, 2871 translations, 957 curriculum rows, 470 lesson_meta, old rows' md5 unchanged) mirrors the part 1–7 reviews:
+  map `fis-p8-mappa` (`MAPPA_P8`, six blocks 1–2, 3–4, 5–7, 8–9, 10–12, 13–14), 28 body lines with three lesson figures, a 35-question test
+  whose guided questions reuse lesson figures; no new facts, its 23 sources are the distinct pages cited by lessons 801–814. German review
+  titles are « Repetition und Schlusstest von Teil N » (the first upload said « Wiederholung … » and was fixed in that one row). Part 8 is
+  complete. Next: part 9 « Elettricità » (18 topics, positions 901–918, review 990): its topic list is NOT written anywhere, so propose one
+  to the user and get it approved first; the old chapter « 7. Elettricità e magnetismo » holds the natural titles.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

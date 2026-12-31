@@ -15,17 +15,17 @@ così una sessione nuova riparte esattamente da qui.
 | 5 – Lavoro, energia e potenza | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 8 – Ottica | 14 | 14 di 15 (argomenti 1–14) | 490 | 11 | it fr de en | in corso |
+| 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 9 – Elettricità | 18 | 0 | 0 | 0 | – | da fare |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 8 « Ottica », `fis-p8-90-ripasso` (posizione 890), come i ripassi delle
-parti 1–7: mappa a blocchi, un riassunto per blocco, formulario, unità, glossario, un esempio che unisce quattro blocchi e un test di 35
-domande che riusa le figure delle lezioni; nessun fatto nuovo, fonti = le pagine distinte citate dalle lezioni 801–814.
+**Prossimo punto da sviluppare:** la parte 9 « Elettricità » (18 argomenti, posizioni 901–918, ripasso 990). Il suo elenco di
+argomenti NON è scritto da nessuna parte (come quelli delle parti 6, 7 e 8): va proposto all'utente e approvato prima di scrivere. Le
+lezioni vecchie del capitolo « 7. Elettricità e magnetismo » hanno già i titoli naturali: i titoli nuovi devono essere diversi.
 Il filtro per capitolo nella scheda Esercizi (problema aperto 1) resta da decidere.
-Le parti 1–7 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 lezioni, ripassi compresi; della parte 8 sono caricate le lezioni 801–814 (manca il ripasso 890).
+Le parti 1–8 sono complete: 21 + 16 + 21 + 21 + 16 + 16 + 15 + 15 lezioni, ripassi compresi.
 
 **Gli argomenti della parte 6.** L'elenco originale dei 15 argomenti, dato dall'utente il 24 dicembre 2026, è andato perso con il cambio
 del contenitore e non era scritto qui. L'unico indizio rimasto era la tabella della fase 1 (argomento 1 = temperatura e calore, 8–10 =
@@ -219,11 +219,12 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 812 | fis-p8-12-colori | I colori della luce e degli oggetti | 35 | 35 | fis-p8-colori |
 | 813 | fis-p8-13-strumenti-ottici | Gli strumenti ottici: lente d'ingrandimento, microscopio e telescopio | 35 | 35 | fis-p8-strumenti |
 | 814 | fis-p8-14-luce-onda | La luce come onda: lunghezza d'onda, interferenza e polarizzazione | 35 | 35 | fis-p8-onda-luce |
+| 890 | fis-p8-90-ripasso | Ripasso e test finale della parte 8 | 35 | 35 | fis-p8-mappa (+ 6 figure delle lezioni) |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 8 (finora, lezioni 801–814): 490 attività per lingua (1960 nelle quattro lingue), 490 errori tipici per lingua.
+Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -673,6 +674,18 @@ pellicole in genere, e l'UFSP dice di « evitare » il fai da te (la frase di si
 citato nella 801 (« Das Licht und die Spiegelung », non « … Reflexion »), controllato nel database insieme alle sue parole (« leuchtende » e
 « beleuchtete », in inglese « luminous » e « illuminated »).
 
+Il ripasso della parte 8 (posizione 890, caricato il 31 dicembre 2026; fr « Révision et test final de la partie 8 », de « Repetition und
+Schlusstest von Teil 8 », en « Review and final test of part 8 ») segue i ripassi delle parti 1–7: 28 righe con la mappa `fis-p8-mappa` (sei
+blocchi: luce e ombre 1–2, riflessione e specchi 3–4, rifrazione e dispersione 5–7, le lenti 8–9, occhio, vista e colori 10–12, strumenti e
+onde 13–14; de « Brechung und Dispersion », en « refraction, dispersion » perché « refraction and dispersion » non stava nel riquadro), un
+riassunto per blocco con tre figure delle lezioni (`fis-p8-rifrazione`, `-immagine-lente`, `-difetti`), formulario, unità, glossario in due
+righe, un esempio svolto che usa quattro blocchi (Lia, miope con il punto remoto a 2 m, guarda la Luna con un telescopio da 90 cm e 3 cm: luce
+in circa 1,3 s, 30 volte capovolta, obiettivo di circa 1,1 D, occhiali da −0,5 D) e un test di 35 domande; le domande guidate riusano le figure
+`fis-p8-specchio`, `-rifrazione`, `-riflessione-totale`, `-immagine-lente` e `-strumenti` e chiedono un passo in più di quello che la figura
+scrive. Nessun fatto nuovo: le sue 23 fonti sono le pagine distinte citate dalle lezioni 801–814, nell'ordine in cui compaiono; il paragone
+del flipper è nostro e lo dice. Il titolo tedesco era stato caricato come « Wiederholung und Schlusstest von Teil 8 » ed è stato corretto
+subito nel database (una sola riga, le altre 2868 traduzioni con la stessa impronta) in « Repetition … », come i ripassi delle parti 1–7.
+
 Le lezioni 811–814 della parte 8 (« I difetti della vista e gli occhiali », « I colori della luce e degli oggetti », « Gli strumenti ottici:
 lente d'ingrandimento, microscopio e telescopio », « La luce come onda: lunghezza d'onda, interferenza e polarizzazione »; fr « Les défauts de la
 vue et les lunettes », « Les couleurs de la lumière et des objets », « Les instruments d'optique : loupe, microscope et lunette », « La lumière
@@ -982,6 +995,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   riquadri attorno all'ellisse « Parte 7 », come `fis-p6-mappa`, con un piccolo aiuto `rettangolo` nel file); 14 chiavi `fis.p7.*` nuove (123 in
   tutto) e un test nuovo in `tests/fisicaP7.test.cjs` (24 in tutto) che rilegge la mappa dal disegno: le lezioni dei blocchi coprono 1–14
   una volta sola, i numeri scritti nelle quattro lingue sono quelli del blocco, sei raggi dall'ellisse ai riquadri. Nessun altro file cambiato.
+- Ripasso della parte 8 (31 dicembre 2026): in `src/lib/geometry/figureFisicaP8.ts` i dati `MAPPA_P8` e la figura `fis-p8-mappa` (sei
+  riquadri attorno all'ellisse « Parte 8 », come `fis-p7-mappa`); 14 chiavi `fis.p8.*` nuove (105 in tutto) e un test nuovo in
+  `tests/fisicaP8.test.cjs` che rilegge la mappa dal disegno, copiato da quello della parte 7. Nessun altro file cambiato.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1726,6 +1742,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   sono il conteggio); righe nuove uguali alla tabella provvisoria (0e172233…); dopo: 956 lezioni, 2868 traduzioni, 956 righe di curriculum,
   469 lesson_meta. Browser (versione web ricostruita): 16/16 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande;
   schermate guardate (strumenti in francese con « lunette », onda in tedesco, testo con I₀ e cos² θ, testo del microscopio).
+- Ripasso della parte 8 (31 dicembre 2026): `npm run test:math` 1321/1321 (1 test nuovo, passato al primo colpo); mappa guardata in
+  tedesco e francese. Costruttore senza problemi (testi da 6687 a 7376 caratteri); 980 prove di `isCorrect`, 0 errori. Database:
+  `fisica_p8d_import_temporaneo` / `_pulizia` (pulizia al primo tentativo, gettone cancellato); testi uguali alla copia locale (md5
+  f02c2380…), 23 fonti tutte con il titolo, nessun doppione; righe vecchie con le stesse impronte prima e dopo (956 lezioni 69efcd03…,
+  2868 traduzioni 18ad6778…, 956 righe di curriculum 35e0483a…, 469 lesson_meta c166c0d6…); righe nuove uguali alla tabella provvisoria
+  (0700be4c…); dopo: 957 lezioni, 2871 traduzioni, 957 righe di curriculum, 470 lesson_meta. Browser: 4/4 pagine con ogni riga, 5 disegni,
+  nessun segnaposto o errore e le 35 domande; schermata guardata (formulario e figura dei difetti in italiano).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
