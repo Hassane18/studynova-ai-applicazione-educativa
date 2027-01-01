@@ -384,7 +384,7 @@ export function lineaDipolo(c: Punto, R: number, L: number, inclinazione: number
   prims.push(scritta(c.x + Math.cos(b) * 74, c.y - Math.sin(b) * 74, 'δ', { corpo: 13, tinta: 'ocra' }));
   prims.push(...ago(c, D.ago, dir, 6));
   prims.push(cerchio(c, 3, 'base', 'base', 1));
-  prims.push(scritta(c.x - 6, c.y - r - 24, '', { chiave: 'fis.p10.nordCarta', corpo: 11, tinta: 'verde', ancora: 'fine' }));
+  prims.push(scritta(c.x - 6, c.y - r - 24, '', { chiave: 'fis.p10.nordVero', corpo: 11, tinta: 'verde', ancora: 'fine' }));
   const t = P(c.x + dir.x * (r + 14), c.y + dir.y * (r + 14));
   prims.push(scritta(t.x + 6, t.y - 6, '', { chiave: 'fis.p10.nordAgo', corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
   prims.push(scritta(c.x, c.y + r + 18, '', { chiave: 'fis.p10.lugano', corpo: 11 }));
