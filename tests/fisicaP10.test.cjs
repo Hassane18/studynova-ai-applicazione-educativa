@@ -766,13 +766,58 @@ test('lo spettro: le tacche da 1 km a 1 pm sono equidistanti (una ogni mille vol
   assert.ok(energia.a.x > energia.da.x, 'l’energia cresce verso le lunghezze d’onda corte');
 });
 
+test('la mappa del ripasso: sei blocchi con le loro lezioni, ogni lezione in un solo blocco, un raggio per blocco', () => {
+  const nome = 'fis-p10-mappa';
+  const { blocchi, centri, largo, alto, centro } = FP.MAPPA_P10;
+  const t = testi(nome);
+  // Le lezioni dei blocchi coprono 1…13, ognuna una volta sola.
+  assert.deepEqual(blocchi.flatMap((b) => b.numeri).sort((a, b) => a - b), Array.from({ length: 13 }, (_, i) => i + 1));
+  // In ogni lingua, i numeri scritti sotto il nome del blocco sono proprio le sue lezioni.
+  const espandi = (s) => {
+    const r = s.match(/(\d+)–(\d+)/);
+    if (r) return Array.from({ length: Number(r[2]) - Number(r[1]) + 1 }, (_, i) => Number(r[1]) + i);
+    return (s.match(/\d+/g) || []).map(Number);
+  };
+  blocchi.forEach((b, i) => {
+    const [x, y] = centri[i];
+    const titolo = t.find((q) => q.chiave === b.chiave);
+    assert.equal(titolo.testo, String(i + 1), `${b.chiave}: numerato ${i + 1}`);
+    assert.ok(vic(titolo.p.x, x) && vic(titolo.p.y, y - 8), `${b.chiave}: nel suo riquadro`);
+    const lez = t.find((q) => q.chiave === b.lezioni);
+    assert.ok(vic(lez.p.x, x) && vic(lez.p.y, y + 10), `${b.lezioni}: sotto il nome`);
+    for (const l of LINGUE) assert.deepEqual(espandi(DICT[l][b.lezioni]), b.numeri, `${b.lezioni} (${l})`);
+    const r = grezze(nome).find((q) => q.t === 'poly' && q.riempi === b.riempi && vic(q.punti[0].x, x - largo / 2) && vic(q.punti[0].y, y - alto / 2));
+    assert.ok(r, `${b.chiave}: il riquadro`);
+    assert.ok(x - largo / 2 >= 2 && x + largo / 2 <= 398, `${b.chiave}: dentro la figura`);
+    // Il nome del blocco ci sta nel riquadro in ogni lingua, con almeno 6 punti d'aria per parte.
+    for (const l of LINGUE) assert.ok(DICT[l][b.chiave].length * 12 * 0.55 <= largo - 12, `${b.chiave} (${l}): troppo lungo`);
+  });
+  // Sei raggi: ognuno parte dal bordo dell'ellisse e arriva al bordo di un riquadro diverso.
+  const raggi = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'tenue');
+  assert.equal(raggi.length, 6);
+  const sullEllisse = (p) => Math.abs(((p.x - centro.x) / centro.rx) ** 2 + ((p.y - centro.y) / centro.ry) ** 2 - 1) <= 0.03;
+  const sulRiquadro = (p, [x, y]) => {
+    const dx = Math.abs(p.x - x) - largo / 2, dy = Math.abs(p.y - y) - alto / 2;
+    return (Math.abs(dx) <= 0.06 && dy <= 0.06) || (Math.abs(dy) <= 0.06 && dx <= 0.06);
+  };
+  const toccati = raggi.map((q) => {
+    assert.ok(sullEllisse(q.da), 'il raggio parte dall’ellisse');
+    const i = centri.findIndex((c) => sulRiquadro(q.a, c));
+    assert.ok(i >= 0, 'il raggio arriva a un riquadro');
+    return i;
+  });
+  assert.deepEqual(toccati.sort(), [0, 1, 2, 3, 4, 5]);
+  assert.ok(t.some((q) => q.chiave === 'fis.p10.mappaCentro' && vic(q.p.x, centro.x) && vic(q.p.y, centro.y)));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p10.mappaCentro'], l), [10], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
 
 test('le parole: tutte le chiavi fis.p10.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p10.'));
-  assert.equal(chiavi.length, 100);
+  assert.equal(chiavi.length, 114);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -809,5 +854,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p10-aurora', 'fis-p10-bobina', 'fis-p10-declinazione', 'fis-p10-domini', 'fis-p10-due-magneti', 'fis-p10-filo', 'fis-p10-fornello', 'fis-p10-generatore', 'fis-p10-induzione', 'fis-p10-lenz', 'fis-p10-linee', 'fis-p10-lorentz', 'fis-p10-materiali', 'fis-p10-motore', 'fis-p10-oersted', 'fis-p10-poli', 'fis-p10-rele', 'fis-p10-rete', 'fis-p10-spettro', 'fis-p10-spezzato', 'fis-p10-terra', 'fis-p10-trasformatore']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p10-aurora', 'fis-p10-bobina', 'fis-p10-declinazione', 'fis-p10-domini', 'fis-p10-due-magneti', 'fis-p10-filo', 'fis-p10-fornello', 'fis-p10-generatore', 'fis-p10-induzione', 'fis-p10-lenz', 'fis-p10-linee', 'fis-p10-lorentz', 'fis-p10-mappa', 'fis-p10-materiali', 'fis-p10-motore', 'fis-p10-oersted', 'fis-p10-poli', 'fis-p10-rele', 'fis-p10-rete', 'fis-p10-spettro', 'fis-p10-spezzato', 'fis-p10-terra', 'fis-p10-trasformatore']);
 });
