@@ -266,6 +266,8 @@ test('l’atomo di Bohr: i livelli stanno a −13,6 eV : n² in scala; le quattr
   // Lo spettro: le righe verticali spesse dentro la striscia scura, con il loro numero sopra o sotto.
   const righe = grezze(nome).filter((q) => q.t === 'linea' && q.spessore === 3).sort((a, b) => b.da.x - a.da.x);
   assert.deepEqual(righe.map((q) => q.tinta), tinte, 'stessi colori di frecce e righe');
+  // I colori delle fonti (Wikipedia, « Balmer series »): 656 rossa, 486 azzurra, 434 blu, 410 viola.
+  assert.deepEqual(tinte, ['rosso', 'celeste', 'blu', 'viola'], 'colori delle quattro righe di Balmer');
   const numeri = righe.map((q) => testi(nome).find((t) => vic(t.p.x, q.da.x, 0.06) && /^\d+$/.test(t.testo)));
   const lBohr = [3, 4, 5, 6].map((n) => (h * c) / (RY * (0.25 - 1 / (n * n)) * e) * 1e9);
   numeri.forEach((t, i) => assert.ok(Math.abs(Number(t.testo) - lBohr[i]) <= 1, `${t.testo} nm contro ${lBohr[i].toFixed(1)}`));
