@@ -8,7 +8,7 @@
 // « Coulomb's law » (forza proporzionale al prodotto delle cariche e inversamente al quadrato della distanza), « Electric field »
 // e « Field line » (le linee escono dalle cariche positive ed entrano nelle negative, non si incrociano, sono tangenti al campo).
 import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
-import { lampadina, interruttore, resistenza } from './fisica';
+import { lampadina, interruttore, resistenza, onda } from './fisica';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -804,4 +804,135 @@ export function yResistivita(rho: number): number {
   prims.push(scritta(g.o.x, Y(D.u0) - 32, 'U (V)', { corpo: 11 }));
   prims.push(scritta(335, 76, 'U = U₀ − r · I', { corpo: 12, tinta: 'blu' }));
   registra('fis-p9-pila-interna', fig(400, 236, prims, 'fis.p9.pilaDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 16–18 (posizioni 916–918)
+// ---------------------------------------------------------------------------
+// Fonti: Wikipedia (English) « Voltmeter » (in parallelo, resistenza alta) e « Ammeter » (in serie, resistenza bassa; in parallelo a
+// una sorgente fa un cortocircuito), « Kilowatt-hour » (1 kWh = 3,6 MJ; kW è potenza, kWh è energia), « Alternating current »
+// (Vrms = Vpeak : √2; il picco 325 V di 230 V efficaci è calcolato da noi), « Mains electricity » (230 V e 50 Hz in gran parte del
+// mondo), « Residual-current device » (confronta la corrente del conduttore di fase e del neutro; se non sono uguali stacca;
+// dispersioni tipiche 5–30 mA). I numeri dei circuiti sono esempi nostri.
+
+export const DATI_P9D = {
+  // 916: pila da 12 V, resistori da 2 Ω e 4 Ω in serie; amperometro sul filo di sotto, voltmetro sul resistore da 4 Ω.
+  misure: { x0: 50, x1: 350, y0: 110, y1: 200, u: 12, r: [2, 4], xr: [150, 260], ra: 13, xA: 200, yV: 50, vDa: 225, vA: 295 },
+  // 917: due grafici potenza-tempo con la stessa area: 2 kW per 3 h e 1 kW per 6 h.
+  energia: { pannelli: [{ o: { x: 40, y: 200 }, kw: 2, h: 3 }, { o: { x: 228, y: 200 }, kw: 1, h: 6 }], pxH: 20, pxKw: 50, hMax: 7, kwMax: 3 },
+  // 918: la pila (12 V costante) e la presa (230 V efficaci, 50 Hz): due periodi da 20 ms.
+  alternata: { x0: 50, x1: 350, yDc: 80, yAc: 215, pxDc: 2.5, u: 12, efficace: 230, ampiezza: 60, periodoMs: 20, cicli: 2 },
+  // 918: l'interruttore differenziale: 500 mA escono sulla fase, 470 mA tornano sul neutro, 30 mA vanno a terra.
+  differenziale: { yL: 70, yN: 130, xSinistra: 40, xFi: 150, fi: [110, 45, 190, 155], app: [296, 50, 384, 150], iL: 500, iN: 470 },
+};
+
+const strumento = (c: Punto, r: number, lettera: string): Prim[] => [
+  cerchio(c, r, 'sfondo', 'base', 2),
+  scritta(c.x, c.y, lettera, { corpo: 13 }),
+];
+
+// 916: come si collegano amperometro e voltmetro.
+{
+  const D = DATI_P9D.misure;
+  const R = D.r[0] + D.r[1];
+  const I = D.u / R;
+  const yPila = (D.y0 + D.y1) / 2;
+  const w = 34;
+  const prims: Prim[] = [];
+  const [xa, xb] = D.xr;
+  prims.push(segmento(P(D.x0, D.y0), P(xa - w / 2, D.y0)), segmento(P(xa + w / 2, D.y0), P(D.vDa, D.y0)));
+  prims.push(segmento(P(D.vDa, D.y0), P(xb - w / 2, D.y0)), segmento(P(xb + w / 2, D.y0), P(D.vA, D.y0)), segmento(P(D.vA, D.y0), P(D.x1, D.y0)));
+  prims.push(segmento(P(D.x1, D.y0), P(D.x1, D.y1)));
+  prims.push(segmento(P(D.x1, D.y1), P(D.xA + D.ra, D.y1)), segmento(P(D.xA - D.ra, D.y1), P(D.x0, D.y1)));
+  prims.push(segmento(P(D.x0, D.y1), P(D.x0, yPila + 4)), segmento(P(D.x0, yPila - 4), P(D.x0, D.y0)));
+  prims.push(...pilaSimbolo(P(D.x0, yPila), true));
+  prims.push(...resistenza(P(xa, D.y0), w, 14), ...resistenza(P(xb, D.y0), w, 14));
+  // Il voltmetro: due fili che partono dai due capi del resistore da 4 Ω.
+  prims.push(segmento(P(D.vDa, D.y0), P(D.vDa, D.yV)), segmento(P(D.vDa, D.yV), P(xb - D.ra, D.yV)));
+  prims.push(segmento(P(xb + D.ra, D.yV), P(D.vA, D.yV)), segmento(P(D.vA, D.yV), P(D.vA, D.y0)));
+  prims.push(cerchio(P(D.vDa, D.y0), 3.5, 'base', 'base', 1), cerchio(P(D.vA, D.y0), 3.5, 'base', 'base', 1));
+  prims.push(...strumento(P(xb, D.yV), D.ra, 'V'), ...strumento(P(D.xA, D.y1), D.ra, 'A'));
+  prims.push(scritta(xa, D.y0 - 20, `${D.r[0]} Ω`, { corpo: 12 }), scritta(xb, D.y0 + 22, `${D.r[1]} Ω`, { corpo: 12 }));
+  prims.push(scritta(xb + D.ra + 12, D.yV - 16, `${D.r[1] * I} V`, { corpo: 13, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(scritta(D.xA, D.y1 - 24, `${I} A`, { corpo: 13, tinta: 'verde' }));
+  prims.push(scritta(D.x0 - 18, yPila, `${D.u} V`, { corpo: 12, ancora: 'fine' }));
+  prims.push(scritta(xb, 20, '', { chiave: 'fis.p9.voltmetroParallelo', corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(D.xA, D.y1 + 30, '', { chiave: 'fis.p9.amperometroSerie', corpo: 11, tinta: 'verde' }));
+  registra('fis-p9-misure', fig(400, 248, prims, 'fis.p9.misureDid'));
+}
+
+// 917: l'energia è l'area sotto la potenza.
+{
+  const D = DATI_P9D.energia;
+  const prims: Prim[] = [];
+  D.pannelli.forEach(({ o, kw, h }, i) => {
+    const X = (t: number) => o.x + t * D.pxH;
+    const Y = (p: number) => o.y - p * D.pxKw;
+    prims.push(rettangolo(X(0), Y(kw), X(h), Y(0), i === 0 ? 'pieno' : 'pienoVerde', i === 0 ? 'blu' : 'verde', 2));
+    prims.push(freccia(P(o.x, o.y), P(X(D.hMax) + 12, o.y), 'base', 1.6), freccia(P(o.x, o.y), P(o.x, Y(D.kwMax) - 8), 'base', 1.6));
+    for (const t of [3, 6]) prims.push(segmento(P(X(t), o.y - 4), P(X(t), o.y + 4), 'base', 1.4), scritta(X(t), o.y + 14, String(t), { corpo: 11 }));
+    for (const p of [1, 2]) prims.push(segmento(P(o.x - 4, Y(p)), P(o.x + 4, Y(p)), 'base', 1.4), scritta(o.x - 10, Y(p), String(p), { corpo: 11, ancora: 'fine' }));
+    prims.push(scritta((X(0) + X(h)) / 2, (Y(kw) + Y(0)) / 2, `${kw * h} kWh`, { corpo: 13, tinta: i === 0 ? 'blu' : 'verde' }));
+    prims.push(scritta(Math.max((X(0) + X(h)) / 2, o.x + 46), Y(kw) - 14, `${kw} kW · ${h} h`, { corpo: 12 }));
+    prims.push(scritta(o.x + 4, Y(D.kwMax) - 18, 'P (kW)', { corpo: 11, ancora: 'inizio' }));
+    prims.push(scritta(X(D.hMax) + 8, o.y - 14, 't (h)', { corpo: 11 }));
+  });
+  prims.push(scritta(200, 236, '', { chiave: 'fis.p9.stessaEnergia', corpo: 11 }));
+  registra('fis-p9-energia', fig(400, 248, prims, 'fis.p9.energiaDid'));
+}
+
+// 918: corrente continua e corrente alternata.
+{
+  const D = DATI_P9D.alternata;
+  const picco = Math.round(D.efficace * Math.SQRT2);
+  const largo = D.x1 - D.x0;
+  const prims: Prim[] = [];
+  // In alto la pila: una linea costante.
+  const yU = D.yDc - D.u * D.pxDc;
+  prims.push(freccia(P(D.x0, D.yDc), P(D.x1 + 20, D.yDc), 'base', 1.6), freccia(P(D.x0, D.yDc), P(D.x0, yU - 22), 'base', 1.6));
+  prims.push(segmento(P(D.x0, yU), P(D.x1, yU), 'verde', 2.4));
+  prims.push(segmento(P(D.x0 - 4, yU), P(D.x0 + 4, yU), 'base', 1.4), scritta(D.x0 - 10, yU, `${D.u} V`, { corpo: 11, ancora: 'fine' }));
+  prims.push(scritta(210, yU - 16, '', { chiave: 'fis.p9.continua', corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(D.x1 + 22, D.yDc - 12, 't', { corpo: 11 }));
+  // In basso la presa: due periodi di una sinusoide.
+  const A = D.ampiezza;
+  prims.push(freccia(P(D.x0, D.yAc), P(D.x1 + 20, D.yAc), 'base', 1.6), freccia(P(D.x0, D.yAc + A + 6), P(D.x0, D.yAc - A - 18), 'base', 1.6));
+  prims.push(onda(D.x0, D.yAc, largo, A, D.cicli, { tinta: 'blu', spessore: 2.4 }));
+  const yEff = D.yAc - (A * D.efficace) / picco;
+  prims.push(segmento(P(D.x0, yEff), P(D.x1, yEff), 'rosso', 1.6, true));
+  prims.push(scritta(D.x1 + 8, yEff, `${D.efficace} V`, { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+  for (const [y, t] of [[D.yAc - A, `${picco} V`], [D.yAc + A, `−${picco} V`]] as const) {
+    prims.push(segmento(P(D.x0 - 4, y), P(D.x0 + 4, y), 'base', 1.4), scritta(D.x0 - 10, y, t, { corpo: 11, ancora: 'fine' }));
+  }
+  const xT = D.x0 + largo / D.cicli;
+  prims.push(...doppia(P(D.x0, D.yAc - A - 14), P(xT, D.yAc - A - 14), 'base'));
+  prims.push(scritta((D.x0 + xT) / 2, D.yAc - A - 26, `T = ${D.periodoMs} ms`, { corpo: 11 }));
+  prims.push(scritta(265, D.yAc - A - 26, '', { chiave: 'fis.p9.alternata', corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(D.x1 + 22, D.yAc - 12, 't', { corpo: 11 }));
+  registra('fis-p9-alternata', fig(400, 290, prims, 'fis.p9.alternataDid'));
+}
+
+// 918: l'interruttore differenziale confronta la corrente che esce con quella che torna.
+{
+  const D = DATI_P9D.differenziale;
+  const [f0, f1, f2, f3] = D.fi;
+  const [a0, a1, a2, a3] = D.app;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(D.xSinistra, D.yL), P(a0, D.yL), 'base', 2.4), segmento(P(a0, D.yN), P(D.xSinistra, D.yN), 'base', 2.4));
+  prims.push({ t: 'poly', punti: [P(f0, f1), P(f2, f1), P(f2, f3), P(f0, f3)], bordo: 'tenue', spessore: 1.4, chiusa: true, tratteggio: true });
+  prims.push({ t: 'ellisse', c: P(D.xFi, (D.yL + D.yN) / 2), rx: 12, ry: (D.yN - D.yL) / 2 + 14, bordo: 'viola', spessore: 2.4 });
+  prims.push(rettangolo(a0, a1, a2, a3, undefined, 'base', 2));
+  prims.push(scritta((a0 + a2) / 2, (a1 + a3) / 2, '', { chiave: 'fis.p9.apparecchio', corpo: 11 }));
+  prims.push(scritta(D.xSinistra - 8, D.yL, 'L', { corpo: 13, ancora: 'fine' }), scritta(D.xSinistra - 8, D.yN, 'N', { corpo: 13, ancora: 'fine' }));
+  prims.push(freccia(P(225, D.yL), P(275, D.yL), 'verde', 2.2), scritta(250, D.yL - 14, `${D.iL} mA`, { corpo: 12, tinta: 'verde' }));
+  prims.push(freccia(P(275, D.yN), P(225, D.yN), 'verde', 2.2), scritta(250, D.yN + 16, `${D.iN} mA`, { corpo: 12, tinta: 'verde' }));
+  // La dispersione: dal contenitore dell'apparecchio verso terra.
+  const xT = (a0 + a2) / 2;
+  const yT = 200;
+  prims.push(freccia(P(xT, a3), P(xT, yT - 4), 'rosso', 2.2));
+  [24, 16, 8].forEach((wt, i) => prims.push(segmento(P(xT - wt / 2, yT + i * 5), P(xT + wt / 2, yT + i * 5), 'base', 2)));
+  prims.push(scritta(xT - 14, 176, `${D.iL - D.iN} mA`, { corpo: 12, tinta: 'rosso', ancora: 'fine' }));
+  prims.push(scritta((f0 + f2) / 2, f1 - 14, '', { chiave: 'fis.p9.fi', corpo: 11, tinta: 'viola' }));
+  prims.push(scritta(180, 226, '', { chiave: 'fis.p9.differenza', corpo: 11 }));
+  registra('fis-p9-differenziale', fig(400, 240, prims, 'fis.p9.differenzialeDid'));
 }

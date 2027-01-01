@@ -759,6 +759,119 @@ test('la pila vera: pila ideale e resistenza interna dentro il riquadro trattegg
   assert.ok(p.yPiu < p.yMeno && frecce(nome, 'verde')[0].a.x > frecce(nome, 'verde')[0].da.x, 'la corrente esce dal polo + e va verso il resistore');
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 16–18
+// ---------------------------------------------------------------------------
+const strumentiDi = (nome) => cerchi(nome).filter((q) => q.riempi === 'sfondo' && q.r > 10)
+  .map((q) => ({ c: q.c, r: q.r, lettera: testi(nome).find((t) => vic(t.p.x, q.c.x) && vic(t.p.y, q.c.y)).testo }));
+
+test('le misure: l’amperometro sta in serie su un filo, il voltmetro è collegato ai due capi del resistore da 4 Ω; le letture scritte sono I = U : (R₁ + R₂) e U₂ = R₂ · I', () => {
+  const nome = 'fis-p9-misure';
+  const st = strumentiDi(nome);
+  assert.deepEqual(st.map((x) => x.lettera).sort(), ['A', 'V']);
+  const fili = linee(nome, 'base').filter((q) => (q.spessore ?? 2) === 2);
+  const capi = (m) => fili.filter((q) => [q.da, q.a].some((p) => vic(p.y, m.c.y) && (vic(p.x, m.c.x - m.r) || vic(p.x, m.c.x + m.r)))).length;
+  const A = st.find((x) => x.lettera === 'A');
+  const V = st.find((x) => x.lettera === 'V');
+  assert.equal(capi(A), 2, 'l’amperometro interrompe un filo e ne è un pezzo: è in serie');
+  assert.equal(capi(V), 2, 'anche il voltmetro ha due fili');
+  // I due fili del voltmetro arrivano ai due nodi disegnati, e fra i due nodi c'è solo il resistore da 4 Ω.
+  const nodi = nodiDisegnati(nome).sort((a, b) => a.x - b.x);
+  assert.equal(nodi.length, 2);
+  assert.ok(gradi(nome).filter((x) => x.g >= 3).every((x) => nodi.some((n) => vic(n.x, x.p.x) && vic(n.y, x.p.y))), 'i nodi sono quelli disegnati');
+  const rr = resistori(nome).map(centro);
+  const fra = rr.filter((c) => c.x > nodi[0].x && c.x < nodi[1].x && vic(c.y, nodi[0].y));
+  assert.equal(fra.length, 1, 'fra i due nodi c’è un solo resistore');
+  const valoreDi = (c) => numeriTesto(testi(nome).find((t) => vic(t.p.x, c.x) && Math.abs(t.p.y - c.y) < 30 && / Ω$/.test(t.testo)).testo)[0];
+  const R2 = valoreDi(fra[0]);
+  const Rtot = rr.reduce((t, c) => t + valoreDi(c), 0);
+  const U = numeriTesto(testi(nome).find((t) => / V$/.test(t.testo) && t.tinta !== 'blu').testo)[0];
+  const I = U / Rtot;
+  assert.equal(R2, 4);
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => t.tinta === 'verde' && / A$/.test(t.testo)).testo), [I]);
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => t.tinta === 'blu' && / V$/.test(t.testo)).testo), [R2 * I]);
+  assert.ok(pilaDi(nome).yPiu < pilaDi(nome).yMeno);
+  assert.deepEqual(chiaviDi(nome).sort(), ['fis.p9.amperometroSerie', 'fis.p9.voltmetroParallelo']);
+});
+
+test('l’energia: nei due grafici potenza-tempo l’area del rettangolo, letta con le tacche, è l’energia scritta, e le due aree sono uguali', () => {
+  const nome = 'fis-p9-energia';
+  const rett = grezze(nome).filter((q) => q.t === 'poly' && (q.riempi === 'pieno' || q.riempi === 'pienoVerde'));
+  assert.equal(rett.length, 2);
+  const energie = rett.map((q) => {
+    const x0 = Math.min(...q.punti.map((p) => p.x)), x1 = Math.max(...q.punti.map((p) => p.x));
+    const y0 = Math.min(...q.punti.map((p) => p.y)), y1 = Math.max(...q.punti.map((p) => p.y));
+    const o = { x: x0, y: y1 };
+    assert.ok(frecce(nome, 'base').filter((f) => vic(f.da.x, o.x) && vic(f.da.y, o.y)).length === 2, 'il rettangolo parte dall’origine dei suoi assi');
+    const nums = testi(nome).filter((t) => /^[0-9]+$/.test(t.testo));
+    const xs = nums.filter((t) => vic(t.p.y, o.y + 14) && t.p.x > o.x && t.p.x < o.x + 170).map((t) => (t.p.x - o.x) / Number(t.testo));
+    const ys = nums.filter((t) => vic(t.p.x, o.x - 10)).map((t) => (o.y - t.p.y) / Number(t.testo));
+    assert.ok(xs.length >= 2 && xs.every((k) => vic(k, xs[0])) && ys.length >= 2 && ys.every((k) => vic(k, ys[0])), 'tacche equidistanti');
+    const h = (x1 - x0) / xs[0];
+    const kw = (y1 - y0) / ys[0];
+    const dentro = testi(nome).find((t) => t.p.x > x0 && t.p.x < x1 && t.p.y > y0 && t.p.y < y1);
+    assert.deepEqual(numeriTesto(dentro.testo), [kw * h], 'l’energia scritta dentro il rettangolo');
+    const sopra = testi(nome).find((t) => vic(t.p.y, y0 - 14) && /kW/.test(t.testo));
+    assert.deepEqual(numeriTesto(sopra.testo), [kw, h], 'potenza e tempo scritti sopra');
+    return kw * h;
+  });
+  assert.ok(vic(energie[0], energie[1]), 'stessa energia');
+  for (const l of LINGUE) assert.ok(numeri('fis.p9.stessaEnergia', l).includes(energie[0]), l);
+});
+
+test('la corrente alternata: la pila dà una retta costante; la sinusoide ha il picco scritto, la linea tratteggiata dei 230 V sta a picco : √2, e il periodo della freccia dà i 50 Hz della scritta', () => {
+  const nome = 'fis-p9-alternata';
+  const dc = linee(nome, 'verde')[0];
+  assert.ok(vic(dc.da.y, dc.a.y), 'la tensione della pila non cambia');
+  assert.ok(testi(nome).some((t) => t.testo === '12 V' && vic(t.p.y, dc.da.y)));
+  const sin = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'blu');
+  const ys = sin.punti.map((p) => p.y);
+  const yMax = Math.min(...ys), yMin = Math.max(...ys);
+  const y0 = (yMax + yMin) / 2;
+  const A = (yMin - yMax) / 2;
+  assert.ok(vic(sin.punti[0].y, y0, 0.1), 'comincia da zero');
+  const picco = numeriTesto(testi(nome).find((t) => vic(t.p.y, yMax, 0.2) && / V$/.test(t.testo)).testo)[0];
+  assert.ok(testi(nome).some((t) => t.testo === `−${picco} V` && vic(t.p.y, yMin, 0.2)), 'il picco negativo');
+  const eff = linee(nome, 'rosso').find((q) => q.tratteggio);
+  const vEff = numeriTesto(testi(nome).find((t) => t.tinta === 'rosso').testo)[0];
+  assert.equal(vEff, 230);
+  assert.ok(Math.abs((y0 - eff.da.y) / A - vEff / picco) < 0.002, 'la linea efficace all’altezza giusta');
+  assert.ok(Math.abs(picco - vEff * Math.SQRT2) < 1, 'picco = 230 · √2');
+  // Il periodo: la distanza fra due massimi della curva è la lunghezza della freccia T.
+  const massimi = sin.punti.filter((p, i) => i > 0 && i < sin.punti.length - 1 && p.y <= sin.punti[i - 1].y && p.y < sin.punti[i + 1].y);
+  assert.equal(massimi.length, 2, 'due periodi');
+  const fT = frecce(nome, 'base').filter((f) => vic(f.da.y, f.a.y) && f.da.y < yMax && f.da.y > dc.da.y + 40);
+  assert.equal(fT.length, 2, 'la doppia freccia del periodo');
+  const lungT = Math.abs(fT[0].a.x - fT[1].a.x);
+  assert.ok(Math.abs(massimi[1].x - massimi[0].x - lungT) < 3, 'la freccia T è un periodo');
+  const T = numeriTesto(testi(nome).find((t) => /^T = /.test(t.testo)).testo)[0];
+  for (const l of LINGUE) assert.ok(numeri('fis.p9.alternata', l).includes(1000 / T), `${l}: ${1000 / T} Hz`);
+});
+
+test('l’interruttore differenziale: l’anello abbraccia fase e neutro; la corrente va sulla fase e torna sul neutro; la differenza scritta in rosso va a terra ed è quella delle parole', () => {
+  const nome = 'fis-p9-differenziale';
+  const fili = linee(nome, 'base').filter((q) => q.spessore === 2.4);
+  assert.equal(fili.length, 2);
+  const [L, N] = fili.sort((a, b) => a.da.y - b.da.y);
+  const anello = grezze(nome).find((q) => q.t === 'ellisse');
+  assert.ok(anello.c.y - anello.ry < L.da.y && anello.c.y + anello.ry > N.da.y, 'l’anello racchiude i due fili');
+  const xApp = Math.max(L.da.x, L.a.x);
+  const fv = frecce(nome, 'verde');
+  const fL = fv.find((f) => vic(f.da.y, L.da.y)), fN = fv.find((f) => vic(f.da.y, N.da.y));
+  assert.ok(fL.a.x > fL.da.x && fN.a.x < fN.da.x, 'verso l’apparecchio sulla fase, indietro sul neutro');
+  const num = (f) => numeriTesto(testi(nome).find((t) => t.tinta === 'verde' && vic(t.p.x, (f.da.x + f.a.x) / 2) && Math.abs(t.p.y - f.da.y) < 20).testo)[0];
+  const iL = num(fL), iN = num(fN);
+  const rossa = frecce(nome, 'rosso')[0];
+  assert.ok(rossa.a.y > rossa.da.y && rossa.da.x > xApp - 100, 'la dispersione scende dall’apparecchio');
+  const terra = linee(nome, 'base').filter((q) => vic(q.da.y, q.a.y) && q.da.y > rossa.a.y && vic((q.da.x + q.a.x) / 2, rossa.a.x));
+  assert.equal(terra.length, 3, 'il simbolo della terra sotto la freccia');
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => t.tinta === 'rosso').testo), [iL - iN]);
+  for (const l of LINGUE) {
+    assert.ok([iL, iN].every((v) => numeri('fis.p9.differenza', l).includes(v)), l);
+    assert.ok(numeri('fis.p9.differenzialeDid', l).includes(iL - iN), l);
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -769,7 +882,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p9.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p9.'));
-  assert.equal(chiavi.length, 90);
+  assert.equal(chiavi.length, 102);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -810,5 +923,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-elettroscopio', 'fis-p9-filo', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-misto', 'fis-p9-ohm', 'fis-p9-parallelo', 'fis-p9-pila-interna', 'fis-p9-resistivita', 'fis-p9-schema', 'fis-p9-serie', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-alternata', 'fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-differenziale', 'fis-p9-elettroscopio', 'fis-p9-energia', 'fis-p9-filo', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-misto', 'fis-p9-misure', 'fis-p9-ohm', 'fis-p9-parallelo', 'fis-p9-pila-interna', 'fis-p9-resistivita', 'fis-p9-schema', 'fis-p9-serie', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
 });
