@@ -16,16 +16,15 @@ così una sessione nuova riparte esattamente da qui.
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 9 – Elettricità | 18 | 18 di 19 (argomenti 1–18) | 630 | 24 | it fr de en | in corso |
+| 9 – Elettricità | 18 | 19 di 19 (argomenti 1–18 e ripasso) | 665 | 25 | it fr de en | completata |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** il ripasso della parte 9 « Elettricità » (posizione 990), come i ripassi delle parti 1–8: mappa,
-riassunto per blocchi, formulario, glossario, esempio che unisce più blocchi e test di 35 domande, senza fatti nuovi. Le 18 lezioni (901–918)
-sono caricate. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La vecchia lezione « La legge
-di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese e in tedesco: dalla lezione 907 la parte 9 scrive U in tutte le
-lingue e lo dice.
+**Prossimo punto da sviluppare:** la parte 10 « Magnetismo ed elettromagnetismo » (13 argomenti, posizioni 1001–1013, ripasso 1090).
+Il suo elenco di argomenti non è scritto da nessuna parte: va proposto all'utente e approvato prima di scrivere. La parte 9 è completa
+(lezioni 901–918 e ripasso 990). La vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese
+e in tedesco: dalla lezione 907 la parte 9 scrive U in tutte le lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
 or otherwise be ingested into large language models or generative AI offerings without OpenStax's prior written permission » (c'era già
 nelle copie scaricate per la parte 8). Dalla parte 9 OpenStax non si usa più: le fonti sono Wikipedia, BIPM, NIST e gli uffici svizzeri.
@@ -264,12 +263,13 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 916 | fis-p9-16-voltmetro-amperometro | Voltmetro e amperometro: misurare tensione e corrente | 35 | 35 | fis-p9-misure |
 | 917 | fis-p9-17-potenza-energia-elettrica | Potenza ed energia elettrica: la bolletta della luce | 35 | 35 | fis-p9-energia |
 | 918 | fis-p9-18-corrente-alternata-sicurezza | Corrente continua e alternata: la rete di casa e la sicurezza | 35 | 35 | fis-p9-alternata, fis-p9-differenziale |
+| 990 | fis-p9-90-ripasso | Ripasso e test finale della parte 9 | 35 | 35 | fis-p9-mappa (+ 8 figure delle lezioni) |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 9 (finora lezioni 1–18): 630 attività per lingua (2520 nelle quattro lingue), 630 errori tipici per lingua. Titoli delle lezioni 16–18: fr « Voltmètre et ampèremètre : mesurer la tension et le courant », « Puissance et énergie électriques : la facture d'électricité », « Courant continu et alternatif : le réseau de la maison et la sécurité »; de « Voltmeter und Amperemeter: Spannung und Strom messen », « Elektrische Leistung und Energie: die Stromrechnung », « Gleich- und Wechselstrom: das Hausnetz und die Sicherheit »; en « Voltmeter and ammeter: measuring voltage and current », « Electric power and energy: the electricity bill », « Direct and alternating current: mains electricity and safety ». Titoli delle lezioni 1–5: fr « La charge
+Parte 9: 665 attività per lingua (2660 nelle quattro lingue), 665 errori tipici per lingua. Titoli delle lezioni 16–18: fr « Voltmètre et ampèremètre : mesurer la tension et le courant », « Puissance et énergie électriques : la facture d'électricité », « Courant continu et alternatif : le réseau de la maison et la sécurité »; de « Voltmeter und Amperemeter: Spannung und Strom messen », « Elektrische Leistung und Energie: die Stromrechnung », « Gleich- und Wechselstrom: das Hausnetz und die Sicherheit »; en « Voltmeter and ammeter: measuring voltage and current », « Electric power and energy: the electricity bill », « Direct and alternating current: mains electricity and safety ». Titoli delle lezioni 1–5: fr « La charge
 électrique : positive et négative, attraction et répulsion », « Comment électriser un corps : frottement, contact, influence et
 électroscope », « Conducteurs et isolants », « La loi de Coulomb : la force entre deux charges », « Le champ électrique et les lignes de
 champ »; de « Die elektrische Ladung: positiv und negativ, Anziehung und Abstossung », « Wie man einen Körper elektrisch auflädt: Reibung,
@@ -760,6 +760,19 @@ scrive. Nessun fatto nuovo: le sue 23 fonti sono le pagine distinte citate dalle
 del flipper è nostro e lo dice. Il titolo tedesco era stato caricato come « Wiederholung und Schlusstest von Teil 8 » ed è stato corretto
 subito nel database (una sola riga, le altre 2868 traduzioni con la stessa impronta) in « Repetition … », come i ripassi delle parti 1–7.
 
+Il ripasso della parte 9 (posizione 990, caricato l'1 gennaio 2027; fr « Révision et test final de la partie 9 », de « Repetition und
+Schlusstest von Teil 9 », en « Review and final test of part 9 ») segue i ripassi delle parti 1–8: 28 righe con la mappa `fis-p9-mappa` (sei
+blocchi: le cariche elettriche 1–4, campo e fulmini 5–6, tensione e corrente 7–10, resistenza e legge di Ohm 11–12, circuiti e pile 13–15,
+misure, kWh e sicurezza 16–18; nel riquadro 4 il tedesco scrive « Widerstand, U = R · I » perché « Widerstand, ohmsches Gesetz » non ci
+stava), un riassunto per blocco con tre figure delle lezioni (`fis-p9-schema`, `-ohm`, `-misto`), formulario, unità, glossario in due righe,
+un esempio svolto che usa quattro blocchi (pila con U₀ = 12 V e r = 1 Ω, due resistori da 10 Ω in parallelo: 6 Ω in tutto, 2 A, 10 V ai
+morsetti, 1 A per ramo, 120 C in un minuto, 20 W ai resistori e 4 W persi nella pila, 0,02 kWh in un'ora) e un test di 35 domande; le
+domande guidate riusano `fis-p9-coulomb`, `-serie`, `-parallelo`, `-pila-interna` ed `-energia` e chiedono un passo in più di quello che la
+figura scrive. Nessun fatto nuovo: le sue 69 fonti sono le pagine distinte citate dalle lezioni 901–918, nell'ordine in cui compaiono; il
+paragone dell'acqua in un impianto chiuso è nostro e lo dice. Gli esempi della vita quotidiana (filo con anima di rame, riparo in auto,
+batteria d'auto di sei celle da 2 V, impianto di casa in parallelo, spina con la terra, tasto di prova del FI) sono stati ricontrollati nelle
+lezioni da cui vengono. Il segno ∥ non è usato nel testo: « 12 Ω e 12 Ω in parallelo ».
+
 Le lezioni 811–814 della parte 8 (« I difetti della vista e gli occhiali », « I colori della luce e degli oggetti », « Gli strumenti ottici:
 lente d'ingrandimento, microscopio e telescopio », « La luce come onda: lunghezza d'onda, interferenza e polarizzazione »; fr « Les défauts de la
 vue et les lunettes », « Les couleurs de la lumière et des objets », « Les instruments d'optique : loupe, microscope et lunette », « La lumière
@@ -1104,6 +1117,9 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   tratteggiata dei 230 V efficaci e la doppia freccia T = 20 ms; la curva è `onda` di `fisica.ts`, aggiunta all'import) e `fis-p9-differenziale`
   (fase L e neutro N verso un apparecchio, anello del FI che li abbraccia tutti e due, 500 mA che escono, 470 che tornano, 30 mA verso il
   simbolo di terra). 12 chiavi `fis.p9.*` nuove (102 in tutto); 4 test nuovi in `tests/fisicaP9.test.cjs`.
+- Ripasso della parte 9 (1 gennaio 2027): nello stesso `figureFisicaP9.ts` i dati `MAPPA_P9` e la figura `fis-p9-mappa` (sei riquadri
+  attorno all'ellisse « Parte 9 », come `fis-p8-mappa`); 14 chiavi `fis.p9.*` nuove (116 in tutto) e un test nuovo in `tests/fisicaP9.test.cjs`
+  che rilegge la mappa dal disegno, copiato da quello della parte 8. Nessun altro file cambiato.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1511,6 +1527,8 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   non sono state usate; la frase sulle tariffe dice « a volte molto diverse », come l'ElCom. Nostri e detti come tali: il picco 325 V
   (calcolato), il controllo 4500 · 0,265 ≈ 1193 franchi, lo stand-by da 2 W, il bollitore, la stufa e il forno, la resistenza del corpo
   di 1000 Ω dell'esercizio A2 della lezione 918, tutti i numeri degli esercizi.
+- Ripasso della parte 9: nessuna pagina nuova; le 69 fonti sono quelle delle lezioni 901–918 (distinte per indirizzo, nell'ordine in cui
+  compaiono la prima volta, con la descrizione della prima lezione che le cita).
 
 ## Test effettuati
 
@@ -1961,6 +1979,13 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   `tradotta`, anno 11; tutte le fonti con il titolo; `_pulizia` al primo tentativo (to_regclass null, 0 funzioni, gettone cancellato);
   dopo: 975 lezioni, 2925 traduzioni, 975 righe di curriculum, 488 lesson_meta. Browser (versione web con la copia locale): 12 pagine su
   12 giuste, figure e 35 domande in ogni lingua; screenshot della figura della corrente alternata guardato.
+- Ripasso della parte 9 (1 gennaio 2027): `npm run test:math` 1353/1353 (1 test nuovo, passato al primo colpo); mappa guardata in
+  tedesco e francese. Costruttore senza problemi (testi da 6786 a 7274 caratteri; al primo giro un errore di sintassi nel file, corretto);
+  980 prove di `isCorrect`, 0 errori. Database: `fisica_p9e_import_temporaneo` / `_pulizia` (tutte e due al primo tentativo, gettone
+  cancellato); testi uguali alla copia locale (md5 e094ce3c…), 69 fonti tutte con il titolo, nessun doppione; righe vecchie con le stesse
+  impronte prima e dopo (975 lezioni 686694ae…, 2925 traduzioni 83e5bfdf…, 975 righe di curriculum 1c6d1c02…, 488 lesson_meta
+  78cc0be5…); righe nuove uguali alla tabella provvisoria (9ea30088…); dopo: 976 lezioni, 2928 traduzioni, 976 righe di curriculum, 489
+  lesson_meta. Browser: 4/4 pagine con ogni riga, 5 disegni e le 35 domande; schermata della mappa in tedesco guardata.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

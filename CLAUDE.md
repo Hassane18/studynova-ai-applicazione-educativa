@@ -1224,7 +1224,15 @@ anything that must survive lives here instead.
   / « Fehlerstrom-Schutzschalter » / « residual-current device (RCD) », German conductors « Aussenleiter », « Neutralleiter »,
   « Schutzleiter »; the UPI is « BPA » in French and « BFU » in German and English. The source re-read removed two claims that the pages do
   not make (1 mA felt and 10 mA let-go; « batteries and solar panels give only DC »). The screenshot script `vere-testo.cjs` writes a fixed
-  chapter name (« Parte 5 … ») in its fake data: the header in its pictures is not the lesson's real chapter. Next: the part 9 review 990.
+  chapter name (« Parte 5 … ») in its fake data: the header in its pictures is not the lesson's real chapter.
+  The part 9 review `fis-p9-90-ripasso` (position 990, 1.1.2027, migrations `fisica_p9e_import_temporaneo` / `_pulizia`, both first time;
+  after it: 976 lessons, 2928 translations, 976 curriculum rows, 489 lesson_meta, old rows' md5 unchanged) mirrors the part 1–8 reviews:
+  map `fis-p9-mappa` (`MAPPA_P9`, six blocks 1–4, 5–6, 7–10, 11–12, 13–15, 16–18; German block 4 is « Widerstand, U = R · I » because
+  « Widerstand, ohmsches Gesetz » did not fit the 176-wide box), 28 body lines with three lesson figures, a 35-question test whose guided
+  questions reuse lesson figures; no new facts, its 69 sources are the distinct pages cited by lessons 901–918. In the lesson-file helper
+  `scelta(...)` the wrong option `errore=` goes after the fourth language tuple, not inside it. Part 9 is complete. Next: part 10
+  « Magnetismo ed elettromagnetismo » (13 topics, positions 1001–1013, review 1090): its topic list is NOT written anywhere, so propose one
+  to the user and get it approved first; the old chapter « 7. Elettricità e magnetismo » holds the natural titles.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
