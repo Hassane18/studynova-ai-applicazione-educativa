@@ -1212,8 +1212,19 @@ anything that must survive lives here instead.
   have two figure lines), `-ohm`, `-serie`, `-parallelo`, `-misto`, `-pila-interna` (`DATI_P9C`, helper `yResistivita`); every circuit
   number is computed from the data, and the tests find junctions by counting the wires that touch each point (battery bars excluded).
   French says « en dérivation (on dit aussi en parallèle) »; U = U₀ − r · I; 1 A · h = 3600 C. The staging SQL for a new block can be
-  read back from `supabase_migrations.schema_migrations` (name `fisica_p9b_import_temporaneo`). Next: block D, 916–918, then review 990;
-  check Swiss facts (230 V / 50 Hz, electricity price, RCD) on official sources first.
+  read back from `supabase_migrations.schema_migrations` (name `fisica_p9b_import_temporaneo`).
+  Lessons 916–918 (« Voltmetro e amperometro: misurare tensione e corrente »; « Potenza ed energia elettrica: la bolletta della luce »,
+  not « La potenza » of part 5 nor the old « Lavoro e potenza »; « Corrente continua e alternata: la rete di casa e la sicurezza ») were
+  loaded on 1.1.2027 with `fisica_p9d_import_temporaneo` / `_pulizia` (both first time; after it: 975 lessons, 2925 translations, 975
+  curriculum rows, 488 lesson_meta, old rows' md5 unchanged). Figures `fis-p9-misure`, `-energia`, `-alternata`, `-differenziale`
+  (`DATI_P9D`, helper `strumento`; `onda` is now imported from `fisica.ts`, unchanged; 918 has two figure lines). Swiss facts: ElCom
+  press release of 8.9.2026 (2027 median 26.5 ct/kWh, typical household 4500 kWh, 1194 francs a year), 230 V / 50 Hz and type J plug
+  (Wikipedia), UPI/BFU advice (RCD in new bathrooms, balconies and outdoors; test it twice a year). Title words: « bolletta » / « facture
+  d'électricité » / « Stromrechnung » / « electricity bill »; the RCD is « interruttore differenziale (FI) » / « interrupteur différentiel »
+  / « Fehlerstrom-Schutzschalter » / « residual-current device (RCD) », German conductors « Aussenleiter », « Neutralleiter »,
+  « Schutzleiter »; the UPI is « BPA » in French and « BFU » in German and English. The source re-read removed two claims that the pages do
+  not make (1 mA felt and 10 mA let-go; « batteries and solar panels give only DC »). The screenshot script `vere-testo.cjs` writes a fixed
+  chapter name (« Parte 5 … ») in its fake data: the header in its pictures is not the lesson's real chapter. Next: the part 9 review 990.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

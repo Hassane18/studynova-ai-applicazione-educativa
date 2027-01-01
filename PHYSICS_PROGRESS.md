@@ -16,17 +16,16 @@ così una sessione nuova riparte esattamente da qui.
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 9 – Elettricità | 18 | 15 di 19 (argomenti 1–15) | 525 | 20 | it fr de en | in corso |
+| 9 – Elettricità | 18 | 18 di 19 (argomenti 1–18) | 630 | 24 | it fr de en | in corso |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco D (916–918: voltmetro e amperometro; potenza ed energia elettrica
-con watt, kWh e bolletta; corrente continua e alternata, rete di casa e sicurezza elettrica), poi il ripasso 990. I blocchi A (901–905),
-B (906–910) e C (911–915) sono caricati. I dati svizzeri del blocco D (230 V e 50 Hz, prezzo dell'elettricità, interruttore
-differenziale) vanno verificati su fonti ufficiali prima di scrivere. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La
-vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese e in tedesco: dalla lezione 907 la
-parte 9 scrive U in tutte le lingue e lo dice.
+**Prossimo punto da sviluppare:** il ripasso della parte 9 « Elettricità » (posizione 990), come i ripassi delle parti 1–8: mappa,
+riassunto per blocchi, formulario, glossario, esempio che unisce più blocchi e test di 35 domande, senza fatti nuovi. Le 18 lezioni (901–918)
+sono caricate. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La vecchia lezione « La legge
+di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese e in tedesco: dalla lezione 907 la parte 9 scrive U in tutte le
+lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
 or otherwise be ingested into large language models or generative AI offerings without OpenStax's prior written permission » (c'era già
 nelle copie scaricate per la parte 8). Dalla parte 9 OpenStax non si usa più: le fonti sono Wikipedia, BIPM, NIST e gli uffici svizzeri.
@@ -262,12 +261,15 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 913 | fis-p9-13-resistenze-serie | Le resistenze in serie | 35 | 35 | fis-p9-serie |
 | 914 | fis-p9-14-parallelo-misti | Le resistenze in parallelo e i circuiti misti | 35 | 35 | fis-p9-parallelo, fis-p9-misto |
 | 915 | fis-p9-15-pile-resistenza-interna | Pile e batterie: tensione a vuoto e resistenza interna | 35 | 35 | fis-p9-pila-interna |
+| 916 | fis-p9-16-voltmetro-amperometro | Voltmetro e amperometro: misurare tensione e corrente | 35 | 35 | fis-p9-misure |
+| 917 | fis-p9-17-potenza-energia-elettrica | Potenza ed energia elettrica: la bolletta della luce | 35 | 35 | fis-p9-energia |
+| 918 | fis-p9-18-corrente-alternata-sicurezza | Corrente continua e alternata: la rete di casa e la sicurezza | 35 | 35 | fis-p9-alternata, fis-p9-differenziale |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 9 (finora lezioni 1–15): 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua. Titoli delle lezioni 1–5: fr « La charge
+Parte 9 (finora lezioni 1–18): 630 attività per lingua (2520 nelle quattro lingue), 630 errori tipici per lingua. Titoli delle lezioni 16–18: fr « Voltmètre et ampèremètre : mesurer la tension et le courant », « Puissance et énergie électriques : la facture d'électricité », « Courant continu et alternatif : le réseau de la maison et la sécurité »; de « Voltmeter und Amperemeter: Spannung und Strom messen », « Elektrische Leistung und Energie: die Stromrechnung », « Gleich- und Wechselstrom: das Hausnetz und die Sicherheit »; en « Voltmeter and ammeter: measuring voltage and current », « Electric power and energy: the electricity bill », « Direct and alternating current: mains electricity and safety ». Titoli delle lezioni 1–5: fr « La charge
 électrique : positive et négative, attraction et répulsion », « Comment électriser un corps : frottement, contact, influence et
 électroscope », « Conducteurs et isolants », « La loi de Coulomb : la force entre deux charges », « Le champ électrique et les lignes de
 champ »; de « Die elektrische Ladung: positiv und negativ, Anziehung und Abstossung », « Wie man einen Körper elektrisch auflädt: Reibung,
@@ -1095,6 +1097,13 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   serie con 6 Ω e 3 Ω in parallelo: R₂₃ = 2 Ω, 3 A, 1 A, 2 A) e `fis-p9-pila-interna` (pila vera U₀ = 9 V, r = 1 Ω con R = 8 Ω; grafico
   U = U₀ − r · I fino al cortocircuito). Tutti i numeri dei circuiti sono calcolati nel file dai dati, non scritti a mano. 18 chiavi
   `fis.p9.*` nuove (90 in tutto); 7 test nuovi in `tests/fisicaP9.test.cjs`.
+- Parte 9, lezioni 16–18 (1 gennaio 2027): nello stesso `figureFisicaP9.ts` i dati `DATI_P9D`, l'aiuto `strumento` (cerchio con la
+  lettera) e quattro figure: `fis-p9-misure` (pila da 12 V, 2 Ω e 4 Ω in serie; amperometro A sul filo di sotto, voltmetro V sui due capi del
+  resistore da 4 Ω, letture 2 A e 8 V calcolate dai dati), `fis-p9-energia` (due grafici potenza-tempo con la stessa area: 2 kW per 3 h e 1 kW
+  per 6 h, 6 kWh), `fis-p9-alternata` (in alto la pila a 12 V costante, in basso due periodi di sinusoide con picco 325 V = 230 · √2, la linea
+  tratteggiata dei 230 V efficaci e la doppia freccia T = 20 ms; la curva è `onda` di `fisica.ts`, aggiunta all'import) e `fis-p9-differenziale`
+  (fase L e neutro N verso un apparecchio, anello del FI che li abbraccia tutti e due, 500 mA che escono, 470 che tornano, 30 mA verso il
+  simbolo di terra). 12 chiavi `fis.p9.*` nuove (102 in tutto); 4 test nuovi in `tests/fisicaP9.test.cjs`.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1485,6 +1494,23 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   triangolo U-R-I, il metodo in quattro passi, i tornelli in fila e i caselli affiancati, il perché della somma in serie, il consiglio di
   non collegare i poli con un metallo e tutti i numeri degli esercizi sono nostri; la frase sulla lampadina a incandescenza dice che il
   filamento si scalda come spiegazione nostra. Non usato: il nome « partitore di tensione » (non nelle pagine lette).
+- Parte 9, lezioni 16–18 (lette l'1 gennaio 2027; nessuna pagina di OpenStax): Wikipedia (English) « Voltmeter », « Ammeter »,
+  « Multimeter », « Electric power », « Watt », « Kilowatt-hour », « Joule heating », « Direct current », « Alternating current », « Mains
+  electricity », « Mains electricity by country », « AC power plugs and sockets », « War of the currents », « Residual-current device »,
+  « Fuse (electrical) », « Circuit breaker », « Electrical injury »; ElCom, comunicato stampa dell'8 settembre 2026 (in italiano, letto tutto:
+  2027 mediana 26,5 ct/kWh, −1,2 ct; economia domestica tipica 4500 kWh, profilo H4, 1194 franchi; tariffa energia 11,35 ct, rete 10,94 ct;
+  circa 580 gestori, tariffe a volte molto diverse); UPI « Elettricità » e « Salvavita (FI) ». Fatti scelti: voltmetro in parallelo con
+  resistenza alta, amperometro in serie con resistenza bassa e cortocircuito se messo in parallelo a una sorgente; Ørsted 1820; P = U · I,
+  P = R · I² = U² : R; 1 kWh = 3,6 MJ e « kW/h » sbagliato; lampadina da 100 W per un'ora = 0,1 kWh = 360 kJ; Joule dicembre 1840, Lenz 1842;
+  pila di Volta 1800, dinamo di Pixii 1832; 230 V e 50 Hz, 120 V e 60 Hz, 220 V in Svizzera fino al 1987, AEG e i 50 Hz verso il 1893; valore
+  efficace = picco : √2; fase, neutro, terra; 400 V trifase; spina svizzera tipo J (SN 441011, terra al centro spostata di 5 mm, presa 13
+  incassata); Edison 1882, Westinghouse 1886, brevetto di Tesla luglio 1888; fusibile da sostituire, interruttore automatico da riarmare;
+  FI: fase e neutro non uguali, 5–30 mA, meno di 30 ms, tasto di prova, non protegge da fase a neutro né da sovraccarico; 30 mA di alternata
+  per più di un secondo attraverso il torace, 90–130 mA di continua. Corretto rileggendo le fonti prima di scrivere: due frasi delle schede
+  (« si sente 1 mA, a 10 mA non si lascia la presa »; « batterie e pannelli solari danno solo corrente continua ») non sono nelle pagine e
+  non sono state usate; la frase sulle tariffe dice « a volte molto diverse », come l'ElCom. Nostri e detti come tali: il picco 325 V
+  (calcolato), il controllo 4500 · 0,265 ≈ 1193 franchi, lo stand-by da 2 W, il bollitore, la stufa e il forno, la resistenza del corpo
+  di 1000 Ω dell'esercizio A2 della lezione 918, tutti i numeri degli esercizi.
 
 ## Test effettuati
 
@@ -1922,6 +1948,19 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   null, 0 funzioni, gettone cancellato); dopo: 972 lezioni, 2916 traduzioni, 972 righe di curriculum, 485 lesson_meta. Browser (versione web
   ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande; schermata guardata (il circuito misto con
   R₂, R₃ e I₂ nel testo).
+- Parte 9, lezioni 16–18 (1 gennaio 2027): `npm run test:math` 1352/1352 (4 test nuovi che rileggono le figure: amperometro che
+  interrompe un filo e voltmetro con i due fili sui soli nodi disegnati, un solo resistore fra i nodi, letture I = U : ΣR e U₂ = R₂ · I
+  ricalcolate; rettangoli potenza-tempo misurati con la scala letta dalle tacche, energia scritta = area e uguale nei due grafici;
+  pila costante, sinusoide con picco scritto, linea efficace all'altezza picco : √2 e doppia freccia lunga un periodo, 50 Hz nelle
+  parole; anello del FI intorno a fase e neutro, frecce verso l'apparecchio e indietro, differenza scritta in rosso = dispersione nelle
+  parole). Al primo giro due scritte toccavano un contorno (« apparecchio », « 2 kW · 3 h »), corrette. Fogli di prova guardati in it e fr.
+  Costruttore senza problemi (testi italiani 4937, 4735 e 6398 caratteri); 980 prove di `isCorrect` per lezione, 0 errori. Database:
+  tabella provvisoria `fisica_p9d_import` creata al primo tentativo e riempita lezione per lezione (md5 di ogni lezione uguale alla copia
+  locale); nessun doppione; righe vecchie con le stesse impronte prima e dopo (972 lezioni 60a4e917…, 2916 traduzioni 460d944e…, 972
+  righe di curriculum 5e4d3172…, 485 lesson_meta 7706e408…); righe nuove uguali alla tabella provvisoria (ec515f1d…); curriculum
+  `tradotta`, anno 11; tutte le fonti con il titolo; `_pulizia` al primo tentativo (to_regclass null, 0 funzioni, gettone cancellato);
+  dopo: 975 lezioni, 2925 traduzioni, 975 righe di curriculum, 488 lesson_meta. Browser (versione web con la copia locale): 12 pagine su
+  12 giuste, figure e 35 domande in ogni lingua; screenshot della figura della corrente alternata guardato.
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
