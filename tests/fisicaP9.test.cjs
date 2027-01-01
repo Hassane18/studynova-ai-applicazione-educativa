@@ -872,6 +872,51 @@ test('l’interruttore differenziale: l’anello abbraccia fase e neutro; la cor
   }
 });
 
+test('la mappa del ripasso: sei blocchi con le loro lezioni, ogni lezione in un solo blocco, un raggio per blocco', () => {
+  const nome = 'fis-p9-mappa';
+  const { blocchi, centri, largo, alto, centro } = FP.MAPPA_P9;
+  const t = testi(nome);
+  // Le lezioni dei blocchi coprono 1…18, ognuna una volta sola.
+  assert.deepEqual(blocchi.flatMap((b) => b.numeri).sort((a, b) => a - b), Array.from({ length: 18 }, (_, i) => i + 1));
+  // In ogni lingua, i numeri scritti sotto il nome del blocco sono proprio le sue lezioni.
+  const espandi = (s) => {
+    const r = s.match(/(\d+)–(\d+)/);
+    if (r) return Array.from({ length: Number(r[2]) - Number(r[1]) + 1 }, (_, i) => Number(r[1]) + i);
+    return (s.match(/\d+/g) || []).map(Number);
+  };
+  blocchi.forEach((b, i) => {
+    const [x, y] = centri[i];
+    const titolo = t.find((q) => q.chiave === b.chiave);
+    assert.equal(titolo.testo, String(i + 1), `${b.chiave}: numerato ${i + 1}`);
+    assert.ok(vic(titolo.p.x, x) && vic(titolo.p.y, y - 8), `${b.chiave}: nel suo riquadro`);
+    const lez = t.find((q) => q.chiave === b.lezioni);
+    assert.ok(vic(lez.p.x, x) && vic(lez.p.y, y + 10), `${b.lezioni}: sotto il nome`);
+    for (const l of LINGUE) assert.deepEqual(espandi(DICT[l][b.lezioni]), b.numeri, `${b.lezioni} (${l})`);
+    const r = grezze(nome).find((q) => q.t === 'poly' && q.riempi === b.riempi && vic(q.punti[0].x, x - largo / 2) && vic(q.punti[0].y, y - alto / 2));
+    assert.ok(r, `${b.chiave}: il riquadro`);
+    assert.ok(x - largo / 2 >= 2 && x + largo / 2 <= 398, `${b.chiave}: dentro la figura`);
+    // Il nome del blocco ci sta nel riquadro in ogni lingua, con almeno 6 punti d'aria per parte.
+    for (const l of LINGUE) assert.ok(DICT[l][b.chiave].length * 12 * 0.55 <= largo - 12, `${b.chiave} (${l}): troppo lungo`);
+  });
+  // Sei raggi: ognuno parte dal bordo dell'ellisse e arriva al bordo di un riquadro diverso.
+  const raggi = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'tenue');
+  assert.equal(raggi.length, 6);
+  const sullEllisse = (p) => Math.abs(((p.x - centro.x) / centro.rx) ** 2 + ((p.y - centro.y) / centro.ry) ** 2 - 1) <= 0.03;
+  const sulRiquadro = (p, [x, y]) => {
+    const dx = Math.abs(p.x - x) - largo / 2, dy = Math.abs(p.y - y) - alto / 2;
+    return (Math.abs(dx) <= 0.06 && dy <= 0.06) || (Math.abs(dy) <= 0.06 && dx <= 0.06);
+  };
+  const toccati = raggi.map((q) => {
+    assert.ok(sullEllisse(q.da), 'il raggio parte dall’ellisse');
+    const i = centri.findIndex((c) => sulRiquadro(q.a, c));
+    assert.ok(i >= 0, 'il raggio arriva a un riquadro');
+    return i;
+  });
+  assert.deepEqual(toccati.sort(), [0, 1, 2, 3, 4, 5]);
+  assert.ok(t.some((q) => q.chiave === 'fis.p9.mappaCentro' && vic(q.p.x, centro.x) && vic(q.p.y, centro.y)));
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p9.mappaCentro'], l), [9], l);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -882,7 +927,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p9.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p9.'));
-  assert.equal(chiavi.length, 102);
+  assert.equal(chiavi.length, 116);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -923,5 +968,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-alternata', 'fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-differenziale', 'fis-p9-elettroscopio', 'fis-p9-energia', 'fis-p9-filo', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-misto', 'fis-p9-misure', 'fis-p9-ohm', 'fis-p9-parallelo', 'fis-p9-pila-interna', 'fis-p9-resistivita', 'fis-p9-schema', 'fis-p9-serie', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-alternata', 'fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-differenziale', 'fis-p9-elettroscopio', 'fis-p9-energia', 'fis-p9-filo', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-mappa', 'fis-p9-misto', 'fis-p9-misure', 'fis-p9-ohm', 'fis-p9-parallelo', 'fis-p9-pila-interna', 'fis-p9-resistivita', 'fis-p9-schema', 'fis-p9-serie', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
 });
