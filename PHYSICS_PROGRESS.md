@@ -17,12 +17,12 @@ così una sessione nuova riparte esattamente da qui.
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 9 – Elettricità | 18 | 19 di 19 (argomenti 1–18 e ripasso) | 665 | 25 | it fr de en | completata |
-| 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
+| 10 – Magnetismo ed elettromagnetismo | 13 | 4 di 14 (argomenti 1–4) | 140 | 8 | it fr de en | in corso |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
 **Prossimo punto da sviluppare:** la parte 10 « Magnetismo ed elettromagnetismo » (13 argomenti, posizioni 1001–1013, ripasso 1090).
-Il suo elenco di 13 argomenti è stato approvato dall'utente l'1.1.2027 ed è scritto più sotto. Blocco A (1001–1004): otto figure nel file nuovo `figureFisicaP10.ts` e 41 parole `fis.p10.*` (nel repository), quattro lezioni scritte e controllate nella copia di lavoro (3920 prove delle risposte, 16 pagine nel browser); il caricamento nel database aspetta la conferma dell'utente alla migrazione `fisica_p10a_import_temporaneo`, scaduta la prima volta senza risposta. La parte 9 è completa
+Il suo elenco di 13 argomenti è stato approvato dall'utente l'1.1.2027 ed è scritto più sotto. Blocco A (1001–1004): otto figure nel file nuovo `figureFisicaP10.ts` e 41 parole `fis.p10.*` (nel repository), quattro lezioni (3920 prove delle risposte, 16 pagine nel browser) caricate l'1.1.2027 con `fisica_p10a_import_temporaneo` (scaduta la prima volta senza risposta, riuscita quando l'utente ha chiesto di riprovare) / `_pulizia` (al primo colpo); dopo: 980 lezioni, 2940 traduzioni, 980 righe di curriculum, 493 lesson_meta, md5 delle righe vecchie invariato, testi nuovi uguali alla tabella provvisoria. Prossimo: blocco B (1005–1008). La parte 9 è completa
 (lezioni 901–918 e ripasso 990). La vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese
 e in tedesco: dalla lezione 907 la parte 9 scrive U in tutte le lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
@@ -284,6 +284,10 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 917 | fis-p9-17-potenza-energia-elettrica | Potenza ed energia elettrica: la bolletta della luce | 35 | 35 | fis-p9-energia |
 | 918 | fis-p9-18-corrente-alternata-sicurezza | Corrente continua e alternata: la rete di casa e la sicurezza | 35 | 35 | fis-p9-alternata, fis-p9-differenziale |
 | 990 | fis-p9-90-ripasso | Ripasso e test finale della parte 9 | 35 | 35 | fis-p9-mappa (+ 8 figure delle lezioni) |
+| 1001 | fis-p10-01-magneti-poli | I magneti: poli, forze e materiali magnetici | 35 | 35 | fis-p10-poli, fis-p10-materiali |
+| 1002 | fis-p10-02-magneti-elementari | I magneti elementari: magnetizzare e smagnetizzare | 35 | 35 | fis-p10-domini, fis-p10-spezzato |
+| 1003 | fis-p10-03-campo-magnetico | Il campo magnetico e le linee di campo | 35 | 35 | fis-p10-linee, fis-p10-due-magneti |
+| 1004 | fis-p10-04-campo-terrestre-bussola | Il campo magnetico terrestre e la bussola | 35 | 35 | fis-p10-terra, fis-p10-declinazione |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
