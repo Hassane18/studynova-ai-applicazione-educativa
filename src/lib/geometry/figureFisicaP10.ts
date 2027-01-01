@@ -689,3 +689,322 @@ function fili(punti: [number, number][]): Prim {
   prims.push(scritta(200, 236, '', { chiave: 'fis.p10.commutatoreNota', corpo: 11, peso: 'normale' }));
   registra('fis-p10-motore', fig(400, 250, prims, 'fis.p10.motoreDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 9–13 (posizioni 1009–1013)
+// ---------------------------------------------------------------------------
+// Fonti: Wikipedia (English) « Electromagnetic induction » (Faraday 1831: correnti brevi quando una sbarra magnetica entra o esce
+// da una bobina), « Lenz's law » (la corrente indotta si oppone alla variazione che la produce), « Induction cooking » (bobina di
+// rame con corrente alternata a circa 25–50 kHz sotto la vetroceramica; correnti parassite nel fondo di una pentola di ferro o di
+// certi acciai inossidabili), « Electric generator » (una spira che gira in un campo dà una corrente che cambia verso a ogni mezzo
+// giro), « Transformer » (rapporto delle tensioni = rapporto delle spire), Swissgrid « Netzebenen » (livelli 1, 3, 5, 7: 380/220 kV,
+// 36–150 kV, 1–36 kV, sotto 1 kV fino a 400/230 V; livelli 2, 4, 6 di trasformazione), « Electromagnetic spectrum » (dalle onde
+// radio ai raggi gamma; luce visibile fra 380 e 760 nm), « Microwave oven » (2,45 GHz, circa 12,2 cm), « X-ray » (da 10 nm a 10 pm).
+
+// Il campo di fili lunghi perpendicolari al foglio, nel riferimento del disegno (y in basso): s = +1 per la corrente verso chi
+// guarda, −1 per quella che si allontana.
+export function campoFili(fili: { c: Punto; s: number }[], p: Punto): Punto {
+  let x = 0, y = 0;
+  for (const f of fili) {
+    const dx = p.x - f.c.x, dy = p.y - f.c.y, r2 = dx * dx + dy * dy;
+    x += (f.s * dy) / r2; y -= (f.s * dx) / r2;
+  }
+  return P(x, y);
+}
+// Una linea del campo di più fili, seguita a piccoli passi finché si richiude sul punto di partenza.
+export function lineaFili(fili: { c: Punto; s: number }[], inizio: Punto, passo: number, maxPassi = 4000): Punto[] {
+  const dir = (p: Punto) => { const b = campoFili(fili, p); const l = Math.hypot(b.x, b.y) || 1; return P(b.x / l, b.y / l); };
+  const out: Punto[] = [inizio];
+  let p = inizio;
+  for (let i = 0; i < maxPassi; i++) {
+    const d1v = dir(p);
+    const m = P(p.x + (d1v.x * passo) / 2, p.y + (d1v.y * passo) / 2);
+    const d2 = dir(m);
+    p = P(p.x + d2.x * passo, p.y + d2.y * passo);
+    out.push(p);
+    if (i > 30 && Math.hypot(p.x - inizio.x, p.y - inizio.y) < passo * 1.5) { out.push(inizio); break; }
+  }
+  return out;
+}
+
+// I pezzi di una linea che stanno fuori dalle scatole, ognuno con i suoi punti di bordo calcolati esattamente.
+export function pezziFuori(punti: Punto[], scatole: Riquadro[]): Punto[][] {
+  const dentro = (p: Punto) => scatole.some((s) => p.x >= s.x0 && p.x <= s.x1 && p.y >= s.y0 && p.y <= s.y1);
+  const bordo = (a: Punto, b: Punto): Punto => {
+    let lo = a, hi = b;
+    for (let k = 0; k < 30; k++) { const m = P((lo.x + hi.x) / 2, (lo.y + hi.y) / 2); if (dentro(m)) hi = m; else lo = m; }
+    return lo;
+  };
+  const out: Punto[][] = [];
+  let pezzo: Punto[] = [];
+  punti.forEach((p, i) => {
+    if (!dentro(p)) {
+      if (pezzo.length === 0 && i > 0) pezzo.push(bordo(p, punti[i - 1]));
+      pezzo.push(p);
+    } else if (pezzo.length) {
+      pezzo.push(bordo(punti[i - 1], p));
+      out.push(pezzo);
+      pezzo = [];
+    }
+  });
+  if (pezzo.length) out.push(pezzo);
+  return out.filter((q) => q.length > 3);
+}
+
+export const DATI_P10C = {
+  induzione: {
+    colonne: [70, 200, 330], moto: [1, 0, -1] as const, galv: { y: 62, r: 26, deviazione: 40, ago: 30 },
+    bobina: { y0: 100, y1: 158, largo: 44, spire: 6 }, magnete: { y: 200, lungo: 64, alto: 22 },
+  },
+  lenz: {
+    pannelli: [{ yc: 70, moto: 1 }, { yc: 180, moto: -1 }] as const,
+    magnete: { x: 72, lungo: 90, alto: 24 }, bobina: { x0: 232, x1: 342, spire: 4, mezzo: 22, rFilo: 8 },
+  },
+  fornello: {
+    pentola: [100, 56, 300, 110] as [number, number, number, number], fondo: [100, 110, 300, 128] as [number, number, number, number],
+    vetro: [50, 134, 350, 144] as [number, number, number, number],
+    bobina: { y: 164, sinistra: [132, 152, 172], destra: [228, 248, 268], rFilo: 7 },
+    parassite: { y: 119, sinistra: [152, 172], destra: [228, 248], rFilo: 6 },
+    partenze: [180, 183, 185], passo: 1.5,
+  },
+  generatore: {
+    nord: [8, 24, 32, 84] as [number, number, number, number], sud: [368, 24, 392, 84] as [number, number, number, number],
+    angoli: [0, 90, 180, 270, 360], yMini: 54, rMini: 16, x0: 50, x1: 350, y0: 184, ampiezza: 44, linee: [32, 76],
+  },
+  trasformatore: {
+    nucleo: { x0: 120, y0: 40, x1: 280, y1: 190, spessore: 40 }, N1: 12, N2: 3, U1: 24, U2: 6,
+    primario: { y0: 52, y1: 178 }, secondario: [85, 115, 145], generatore: P(50, 115), lampada: P(350, 115),
+  },
+  rete: {
+    livelli: [{ n: 1, tensione: '380 / 220 kV', h: 150 }, { n: 3, tensione: '36–150 kV', h: 108 }, { n: 5, tensione: '1–36 kV', h: 68 }, { n: 7, tensione: '400 / 230 V', h: 30 }],
+    trasformatori: [2, 4, 6], x0: 34, largo: 56, spazio: 36, base: 200,
+  },
+  spettro: {
+    x0: 20, perDecade: 24, lMax: 3, barra: [96, 116] as [number, number], visibile: [760e-9, 380e-9] as [number, number], forno: 0.122,
+    nomi: [
+      { chiave: 'fis.p10.radio', l: 10 ** 1.5, riga: 86, ancora: 'mezzo' }, { chiave: 'fis.p10.microonde', l: 1e-2, riga: 86, ancora: 'mezzo' },
+      { chiave: 'fis.p10.infrarosso', l: 10 ** -4.6, riga: 52, ancora: 'mezzo' }, { chiave: 'fis.p10.visibile', l: 5.4e-7, riga: 34, ancora: 'mezzo' },
+      { chiave: 'fis.p10.ultravioletto', l: 10 ** -7.4, riga: 70, ancora: 'inizio' }, { chiave: 'fis.p10.raggiX', l: 10 ** -9.5, riga: 86, ancora: 'mezzo' },
+      { chiave: 'fis.p10.gamma', l: 10 ** -11.75, riga: 52, ancora: 'fine' },
+    ] as { chiave: string; l: number; riga: number; ancora: 'mezzo' | 'inizio' | 'fine' }[],
+    tacche: [{ e: 3, t: '1 km' }, { e: 0, t: '1 m' }, { e: -3, t: '1 mm' }, { e: -6, t: '1 μm' }, { e: -9, t: '1 nm' }, { e: -12, t: '1 pm' }],
+  },
+};
+export const xSpettro = (l: number) => DATI_P10C.spettro.x0 + (DATI_P10C.spettro.lMax - Math.log10(l)) * DATI_P10C.spettro.perDecade;
+
+// Lezione 9 — l'induzione: un magnete che entra in una bobina fa deviare l'ago del galvanometro da una parte, fermo lo lascia a zero,
+// uscendo lo fa deviare dall'altra.
+{
+  const D = DATI_P10C.induzione;
+  const prims: Prim[] = [];
+  const titoli = ['fis.p10.entra', 'fis.p10.fermo', 'fis.p10.esce'];
+  D.colonne.forEach((x, k) => {
+    const g = D.galv;
+    prims.push(scritta(x, 16, '', { chiave: titoli[k], corpo: 11 }));
+    prims.push(cerchio(P(x, g.y), g.r, undefined, 'base', 1.6));
+    prims.push({ t: 'path', d: arcoPath(P(x, g.y + 12), 20, 90 - 52, 90 + 52), bordo: 'tenue', spessore: 1.2 });
+    prims.push(segmento(P(x, g.y + 12 - 20), P(x, g.y + 12 - 25), 'tenue', 1.2));
+    const a = D.moto[k] * D.galv.deviazione * GR;
+    const perno = P(x, g.y + 12);
+    prims.push(segmento(perno, P(perno.x + g.ago * 0.8 * Math.sin(a), perno.y - g.ago * 0.8 * Math.cos(a)), 'rosso', 2));
+    prims.push(cerchio(perno, 2.5, 'base', 'base', 1));
+    // I fili: dal galvanometro alle due estremità della bobina.
+    const b = D.bobina;
+    prims.push(fili([[x - 10, g.y + g.r - 2], [x - b.largo / 2, b.y0]]));
+    prims.push(fili([[x + 10, g.y + g.r - 2], [x + b.largo / 2 + 12, b.y0 - 10], [x + b.largo / 2 + 12, b.y1 - 6], [x + b.largo / 2, b.y1 - 6]]));
+    const passo = (b.y1 - b.y0) / (b.spire - 1);
+    for (let i = 0; i < b.spire; i++) {
+      const y = b.y0 + passo * i;
+      prims.push(segmento(P(x - b.largo / 2, y), P(x + b.largo / 2, y - 6), 'ocra', 2.2));
+    }
+    const yM = D.magnete.y;
+    prims.push(...magnete(P(x, yM), D.magnete.lungo, D.magnete.alto, -90, 11));
+    if (D.moto[k] !== 0) {
+      const y1 = yM + 20, y2 = yM - 20;
+      prims.push(D.moto[k] > 0 ? freccia(P(x - 30, y1), P(x - 30, y2), 'blu', 2.2) : freccia(P(x - 30, y2), P(x - 30, y1), 'blu', 2.2));
+    }
+  });
+  prims.push(scritta(200, 254, '', { chiave: 'fis.p10.galvanometroNota', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-induzione', fig(400, 266, prims, 'fis.p10.induzioneDid'));
+}
+
+// Lezione 10 — la legge di Lenz: la bobina chiusa si oppone al moto del magnete; se il nord si avvicina, sulla faccia vicina
+// nasce un nord che lo respinge; se si allontana, nasce un sud che lo trattiene.
+{
+  const D = DATI_P10C.lenz;
+  const prims: Prim[] = [];
+  D.pannelli.forEach((pan, k) => {
+    const yc = pan.yc;
+    const m = D.magnete, b = D.bobina;
+    prims.push(scritta(200, yc - 50, '', { chiave: k === 0 ? 'fis.p10.siAvvicina' : 'fis.p10.siAllontana', corpo: 11 }));
+    prims.push(...magnete(P(m.x, yc), m.lungo, m.alto, 0, 13));
+    const xa = m.x - 30, xb = m.x + 30;
+    prims.push(pan.moto > 0 ? freccia(P(xa, yc - 28), P(xb, yc - 28), 'blu', 2.2) : freccia(P(xb, yc - 28), P(xa, yc - 28), 'blu', 2.2));
+    prims.push(scritta(xb + 12, yc - 28, 'v', { corpo: 13, tinta: 'blu' }));
+    prims.push(pan.moto > 0 ? freccia(P(xb, yc + 28), P(xa, yc + 28), 'verde', 2.2) : freccia(P(xa, yc + 28), P(xb, yc + 28), 'verde', 2.2));
+    prims.push(scritta(xb + 12, yc + 28, 'F', { corpo: 13, tinta: 'verde' }));
+    // La bobina in sezione: la corrente indotta fa un campo che si oppone alla variazione.
+    const passo = (b.x1 - b.x0) / b.spire;
+    const sopra = pan.moto > 0 ? 'dentro' : 'fuori';
+    const sotto = pan.moto > 0 ? 'fuori' : 'dentro';
+    for (let i = 0; i < b.spire; i++) {
+      const x = b.x0 + passo * (i + 0.5);
+      prims.push(...filoSezione(P(x, yc - b.mezzo), b.rFilo, sopra), ...filoSezione(P(x, yc + b.mezzo), b.rFilo, sotto));
+    }
+    const nordSinistra = pan.moto > 0;
+    prims.push(scritta(b.x0 - 14, yc, nordSinistra ? 'N' : 'S', { corpo: 15, tinta: nordSinistra ? 'rosso' : 'blu' }));
+    prims.push(scritta(b.x1 + 14, yc, nordSinistra ? 'S' : 'N', { corpo: 15, tinta: nordSinistra ? 'blu' : 'rosso' }));
+  });
+  registra('fis-p10-lenz', fig(400, 228, prims, 'fis.p10.lenzDid'));
+}
+
+// Lezione 10 — il fornello a induzione: la bobina sotto la vetroceramica, con la corrente alternata, fa un campo che attraversa il
+// fondo della pentola e vi induce correnti parassite, che la scaldano.
+{
+  const D = DATI_P10C.fornello;
+  const prims: Prim[] = [];
+  const b = D.bobina;
+  const filiB = [...b.sinistra.map((x) => ({ c: P(x, b.y), s: 1 })), ...b.destra.map((x) => ({ c: P(x, b.y), s: -1 }))];
+  const scatolaPentola: Riquadro = { x0: D.pentola[0], y0: D.pentola[1], x1: D.pentola[2], y1: D.pentola[3] };
+  prims.push(rettangolo(D.vetro[0], D.vetro[1], D.vetro[2], D.vetro[3], 'pieno', 'base', 1.2));
+  prims.push({ t: 'poly', punti: [P(D.pentola[0], D.pentola[1]), P(D.pentola[0], D.pentola[3]), P(D.pentola[2], D.pentola[3]), P(D.pentola[2], D.pentola[1])], bordo: 'base', spessore: 2.4, chiusa: false });
+  prims.push(rettangolo(D.fondo[0], D.fondo[1], D.fondo[2], D.fondo[3], 'grigio', 'base', 1.2));
+  // Le linee del campo passano sopra il vetro e dentro il fondo: si fermano solo dove comincia l'interno della pentola.
+  for (const x0 of D.partenze) for (const lato of [1, -1]) {
+    const inizio = P(200 + (x0 - 200) * lato, b.y);
+    for (const pezzo of pezziFuori(lineaFili(filiB, inizio, D.passo), [scatolaPentola])) prims.push(...lineaConFreccia(pezzo, 'arancio', 6));
+  }
+  prims.push(segmento(P(D.pentola[2], D.pentola[1] + 10), P(D.pentola[2] + 60, D.pentola[1] + 4), 'base', 4));
+  for (const f of filiB) prims.push(...filoSezione(f.c, b.rFilo, f.s > 0 ? 'fuori' : 'dentro'));
+  const q = D.parassite;
+  for (const x of q.sinistra) prims.push(...filoSezione(P(x, q.y), q.rFilo, 'dentro'));
+  for (const x of q.destra) prims.push(...filoSezione(P(x, q.y), q.rFilo, 'fuori'));
+  prims.push(scritta(200, 96, '', { chiave: 'fis.p10.parassite', corpo: 10 }));
+  prims.push(scritta(200, 40, '', { chiave: 'fis.p10.pentola', corpo: 11 }));
+  prims.push(segmento(P(D.vetro[0] - 10, (D.vetro[1] + D.vetro[3]) / 2), P(D.vetro[0] - 10, 238), 'tenue', 1));
+  prims.push(segmento(P(D.vetro[0] - 10, (D.vetro[1] + D.vetro[3]) / 2), P(D.vetro[0], (D.vetro[1] + D.vetro[3]) / 2), 'tenue', 1));
+  prims.push(scritta(D.vetro[0] - 20, 248, '', { chiave: 'fis.p10.vetroceramica', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(200, 270, '', { chiave: 'fis.p10.bobinaAlternata', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-fornello', fig(400, 282, prims, 'fis.p10.fornelloDid'));
+}
+
+// Lezione 11 — il generatore: una spira che gira fra il nord e il sud; la tensione è zero quando la spira è perpendicolare al campo
+// (0°, 180°, 360°) e massima quando è parallela (90°, 270°), con versi opposti: una tensione alternata, U = U max · sin θ.
+{
+  const D = DATI_P10C.generatore;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(D.nord[0], D.nord[1], D.nord[2], D.nord[3], 'pienoRosso', 'base', 1.4));
+  prims.push(rettangolo(D.sud[0], D.sud[1], D.sud[2], D.sud[3], 'pieno', 'base', 1.4));
+  prims.push(scritta((D.nord[0] + D.nord[2]) / 2, (D.nord[1] + D.nord[3]) / 2, 'N', { corpo: 13, tinta: 'rosso' }));
+  prims.push(scritta((D.sud[0] + D.sud[2]) / 2, (D.sud[1] + D.sud[3]) / 2, 'S', { corpo: 13, tinta: 'blu' }));
+  const xTheta = (t: number) => D.x0 + ((D.x1 - D.x0) * t) / 360;
+  for (const y of D.linee) {
+    prims.push({ t: 'poly', punti: [P(D.nord[2], y), P(D.sud[0], y)], bordo: 'arancio', spessore: 1.2, chiusa: false, tratteggio: true });
+    prims.push(freccia(P(xTheta(135) - 6, y), P(xTheta(135) + 6, y), 'arancio', 1.4));
+  }
+  for (const t of D.angoli) {
+    const c = P(xTheta(t), D.yMini);
+    const d = P(-Math.sin(t * GR), -Math.cos(t * GR)); // a 0° la spira è verticale; gira in senso antiorario
+    prims.push(cerchio(c, D.rMini, undefined, 'tenue', 1));
+    prims.push(segmento(P(c.x - d.x * D.rMini, c.y - d.y * D.rMini), P(c.x + d.x * D.rMini, c.y + d.y * D.rMini), 'ocra', 2.4));
+    prims.push(cerchio(P(c.x + d.x * D.rMini, c.y + d.y * D.rMini), 3.5, 'rosso', 'base', 1));
+    prims.push(segmento(P(c.x, D.yMini + D.rMini + 4), P(c.x, D.y0 + D.ampiezza + 4), 'tenue', 1, true));
+    prims.push(scritta(c.x, D.y0 + D.ampiezza + 18, `${t}°`, { corpo: 11, peso: 'normale' }));
+  }
+  // Gli assi e la curva della tensione.
+  prims.push(freccia(P(D.x0, D.y0), P(D.x1 + 24, D.y0), 'base', 1.4));
+  prims.push(freccia(P(D.x0 - 20, D.y0 + D.ampiezza + 6), P(D.x0 - 20, D.y0 - D.ampiezza - 14), 'base', 1.4));
+  prims.push(scritta(D.x1 + 28, D.y0 - 10, 'θ', { corpo: 13 }));
+  prims.push(scritta(D.x0 - 32, D.y0 - D.ampiezza - 10, 'U', { corpo: 13 }));
+  const curva: Punto[] = [];
+  for (let t = 0; t <= 360; t += 5) curva.push(P(d1(xTheta(t)), d1(D.y0 - D.ampiezza * Math.sin(t * GR))));
+  prims.push({ t: 'poly', punti: curva, bordo: 'blu', spessore: 2.2, chiusa: false });
+  prims.push(scritta(200, 266, '', { chiave: 'fis.p10.alternataNota', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-generatore', fig(400, 278, prims, 'fis.p10.generatoreDid'));
+}
+
+// Lezione 12 — il trasformatore: 12 spire al primario, 3 al secondario sullo stesso nucleo di ferro; 24 V diventano 6 V.
+{
+  const D = DATI_P10C.trasformatore;
+  const prims: Prim[] = [];
+  const n = D.nucleo, s = n.spessore;
+  prims.push(rettangolo(n.x0, n.y0, n.x0 + s, n.y1, 'grigio', 'base', 1.2));
+  prims.push(rettangolo(n.x1 - s, n.y0, n.x1, n.y1, 'grigio', 'base', 1.2));
+  prims.push(rettangolo(n.x0 + s, n.y0, n.x1 - s, n.y0 + s, 'grigio', 'base', 1.2));
+  prims.push(rettangolo(n.x0 + s, n.y1 - s, n.x1 - s, n.y1, 'grigio', 'base', 1.2));
+  const passo1 = (D.primario.y1 - D.primario.y0) / (D.N1 - 1);
+  for (let i = 0; i < D.N1; i++) {
+    const y = D.primario.y0 + passo1 * i;
+    prims.push(segmento(P(n.x0 - 6, y + 4), P(n.x0 + s + 6, y - 4), 'rosso', 2));
+  }
+  for (const y of D.secondario) prims.push(segmento(P(n.x1 - s - 6, y + 4), P(n.x1 + 6, y - 4), 'blu', 2));
+  const g = D.generatore;
+  prims.push(cerchio(g, 16, undefined, 'base', 1.6));
+  prims.push({ t: 'path', d: `M${g.x - 9} ${g.y}C${g.x - 6} ${g.y - 9} ${g.x - 2} ${g.y - 9} ${g.x} ${g.y}C${g.x + 2} ${g.y + 9} ${g.x + 6} ${g.y + 9} ${g.x + 9} ${g.y}`, bordo: 'base', spessore: 1.6 });
+  const yA = D.primario.y0 + 4, yB = D.primario.y1 + 4;
+  prims.push(fili([[g.x, g.y - 16], [g.x, yA], [n.x0 - 6, yA]]));
+  prims.push(fili([[g.x, g.y + 16], [g.x, yB], [n.x0 - 6, yB]]));
+  const L = D.lampada;
+  const yC = D.secondario[0] - 4, yD = D.secondario[D.secondario.length - 1] - 4;
+  prims.push(fili([[n.x1 + 6, yC], [L.x, yC], [L.x, L.y - 13]]));
+  prims.push(fili([[n.x1 + 6, yD], [L.x, yD], [L.x, L.y + 13]]));
+  prims.push(...lampadina(L, 13, true));
+  prims.push(scritta(g.x, 30, `U₁ = ${D.U1} V`, { corpo: 11 }));
+  prims.push(scritta(L.x, 30, `U₂ = ${D.U2} V`, { corpo: 11 }));
+  prims.push(scritta(n.x0 + s / 2, 24, `N₁ = ${D.N1}`, { corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(n.x1 - s / 2, 24, `N₂ = ${D.N2}`, { corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(n.x0 + s / 2, n.y1 + 16, '', { chiave: 'fis.p10.primario', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(n.x1 - s / 2, n.y1 + 16, '', { chiave: 'fis.p10.secondario', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(200, n.y1 + 34, '', { chiave: 'fis.p10.nucleoFerro', corpo: 10, peso: 'normale' }));
+  registra('fis-p10-trasformatore', fig(400, 236, prims, 'fis.p10.trasformatoreDid'));
+}
+
+// Lezione 12 — i livelli della rete svizzera (Swissgrid): la tensione scende a gradini, un trasformatore per ogni gradino.
+{
+  const D = DATI_P10C.rete;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 18, '', { chiave: 'fis.p10.reteTitolo', corpo: 11 }));
+  D.livelli.forEach((l, i) => {
+    const x = D.x0 + i * (D.largo + D.spazio);
+    prims.push(rettangolo(x, D.base - l.h, x + D.largo, D.base, 'pieno', 'base', 1.4));
+    prims.push(scritta(x + D.largo / 2, D.base - l.h - 10, l.tensione, { corpo: 10 }));
+    prims.push(scritta(x + D.largo / 2, D.base + 14, `${l.n}`, { corpo: 11 }));
+    if (i < D.trasformatori.length) {
+      const xt = x + D.largo + D.spazio / 2, yt = D.base - 12;
+      prims.push(cerchio(P(xt - 5, yt), 8, undefined, 'viola', 1.6), cerchio(P(xt + 5, yt), 8, undefined, 'viola', 1.6));
+      prims.push(scritta(xt, D.base + 14, `${D.trasformatori[i]}`, { corpo: 11, tinta: 'viola' }));
+    }
+  });
+  prims.push(scritta(200, D.base + 36, '', { chiave: 'fis.p10.livelliNota', corpo: 10, peso: 'normale' }));
+  registra('fis-p10-rete', fig(400, 248, prims, 'fis.p10.reteDid'));
+}
+
+// Lezione 13 — lo spettro elettromagnetico su una scala logaritmica delle lunghezze d'onda, da 1 km a 1 pm.
+{
+  const D = DATI_P10C.spettro;
+  const prims: Prim[] = [];
+  const [y0, y1] = D.barra;
+  prims.push(rettangolo(D.x0, y0, xSpettro(10 ** (D.lMax - 15)), y1, 'pieno', 'base', 1.2));
+  const xv0 = xSpettro(D.visibile[0]), xv1 = xSpettro(D.visibile[1]);
+  const colori: Tinta[] = ['rosso', 'arancio', 'giallo', 'verde', 'celeste', 'blu', 'viola'];
+  const w = (xv1 - xv0) / colori.length;
+  colori.forEach((c, i) => prims.push({ t: 'poly', punti: [P(d1(xv0 + i * w), y0), P(d1(xv0 + (i + 1) * w), y0), P(d1(xv0 + (i + 1) * w), y1), P(d1(xv0 + i * w), y1)], riempi: c, chiusa: true }));
+  for (const t of D.tacche) {
+    const x = xSpettro(10 ** t.e);
+    prims.push(segmento(P(x, y1), P(x, y1 + 6), 'base', 1.2));
+    prims.push(scritta(x, y1 + 16, t.t, { corpo: 10, peso: 'normale' }));
+  }
+  for (const nm of D.nomi) {
+    const x = xSpettro(nm.l);
+    const xs = nm.ancora === 'inizio' ? x - 12 : nm.ancora === 'fine' ? 380 : x;
+    prims.push(scritta(xs, nm.riga, '', { chiave: nm.chiave, corpo: 10, ancora: nm.ancora }));
+    prims.push(segmento(P(x, nm.riga + 7), P(x, y0 - 2), 'tenue', 1));
+  }
+  const xf = xSpettro(D.forno);
+  prims.push({ t: 'poly', punti: [P(d1(xf), y1 + 24), P(d1(xf - 5), y1 + 32), P(d1(xf + 5), y1 + 32)], riempi: 'rosso', chiusa: true });
+  prims.push(scritta(xf, y1 + 44, '', { chiave: 'fis.p10.forno', corpo: 10, peso: 'normale' }));
+  prims.push(freccia(P(60, 192), P(340, 192), 'viola', 1.6));
+  prims.push(scritta(200, 206, '', { chiave: 'fis.p10.energiaCresce', corpo: 10, peso: 'normale', tinta: 'viola' }));
+  prims.push(scritta(200, 14, '', { chiave: 'fis.p10.lunghezzaOnda', corpo: 11 }));
+  registra('fis-p10-spettro', fig(400, 220, prims, 'fis.p10.spettroDid'));
+}
