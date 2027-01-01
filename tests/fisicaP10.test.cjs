@@ -280,13 +280,250 @@ test('la declinazione: la linea verde del nord della carta è verticale; l’ago
   assert.ok(Dc.disegnato > Dc.vero && testi(nome).some((q) => q.chiave === 'fis.p10.ingrandito'));
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 5–8: le regole fisiche ricalcolate qui, in coordinate matematiche (y verso l'alto, z verso chi guarda)
+// ---------------------------------------------------------------------------
+const DB = FP.DATI_P10B;
+// Da SVG (y in basso) a vettore matematico, e ritorno.
+const mat = (v) => ({ x: v.x, y: -v.y, z: 0 });
+const svg = (v) => ({ x: v.x, y: -v.y });
+const vettore = (f) => ({ x: f.a.x - f.da.x, y: f.a.y - f.da.y });
+const perVett = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+const ENTRA = { x: 0, y: 0, z: -1 };
+// Le sezioni dei fili visti di punta: un cerchio ocra chiaro; con il punto (corrente verso chi guarda, +1) o con la croce (−1).
+function sezioni(nome) {
+  const pp = grezze(nome);
+  return pp.filter((q) => q.t === 'cerchio' && q.riempi === 'pienoOcra' && q.bordo === 'base' && q.r > 5 && q.r < 12).map((q) => {
+    const punto = pp.some((k) => k.t === 'cerchio' && k.r < 3 && vic(k.c.x, q.c.x, 0.11) && vic(k.c.y, q.c.y, 0.11));
+    const croce = pp.filter((k) => k.t === 'linea' && vic((k.da.x + k.a.x) / 2, q.c.x, 0.11) && vic((k.da.y + k.a.y) / 2, q.c.y, 0.11)).length === 2;
+    assert.ok(punto !== croce, `${nome}: la sezione in (${q.c.x}; ${q.c.y}) ha il punto o la croce`);
+    return { c: q.c, s: punto ? 1 : -1 };
+  });
+}
+// Il campo di fili lunghi e diritti perpendicolari al foglio: B ∝ s · ẑ × r : r², sommato (legge di Biot e Savart nel piano).
+function campoFili(fili, p) {
+  let x = 0, y = 0;
+  for (const f of fili) {
+    const r = mat({ x: p.x - f.c.x, y: p.y - f.c.y }), r2 = r.x * r.x + r.y * r.y;
+    const b = perVett({ x: 0, y: 0, z: f.s }, r);
+    x += b.x / r2; y += b.y / r2;
+  }
+  return svg({ x, y });
+}
+
+test('Ørsted: senza corrente l’ago punta a nord lungo il filo; con la corrente verso nord in un filo sopra l’ago, il campo del filo sotto di sé va a ovest e l’ago gira a ovest di atan(2,75) ≈ 70°', () => {
+  const pp = grezze('fis-p10-oersted');
+  const D = DB.oersted;
+  const idxFilo = [];
+  D.bussole.forEach((c, k) => {
+    const rosso = pp.find((q) => q.t === 'poly' && q.riempi === 'rosso' && Math.hypot(centro(q).x - c.x, centro(q).y - c.y) < D.r);
+    const idxAgo = pp.indexOf(rosso);
+    const dir = { x: centro(rosso).x - c.x, y: centro(rosso).y - c.y };
+    let atteso = { x: 0, y: -1 }; // il nord della carta è in alto
+    if (k === 1) {
+      // La corrente va verso nord (freccia rossa) e il filo sta sopra l'ago: il punto dell'ago è sotto il filo (verso −z).
+      const I = vettore(frecce('fis-p10-oersted', 'rosso')[0]);
+      assert.ok(I.y < 0 && vic(I.x, 0), 'la corrente va verso nord');
+      const bFilo = svg(perVett(mat(I), ENTRA)); // I × r̂, con r̂ dal filo all'ago = −ẑ
+      assert.ok(bFilo.x < 0 && vic(bFilo.y, 0), 'sotto il filo il campo va verso ovest');
+      const l = Math.hypot(bFilo.x, bFilo.y);
+      atteso = { x: (D.rapporto * bFilo.x) / l, y: -1 };
+    }
+    assert.ok(fraAngoli(dir, atteso) < 1, `bussola ${k + 1}: ago storto di ${fraAngoli(dir, atteso).toFixed(2)}°`);
+    const filo = pp.findIndex((q) => q.t === 'linea' && q.tinta === 'ocra' && vic(q.da.x, c.x) && vic(q.a.x, c.x) && q.da.y < c.y - D.r && q.a.y > c.y + D.r);
+    assert.ok(filo > idxAgo, `bussola ${k + 1}: il filo è disegnato sopra l’ago`);
+    idxFilo.push(filo);
+  });
+  const dev = fraAngoli({ x: -D.rapporto, y: -1 }, { x: 0, y: -1 });
+  assert.ok(vic(dev, (Math.atan(D.rapporto) * 180) / Math.PI, 1e-9) && dev > 69 && dev < 71);
+  assert.equal(testi('fis-p10-oersted').filter((q) => q.testo === 'N').length, 2);
+});
+
+test('il filo diritto: cerchi con il filo al centro, sempre più distanziati; con la corrente verso di te girano in senso antiorario, lontano da te in senso orario (regola della mano destra ricalcolata)', () => {
+  const D = DB.filo;
+  const sez = sezioni('fis-p10-filo');
+  assert.equal(sez.length, 2);
+  for (const s of sez) {
+    const cerchi = grezze('fis-p10-filo').filter((q) => q.t === 'cerchio' && q.bordo === 'arancio' && vic(q.c.x, s.c.x) && vic(q.c.y, s.c.y)).map((q) => q.r).sort((a, b) => a - b);
+    assert.equal(cerchi.length, D.raggi.length);
+    for (let i = 2; i < cerchi.length; i++) assert.ok(cerchi[i] - cerchi[i - 1] > cerchi[i - 1] - cerchi[i - 2], 'gli spazi crescono');
+    const ff = frecce('fis-p10-filo', 'arancio').filter((f) => Math.abs(f.da.x - s.c.x) < 100);
+    assert.equal(ff.length, 2 * cerchi.length);
+    for (const f of ff) {
+      const m = { x: (f.da.x + f.a.x) / 2, y: (f.da.y + f.a.y) / 2 };
+      const b = campoFili([s], m);
+      assert.ok(fraAngoli(vettore(f), b) < 2, `freccia in (${m.x.toFixed(1)}; ${m.y.toFixed(1)}) storta di ${fraAngoli(vettore(f), b).toFixed(1)}°`);
+      // Antiorario sullo schermo: ẑ · (r × v) > 0 in coordinate matematiche.
+      const giro = perVett(mat({ x: m.x - s.c.x, y: m.y - s.c.y }), mat(vettore(f))).z;
+      assert.equal(Math.sign(giro), s.s, s.s > 0 ? 'verso di te: antiorario' : 'lontano da te: orario');
+    }
+  }
+});
+
+test('la bobina: sopra la corrente esce dal foglio, sotto entra; il campo dei fili, sommato qui, dentro la bobina va verso destra, dove c’è la N; fuori le linee vanno dal nord al sud, tangenti al campo di due poli', () => {
+  const D = DB.bobina;
+  const sez = sezioni('fis-p10-bobina');
+  assert.equal(sez.length, 2 * D.spire);
+  for (const s of sez) assert.equal(s.s, s.c.y < (D.yAlto + D.yBasso) / 2 ? 1 : -1);
+  const cx = (D.x0 + D.x1) / 2, cy = (D.yAlto + D.yBasso) / 2;
+  const b = campoFili(sez, { x: cx, y: cy });
+  assert.ok(b.x > 0 && Math.abs(b.y) < 1e-9 * Math.abs(b.x), 'al centro il campo va verso destra');
+  const n = testi('fis-p10-bobina').find((q) => q.testo === 'N'), sud = testi('fis-p10-bobina').find((q) => q.testo === 'S');
+  assert.ok(n.p.x > D.x1 && sud.p.x < D.x0, 'la N dove escono le linee, a destra');
+  const dentro = frecce('fis-p10-bobina', 'arancio').filter((f) => f.da.y > D.yAlto && f.da.y < D.yBasso);
+  assert.equal(dentro.length, D.dentro.length);
+  for (const f of dentro) assert.ok(fraAngoli(vettore(f), campoFili(sez, f.da)) < 3);
+  // Fuori: la bobina come una sbarra con i poli rientrati di « dentro ».
+  const poli = poliSbarra(cx, cy, D.x1 - D.x0, true, D.poli.dentro);
+  const fuori = grezze('fis-p10-bobina').filter((q) => q.t === 'poly' && q.bordo === 'arancio' && q.chiusa === false && q.punti.every((p) => p.y <= D.yAlto - D.rFilo + 0.6 || p.y >= D.yBasso + D.rFilo - 0.6));
+  assert.equal(fuori.length, D.partenze.length);
+  for (const l of fuori) {
+    const a = l.punti[0], z = l.punti[l.punti.length - 1];
+    assert.ok(a.x > cx && z.x < cx, 'dal lato nord al lato sud');
+    for (let i = 0; i + 1 < l.punti.length; i++) {
+      const p = l.punti[i], q = l.punti[i + 1];
+      if (Math.hypot(q.x - p.x, q.y - p.y) < 1.5) continue;
+      const m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
+      assert.ok(fraAngoli({ x: q.x - p.x, y: q.y - p.y }, B(poli, m)) < 6);
+    }
+  }
+  for (const f of frecce('fis-p10-bobina', 'arancio').filter((f) => !dentro.includes(f))) assert.ok(fraAngoli(vettore(f), B(poli, f.da)) < 6);
+});
+
+test('il relè: nessun filo del circuito di comando tocca un filo del circuito della lampada; la bobina avvolge il nucleo; l’ancora è attirata sul nucleo e i contatti si toccano; interruttore chiuso e lampadina accesa', () => {
+  const D = DB.rele;
+  const pp = grezze('fis-p10-rele');
+  const fili = pp.filter((q) => q.t === 'poly' && q.bordo === 'base' && q.spessore === 2 && q.chiusa === false);
+  assert.equal(fili.length, 6);
+  const tratti = (q) => q.punti.slice(1).map((p, i) => [q.punti[i], p]);
+  const distSeg = (p, [a, b]) => {
+    const dx = b.x - a.x, dy = b.y - a.y, l2 = dx * dx + dy * dy;
+    const t = l2 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / l2)) : 0;
+    return Math.hypot(p.x - a.x - t * dx, p.y - a.y - t * dy);
+  };
+  // Due fili staccati: nessun vertice di uno a meno di 3 unità da un tratto dell'altro, e viceversa.
+  for (let i = 0; i < fili.length; i++) for (let j = i + 1; j < fili.length; j++) {
+    const d = Math.min(...fili[i].punti.flatMap((p) => tratti(fili[j]).map((t) => distSeg(p, t))), ...fili[j].punti.flatMap((p) => tratti(fili[i]).map((t) => distSeg(p, t))));
+    assert.ok(d > 3, `i fili ${i} e ${j} si toccano`);
+  }
+  // I fili che toccano la bobina sono tutti a sinistra della metà; quelli del perno e del contatto fisso tutti a destra.
+  const [x0, y0, x1, y1] = D.nucleo;
+  const finali = fili.map((q) => [q.punti[0], q.punti[q.punti.length - 1]]);
+  const allaBobina = finali.filter((e) => e.some((p) => vic(p.x, x0 - 4) && p.y >= y0 && p.y <= y1));
+  const alPerno = finali.filter((e) => e.some((p) => vic(p.x, D.perno.x) && vic(p.y, D.perno.y)));
+  const alContatto = finali.filter((e) => e.some((p) => vic(p.x, D.fisso.x) && vic(p.y, D.fisso.y + D.rContatto)));
+  assert.equal(allaBobina.length, 2);
+  assert.equal(alPerno.length, 1);
+  assert.equal(alContatto.length, 1);
+  const spire = pp.filter((q) => q.t === 'linea' && q.tinta === 'rosso' && Math.hypot(q.a.x - q.da.x, q.a.y - q.da.y) > 30); // i + delle pile sono corti
+  assert.ok(spire.length >= 4);
+  for (const q of spire) assert.ok(Math.min(q.da.x, q.a.x) < x0 && Math.max(q.da.x, q.a.x) > x1 && q.da.y > y0 && q.da.y < y1, 'ogni spira attraversa il nucleo');
+  const ancora = pp.find((q) => q.t === 'linea' && q.spessore === 4);
+  assert.ok(vic(ancora.da.x, D.perno.x) && vic(ancora.a.x, D.mobile.x));
+  const yAncora = (x) => ancora.da.y + ((x - ancora.da.x) * (ancora.a.y - ancora.da.y)) / (ancora.a.x - ancora.da.x);
+  assert.ok(y0 - yAncora(x1) > 0 && y0 - Math.max(yAncora(x0), yAncora(x1)) < 7, 'l’ancora sta appena sopra il nucleo');
+  assert.ok(Math.hypot(D.fisso.x - D.mobile.x, D.fisso.y - D.mobile.y) <= 2 * D.rContatto + 1.5, 'i contatti si toccano');
+  const leva = pp.find((q) => q.t === 'linea' && q.spessore === 2.4);
+  assert.ok(vic(leva.a.y, leva.da.y), 'interruttore chiuso');
+  assert.ok(pp.some((q) => q.t === 'cerchio' && q.riempi === 'pienoOcra' && vic(q.c.x, D.lampada.lampadina.x)), 'lampadina accesa');
+});
+
+test('la forza di Lorentz: con il campo che entra nel foglio, F = I · ℓ × B spinge il filo in alto e F = q · v × B piega la carica positiva verso il centro della sua traiettoria circolare', () => {
+  const pp = grezze('fis-p10-lorentz');
+  const D = DB.lorentz;
+  const croci = pp.filter((q) => q.t === 'path' && q.bordo === 'tenue');
+  assert.equal(croci.length, 2);
+  for (const q of croci) assert.ok((q.d.match(/M/g) || []).length >= 60, 'tante crocette: un campo uniforme che entra nel foglio');
+  const I = vettore(frecce('fis-p10-lorentz', 'rosso')[0]);
+  const verdi = frecce('fis-p10-lorentz', 'verde');
+  const fFilo = verdi.find((f) => vic(f.da.y, D.filo.y));
+  assert.ok(fraAngoli(vettore(fFilo), svg(perVett(mat(I), ENTRA))) < 1e-6, 'forza sul filo');
+  const q = D.carica;
+  const traiettoria = pp.find((k) => k.t === 'poly' && k.bordo === 'blu' && k.tratteggio);
+  const piu = pp.find((k) => k.t === 'cerchio' && k.riempi === 'pienoRosso');
+  assert.ok(piu && pp.filter((k) => k.t === 'linea' && k.tinta === 'rosso').length === 2, 'la carica è positiva');
+  const v = vettore(frecce('fis-p10-lorentz', 'blu')[0]);
+  const fq = verdi.find((f) => f !== fFilo);
+  assert.ok(fraAngoli(vettore(fq), svg(perVett(mat(v), ENTRA))) < 0.5, 'forza sulla carica');
+  // Il centro della traiettoria, ricavato da tre suoi punti, è nella direzione della forza; la carica sta sulla traiettoria.
+  const [a, m, z] = [traiettoria.punti[0], traiettoria.punti[Math.floor(traiettoria.punti.length / 2)], traiettoria.punti[traiettoria.punti.length - 1]];
+  const d = 2 * (a.x * (m.y - z.y) + m.x * (z.y - a.y) + z.x * (a.y - m.y));
+  const ux = ((a.x ** 2 + a.y ** 2) * (m.y - z.y) + (m.x ** 2 + m.y ** 2) * (z.y - a.y) + (z.x ** 2 + z.y ** 2) * (a.y - m.y)) / d;
+  const uy = ((a.x ** 2 + a.y ** 2) * (z.x - m.x) + (m.x ** 2 + m.y ** 2) * (a.x - z.x) + (z.x ** 2 + z.y ** 2) * (m.x - a.x)) / d;
+  const R = Math.hypot(a.x - ux, a.y - uy);
+  for (const p of traiettoria.punti) assert.ok(Math.abs(Math.hypot(p.x - ux, p.y - uy) - R) < 0.2);
+  assert.ok(Math.abs(Math.hypot(piu.c.x - ux, piu.c.y - uy) - R) < 0.3);
+  assert.ok(fraAngoli(vettore(fq), { x: ux - piu.c.x, y: uy - piu.c.y }) < 0.5, 'la forza punta al centro');
+  assert.ok(Math.abs(fraAngoli(v, { x: ux - piu.c.x, y: uy - piu.c.y }) - 90) < 0.5, 'la velocità è perpendicolare al raggio');
+  assert.ok(vic(R, q.R, 0.2));
+});
+
+test('l’aurora: le linee del campo terrestre sono quelle di un dipolo; le zone verdi stanno a 67° ± 3° di latitudine, a nord e a sud; la particella arriva dal lato del Sole e scende verso la zona nord; la Svizzera, a 46°, ne resta fuori', () => {
+  const D = DB.aurora;
+  const { c, R } = D;
+  const pp = grezze('fis-p10-aurora');
+  const globo = pp.find((q) => q.t === 'cerchio' && q.riempi === 'pienoVerde');
+  assert.ok(vic(globo.c.x, c.x, 0.11) && vic(globo.c.y, c.y, 0.11) && globo.r === R);
+  const lat = (p) => (Math.asin(Math.max(-1, Math.min(1, (c.y - p.y) / Math.hypot(p.x - c.x, p.y - c.y)))) * 180) / Math.PI;
+  const linee = pp.filter((q) => q.t === 'poly' && q.bordo === 'arancio');
+  assert.equal(linee.length, 2 * D.L.length);
+  for (const l of linee) {
+    const Ls = l.punti.map((p) => { const r = Math.hypot(p.x - c.x, p.y - c.y), s = Math.abs(p.x - c.x) / r; return r / (R * s * s); });
+    const L = Ls[Math.floor(Ls.length / 2)];
+    assert.ok(D.L.some((k) => vic(k, L, 0.01)));
+    for (const k of Ls) assert.ok(Math.abs(k - L) * R < 1, 'r = L · R · sin²θ');
+  }
+  const zone = pp.filter((q) => q.t === 'path' && q.bordo === 'verde').map((q) => {
+    const n = q.d.match(/-?\d+(\.\d+)?/g).map(Number);
+    return [{ x: n[0], y: n[1] }, { x: n[n.length - 2], y: n[n.length - 1] }];
+  });
+  assert.equal(zone.length, 4);
+  const centri = zone.map(([a, b]) => (lat(a) + lat(b)) / 2);
+  for (const z of centri) assert.ok(vic(Math.abs(z), D.zona, 0.2));
+  assert.equal(centri.filter((z) => z > 0).length, 2);
+  for (const [a, b] of zone) assert.ok(vic(Math.abs(lat(a) - lat(b)), 6, 0.2), 'una fascia larga 6°');
+  const sole = frecce('fis-p10-aurora', 'ocra');
+  assert.ok(sole.length >= 3 && sole.every((f) => f.a.x > f.da.x && f.a.x < c.x - R), 'il vento solare arriva da sinistra');
+  const spirale = pp.find((q) => q.t === 'poly' && q.bordo === 'rosso');
+  const piede = spirale.punti[0];
+  assert.ok(piede.x < c.x, 'la particella scende dal lato del Sole');
+  assert.ok(Math.abs(Math.hypot(piede.x - c.x, piede.y - c.y) - R) < 1.5 && Math.abs(lat(piede) - D.zona) < 1.5, 'e arriva alla zona nord');
+  const ch = pp.find((q) => q.t === 'cerchio' && q.riempi === 'rosso');
+  assert.ok(Math.abs(Math.hypot(ch.c.x - c.x, ch.c.y - c.y) - R) < 0.2 && vic(lat(ch.c), D.svizzera, 0.2));
+  assert.ok(D.svizzera < D.zona - 3);
+  for (const l of LINGUE) assert.deepEqual(numeri('fis.p10.svizzera46', l), [46]), assert.deepEqual(numeri('fis.p10.zonaAurore', l), [67]);
+});
+
+test('il motore: fra il nord a sinistra e il sud a destra il campo va verso destra; F = I · ℓ × B spinge in alto il lato con la corrente verso di te e in basso l’altro; il momento è antiorario come la freccia viola', () => {
+  const D = DB.motore;
+  const pp = grezze('fis-p10-motore');
+  const nord = meta('fis-p10-motore').find((m) => m.polo === 'N'), sud = meta('fis-p10-motore').find((m) => m.polo === 'S');
+  assert.ok(nord.c.x < D.c.x && sud.c.x > D.c.x);
+  const campo = frecce('fis-p10-motore', 'arancio');
+  assert.ok(campo.length === 2 && campo.every((f) => f.a.x > f.da.x && vic(f.a.y, f.da.y)), 'dal nord al sud');
+  const Bm = mat(vettore(campo[0]));
+  const sez = sezioni('fis-p10-motore');
+  assert.equal(sez.length, 2);
+  let momento = 0;
+  for (const s of sez) {
+    const f = frecce('fis-p10-motore', 'verde').find((k) => vic(k.da.x, s.c.x));
+    const atteso = svg(perVett({ x: 0, y: 0, z: s.s }, Bm));
+    assert.ok(fraAngoli(vettore(f), atteso) < 1e-6, `forza sul lato in (${s.c.x}; ${s.c.y})`);
+    momento += perVett(mat({ x: s.c.x - D.c.x, y: s.c.y - D.c.y }), mat(vettore(f))).z;
+  }
+  assert.ok(momento > 0, 'momento antiorario');
+  const giro = frecce('fis-p10-motore', 'viola')[0];
+  const verso = perVett(mat({ x: giro.a.x - D.c.x, y: giro.a.y - D.c.y }), mat(vettore(giro))).z;
+  assert.ok(verso > 0, 'la freccia viola gira in senso antiorario');
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
 
 test('le parole: tutte le chiavi fis.p10.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p10.'));
-  assert.equal(chiavi.length, 41);
+  assert.equal(chiavi.length, 67);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -323,5 +560,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p10-declinazione', 'fis-p10-domini', 'fis-p10-due-magneti', 'fis-p10-linee', 'fis-p10-materiali', 'fis-p10-poli', 'fis-p10-spezzato', 'fis-p10-terra']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p10-aurora', 'fis-p10-bobina', 'fis-p10-declinazione', 'fis-p10-domini', 'fis-p10-due-magneti', 'fis-p10-filo', 'fis-p10-linee', 'fis-p10-lorentz', 'fis-p10-materiali', 'fis-p10-motore', 'fis-p10-oersted', 'fis-p10-poli', 'fis-p10-rele', 'fis-p10-spezzato', 'fis-p10-terra']);
 });

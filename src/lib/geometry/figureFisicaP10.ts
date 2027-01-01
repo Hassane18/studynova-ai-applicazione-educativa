@@ -9,7 +9,8 @@
 // « Earth's magnetic field » (un dipolo inclinato di circa 11° sull'asse di rotazione; il polo nord geomagnetico è un polo sud del
 // campo), « Magnetic declination » e swisstopo (la declinazione è l'angolo fra nord magnetico e nord geografico).
 import { arcoPath, registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
-import { campo } from './figureFisicaP9';
+import { campo, carica, pilaSimbolo } from './figureFisicaP9';
+import { lampadina, interruttore } from './fisica';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -390,4 +391,301 @@ export function lineaDipolo(c: Punto, R: number, L: number, inclinazione: number
   prims.push(scritta(c.x, c.y + r + 18, '', { chiave: 'fis.p10.lugano', corpo: 11 }));
   prims.push(scritta(c.x, c.y + r + 36, '', { chiave: 'fis.p10.ingrandito', corpo: 10, peso: 'normale' }));
   registra('fis-p10-declinazione', fig(400, 290, prims, 'fis.p10.declinazioneDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 5–8 (posizioni 1005–1008)
+// ---------------------------------------------------------------------------
+// Fonti: Wikipedia (English) « Hans Christian Ørsted » (1820: un ago di bussola deviato da una corrente vicina), « Right-hand
+// rule » e « Magnetic field » (intorno a un filo diritto le linee sono cerchi concentrici, verso dato dalla regola della mano destra,
+// più deboli lontano; in una bobina le linee dentro vanno tutte nello stesso verso ed escono dall'estremità nord, quella indicata dal
+// pollice se le dita seguono la corrente), « Relay » (bobina su un nucleo di ferro dolce, ancora mobile, contatti; un circuito di
+// comando a bassa potenza ne comanda un altro), « Lorentz force » (forza perpendicolare alla velocità e al campo; su un filo F = I · ℓ
+// × B), « Aurora » e MeteoSvizzera (particelle cariche del Sole deviate dal campo terrestre verso i poli; zona delle aurore attorno a
+// 67° di latitudine), « Electric motor » e « Commutator (electric) » (la forza sulla corrente fa girare il rotore; il commutatore
+// inverte la corrente a ogni mezzo giro).
+
+// La sezione di un filo visto di punta: cerchio con il punto se la corrente viene verso di noi, con la croce se va lontano.
+export function filoSezione(c: Punto, r: number, verso: 'fuori' | 'dentro'): Prim[] {
+  const out: Prim[] = [cerchio(c, r, 'pienoOcra', 'base', 1.6)];
+  if (verso === 'fuori') out.push(cerchio(c, 2.6, 'base', 'base', 1));
+  else {
+    const d = r * 0.62;
+    out.push(segmento(P(c.x - d, c.y - d), P(c.x + d, c.y + d), 'base', 1.6), segmento(P(c.x - d, c.y + d), P(c.x + d, c.y - d), 'base', 1.6));
+  }
+  return out;
+}
+// Un campo che entra nel foglio: tante crocette leggere.
+// Si salta ogni crocetta troppo vicina a un ostacolo (frecce, fili, scritte), dato come punti con il loro raggio di rispetto.
+function crocette(x0: number, y0: number, x1: number, y1: number, passo: number, ostacoli: { p: Punto; r: number }[]): Prim {
+  let d = '';
+  for (let y = y0; y <= y1 + 0.1; y += passo) for (let x = x0; x <= x1 + 0.1; x += passo) {
+    if (ostacoli.some((o) => Math.hypot(o.p.x - x, o.p.y - y) < o.r + 7)) continue;
+    d += `M${x - 4} ${y - 4}L${x + 4} ${y + 4}M${x - 4} ${y + 4}L${x + 4} ${y - 4}`;
+  }
+  return { t: 'path', d, bordo: 'tenue', spessore: 1.2 };
+}
+// I punti di un segmento, ogni 4 unità, come ostacoli.
+function lungo(a: Punto, b: Punto, r: number): { p: Punto; r: number }[] {
+  const n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 4));
+  return Array.from({ length: n + 1 }, (_, i) => ({ p: P(a.x + ((b.x - a.x) * i) / n, a.y + ((b.y - a.y) * i) / n), r }));
+}
+// Una freccia su un cerchio, nel punto dell'angolo dato (gradi, in senso matematico, y verso l'alto), che gira nel verso indicato.
+function frecciaSuCerchio(c: Punto, r: number, gradi: number, antiorario: boolean, tinta: Tinta): Prim {
+  const a = gradi * GR;
+  const p = P(c.x + r * Math.cos(a), c.y - r * Math.sin(a));
+  const s = antiorario ? 1 : -1;
+  const t = P(-Math.sin(a) * s, -Math.cos(a) * s); // tangente nel verso di rotazione, in coordinate SVG
+  return freccia(P(p.x - t.x * 5, p.y - t.y * 5), P(p.x + t.x * 5, p.y + t.y * 5), tinta, 1.6);
+}
+
+export const DATI_P10B = {
+  oersted: {
+    bussole: [P(100, 124), P(300, 124)], r: 56, ago: 86, filo: { y0: 34, y1: 214 },
+    // Con la corrente il campo del filo sotto di sé (verso ovest) è circa 2,7 volte la parte orizzontale del campo terrestre:
+    // l'ago gira di atan(2,7) ≈ 70° verso ovest (numero scelto da noi per il disegno).
+    rapporto: 2.75,
+  },
+  filo: { centri: [P(100, 122), P(300, 122)], versi: ['fuori', 'dentro'] as const, raggi: [20, 36, 58, 86], rFilo: 9 },
+  bobina: {
+    x0: 124, x1: 276, yAlto: 104, yBasso: 160, spire: 6, rFilo: 8,
+    dentro: [120, 132, 144], poli: { dentro: 14 }, riquadro: { x0: 12, y0: 8, x1: 388, y1: 234 }, passo: 1, arrivo: 3,
+    partenze: [95, -95, 108, -108, 125, -125],
+  },
+  rele: {
+    nucleo: [152, 116, 188, 190] as [number, number, number, number],
+    perno: P(134, 110), mobile: P(250, 114), fisso: P(250, 122), rContatto: 3.5,
+    molla: { x: 226, y0: 56 },
+    comando: { pila: P(56, 156), interruttore: P(104, 190), yAlto: 130, yBasso: 190, xSx: 56 },
+    lampada: { pila: P(306, 206), lampadina: P(362, 118), yAlto: 40, yBasso: 206, xDx: 362, xContatto: 250 },
+  },
+  lorentz: {
+    campi: [[24, 56, 176, 200], [224, 56, 376, 200]] as [number, number, number, number][],
+    filo: { y: 128, x0: 14, x1: 186, I: { da: P(40, 142), a: P(80, 142) }, F: { da: P(100, 128), a: P(100, 74) } },
+    carica: { c: P(240, 120), R: 70, gradi: 50, fine: 150, rCarica: 9 },
+  },
+  aurora: {
+    c: P(230, 140), R: 62, zona: 67, svizzera: 46, L: [1.6, 2.2],
+  },
+  motore: {
+    nord: [24, 50, 74, 214] as [number, number, number, number], sud: [326, 50, 376, 214] as [number, number, number, number],
+    c: P(200, 132), r: 62, rFilo: 11, linee: [64, 200],
+  },
+};
+
+// Lezione 5 — l'esperienza di Ørsted: senza corrente l'ago punta a nord lungo il filo; con la corrente verso nord, in un filo che passa
+// sopra l'ago, l'ago gira verso ovest.
+{
+  const D = DATI_P10B.oersted;
+  const prims: Prim[] = [];
+  D.bussole.forEach((c, k) => {
+    prims.push(cerchio(c, D.r, undefined, 'base', 1.6));
+    prims.push(scritta(c.x - 18, c.y - D.r + 16, 'N', { corpo: 12 }));
+    const a = k === 0 ? 0 : Math.atan(D.rapporto);
+    prims.push(...ago(c, D.ago, P(-Math.sin(a), -Math.cos(a)), 5));
+    prims.push(cerchio(c, 3, 'base', 'base', 1));
+    // Il filo passa sopra la bussola: si disegna dopo l'ago.
+    prims.push(segmento(P(c.x, D.filo.y0), P(c.x, D.filo.y1), 'ocra', 4));
+    prims.push(scritta(c.x, 18, '', { chiave: k === 0 ? 'fis.p10.spenta' : 'fis.p10.accesa', corpo: 11, tinta: k === 0 ? 'base' : 'rosso' }));
+  });
+  const c1 = D.bussole[1];
+  const sotto = c1.y + D.r;
+  prims.push(freccia(P(c1.x + 12, D.filo.y1), P(c1.x + 12, sotto + 6), 'rosso', 2));
+  prims.push(scritta(c1.x + 24, (D.filo.y1 + sotto) / 2 + 3, 'I', { corpo: 13, tinta: 'rosso' }));
+  prims.push(scritta(200, 236, '', { chiave: 'fis.p10.filoSopra', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-oersted', fig(400, 248, prims, 'fis.p10.oerstedDid'));
+}
+
+// Lezione 5 — le linee intorno a un filo diritto: cerchi che si allargano; verso antiorario se la corrente viene verso di noi.
+{
+  const D = DATI_P10B.filo;
+  const prims: Prim[] = [];
+  D.centri.forEach((c, k) => {
+    for (const r of D.raggi) {
+      prims.push(cerchio(c, r, undefined, 'arancio', 1.4));
+      prims.push(frecciaSuCerchio(c, r, 90, D.versi[k] === 'fuori', 'arancio'));
+      prims.push(frecciaSuCerchio(c, r, 270, D.versi[k] === 'fuori', 'arancio'));
+    }
+    prims.push(...filoSezione(c, D.rFilo, D.versi[k]));
+    prims.push(scritta(c.x, 20, '', { chiave: D.versi[k] === 'fuori' ? 'fis.p10.versoDiTe' : 'fis.p10.lontanoDaTe', corpo: 11 }));
+  });
+  prims.push(scritta(200, 224, '', { chiave: 'fis.p10.piuLontano', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-filo', fig(400, 236, prims, 'fis.p10.filoDid'));
+}
+
+// Lezione 6 — la bobina vista in sezione: sopra la corrente esce dal foglio, sotto entra; dentro il campo va verso destra, dove c'è
+// il nord; fuori le linee tornano dal nord al sud.
+{
+  const D = DATI_P10B.bobina;
+  const prims: Prim[] = [];
+  const c = P((D.x0 + D.x1) / 2, (D.yAlto + D.yBasso) / 2);
+  const lungo = D.x1 - D.x0;
+  const poli = poliDi(c, lungo, 0, D.poli.dentro);
+  const scatolaBobina: Riquadro = { x0: D.x0, y0: D.yAlto - D.rFilo, x1: D.x1, y1: D.yBasso + D.rFilo };
+  for (const a of D.partenze) {
+    const inizio = P(poli[0].c.x + Math.cos(a * GR) * 0.5, poli[0].c.y + Math.sin(a * GR) * 0.5);
+    prims.push(...lineaConFreccia(fuoriDai(traccia(poli, inizio, D.riquadro, D.passo, D.arrivo), [scatolaBobina]), 'arancio', 6));
+  }
+  for (const y of D.dentro) {
+    prims.push({ t: 'poly', punti: [P(D.x0 + 6, y), P(D.x1 - 6, y)], bordo: 'arancio', spessore: 1.4, chiusa: false });
+    prims.push(freccia(P(c.x - 6, y), P(c.x + 6, y), 'arancio', 1.4));
+  }
+  const passo = lungo / D.spire;
+  for (let i = 0; i < D.spire; i++) {
+    const x = D.x0 + passo * (i + 0.5);
+    prims.push(...filoSezione(P(x, D.yAlto), D.rFilo, 'fuori'), ...filoSezione(P(x, D.yBasso), D.rFilo, 'dentro'));
+  }
+  prims.push(scritta(D.x1 + 18, c.y, 'N', { corpo: 15, tinta: 'rosso' }), scritta(D.x0 - 18, c.y, 'S', { corpo: 15, tinta: 'blu' }));
+  prims.push(scritta(200, 250, '', { chiave: 'fis.p10.manoDestra', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-bobina', fig(400, 262, prims, 'fis.p10.bobinaDid'));
+}
+
+// Lezione 6 — il relè: il circuito di comando (pila, interruttore chiuso, bobina) magnetizza il nucleo, che tira giù l'ancora; i
+// contatti si toccano e si chiude il circuito della lampada, separato dal primo.
+{
+  const D = DATI_P10B.rele;
+  const prims: Prim[] = [];
+  const [x0, y0, x1, y1] = D.nucleo;
+  prims.push(rettangolo(x0, y0, x1, y1, 'grigio', 'base', 1.6));
+  // Le spire della bobina, diagonali sul nucleo.
+  for (let y = y0 + 12; y <= y1 - 8; y += 12) prims.push(segmento(P(x0 - 4, y + 4), P(x1 + 4, y - 4), 'rosso', 2));
+  const Co = D.comando;
+  prims.push(fili([[x0 - 4, Co.yAlto], [Co.xSx, Co.yAlto], [Co.xSx, Co.pila.y - 4]]));
+  prims.push(fili([[Co.xSx, Co.pila.y + 4], [Co.xSx, Co.yBasso], [Co.interruttore.x - 13, Co.yBasso]]));
+  prims.push(fili([[Co.interruttore.x + 13, Co.yBasso], [x0 - 4, Co.yBasso], [x0 - 4, y1 - 12]]));
+  prims.push(...pilaSimbolo(Co.pila, true), ...interruttore(Co.interruttore, false));
+  // L'ancora, attirata sul nucleo, con la molla che la tirerebbe su.
+  prims.push(segmento(D.perno, D.mobile, 'base', 4));
+  prims.push(cerchio(D.perno, 3, 'base', 'base', 1));
+  const yMolla = D.perno.y + ((D.molla.x - D.perno.x) / (D.mobile.x - D.perno.x)) * (D.mobile.y - D.perno.y);
+  const zig: Punto[] = [P(D.molla.x, yMolla)];
+  const n = 8;
+  for (let i = 1; i < n; i++) zig.push(P(D.molla.x + (i % 2 ? 5 : -5), yMolla - ((yMolla - D.molla.y0) * i) / n));
+  zig.push(P(D.molla.x, D.molla.y0));
+  prims.push({ t: 'poly', punti: zig.map((p) => P(d1(p.x), d1(p.y))), bordo: 'base', spessore: 1.4, chiusa: false });
+  prims.push(segmento(P(D.molla.x - 10, D.molla.y0), P(D.molla.x + 10, D.molla.y0), 'base', 2));
+  prims.push(cerchio(D.mobile, D.rContatto, 'base', 'base', 1), cerchio(D.fisso, D.rContatto, 'base', 'base', 1));
+  // Il circuito della lampada: dal perno dell'ancora, alla lampadina, alla sua pila, al contatto fisso.
+  const La = D.lampada;
+  prims.push(fili([[D.perno.x, D.perno.y], [D.perno.x, La.yAlto], [La.xDx, La.yAlto], [La.xDx, La.lampadina.y - 13]]));
+  prims.push(fili([[La.xDx, La.lampadina.y + 13], [La.xDx, La.yBasso], [La.pila.x + 4, La.yBasso]]));
+  prims.push(fili([[La.pila.x - 4, La.yBasso], [La.xContatto, La.yBasso], [La.xContatto, D.fisso.y + D.rContatto]]));
+  prims.push(...pilaSimbolo(La.pila, false), ...lampadina(La.lampadina, 13, true));
+  prims.push(scritta(98, 230, '', { chiave: 'fis.p10.comando', corpo: 11 }));
+  prims.push(scritta(306, 230, '', { chiave: 'fis.p10.circuitoLampada', corpo: 11 }));
+  prims.push(scritta((x0 + x1) / 2, y1 + 16, '', { chiave: 'fis.p10.bobinaNucleo', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(190, 88, '', { chiave: 'fis.p10.ancora', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(D.molla.x + 16, D.molla.y0 + 16, '', { chiave: 'fis.p10.molla', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p10-rele', fig(400, 244, prims, 'fis.p10.releDid'));
+}
+function fili(punti: [number, number][]): Prim {
+  return { t: 'poly', punti: punti.map(([x, y]) => P(d1(x), d1(y))), bordo: 'base', spessore: 2, chiusa: false };
+}
+
+// Lezione 7 — la forza di Lorentz: con il campo che entra nel foglio, un filo con la corrente verso destra è spinto verso l'alto; una
+// carica positiva che va verso destra curva verso l'alto e gira in cerchio.
+{
+  const D = DATI_P10B.lorentz;
+  const prims: Prim[] = [];
+  const f = D.filo;
+  const q = D.carica;
+  const punto = (g: number) => P(q.c.x + q.R * Math.sin(g * GR), q.c.y + q.R * Math.cos(g * GR));
+  const pq = punto(q.gradi);
+  const v = P(Math.cos(q.gradi * GR), -Math.sin(q.gradi * GR));
+  const verso = P((q.c.x - pq.x) / q.R, (q.c.y - pq.y) / q.R);
+  const pV = P(pq.x + v.x * 54, pq.y + v.y * 54);
+  const pF = P(pq.x + verso.x * 44 - 12, pq.y + verso.y * 44 - 2);
+  const ostacoli = [
+    ...lungo(P(f.x0, f.y), P(f.x1, f.y), 4), ...lungo(f.F.da, f.F.a, 4),
+    ...lungo(f.I.da, f.I.a, 4), { p: P(60, f.y + 28), r: 8 }, { p: P(f.F.a.x + 14, f.F.a.y + 8), r: 8 },
+    ...Array.from({ length: q.fine / 5 + 1 }, (_, i) => ({ p: punto(i * 5), r: 2 })),
+    ...lungo(pq, P(pq.x + v.x * 44, pq.y + v.y * 44), 4), ...lungo(pq, P(pq.x + verso.x * 44, pq.y + verso.y * 44), 4),
+    { p: pq, r: q.rCarica }, { p: pV, r: 8 }, { p: pF, r: 8 },
+  ];
+  for (const [x0, y0, x1, y1] of D.campi) prims.push(crocette(x0, y0, x1, y1, 24, ostacoli));
+  prims.push(segmento(P(f.x0, f.y), P(f.x1, f.y), 'ocra', 5));
+  prims.push(freccia(f.I.da, f.I.a, 'rosso', 2.2), scritta(60, f.y + 28, 'I', { corpo: 13, tinta: 'rosso' }));
+  prims.push(freccia(f.F.da, f.F.a, 'verde', 2.6), scritta(f.F.a.x + 14, f.F.a.y + 8, 'F', { corpo: 13, tinta: 'verde' }));
+  const arco: Punto[] = [];
+  for (let g = 0; g <= q.fine; g += 5) arco.push(punto(g));
+  prims.push({ t: 'poly', punti: arco.map((p) => P(d1(p.x), d1(p.y))), bordo: 'blu', spessore: 1.6, chiusa: false, tratteggio: true });
+  prims.push(freccia(P(pq.x + v.x * 12, pq.y + v.y * 12), P(pq.x + v.x * 44, pq.y + v.y * 44), 'blu', 2.2));
+  prims.push(freccia(P(pq.x + verso.x * 12, pq.y + verso.y * 12), P(pq.x + verso.x * 44, pq.y + verso.y * 44), 'verde', 2.6));
+  prims.push(...carica(pq, q.rCarica, '+'));
+  prims.push(scritta(pV.x, pV.y, 'v', { corpo: 13, tinta: 'blu' }));
+  prims.push(scritta(pF.x, pF.y, 'F', { corpo: 13, tinta: 'verde' }));
+  prims.push(scritta(100, 22, '', { chiave: 'fis.p10.suFilo', corpo: 11 }), scritta(300, 22, '', { chiave: 'fis.p10.suCarica', corpo: 11 }));
+  prims.push(scritta(200, 222, '', { chiave: 'fis.p10.campoEntra', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-lorentz', fig(400, 234, prims, 'fis.p10.lorentzDid'));
+}
+
+// Lezione 7 — l'aurora: le particelle del vento solare seguono le linee del campo terrestre e scendono verso le zone polari, attorno
+// a 67° di latitudine; la Svizzera, a 46°, di solito ne resta fuori.
+{
+  const D = DATI_P10B.aurora;
+  const { c, R } = D;
+  const prims: Prim[] = [];
+  for (const L of D.L) for (const lato of [1, -1] as const) {
+    const punti = lineaDipolo(c, R, L, 0, lato);
+    prims.push({ t: 'poly', punti: punti.map((p) => P(d1(p.x), d1(p.y))), bordo: 'arancio', spessore: 1.2, chiusa: false });
+  }
+  prims.push(cerchio(c, R, 'pienoVerde', 'verde', 1.6));
+  // Il vento solare da sinistra.
+  for (const y of [70, 140, 210]) prims.push(freccia(P(8, y), P(58, y), 'ocra', 2));
+  prims.push(scritta(40, 232, '', { chiave: 'fis.p10.ventoSolare', corpo: 11, tinta: 'ocra' }));
+  // Le zone delle aurore: una fascia attorno a 67° di latitudine, a nord e a sud, su entrambi i lati del globo.
+  const puntoLat = (lat: number, lato: 1 | -1) => P(c.x + lato * R * Math.cos(lat * GR), c.y - R * Math.sin(lat * GR));
+  for (const centro of [D.zona, 180 - D.zona, -D.zona, -180 + D.zona]) {
+    prims.push({ t: 'path', d: arcoPath(c, R + 4, centro - 3, centro + 3), bordo: 'verde', spessore: 4 });
+  }
+  // Una particella che arriva dal lato del Sole e scende a spirale verso la zona nord, lungo una linea di campo.
+  const Lp = 1 / Math.sin((90 - D.zona) * GR) ** 2;
+  const linea = lineaDipolo(c, R, Lp, 0, -1, 160).filter((p) => p.x >= 4 && p.y >= 4 && p.y <= c.y);
+  const sp: Punto[] = [];
+  linea.forEach((p, i) => {
+    const q = linea[Math.min(i + 1, linea.length - 1)];
+    const r0 = linea[Math.max(i - 1, 0)];
+    const t = P(q.x - r0.x, q.y - r0.y);
+    const l = Math.hypot(t.x, t.y) || 1;
+    const amp = 4 * Math.sin(i * 0.9);
+    sp.push(P(p.x - (t.y / l) * amp, p.y + (t.x / l) * amp));
+  });
+  prims.push({ t: 'poly', punti: sp.map((p) => P(d1(p.x), d1(p.y))), bordo: 'rosso', spessore: 1.4, chiusa: false });
+  const ch = puntoLat(D.svizzera, 1);
+  prims.push(cerchio(ch, 4, 'rosso', 'base', 1));
+  prims.push(scritta(282, 78, '', { chiave: 'fis.p10.svizzera46', corpo: 10, ancora: 'inizio' }));
+  prims.push(scritta(300, 24, '', { chiave: 'fis.p10.zonaAurore', corpo: 11, tinta: 'verde' }));
+  registra('fis-p10-aurora', fig(400, 280, prims, 'fis.p10.auroraDid'));
+}
+
+// Lezione 8 — il motore visto di punta: fra il nord e il sud il campo va verso destra; nel lato destro della spira la corrente esce dal
+// foglio ed è spinta in alto, nel lato sinistro entra ed è spinta in basso: la spira gira in senso antiorario.
+{
+  const D = DATI_P10B.motore;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(D.nord[0], D.nord[1], D.nord[2], D.nord[3], 'pienoRosso', 'base', 1.6));
+  prims.push(rettangolo(D.sud[0], D.sud[1], D.sud[2], D.sud[3], 'pieno', 'base', 1.6));
+  prims.push(scritta((D.nord[0] + D.nord[2]) / 2, (D.nord[1] + D.nord[3]) / 2, 'N', { corpo: 16, tinta: 'rosso' }));
+  prims.push(scritta((D.sud[0] + D.sud[2]) / 2, (D.sud[1] + D.sud[3]) / 2, 'S', { corpo: 16, tinta: 'blu' }));
+  for (const y of D.linee) {
+    prims.push({ t: 'poly', punti: [P(D.nord[2], y), P(D.sud[0], y)], bordo: 'arancio', spessore: 1.2, chiusa: false, tratteggio: true });
+    prims.push(freccia(P(200 - 8, y), P(200 + 8, y), 'arancio', 1.4));
+  }
+  prims.push(scritta(112, D.linee[0] - 12, 'B', { corpo: 13, tinta: 'arancio' }));
+  const { c, r } = D;
+  prims.push(cerchio(c, r, undefined, 'tenue', 1.2));
+  // La spira: una sbarretta fra i due lati, come la si vede di punta.
+  prims.push(segmento(P(c.x - r, c.y), P(c.x + r, c.y), 'ocra', 2.4));
+  prims.push(...filoSezione(P(c.x + r, c.y), D.rFilo, 'fuori'), ...filoSezione(P(c.x - r, c.y), D.rFilo, 'dentro'));
+  prims.push(freccia(P(c.x + r, c.y - D.rFilo - 3), P(c.x + r, c.y - D.rFilo - 40), 'verde', 2.6));
+  prims.push(freccia(P(c.x - r, c.y + D.rFilo + 3), P(c.x - r, c.y + D.rFilo + 40), 'verde', 2.6));
+  prims.push(scritta(c.x + r + 14, c.y - D.rFilo - 26, 'F', { corpo: 13, tinta: 'verde' }), scritta(c.x - r - 14, c.y + D.rFilo + 26, 'F', { corpo: 13, tinta: 'verde' }));
+  // Il verso di rotazione: un arco antiorario con la punta, sopra la spira.
+  const rr = r - 22;
+  prims.push({ t: 'path', d: arcoPath(c, rr, 20, 150), bordo: 'viola', spessore: 1.6 });
+  const fine = 150 * GR;
+  const pf = P(c.x + rr * Math.cos(fine), c.y - rr * Math.sin(fine));
+  prims.push(freccia(P(pf.x + 6 * Math.sin(fine), pf.y + 6 * Math.cos(fine)), P(pf.x - 0.5 * Math.sin(fine), pf.y - 0.5 * Math.cos(fine)), 'viola', 1.6));
+  prims.push(scritta(200, 236, '', { chiave: 'fis.p10.commutatoreNota', corpo: 11, peso: 'normale' }));
+  registra('fis-p10-motore', fig(400, 250, prims, 'fis.p10.motoreDid'));
 }
