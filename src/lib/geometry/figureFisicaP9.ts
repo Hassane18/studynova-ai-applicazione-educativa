@@ -8,6 +8,7 @@
 // « Coulomb's law » (forza proporzionale al prodotto delle cariche e inversamente al quadrato della distanza), « Electric field »
 // e « Field line » (le linee escono dalle cariche positive ed entrano nelle negative, non si incrociano, sono tangenti al campo).
 import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
+import { lampadina, interruttore, resistenza } from './fisica';
 
 const P = (x: number, y: number): Punto => ({ x, y });
 const d1 = (v: number): number => Math.round(v * 10) / 10;
@@ -347,4 +348,238 @@ function diradato(punti: Punto[], ogni: number): Punto[] {
   prims.push(...carica(piu, D.rCarica, '+'), ...carica(meno, D.rCarica, '−'));
   prims.push(scritta(200, 178, '', { chiave: 'fis.p9.dipolo', corpo: 11 }));
   registra('fis-p9-linee', fig(400, 340, prims, 'fis.p9.lineeDid'));
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 906–910)
+// ---------------------------------------------------------------------------
+// Fonti: Wikipedia (English) « Lightning » (la parte alta della nube diventa positiva, la parte media e bassa negativa; il
+// fulmine nube-terra scarica negativa verso il suolo), « Lightning rod » (asta di metallo collegata a terra con un filo),
+// « Faraday cage » (le cariche del metallo si spostano e annullano il campo dentro), « Volt » (tensioni tipiche: cellula
+// nervosa circa 75 mV, pila alcalina 1,5 V, batteria dell'auto 12 V, presa 230 V in Europa, linee da 110 kV in su, fulmine
+// fino a circa 150 MV), « Capacitor » (due piastre separate da un isolante, + su una e − sull'altra, campo uniforme fra le
+// piastre, C = Q : U, energia ½ · Q · U), « Electric current » (verso convenzionale = verso delle cariche positive; gli
+// elettroni vanno al contrario; I = Q : t), « Circuit diagram » ed « Electronic symbol » (simboli IEC 60617: il resistore è un
+// rettangolo, la pila ha una linea lunga, il polo +, e una corta; lo schema non copia la disposizione reale dei pezzi).
+
+export const DATI_P9B = {
+  // 906: la nube temporalesca (in alto 3 cariche +, in basso 5 cariche −), il terreno sotto la nube che si carica + per
+  // induzione, la casa con il parafulmine: il fulmine arriva sulla punta e scende a terra lungo il filo.
+  fulmine: {
+    nube: { x0: 40, x1: 240, basso: 100, archi: [[72, 54, 30], [148, 36, 42], [212, 56, 36], [240, 100, 28]] as [number, number, number][] },
+    piu: { y: 58, x: [115, 150, 185] }, meno: { y: 84, x: [75, 110, 145, 180, 215] },
+    terreno: { y: 262, x0: 10, x1: 390, indotte: { y: 252, x: [60, 100, 140, 180, 220] } },
+    casa: { x0: 270, x1: 350, gronda: 215, colmo: { x: 310, y: 180 } },
+    asta: { x: 310, da: 180, a: 150 },
+    calata: [[314, 176], [358, 214], [358, 262], [358, 282]] as [number, number][],
+    terra: { x: 358, y: 282, larghezze: [20, 13, 6], passo: 5 },
+    saetta: [[226, 100], [256, 116], [248, 122], [284, 136], [276, 140], [310, 150]] as [number, number][],
+  },
+  // 906: la gabbia di Faraday in un campo uniforme: le linee finiscono sulle cariche − della parete di sinistra e ripartono
+  // dalle cariche + della parete di destra; dentro il campo è nullo.
+  gabbia: { x0: 150, x1: 250, y0: 50, y1: 170, righe: [66, 88, 110, 132, 154], xInizio: 20, xFine: 380, aria: 3, rientro: 10 },
+  // 907: la scala delle tensioni, una tacca per ogni potenza di 10 da 10⁻² V a 10⁹ V.
+  tensioni: {
+    x: 110, yBasso: 306, perDecade: 26, eMin: -2, eMax: 9, xScritte: 124,
+    voci: [
+      { v: 0.075, chiave: 'fis.p9.tNervo' }, { v: 1.5, chiave: 'fis.p9.tPila' }, { v: 12, chiave: 'fis.p9.tAuto' },
+      { v: 230, chiave: 'fis.p9.tPresa' }, { v: 110000, chiave: 'fis.p9.tLinea' }, { v: 150000000, chiave: 'fis.p9.tFulmine' },
+    ],
+    tacche: [[0, '1 V'], [3, '1 kV'], [6, '1 MV'], [9, '1 GV']] as [number, string][],
+  },
+  // 908: il condensatore collegato a una pila (5 cariche + sulla piastra del polo +, 5 − sull'altra, 4 frecce del campo da +
+  // a −) e il grafico Q-U: una retta dall'origine; l'area del triangolo è l'energia ½ · Q · U.
+  condensatore: {
+    piastre: { xPiu: 60, xMeno: 140, y0: 36, y1: 154 }, segni: [44, 70, 96, 122, 148], dentro: 8, frecce: [57, 83, 109, 135],
+    pila: { x: 100, y: 200, mezzo: 4 },
+    grafico: { o: { x: 240, y: 200 }, fine: { x: 385, y: 40 }, punto: { x: 360, y: 80 } },
+  },
+  // 909: un filo di rame percorso da corrente: il polo + a sinistra, il − a destra; gli elettroni vanno verso il +, la
+  // corrente convenzionale I dal + al −.
+  corrente: { filo: [40, 80, 360, 130], elettroni: [[70, 95], [120, 115], [170, 95], [230, 115], [280, 95], [330, 115]] as [number, number][], rElettrone: 7, sezione: 200, frecciaI: { y: 44, da: 110, a: 290 }, frecciaE: { y: 170, da: 290, a: 110 } },
+  // 910: i simboli, uno per riga, e lo stesso circuito disegnato « dal vero » e come schema.
+  simboli: { x: 60, y0: 24, passo: 38, xScritte: 110, nomi: ['fis.p9.simPila', 'fis.p9.simLampadina', 'fis.p9.simAperto', 'fis.p9.simChiuso', 'fis.p9.simResistore', 'fis.p9.simCondensatore', 'fis.p9.simFilo', 'fis.p9.simNodo'] },
+  schema: { x0: 230, x1: 370, y0: 50, y1: 170, pila: { x: 300 }, interruttore: { x: 300 }, lampadina: { y: 110, r: 13 } },
+};
+
+// La pila come simbolo: linea lunga e sottile (polo +) e linea corta e spessa (polo −), su un filo orizzontale o verticale.
+export function pilaSimbolo(c: Punto, verticale = false, filo = 0): Prim[] {
+  const out: Prim[] = [];
+  const barra = (off: number, mezzo: number, spessore: number) => out.push(verticale
+    ? segmento(P(c.x - mezzo, c.y + off), P(c.x + mezzo, c.y + off), 'base', spessore)
+    : segmento(P(c.x + off, c.y - mezzo), P(c.x + off, c.y + mezzo), 'base', spessore));
+  barra(-4, 12, 2);
+  barra(4, 6, 4.5);
+  if (filo > 0) {
+    if (verticale) out.push(segmento(P(c.x, c.y - 4 - filo), P(c.x, c.y - 4)), segmento(P(c.x, c.y + 4), P(c.x, c.y + 4 + filo)));
+    else out.push(segmento(P(c.x - 4 - filo, c.y), P(c.x - 4, c.y)), segmento(P(c.x + 4, c.y), P(c.x + 4 + filo, c.y)));
+  }
+  out.push(...(verticale ? segno(P(c.x + 18, c.y - 8), '+', 4, 1.8) : segno(P(c.x - 12, c.y - 18), '+', 4, 1.8)));
+  return out;
+}
+
+// Il fulmine e il parafulmine.
+{
+  const D = DATI_P9B.fulmine;
+  const n = D.nube;
+  const d = [`M ${n.x0} ${n.basso}`, ...n.archi.map(([x, y, r]) => `A ${r} ${r} 0 0 1 ${x} ${y}`), 'Z'].join(' ');
+  const prims: Prim[] = [{ t: 'path', d, riempi: 'grigio', bordo: 'tenue', spessore: 1.4 }];
+  for (const x of D.piu.x) prims.push(...segno(P(x, D.piu.y), '+', 5, 2.2));
+  for (const x of D.meno.x) prims.push(...segno(P(x, D.meno.y), '−', 5, 2.2));
+  const t = D.terreno;
+  prims.push(segmento(P(t.x0, t.y), P(t.x1, t.y), 'ocra', 2.4));
+  for (const x of t.indotte.x) prims.push(...segno(P(x, t.indotte.y), '+', 4, 1.8));
+  const c = D.casa;
+  prims.push({ t: 'poly', punti: [P(c.x0, t.y), P(c.x0, c.gronda), P(c.colmo.x, c.colmo.y), P(c.x1, c.gronda), P(c.x1, t.y)], riempi: 'sfondo', bordo: 'base', spessore: 1.6, chiusa: false });
+  prims.push(segmento(P(D.asta.x, D.asta.da), P(D.asta.x, D.asta.a), 'ocra', 2.6));
+  prims.push({ t: 'poly', punti: D.calata.map(([x, y]) => P(x, y)), bordo: 'ocra', spessore: 2, chiusa: false });
+  D.terra.larghezze.forEach((w, i) => prims.push(segmento(P(D.terra.x - w / 2, D.terra.y + i * D.terra.passo), P(D.terra.x + w / 2, D.terra.y + i * D.terra.passo), 'ocra', 2)));
+  prims.push({ t: 'poly', punti: D.saetta.map(([x, y]) => P(x, y)), bordo: 'giallo', spessore: 3.2, chiusa: false });
+  prims.push(scritta(300, 56, '', { chiave: 'fis.p9.nube', corpo: 11 }));
+  prims.push(scritta(236, 146, '', { chiave: 'fis.p9.fulmine', corpo: 11, ancora: 'fine' }));
+  prims.push(scritta(320, 150, '', { chiave: 'fis.p9.parafulmine', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(340, 288, '', { chiave: 'fis.p9.terra', corpo: 11, ancora: 'fine' }));
+  prims.push(scritta(140, 280, '', { chiave: 'fis.p9.terreno', corpo: 11 }));
+  registra('fis-p9-fulmine', fig(400, 300, prims, 'fis.p9.fulmineDid'));
+}
+
+// La gabbia di Faraday.
+{
+  const D = DATI_P9B.gabbia;
+  const prims: Prim[] = [rettangolo(D.x0, D.y0, D.x1, D.y1, undefined, 'base', 4)];
+  for (const y of D.righe) {
+    prims.push(freccia(P(D.xInizio, y), P(D.x0 - D.aria, y), 'arancio', 1.8));
+    prims.push(freccia(P(D.x1 + D.aria, y), P(D.xFine, y), 'arancio', 1.8));
+    prims.push(...segno(P(D.x0 + D.rientro, y), '−', 4, 2), ...segno(P(D.x1 - D.rientro, y), '+', 4, 2));
+  }
+  prims.push(scritta(200, 110, 'E = 0', { corpo: 14 }));
+  prims.push(scritta(85, 36, '', { chiave: 'fis.p9.campoEsterno', corpo: 11 }));
+  prims.push(scritta(315, 36, '', { chiave: 'fis.p9.campoEsterno', corpo: 11 }));
+  prims.push(scritta(200, 192, '', { chiave: 'fis.p9.gabbia', corpo: 11 }));
+  registra('fis-p9-gabbia', fig(400, 212, prims, 'fis.p9.gabbiaDid'));
+}
+
+// La scala delle tensioni: ogni tacca è una potenza di 10.
+export function yTensione(v: number): number {
+  const D = DATI_P9B.tensioni;
+  return D.yBasso - (Math.log10(v) - D.eMin) * D.perDecade;
+}
+{
+  const D = DATI_P9B.tensioni;
+  const yTop = D.yBasso - (D.eMax - D.eMin) * D.perDecade;
+  const prims: Prim[] = [freccia(P(D.x, D.yBasso + 8), P(D.x, yTop - 10), 'base', 1.8)];
+  for (let e = D.eMin; e <= D.eMax; e++) {
+    const y = D.yBasso - (e - D.eMin) * D.perDecade;
+    prims.push(segmento(P(D.x - 5, y), P(D.x + 5, y), 'base', 1.4));
+  }
+  for (const [e, testo] of D.tacche) prims.push(scritta(D.x - 12, D.yBasso - (e - D.eMin) * D.perDecade, testo, { corpo: 11, ancora: 'fine' }));
+  for (const { v, chiave } of D.voci) {
+    const y = yTensione(v);
+    prims.push(cerchio(P(D.x, y), 4, 'arancio', 'arancio', 1));
+    prims.push(scritta(D.xScritte, y, '', { chiave, corpo: 11, ancora: 'inizio', peso: 'normale' }));
+  }
+  prims.push(scritta(D.x + 12, yTop - 8, 'U', { corpo: 13, ancora: 'inizio' }));
+  prims.push(scritta(260, 318, '', { chiave: 'fis.p9.perDieci', corpo: 10, tinta: 'tenue', peso: 'normale' }));
+  registra('fis-p9-tensioni', fig(400, 330, prims, 'fis.p9.tensioniDid'));
+}
+
+// Il condensatore e il suo grafico Q-U.
+{
+  const D = DATI_P9B.condensatore;
+  const p = D.piastre;
+  const g = D.grafico;
+  const prims: Prim[] = [];
+  prims.push(segmento(P(p.xPiu, p.y0), P(p.xPiu, p.y1), 'base', 4), segmento(P(p.xMeno, p.y0), P(p.xMeno, p.y1), 'base', 4));
+  for (const y of D.segni) prims.push(...segno(P(p.xPiu + D.dentro, y), '+', 4, 2), ...segno(P(p.xMeno - D.dentro, y), '−', 4, 2));
+  for (const y of D.frecce) prims.push(freccia(P(p.xPiu + 16, y), P(p.xMeno - 16, y), 'arancio', 1.6));
+  const b = D.pila;
+  prims.push({ t: 'poly', punti: [P(p.xPiu, p.y1), P(p.xPiu, b.y), P(b.x - b.mezzo, b.y)], bordo: 'base', spessore: 2, chiusa: false });
+  prims.push({ t: 'poly', punti: [P(b.x + b.mezzo, b.y), P(p.xMeno, b.y), P(p.xMeno, p.y1)], bordo: 'base', spessore: 2, chiusa: false });
+  prims.push(...pilaSimbolo(P(b.x, b.y)));
+  prims.push(scritta(b.x, 228, 'U', { corpo: 13 }));
+  prims.push(scritta(100, 18, '', { chiave: 'fis.p9.piastre', corpo: 11 }));
+  // Il grafico: prima il triangolo (l'energia), poi gli assi e la retta.
+  prims.push({ t: 'poly', punti: [P(g.o.x, g.o.y), P(g.punto.x, g.o.y), P(g.punto.x, g.punto.y)], riempi: 'pienoOcra', chiusa: true });
+  prims.push(freccia(P(g.o.x, g.o.y), P(g.fine.x, g.o.y), 'base', 1.6), freccia(P(g.o.x, g.o.y), P(g.o.x, g.fine.y), 'base', 1.6));
+  prims.push(segmento(P(g.o.x, g.o.y), P(g.punto.x, g.punto.y), 'blu', 2.4));
+  prims.push(segmento(P(g.punto.x, g.punto.y), P(g.o.x, g.punto.y), 'tenue', 1.2, true));
+  prims.push(segmento(P(g.punto.x, g.punto.y), P(g.punto.x, g.o.y), 'tenue', 1.2, true));
+  prims.push(scritta(g.fine.x, g.o.y + 14, 'U', { corpo: 12 }));
+  prims.push(scritta(g.o.x - 12, g.fine.y + 4, 'Q', { corpo: 12, ancora: 'fine' }));
+  prims.push(scritta(250, 112, '', { chiave: 'fis.p9.capacita', corpo: 11, tinta: 'blu', ancora: 'inizio' }));
+  prims.push(segmento(P(320, 216), P(320, 178), 'tenue', 1));
+  prims.push(scritta(320, 228, '', { chiave: 'fis.p9.area', corpo: 11 }));
+  registra('fis-p9-condensatore', fig(400, 244, prims, 'fis.p9.condensatoreDid'));
+}
+
+// La corrente in un filo: elettroni verso il +, corrente convenzionale dal + al −.
+{
+  const D = DATI_P9B.corrente;
+  const [x0, y0, x1, y1] = D.filo;
+  const prims: Prim[] = [rettangolo(x0, y0, x1, y1, 'pienoOcra', 'ocra', 1.6)];
+  prims.push(segmento(P(D.sezione, y0 - 10), P(D.sezione, y1 + 10), 'base', 1.4, true));
+  for (const [x, y] of D.elettroni) {
+    prims.push(...carica(P(x, y), D.rElettrone, '−'));
+    prims.push(freccia(P(x - D.rElettrone - 3, y), P(x - D.rElettrone - 21, y), 'blu', 1.6));
+  }
+  prims.push(...segno(P(x0 - 18, (y0 + y1) / 2), '+', 7, 3), ...segno(P(x1 + 18, (y0 + y1) / 2), '−', 7, 3));
+  prims.push(freccia(P(D.frecciaI.da, D.frecciaI.y), P(D.frecciaI.a, D.frecciaI.y), 'verde', 3));
+  prims.push(scritta(200, 24, '', { chiave: 'fis.p9.convenzionale', corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(D.sezione + 8, 63, '', { chiave: 'fis.p9.sezione', corpo: 10, ancora: 'inizio', peso: 'normale' }));
+  prims.push(freccia(P(D.frecciaE.da, D.frecciaE.y), P(D.frecciaE.a, D.frecciaE.y), 'blu', 2));
+  prims.push(scritta(200, 154, '', { chiave: 'fis.p9.versoElettroni', corpo: 11, tinta: 'blu' }));
+  prims.push(scritta(200, 196, '', { chiave: 'fis.p9.formulaI', corpo: 13 }));
+  registra('fis-p9-corrente', fig(400, 210, prims, 'fis.p9.correnteDid'));
+}
+
+// I simboli dei circuiti, uno per riga, ognuno su un tratto di filo.
+{
+  const D = DATI_P9B.simboli;
+  const prims: Prim[] = [];
+  const filo = (y: number, gap: number) => [segmento(P(D.x - 30, y), P(D.x - gap, y)), segmento(P(D.x + gap, y), P(D.x + 30, y))];
+  D.nomi.forEach((chiave, i) => {
+    const y = D.y0 + i * D.passo;
+    const c = P(D.x, y);
+    if (i === 0) prims.push(...pilaSimbolo(c, false, 26));
+    if (i === 1) prims.push(...filo(y, 13), ...lampadina(c, 13, true));
+    if (i === 2) prims.push(...filo(y, 13), ...interruttore(c, true));
+    if (i === 3) prims.push(...filo(y, 13), ...interruttore(c, false));
+    if (i === 4) prims.push(...filo(y, 17), ...resistenza(c, 34, 14));
+    if (i === 5) prims.push(...filo(y, 4), segmento(P(D.x - 4, y - 11), P(D.x - 4, y + 11), 'base', 2.4), segmento(P(D.x + 4, y - 11), P(D.x + 4, y + 11), 'base', 2.4));
+    if (i === 6) prims.push(segmento(P(D.x - 30, y), P(D.x + 30, y)));
+    if (i === 7) prims.push(segmento(P(D.x - 30, y), P(D.x + 30, y)), segmento(P(D.x, y), P(D.x, y + 14)), cerchio(c, 3.5, 'base', 'base', 1));
+    prims.push(scritta(D.xScritte, y, '', { chiave, corpo: 11, ancora: 'inizio' }));
+  });
+  registra('fis-p9-simboli', fig(360, 320, prims, 'fis.p9.simboliDid'));
+}
+
+// Lo stesso circuito disegnato dal vero (a sinistra) e come schema (a destra).
+{
+  const D = DATI_P9B.schema;
+  const prims: Prim[] = [];
+  // Dal vero: la pila (corpo verde, polo + con il cappuccio a destra), l'interruttore chiuso, la lampadina accesa.
+  prims.push(rettangolo(40, 150, 100, 176, 'pienoVerde', 'verde', 1.4), rettangolo(100, 157, 106, 169, 'grigio', 'grigio', 1));
+  prims.push(...segno(P(90, 163), '+', 4, 1.8), ...segno(P(50, 163), '−', 4, 1.8));
+  prims.push(rettangolo(30, 66, 74, 74, 'grigio', 'grigio', 1));
+  prims.push(cerchio(P(36, 62), 3, 'base', 'base', 1), cerchio(P(68, 62), 3, 'base', 'base', 1), segmento(P(36, 62), P(68, 62), 'base', 2.6));
+  prims.push(cerchio(P(150, 58), 16, 'giallo', 'ocra', 1.4), rettangolo(143, 74, 157, 88, 'grigio', 'grigio', 1));
+  for (const a of [-150, -90, -30]) {
+    const r = (a * Math.PI) / 180;
+    prims.push(segmento(P(150 + 20 * Math.cos(r), 58 + 20 * Math.sin(r)), P(150 + 28 * Math.cos(r), 58 + 28 * Math.sin(r)), 'giallo', 1.6));
+  }
+  prims.push({ t: 'poly', punti: [P(106, 163), P(150, 160), P(150, 88)], bordo: 'base', spessore: 1.8, chiusa: false });
+  prims.push({ t: 'poly', punti: [P(40, 163), P(18, 150), P(20, 80), P(36, 62)], bordo: 'base', spessore: 1.8, chiusa: false });
+  prims.push({ t: 'poly', punti: [P(68, 62), P(100, 50), P(134, 58)], bordo: 'base', spessore: 1.8, chiusa: false });
+  prims.push(freccia(P(180, 110), P(214, 110), 'tenue', 1.6));
+  // Lo schema: un rettangolo di fili con la pila in basso, l'interruttore in alto, la lampadina a destra.
+  const { x0, x1, y0, y1 } = D;
+  const L = D.lampadina;
+  prims.push(segmento(P(x0, y1), P(D.pila.x - 4, y1)), segmento(P(D.pila.x + 4, y1), P(x1, y1)));
+  prims.push(segmento(P(x1, y1), P(x1, L.y + L.r)), segmento(P(x1, L.y - L.r), P(x1, y0)));
+  prims.push(segmento(P(x1, y0), P(D.interruttore.x + 13, y0)), segmento(P(D.interruttore.x - 13, y0), P(x0, y0)));
+  prims.push(segmento(P(x0, y0), P(x0, y1)));
+  prims.push(...pilaSimbolo(P(D.pila.x, y1)), ...interruttore(P(D.interruttore.x, y0), false), ...lampadina(P(x1, L.y), L.r, true));
+  prims.push(scritta(95, 206, '', { chiave: 'fis.p9.disegno', corpo: 11 }));
+  prims.push(scritta(300, 206, '', { chiave: 'fis.p9.schema', corpo: 11 }));
+  registra('fis-p9-schema', fig(400, 222, prims, 'fis.p9.schemaDid'));
 }

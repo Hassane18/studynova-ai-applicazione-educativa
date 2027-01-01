@@ -287,6 +287,231 @@ test('le linee di campo: escono dal +, entrano nel −; nella coppia ogni linea 
   }
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 6–10
+// ---------------------------------------------------------------------------
+const DB = FP.DATI_P9B;
+const linee = (nome, tinta) => grezze(nome).filter((q) => q.t === 'linea' && (!tinta || (q.tinta ?? 'base') === tinta));
+const polys = (nome, tinta) => grezze(nome).filter((q) => q.t === 'poly' && q.bordo === tinta);
+const chiaviDi = (nome) => testi(nome).map((q) => q.chiave).filter(Boolean);
+
+test('il fulmine: in alto nella nube cariche +, in basso −; il terreno sotto la nube si carica +; la saetta va dalla nube alla punta del parafulmine e il filo scende fino alla messa a terra', () => {
+  const nome = 'fis-p9-fulmine';
+  const D2 = DB.fulmine;
+  const n = D2.nube;
+  const nube = grezze(nome).find((q) => q.t === 'path' && q.riempi === 'grigio');
+  assert.ok(nube, 'la nube');
+  const yMezzo = (n.basso + Math.min(...n.archi.map((a) => a[1]))) / 2;
+  const ss = segni(nome);
+  const inNube = ss.filter((x) => x.c.x > n.x0 && x.c.x < n.x1 && x.c.y < n.basso);
+  assert.equal(inNube.filter((x) => x.s === '+').length, 3);
+  assert.equal(inNube.filter((x) => x.s === '−').length, 5);
+  for (const x of inNube) assert.equal(x.s === '+', x.c.y < yMezzo, `il segno in (${x.c.x}; ${x.c.y})`);
+  const t = D2.terreno;
+  const suolo = ss.filter((x) => x.c.y > n.basso);
+  assert.equal(suolo.length, t.indotte.x.length);
+  for (const x of suolo) {
+    assert.equal(x.s, '+', 'sul terreno le cariche indotte sono positive');
+    assert.ok(x.c.y < t.y && t.y - x.c.y < 14, 'appena sopra la linea del terreno');
+    assert.ok(x.c.x > n.x0 && x.c.x < n.x1, 'proprio sotto la nube');
+  }
+  const [saetta] = polys(nome, 'giallo');
+  const primo = saetta.punti[0];
+  const ultimo = saetta.punti[saetta.punti.length - 1];
+  assert.ok(vic(primo.y, n.basso) && primo.x > n.x0 && primo.x < n.x1, 'la saetta parte dal fondo della nube');
+  const asta = linee(nome, 'ocra').find((q) => vic(q.da.x, q.a.x) && !vic(q.da.y, q.a.y));
+  assert.ok(asta, 'l’asta verticale');
+  const punta = { x: asta.da.x, y: Math.min(asta.da.y, asta.a.y) };
+  assert.ok(vic(ultimo.x, punta.x) && vic(ultimo.y, punta.y), 'la saetta arriva sulla punta del parafulmine');
+  assert.ok(vic(Math.max(asta.da.y, asta.a.y), D2.casa.colmo.y), 'l’asta sta sul colmo del tetto');
+  const [calata] = polys(nome, 'ocra');
+  const c0 = calata.punti[0];
+  const c1 = calata.punti[calata.punti.length - 1];
+  assert.ok(Math.hypot(c0.x - asta.da.x, c0.y - Math.max(asta.da.y, asta.a.y)) < 8, 'il filo parte dalla base dell’asta');
+  assert.ok(c1.y > t.y, 'il filo scende sotto il terreno');
+  const terra = linee(nome, 'ocra').filter((q) => vic(q.da.y, q.a.y) && q.da.y > t.y);
+  assert.equal(terra.length, 3, 'le tre righe della messa a terra');
+  assert.ok(terra.every((q) => vic((q.da.x + q.a.x) / 2, c1.x)) && vic(Math.min(...terra.map((q) => q.da.y)), c1.y), 'la messa a terra è in fondo al filo');
+  const larghe = terra.sort((a, b) => a.da.y - b.da.y).map((q) => Math.abs(q.a.x - q.da.x));
+  assert.ok(larghe[0] > larghe[1] && larghe[1] > larghe[2], 'le righe della messa a terra si accorciano');
+});
+
+test('la gabbia di Faraday: le linee del campo finiscono sulla parete di sinistra, ognuna su una carica −, e ripartono da una carica + a destra; dentro non c’è nessuna linea e le cariche indotte si compensano', () => {
+  const nome = 'fis-p9-gabbia';
+  const g = DB.gabbia;
+  const ff = frecce(nome, 'arancio');
+  assert.equal(ff.length, 2 * g.righe.length);
+  const ss = segni(nome);
+  for (const q of ff) {
+    assert.ok(vic(q.da.y, q.a.y) && q.a.x > q.da.x, 'freccia orizzontale verso destra');
+    const sx = q.a.x <= g.x0;
+    const dx = q.da.x >= g.x1;
+    assert.ok(sx || dx, 'nessuna linea dentro la gabbia');
+    if (sx) {
+      assert.ok(g.x0 - q.a.x <= 4, 'la linea arriva alla parete');
+      const s = ss.find((x) => vic(x.c.y, q.da.y) && x.c.x > g.x0 && x.c.x - g.x0 < 14);
+      assert.ok(s && s.s === '−', `sulla parete di sinistra, alla riga ${q.da.y}, una carica −`);
+    } else {
+      assert.ok(q.da.x - g.x1 <= 4, 'la linea riparte dalla parete');
+      const s = ss.find((x) => vic(x.c.y, q.da.y) && x.c.x < g.x1 && g.x1 - x.c.x < 14);
+      assert.ok(s && s.s === '+', `sulla parete di destra, alla riga ${q.da.y}, una carica +`);
+    }
+  }
+  assert.equal(ss.filter((x) => x.s === '+').length, ss.filter((x) => x.s === '−').length, 'la gabbia resta neutra');
+  const zero = testi(nome).find((q) => q.testo === 'E = 0');
+  assert.ok(zero && dentro(zero.p, [g.x0, g.y0, g.x1, g.y1]), 'E = 0 è scritto dentro');
+});
+
+test('la scala delle tensioni: ogni tacca è una potenza di 10 e ogni punto sta all’altezza del numero scritto accanto, in tutte le lingue', () => {
+  const nome = 'fis-p9-tensioni';
+  const T = DB.tensioni;
+  const tacche = linee(nome).filter((q) => vic(q.da.y, q.a.y) && vic((q.da.x + q.a.x) / 2, T.x));
+  assert.equal(tacche.length, T.eMax - T.eMin + 1);
+  const ys = tacche.map((q) => q.da.y).sort((a, b) => b - a);
+  const passo = ys[0] - ys[1];
+  for (let i = 1; i < ys.length; i++) assert.ok(vic(ys[i - 1] - ys[i], passo), 'tacche equidistanti');
+  // y della tacca più bassa = 10^eMin; le scritte delle tacche dicono il valore: « 1 kV » sta 3 tacche sopra « 1 V ».
+  const prefissi = { m: -3, '': 0, k: 3, M: 6, G: 9 };
+  const esponente = (y) => T.eMin + (ys[0] - y) / passo;
+  for (const q of testi(nome).filter((q) => /^1 [kMG]?V$/.test(q.testo))) {
+    const e = prefissi[q.testo.slice(2, -1)];
+    assert.ok(vic(esponente(q.p.y), e, 1e-9), `la tacca « ${q.testo} »`);
+  }
+  const punti = cerchi(nome).filter((q) => q.riempi === 'arancio');
+  assert.equal(punti.length, T.voci.length);
+  for (const l of LINGUE) for (const q of testi(nome).filter((q) => q.chiave && q.chiave.startsWith('fis.p9.t'))) {
+    const s = DICT[l][q.chiave];
+    const m = s.match(/([0-9][0-9.,]*) ?(m|k|M|G)?V\b/);
+    assert.ok(m, `${q.chiave} (${l}): un valore in volt`);
+    const [v] = A.numeriIn(m[1], l);
+    const e = Math.log10(v) + prefissi[m[2] ?? ''];
+    const p = punti.find((c) => vic(c.c.y, q.p.y));
+    assert.ok(p, `${q.chiave}: il suo punto`);
+    assert.ok(Math.abs(esponente(p.c.y) - e) < 0.01, `${q.chiave} (${l}): punto a 10^${esponente(p.c.y).toFixed(3)}, scritto 10^${e.toFixed(3)}`);
+  }
+});
+
+test('il condensatore: tante cariche + sulla piastra collegata al polo + quante − sull’altra, frecce del campo uguali e parallele da + a −; nel grafico la retta passa per l’origine e il triangolo dell’energia ha i vertici giusti', () => {
+  const nome = 'fis-p9-condensatore';
+  const C2 = DB.condensatore;
+  const pl = C2.piastre;
+  const piastre = linee(nome).filter((q) => vic(q.da.x, q.a.x) && q.spessore === 4);
+  assert.equal(piastre.length, 2);
+  assert.ok(vic(Math.abs(piastre[0].a.y - piastre[0].da.y), Math.abs(piastre[1].a.y - piastre[1].da.y)), 'piastre uguali');
+  const ss = segni(nome).filter((x) => x.c.y < pl.y1 + 1);
+  const piu = ss.filter((x) => x.s === '+');
+  const meno = ss.filter((x) => x.s === '−');
+  assert.equal(piu.length, meno.length);
+  assert.ok(piu.every((x) => x.c.x - pl.xPiu > 0 && x.c.x - pl.xPiu < 12), 'le + sulla faccia interna della piastra di sinistra');
+  assert.ok(meno.every((x) => pl.xMeno - x.c.x > 0 && pl.xMeno - x.c.x < 12), 'le − sulla faccia interna della piastra di destra');
+  const ff = frecce(nome, 'arancio');
+  assert.equal(ff.length, C2.frecce.length);
+  const lun = lungo(ff[0]);
+  for (const q of ff) {
+    assert.ok(vic(q.da.y, q.a.y) && q.a.x > q.da.x, 'dal + al −');
+    assert.ok(vic(lungo(q), lun), 'campo uniforme: frecce uguali');
+    assert.ok(q.da.x > pl.xPiu && q.a.x < pl.xMeno, 'fra le piastre');
+  }
+  const yy = ff.map((q) => q.da.y).sort((a, b) => a - b);
+  for (let i = 2; i < yy.length; i++) assert.ok(vic(yy[i] - yy[i - 1], yy[1] - yy[0]), 'frecce equidistanti');
+  // La pila: la linea lunga (polo +) è quella collegata alla piastra delle cariche +.
+  const b = C2.pila;
+  const barre = linee(nome).filter((q) => vic(q.da.x, q.a.x) && Math.abs(q.da.x - b.x) < 6 && q.da.y > pl.y1);
+  assert.equal(barre.length, 2);
+  const lunga = barre.reduce((m, q) => (Math.abs(q.a.y - q.da.y) > Math.abs(m.a.y - m.da.y) ? q : m));
+  const filoPiu = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'base' && q.punti.some((p) => vic(p.x, pl.xPiu) && vic(p.y, pl.y1)));
+  const fine = filoPiu.punti[filoPiu.punti.length - 1];
+  assert.ok(Math.abs(fine.x - lunga.da.x) < Math.abs(fine.x - barre.find((q) => q !== lunga).da.x), 'la piastra + è collegata alla linea lunga della pila');
+  const g = C2.grafico;
+  // La retta è la sola linea blu obliqua (le altre linee blu sono i segni −).
+  const retta = linee(nome, 'blu').find((q) => !vic(q.da.y, q.a.y) && !vic(q.da.x, q.a.x));
+  assert.ok(vic(retta.da.x, g.o.x) && vic(retta.da.y, g.o.y), 'la retta parte dall’origine: Q proporzionale a U');
+  const tri = grezze(nome).find((q) => q.t === 'poly' && q.riempi === 'pienoOcra');
+  const v = tri.punti.map((p) => `${p.x};${p.y}`).sort();
+  assert.deepEqual(v, [`${g.o.x};${g.o.y}`, `${g.punto.x};${g.o.y}`, `${g.punto.x};${g.punto.y}`].sort(), 'il triangolo sotto la retta');
+  assert.ok(vic(retta.a.x, g.punto.x) && vic(retta.a.y, g.punto.y), 'la retta finisce nel vertice del triangolo');
+});
+
+test('la corrente: ogni elettrone nel filo va verso il polo +, la freccia I va dal + al −, al contrario degli elettroni', () => {
+  const nome = 'fis-p9-corrente';
+  const C2 = DB.corrente;
+  const [x0, y0, x1, y1] = C2.filo;
+  const ss = segni(nome);
+  const el = ss.filter((x) => dentro(x.c, [x0, y0, x1, y1]));
+  assert.equal(el.length, C2.elettroni.length);
+  assert.ok(el.every((x) => x.s === '−'), 'nel filo si muovono gli elettroni, negativi');
+  const poli = ss.filter((x) => !dentro(x.c, [x0, y0, x1, y1]));
+  const piu = poli.find((x) => x.s === '+');
+  const meno = poli.find((x) => x.s === '−');
+  assert.ok(piu && meno);
+  const versoPiu = Math.sign(piu.c.x - meno.c.x);
+  const piccole = frecce(nome, 'blu').filter((q) => dentro(q.da, [x0, y0, x1, y1]));
+  assert.equal(piccole.length, el.length);
+  for (const q of piccole) assert.equal(Math.sign(q.a.x - q.da.x), versoPiu, 'l’elettrone va verso il +');
+  const [I] = frecce(nome, 'verde');
+  assert.equal(Math.sign(I.a.x - I.da.x), -versoPiu, 'la corrente convenzionale va dal + al −');
+  const grande = frecce(nome, 'blu').find((q) => !dentro(q.da, [x0, y0, x1, y1]));
+  assert.equal(Math.sign(grande.a.x - grande.da.x), versoPiu, 'la freccia degli elettroni è opposta a I');
+});
+
+test('i simboli: la pila ha la linea lunga dal lato del +, la lampadina la croce, l’interruttore aperto la levetta alzata e quello chiuso no, il condensatore due linee uguali, il nodo il pallino', () => {
+  const nome = 'fis-p9-simboli';
+  const S = DB.simboli;
+  const riga = (i) => S.y0 + i * S.passo;
+  const inRiga = (q, i) => Math.abs(((q.da?.y ?? q.c?.y ?? q.punti?.[0].y) + (q.a?.y ?? q.c?.y ?? q.punti?.[0].y)) / 2 - riga(i)) < 16;
+  const ls = linee(nome);
+  // 0: la pila.
+  const barre = ls.filter((q) => inRiga(q, 0) && vic(q.da.x, q.a.x));
+  assert.equal(barre.length, 2);
+  const [lunga, corta] = barre.sort((a, b) => Math.abs(b.a.y - b.da.y) - Math.abs(a.a.y - a.da.y));
+  assert.ok(corta.spessore > lunga.spessore, 'la linea corta è più spessa');
+  const piu = segni(nome).find((x) => x.s === '+' && Math.abs(x.c.y - riga(0)) < 24);
+  assert.ok(Math.abs(piu.c.x - lunga.da.x) < Math.abs(piu.c.x - corta.da.x), 'il + sta dalla parte della linea lunga');
+  // 1: la lampadina, cerchio con due diagonali che si incrociano al centro.
+  const lamp = cerchi(nome).find((q) => vic(q.c.y, riga(1)) && q.r > 10);
+  const diag = ls.filter((q) => inRiga(q, 1) && !vic(q.da.x, q.a.x) && !vic(q.da.y, q.a.y));
+  assert.equal(diag.length, 2);
+  for (const q of diag) assert.ok(vic((q.da.x + q.a.x) / 2, lamp.c.x) && vic((q.da.y + q.a.y) / 2, lamp.c.y), 'la croce è centrata');
+  // 2 e 3: la levetta dell'interruttore.
+  const leva = (i) => ls.find((q) => inRiga(q, i) && q.spessore === 2.4 && Math.abs(q.a.x - q.da.x) < 30);
+  assert.ok(leva(2).a.y < leva(2).da.y - 5, 'aperto: levetta alzata');
+  assert.ok(vic(leva(3).a.y, leva(3).da.y), 'chiuso: levetta sul filo');
+  // 4: il resistore è un rettangolo.
+  const rett = grezze(nome).find((q) => q.t === 'poly' && q.chiusa && q.punti.length === 4 && Math.abs(q.punti[0].y - riga(4)) < 10);
+  assert.ok(rett, 'il rettangolo del resistore');
+  // 5: il condensatore, due linee verticali uguali e parallele.
+  const cond = ls.filter((q) => inRiga(q, 5) && vic(q.da.x, q.a.x));
+  assert.equal(cond.length, 2);
+  assert.ok(vic(Math.abs(cond[0].a.y - cond[0].da.y), Math.abs(cond[1].a.y - cond[1].da.y)), 'linee uguali');
+  // 7: il nodo, un pallino pieno dove i fili si uniscono.
+  const nodo = cerchi(nome).find((q) => vic(q.c.y, riga(7)) && q.riempi === 'base');
+  assert.ok(nodo && vic(nodo.c.x, S.x), 'il pallino del nodo');
+  assert.deepEqual(chiaviDi(nome), S.nomi, 'ogni riga ha il suo nome');
+});
+
+test('lo schema: i fili formano un rettangolo chiuso, interrotto solo dove stanno la pila, l’interruttore chiuso e la lampadina, che sono anche nel disegno dal vero', () => {
+  const nome = 'fis-p9-schema';
+  const S = DB.schema;
+  const suLato = (p) => (vic(p.x, S.x0) || vic(p.x, S.x1)) ? (p.y >= S.y0 - 1e-6 && p.y <= S.y1 + 1e-6) : (vic(p.y, S.y0) || vic(p.y, S.y1)) && p.x >= S.x0 - 1e-6 && p.x <= S.x1 + 1e-6;
+  const fili = linee(nome).filter((q) => q.da.x >= S.x0 - 1 && (q.spessore ?? 2) === 2 && suLato(q.da) && suLato(q.a));
+  const perimetro = 2 * (S.x1 - S.x0 + S.y1 - S.y0);
+  const coperto = fili.reduce((t, q) => t + lungo(q), 0);
+  const L = S.lampadina;
+  const buchi = 8 + 26 + 2 * L.r;
+  assert.ok(vic(coperto + buchi, perimetro, 1e-6), `fili ${coperto} + buchi ${buchi} = perimetro ${perimetro}`);
+  // Nei buchi: la pila in basso, l'interruttore chiuso in alto, la lampadina a destra.
+  const barre = linee(nome).filter((q) => vic(q.da.x, q.a.x) && Math.abs(q.da.x - S.pila.x) < 6 && Math.abs((q.da.y + q.a.y) / 2 - S.y1) < 1);
+  assert.equal(barre.length, 2, 'la pila sul lato basso');
+  const leva = linee(nome).find((q) => q.spessore === 2.4 && vic(q.da.y, S.y0) && vic(q.a.y, S.y0));
+  assert.ok(leva && Math.abs(leva.da.x - S.interruttore.x) < 14, 'l’interruttore chiuso sul lato alto');
+  const lamp = cerchi(nome).find((q) => vic(q.c.x, S.x1) && vic(q.c.y, L.y));
+  assert.ok(lamp && lamp.r === L.r, 'la lampadina sul lato destro');
+  // Il disegno dal vero ha gli stessi pezzi: una pila (rettangolo verde), una lampadina accesa (cerchio giallo), un interruttore.
+  assert.ok(grezze(nome).some((q) => q.t === 'poly' && q.riempi === 'pienoVerde' && q.punti[0].x < 200), 'la pila dal vero');
+  assert.ok(cerchi(nome).some((q) => q.riempi === 'giallo' && q.c.x < 200), 'la lampadina dal vero');
+  assert.deepEqual(chiaviDi(nome), ['fis.p9.disegno', 'fis.p9.schema']);
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -297,7 +522,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p9.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p9.'));
-  assert.equal(chiavi.length, 34);
+  assert.equal(chiavi.length, 72);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -338,5 +563,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-cariche', 'fis-p9-conduttori', 'fis-p9-coulomb', 'fis-p9-elettroscopio', 'fis-p9-linee', 'fis-p9-strofinio']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-elettroscopio', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-schema', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
 });
