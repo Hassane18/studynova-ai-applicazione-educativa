@@ -512,6 +512,253 @@ test('lo schema: i fili formano un rettangolo chiuso, interrotto solo dove stann
   assert.deepEqual(chiaviDi(nome), ['fis.p9.disegno', 'fis.p9.schema']);
 });
 
+// ---------------------------------------------------------------------------
+// Lezioni 11–15
+// ---------------------------------------------------------------------------
+// I numeri di una scritta letterale (« I = 1 A », « R₁ = 2 Ω »): il pedice non è un numero.
+const numeriTesto = (t) => A.numeriIn(t.replace(/[₀-₉]/g, ''), 'it');
+const testoCon = (nome, re) => testi(nome).filter((q) => re.test(q.testo));
+// La pila disegnata in verticale: la linea lunga e sottile (polo +) e quella corta e spessa.
+function pilaDi(nome) {
+  const ls = linee(nome).filter((q) => vic(q.da.y, q.a.y));
+  const lunga = ls.find((q) => q.spessore === 2 && vic(lungo(q), 24));
+  const corta = ls.find((q) => q.spessore === 4.5 && vic(lungo(q), 12));
+  assert.ok(lunga && corta && vic((lunga.da.x + lunga.a.x) / 2, (corta.da.x + corta.a.x) / 2), `${nome}: la pila`);
+  return { x: (lunga.da.x + lunga.a.x) / 2, yPiu: lunga.da.y, yMeno: corta.da.y };
+}
+// Quanti fili toccano un punto: 1 per ogni filo che finisce lì, 2 per ogni filo che ci passa in mezzo.
+function gradi(nome) {
+  const spesse = linee(nome).filter((q) => q.spessore === 4.5);
+  const barraPila = (q) => spesse.some((w) => vic(Math.abs(w.da.y - q.da.y), 8) && vic(w.da.x + w.a.x, q.da.x + q.a.x));
+  const fili = linee(nome, 'base').filter((q) => (q.spessore ?? 2) === 2 && !q.tratteggio && !barraPila(q));
+  const su = (q, p) => {
+    const lx = [q.da.x, q.a.x].sort((a, b) => a - b), ly = [q.da.y, q.a.y].sort((a, b) => a - b);
+    const allineato = vic(q.da.x, q.a.x) ? vic(p.x, q.da.x) && p.y > ly[0] + 1e-6 && p.y < ly[1] - 1e-6
+      : vic(q.da.y, q.a.y) && vic(p.y, q.da.y) && p.x > lx[0] + 1e-6 && p.x < lx[1] - 1e-6;
+    return allineato ? 2 : (vic(q.da.x, p.x) && vic(q.da.y, p.y)) || (vic(q.a.x, p.x) && vic(q.a.y, p.y)) ? 1 : 0;
+  };
+  const punti = [];
+  for (const q of fili) for (const p of [q.da, q.a]) if (!punti.some((r) => vic(r.x, p.x) && vic(r.y, p.y))) punti.push(p);
+  return punti.map((p) => ({ p, g: fili.reduce((t, q) => t + su(q, p), 0) }));
+}
+const nodiDisegnati = (nome) => cerchi(nome).filter((q) => q.riempi === 'base' && q.r === 3.5).map((q) => q.c);
+const resistori = (nome) => grezze(nome).filter((q) => q.t === 'poly' && q.riempi === 'sfondo' && q.punti.length === 4 && q.chiusa);
+const centro = (q) => ({ x: (q.punti[0].x + q.punti[2].x) / 2, y: (q.punti[0].y + q.punti[2].y) / 2 });
+// Una scala letta da un grafico: tacche corte sull'asse e il numero scritto accanto.
+function scalaDi(nome, o) {
+  const tacche = linee(nome, 'base').filter((q) => vic(lungo(q), 8));
+  const xs = [], ys = [];
+  for (const q of testi(nome).filter((t) => /^[0-9]+$/.test(t.testo))) {
+    const v = Number(q.testo);
+    const tx = tacche.find((t) => vic(t.da.x, t.a.x) && vic(t.da.x, q.p.x) && vic((t.da.y + t.a.y) / 2, o.y));
+    const ty = tacche.find((t) => vic(t.da.y, t.a.y) && vic(t.da.y, q.p.y) && vic((t.da.x + t.a.x) / 2, o.x));
+    if (tx) xs.push((tx.da.x - o.x) / v);
+    if (ty) ys.push((o.y - ty.da.y) / v);
+  }
+  assert.ok(xs.length >= 3 && ys.length >= 3, `${nome}: almeno tre tacche per asse`);
+  for (const k of xs) assert.ok(vic(k, xs[0], 1e-6), `${nome}: tacche dell’asse x equidistanti`);
+  for (const k of ys) assert.ok(vic(k, ys[0], 1e-6), `${nome}: tacche dell’asse y equidistanti`);
+  return { x: (px) => (px - o.x) / xs[0], y: (py) => (o.y - py) / ys[0] };
+}
+const origineDi = (nome) => {
+  const ff = frecce(nome, 'base');
+  const o = ff.find((q) => ff.some((w) => w !== q && vic(w.da.x, q.da.x) && vic(w.da.y, q.da.y)));
+  assert.ok(o, `${nome}: i due assi partono dallo stesso punto`);
+  return o.da;
+};
+
+test('i tre fili: la resistenza scritta accanto a ogni striscia è proporzionale alla lunghezza divisa per la sezione, in tutte le lingue', () => {
+  const nome = 'fis-p9-filo';
+  const strisce = grezze(nome).filter((q) => q.t === 'poly' && q.riempi === 'pienoOcra');
+  assert.equal(strisce.length, 3);
+  const misura = (q) => ({ l: q.punti[1].x - q.punti[0].x, a: q.punti[2].y - q.punti[0].y, y: (q.punti[0].y + q.punti[2].y) / 2, x1: q.punti[1].x });
+  const [r0, ...altre] = strisce.map(misura);
+  assert.ok(strisce.every((q) => vic(q.punti[0].x, strisce[0].punti[0].x)), 'partono tutte dallo stesso punto');
+  const valori = { R: 1, '2R': 2 };
+  for (const r of [r0, ...altre]) {
+    const rapporto = (r.l / r.a) / (r0.l / r0.a);
+    const q = testi(nome).find((t) => vic(t.p.y, r.y) && t.p.x > r.x1);
+    assert.ok(q, 'la resistenza accanto alla striscia');
+    if (q.chiave) {
+      for (const l of LINGUE) assert.match(DICT[l][q.chiave], /^R (:|÷) 2$/);
+      assert.ok(vic(rapporto, 0.5), `striscia ${r.y}: ${rapporto}`);
+    } else assert.ok(vic(rapporto, valori[q.testo]), `striscia ${r.y}: ${rapporto} per « ${q.testo} »`);
+    const sopra = testi(nome).filter((t) => vic(t.p.x, (strisce[0].punti[0].x + r.x1) / 2) && t.p.y < r.y);
+    const nomeStriscia = sopra.sort((m, n) => n.p.y - m.p.y)[0];
+    assert.equal(nomeStriscia.testo, `${vic(r.l, 2 * r0.l) ? '2L' : 'L'}, ${vic(r.a, 2 * r0.a) ? '2A' : 'A'}`);
+  }
+});
+
+test('la resistività: ogni materiale sta all’altezza del suo valore letto sulla scala delle potenze di 10 (valori di Wikipedia ricopiati qui), i conduttori in basso e gli isolanti in alto', () => {
+  const nome = 'fis-p9-resistivita';
+  const sup = { '⁻': '-', '⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9' };
+  const esp = (t) => (t === '1' ? 0 : /^10[⁻⁰-⁹¹²³]+$/.test(t) ? Number([...t.slice(2)].map((c) => sup[c]).join('')) : null);
+  const tacche = linee(nome, 'base').filter((q) => vic(q.da.y, q.a.y) && vic(lungo(q), 10));
+  const punti = [];
+  for (const q of testi(nome)) {
+    const e = esp(q.testo);
+    if (e === null) continue;
+    const t = tacche.find((w) => vic(w.da.y, q.p.y));
+    assert.ok(t, `la tacca di « ${q.testo} »`);
+    punti.push({ e, y: t.da.y });
+  }
+  assert.ok(punti.length >= 5);
+  punti.sort((a, b) => a.e - b.e);
+  const k = (punti[0].y - punti[1].y) / (punti[1].e - punti[0].e);
+  for (const p of punti) assert.ok(vic(punti[0].y - p.y, (p.e - punti[0].e) * k, 1e-6), 'tacche equidistanti');
+  const esponenteDi = (y) => punti[0].e + (punti[0].y - y) / k;
+  // Wikipedia « Electrical resistivity and conductivity », tabella a 20 °C (Ω · m).
+  const fonte = { 'fis.p9.mRame': 1.68e-8, 'fis.p9.mNichelcromo': 110e-8, 'fis.p9.mMare': 2.1e-1, 'fis.p9.mSilicio': 2.3e3, 'fis.p9.mGomma': 1e13, 'fis.p9.mTeflon': [1e23, 1e25] };
+  const pallini = cerchi(nome).filter((q) => q.riempi === 'arancio');
+  assert.equal(pallini.length, Object.keys(fonte).length);
+  for (const [chiave, v] of Object.entries(fonte)) {
+    const q = testi(nome).find((t) => t.chiave === chiave);
+    const c = pallini.find((w) => vic(w.c.y, q.p.y));
+    assert.ok(c, `${chiave}: il pallino`);
+    const e = esponenteDi(c.c.y);
+    if (Array.isArray(v)) {
+      assert.ok(e > Math.log10(v[0]) && e < Math.log10(v[1]), `${chiave}: 10^${e}`);
+      for (const l of LINGUE) assert.match(DICT[l][chiave], /10²³.*10²⁵/);
+    } else assert.ok(Math.abs(e - Math.log10(v)) < 0.01, `${chiave}: 10^${e.toFixed(3)} invece di 10^${Math.log10(v).toFixed(3)}`);
+  }
+  const yDi = (ch) => testi(nome).find((t) => t.chiave === ch).p.y;
+  assert.ok(yDi('fis.p9.gConduttori') > yDi('fis.p9.mSilicio') && yDi('fis.p9.gIsolanti') < yDi('fis.p9.mSilicio'), 'conduttori in basso, isolanti in alto');
+  assert.equal(10 ** (punti[1].e - punti[0].e), 10000);
+  for (const l of LINGUE) assert.ok(DICT[l]['fis.p9.perDiecimila'].endsWith('× 10 000'), l);
+});
+
+test('il grafico U-I: due rette per l’origine; la resistenza U : I letta sul disegno è quella scritta col suo colore, e le guide tratteggiate a 8 V arrivano alle due correnti', () => {
+  const nome = 'fis-p9-ohm';
+  const o = origineDi(nome);
+  const sc = scalaDi(nome, o);
+  const rette = linee(nome).filter((q) => q.tinta === 'blu' || q.tinta === 'rosso');
+  assert.equal(rette.length, 2);
+  const R = {};
+  for (const q of rette) {
+    assert.ok(vic(q.da.x, o.x) && vic(q.da.y, o.y), 'la retta parte dall’origine');
+    R[q.tinta] = sc.x(q.a.x) / (sc.y(q.a.y) / 1000);
+    const scritta = testi(nome).find((t) => t.tinta === q.tinta);
+    assert.deepEqual(numeriTesto(scritta.testo), [R[q.tinta]]);
+  }
+  const guide = linee(nome).filter((q) => q.tratteggio);
+  const verticale = guide.find((q) => vic(q.da.x, q.a.x));
+  const u = sc.x(verticale.da.x);
+  for (const r of Object.values(R)) {
+    const h = guide.find((q) => vic(q.da.y, q.a.y) && vic(sc.y(q.da.y), (1000 * u) / r, 1e-6));
+    assert.ok(h, `la guida a ${(1000 * u) / r} mA`);
+    assert.ok(vic(Math.max(h.da.x, h.a.x), verticale.da.x) && vic(Math.min(h.da.x, h.a.x), o.x), 'dalla retta all’asse');
+  }
+  for (const l of LINGUE) {
+    const n = numeri('fis.p9.ohmDid', l);
+    assert.ok([u, 400, R.blu, R.rosso].every((v) => n.includes(v)), `${l}: ${n}`);
+  }
+});
+
+test('la serie: un solo percorso; la corrente scritta è U : (R₁ + R₂ + R₃), ogni tensione è R · I e le tensioni sommate danno quella della pila; la freccia esce dal polo +', () => {
+  const nome = 'fis-p9-serie';
+  assert.deepEqual(gradi(nome).filter((x) => x.g >= 3), [], 'nessun nodo: un solo percorso');
+  assert.deepEqual(nodiDisegnati(nome), []);
+  const rr = resistori(nome).map(centro).sort((a, b) => a.x - b.x);
+  assert.equal(rr.length, 3);
+  const U = numeriTesto(testoCon(nome, /^[0-9]+ V$/).find((q) => q.p.x < rr[0].x - 40).testo)[0];
+  const R = rr.map((c) => numeriTesto(testi(nome).find((t) => vic(t.p.x, c.x) && t.p.y < c.y && / Ω$/.test(t.testo)).testo)[0]);
+  const I = U / R.reduce((a, b) => a + b, 0);
+  let somma = 0;
+  rr.forEach((c, i) => {
+    const v = numeriTesto(testi(nome).find((t) => vic(t.p.x, c.x) && t.p.y > c.y && t.tinta === 'blu').testo)[0];
+    assert.ok(vic(v, R[i] * I), `U${i + 1} = ${v}`);
+    somma += v;
+  });
+  assert.ok(vic(somma, U), 'le tensioni si sommano');
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => /^I = /.test(t.testo)).testo), [I]);
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => /^R = /.test(t.testo)).testo), [...R, R.reduce((a, b) => a + b, 0)]);
+  const p = pilaDi(nome);
+  assert.ok(p.yPiu < p.yMeno, 'il polo + in alto');
+  const f = frecce(nome, 'verde')[0];
+  assert.ok(f.da.y > p.yMeno && f.a.x < f.da.x, 'sul filo di sotto la corrente torna verso il polo −, cioè verso sinistra');
+});
+
+test('il parallelo: due nodi disegnati dove si incontrano tre fili; ogni ramo ha la tensione della pila, la corrente del ramo è U : R e quella totale è la somma', () => {
+  const nome = 'fis-p9-parallelo';
+  const nodi = gradi(nome).filter((x) => x.g >= 3).map((x) => x.p);
+  const disegnati = nodiDisegnati(nome);
+  assert.equal(nodi.length, 2);
+  assert.ok(nodi.every((n) => disegnati.some((d) => vic(d.x, n.x) && vic(d.y, n.y))) && disegnati.length === 2, 'un pallino su ogni nodo e solo lì');
+  const U = numeriTesto(testoCon(nome, /^[0-9]+ V$/)[0].testo)[0];
+  const rami = resistori(nome).map(centro).sort((a, b) => a.x - b.x);
+  let totale = 0;
+  for (const c of rami) {
+    const R = numeriTesto(testi(nome).find((t) => vic(t.p.y, c.y) && t.p.x > c.x && / Ω$/.test(t.testo)).testo)[0];
+    const sI = testi(nome).find((t) => /^I[₁₂] = /.test(t.testo) && t.p.x > c.x && t.p.x < c.x + 20);
+    assert.deepEqual(numeriTesto(sI.testo), [U / R]);
+    const f = frecce(nome, 'verde').find((q) => vic(q.da.x, c.x) && vic(q.a.x, c.x));
+    assert.ok(f && f.a.y > f.da.y, 'nel ramo la corrente scende dal filo del polo +');
+    totale += U / R;
+  }
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => /^I = /.test(t.testo)).testo), [totale]);
+  assert.ok(pilaDi(nome).yPiu < pilaDi(nome).yMeno, 'il polo + in alto, verso il filo di sopra');
+  const Rtot = 1 / rami.reduce((t, c) => t + 1 / numeriTesto(testi(nome).find((q) => vic(q.p.y, c.y) && q.p.x > c.x && / Ω$/.test(q.testo)).testo)[0], 0);
+  for (const l of LINGUE) assert.ok(numeri('fis.p9.paralleloDid', l).includes(Rtot), `${l}: ${Rtot} Ω`);
+});
+
+test('il circuito misto: R₂ e R₃ fra gli stessi due nodi, R₁ prima; le correnti e le tensioni scritte sono quelle ricalcolate qui', () => {
+  const nome = 'fis-p9-misto';
+  const nodi = gradi(nome).filter((x) => x.g >= 3).map((x) => x.p);
+  const disegnati = nodiDisegnati(nome);
+  assert.equal(nodi.length, 2);
+  assert.ok(nodi.every((n) => disegnati.some((d) => vic(d.x, n.x) && vic(d.y, n.y))) && disegnati.length === 2, 'un pallino su ogni nodo e solo lì');
+  const [xA, xB] = nodi.map((n) => n.x).sort((a, b) => a - b);
+  const rr = resistori(nome).map(centro);
+  const valore = (i) => {
+    const q = testi(nome).find((t) => t.testo.startsWith(`R${'₁₂₃'[i - 1]} = `));
+    const c = rr.find((r) => vic(r.x, q.p.x) && Math.abs(r.y - q.p.y) < 25);
+    assert.ok(c, `il resistore R${i} sotto o sopra il suo nome`);
+    return { R: numeriTesto(q.testo)[0], c };
+  };
+  const [r1, r2, r3] = [1, 2, 3].map(valore);
+  assert.ok(r1.c.x < xA, 'R₁ prima del primo nodo');
+  for (const r of [r2, r3]) assert.ok(r.c.x > xA && r.c.x < xB, 'R₂ e R₃ fra i due nodi');
+  const U = numeriTesto(testoCon(nome, /^[0-9]+ V$/).find((q) => q.tinta !== 'blu').testo)[0];
+  const Rp = (r2.R * r3.R) / (r2.R + r3.R);
+  const I = U / (r1.R + Rp);
+  const valoriDi = (re) => numeriTesto(testi(nome).find((t) => re.test(t.testo)).testo);
+  assert.deepEqual(valoriDi(/^R₂₃ = /), [Rp]);
+  assert.deepEqual(valoriDi(/^I = /), [I]);
+  assert.deepEqual(valoriDi(/^I₂ = /), [(I * Rp) / r2.R]);
+  assert.deepEqual(valoriDi(/^I₃ = /), [(I * Rp) / r3.R]);
+  assert.deepEqual(numeriTesto(testi(nome).find((t) => t.tinta === 'blu').testo), [r1.R * I]);
+  for (const l of LINGUE) assert.ok([Rp, r1.R + Rp, I, (I * Rp) / r2.R, (I * Rp) / r3.R].every((v) => numeri('fis.p9.mistoDid', l).includes(v)), l);
+});
+
+test('la pila vera: pila ideale e resistenza interna dentro il riquadro tratteggiato, il resistore fuori; I = U₀ : (r + R) e U = U₀ − r · I; nel grafico la retta va da U₀ al cortocircuito e il punto verde è (I; U)', () => {
+  const nome = 'fis-p9-pila-interna';
+  const cassa = grezze(nome).find((q) => q.t === 'poly' && q.tratteggio);
+  const [x0, y0] = [cassa.punti[0].x, cassa.punti[0].y];
+  const [x1, y1] = [cassa.punti[2].x, cassa.punti[2].y];
+  const p = pilaDi(nome);
+  assert.ok(p.x > x0 && p.x < x1 && p.yPiu > y0 && p.yMeno < y1, 'la pila ideale nel riquadro');
+  const rr = resistori(nome).map(centro);
+  assert.equal(rr.filter((c) => c.x > x0 && c.x < x1).length, 1, 'una resistenza interna');
+  assert.equal(rr.filter((c) => c.x > x1).length, 1, 'un resistore fuori');
+  const morsetti = cerchi(nome).filter((q) => q.riempi === 'sfondo');
+  assert.ok(morsetti.length === 2 && morsetti.every((m) => vic(m.c.x, x1)), 'i due morsetti sul bordo del riquadro');
+  const v = (re) => numeriTesto(testi(nome).find((t) => re.test(t.testo)).testo)[0];
+  const [U0, r, R] = [v(/^U₀ = /), v(/^r = /), v(/^R = /)];
+  const I = U0 / (r + R);
+  const U = U0 - r * I;
+  assert.equal(v(/^I = /), I);
+  assert.equal(v(/^U = [0-9]/), U);
+  const o = origineDi(nome);
+  const sc = scalaDi(nome, o);
+  const retta = linee(nome, 'blu')[0];
+  const [a, b] = [retta.da, retta.a].sort((m, n) => m.x - n.x);
+  assert.ok(vic(sc.x(a.x), 0) && vic(sc.y(a.y), U0), 'a corrente zero la tensione è U₀');
+  assert.ok(vic(sc.y(b.y), 0) && vic(sc.x(b.x), U0 / r), 'a tensione zero la corrente di cortocircuito U₀ : r');
+  const punto = cerchi(nome).find((q) => q.riempi === 'verde');
+  assert.ok(vic(sc.x(punto.c.x), I) && vic(sc.y(punto.c.y), U), 'il punto di lavoro (I; U)');
+  assert.ok(p.yPiu < p.yMeno && frecce(nome, 'verde')[0].a.x > frecce(nome, 'verde')[0].da.x, 'la corrente esce dal polo + e va verso il resistore');
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
@@ -522,7 +769,7 @@ test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritt
 
 test('le parole: tutte le chiavi fis.p9.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p9.'));
-  assert.equal(chiavi.length, 72);
+  assert.equal(chiavi.length, 90);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -563,5 +810,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-elettroscopio', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-schema', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p9-cariche', 'fis-p9-condensatore', 'fis-p9-conduttori', 'fis-p9-corrente', 'fis-p9-coulomb', 'fis-p9-elettroscopio', 'fis-p9-filo', 'fis-p9-fulmine', 'fis-p9-gabbia', 'fis-p9-linee', 'fis-p9-misto', 'fis-p9-ohm', 'fis-p9-parallelo', 'fis-p9-pila-interna', 'fis-p9-resistivita', 'fis-p9-schema', 'fis-p9-serie', 'fis-p9-simboli', 'fis-p9-strofinio', 'fis-p9-tensioni']);
 });

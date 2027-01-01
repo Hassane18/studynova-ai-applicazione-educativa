@@ -583,3 +583,225 @@ export function yTensione(v: number): number {
   prims.push(scritta(300, 206, '', { chiave: 'fis.p9.schema', corpo: 11 }));
   registra('fis-p9-schema', fig(400, 222, prims, 'fis.p9.schemaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 11–15 (posizioni 911–915)
+// ---------------------------------------------------------------------------
+// Fonti: Wikipedia (English) « Electrical resistance and conductance » (un filo lungo e sottile ha più resistenza di uno corto e
+// grosso; R proporzionale alla lunghezza e inversamente alla sezione, R = ρ · ℓ : A), « Electrical resistivity and conductivity »
+// (resistività a 20 °C: rame 1,68 · 10⁻⁸, nichelcromo 110 · 10⁻⁸, acqua di mare 2,1 · 10⁻¹, silicio 2,3 · 10³, gomma dura 10¹³,
+// teflon da 10²³ a 10²⁵ Ω · m), « Ohm's law » (per un resistore il grafico è una retta che passa per l'origine), « Series and
+// parallel circuits » (in serie stessa corrente, tensioni che si sommano, R = R₁ + R₂ + …; in parallelo stessa tensione, correnti
+// che si sommano, 1 : R = 1 : R₁ + 1 : R₂ + …), « Internal resistance » ed « Electric battery » (una pila è una sorgente ideale in
+// serie con una resistenza interna; con corrente la tensione ai morsetti è minore della tensione a vuoto). I numeri dei circuiti
+// sono esempi nostri, scelti perché i conti tornino interi.
+
+export const DATI_P9C = {
+  // 911: tre strisce di rame: lunghezza L e sezione A (R), lunghezza 2L (2R), sezione 2A (R : 2).
+  filo: { x0: 40, righe: [{ y: 50, lung: 140, alto: 12 }, { y: 120, lung: 280, alto: 12 }, { y: 190, lung: 140, alto: 24 }] },
+  // 911: la resistività su una scala dove ogni tacca vale 10 000 volte la precedente.
+  resistivita: {
+    x: 120, yBasso: 312, perDecade: 8.5, eMin: -8, eMax: 24, passoTacche: 4, xScritte: 134,
+    voci: [
+      { rho: 1.68e-8, chiave: 'fis.p9.mRame' }, { rho: 1.1e-6, chiave: 'fis.p9.mNichelcromo' }, { rho: 0.21, chiave: 'fis.p9.mMare' },
+      { rho: 2.3e3, chiave: 'fis.p9.mSilicio' }, { rho: 1e13, chiave: 'fis.p9.mGomma' }, { rho: 1e24, chiave: 'fis.p9.mTeflon' },
+    ],
+  },
+  // 912: il grafico U-I di due resistori, 20 Ω e 40 Ω, da 0 a 12 V.
+  ohm: { o: { x: 60, y: 240 }, pxV: 24, pxmA: 0.3, uMax: 12, resistenze: [20, 40], guida: 8 },
+  // 913: tre resistori in serie con una pila da 12 V.
+  serie: { x0: 50, x1: 350, y0: 60, y1: 170, u: 12, r: [2, 4, 6], xr: [125, 200, 275] },
+  // 914: due resistori in parallelo con una pila da 12 V.
+  parallelo: { x0: 50, y0: 50, y1: 200, u: 12, rami: [{ x: 170, r: 6 }, { x: 300, r: 12 }] },
+  // 914: un resistore in serie con due in parallelo: 2 Ω + (6 Ω e 3 Ω in parallelo) con 12 V.
+  misto: { u: 12, r1: 2, r2: 6, r3: 3, xPila: 40, yAlto: 50, yRamo: 110, yBasso: 210, xR1: 120, xNodo1: 200, xR23: 280, xNodo2: 360 },
+  // 915: una pila vera (9 V e 1 Ω interna) con un resistore da 8 Ω, e il grafico U-I della pila.
+  pila: { u0: 9, r: 1, R: 8, cassa: [20, 45, 130, 205], xSinistra: 40, xDestra: 190, yAlto: 60, yBasso: 190,
+    grafico: { o: { x: 256, y: 210 }, pxA: 12, pxV: 18, iMax: 9 } },
+};
+
+// 911: le tre strisce di rame.
+{
+  const D = DATI_P9C.filo;
+  const prims: Prim[] = [];
+  const nomi = ['L, A', '2L, A', 'L, 2A'];
+  D.righe.forEach(({ y, lung, alto }, i) => {
+    prims.push(rettangolo(D.x0, y - alto / 2, D.x0 + lung, y + alto / 2, 'pienoOcra', 'ocra', 1.4));
+    prims.push(scritta(D.x0 + lung / 2, y - alto / 2 - 11, nomi[i], { corpo: 11, peso: 'normale' }));
+    const p = { ancora: 'inizio' as const, corpo: 13, tinta: 'rosso' as Tinta };
+    prims.push(i === 2 ? scritta(D.x0 + lung + 14, y, '', { ...p, chiave: 'fis.p9.resMezza' }) : scritta(D.x0 + lung + 14, y, i === 0 ? 'R' : '2R', p));
+  });
+  registra('fis-p9-filo', fig(400, 220, prims, 'fis.p9.filoDid'));
+}
+
+// 911: la scala della resistività.
+export function yResistivita(rho: number): number {
+  const D = DATI_P9C.resistivita;
+  return D.yBasso - (Math.log10(rho) - D.eMin) * D.perDecade;
+}
+{
+  const D = DATI_P9C.resistivita;
+  const yTop = D.yBasso - (D.eMax - D.eMin) * D.perDecade;
+  const apici: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+  const potenza = (e: number) => (e === 0 ? '1' : '10' + String(e).split('').map((c) => apici[c]).join(''));
+  const prims: Prim[] = [freccia(P(D.x, D.yBasso + 8), P(D.x, yTop - 10), 'base', 1.8)];
+  for (let e = D.eMin; e <= D.eMax; e += D.passoTacche) {
+    const y = D.yBasso - (e - D.eMin) * D.perDecade;
+    prims.push(segmento(P(D.x - 5, y), P(D.x + 5, y), 'base', 1.4));
+    prims.push(scritta(D.x - 12, y, potenza(e), { corpo: 11, ancora: 'fine' }));
+  }
+  for (const { rho, chiave } of D.voci) {
+    const y = yResistivita(rho);
+    prims.push(cerchio(P(D.x, y), 4, 'arancio', 'arancio', 1));
+    prims.push(scritta(D.xScritte, y, '', { chiave, corpo: 11, ancora: 'inizio', peso: 'normale' }));
+  }
+  prims.push(scritta(345, 312, '', { chiave: 'fis.p9.gConduttori', corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(310, 90, '', { chiave: 'fis.p9.gIsolanti', corpo: 11, tinta: 'rosso' }));
+  prims.push(scritta(D.x + 12, yTop - 16, 'ρ (Ω · m)', { corpo: 12, ancora: 'inizio' }));
+  prims.push(scritta(290, 334, '', { chiave: 'fis.p9.perDiecimila', corpo: 10, tinta: 'tenue', peso: 'normale' }));
+  registra('fis-p9-resistivita', fig(400, 344, prims, 'fis.p9.resistivitaDid'));
+}
+
+// 912: il grafico U-I di due resistori.
+{
+  const D = DATI_P9C.ohm;
+  const X = (u: number) => D.o.x + u * D.pxV;
+  const Y = (ma: number) => D.o.y - ma * D.pxmA;
+  const prims: Prim[] = [];
+  prims.push(freccia(P(D.o.x, D.o.y), P(X(D.uMax) + 32, D.o.y), 'base', 1.6), freccia(P(D.o.x, D.o.y), P(D.o.x, Y(700)), 'base', 1.6));
+  for (const u of [4, 8, 12]) {
+    prims.push(segmento(P(X(u), D.o.y - 4), P(X(u), D.o.y + 4), 'base', 1.4), scritta(X(u), D.o.y + 14, String(u), { corpo: 11 }));
+  }
+  for (const ma of [200, 400, 600]) {
+    prims.push(segmento(P(D.o.x - 4, Y(ma)), P(D.o.x + 4, Y(ma)), 'base', 1.4), scritta(D.o.x - 10, Y(ma), String(ma), { corpo: 11, ancora: 'fine' }));
+  }
+  // Le guide tratteggiate a 8 V.
+  const g = D.guida;
+  prims.push(segmento(P(X(g), D.o.y), P(X(g), Y((1000 * g) / D.resistenze[0])), 'tenue', 1.2, true));
+  for (const r of D.resistenze) prims.push(segmento(P(X(g), Y((1000 * g) / r)), P(D.o.x, Y((1000 * g) / r)), 'tenue', 1.2, true));
+  const tinte: Tinta[] = ['blu', 'rosso'];
+  D.resistenze.forEach((r, i) => prims.push(segmento(P(D.o.x, D.o.y), P(X(D.uMax), Y((1000 * D.uMax) / r)), tinte[i], 2.4)));
+  prims.push(scritta(236, 90, 'R = 20 Ω', { corpo: 12, tinta: 'blu', ancora: 'fine' }));
+  prims.push(scritta(300, 190, 'R = 40 Ω', { corpo: 12, tinta: 'rosso' }));
+  prims.push(scritta(372, D.o.y - 14, 'U (V)', { corpo: 11 }));
+  prims.push(scritta(D.o.x, 18, 'I (mA)', { corpo: 11 }));
+  registra('fis-p9-ohm', fig(400, 262, prims, 'fis.p9.ohmDid'));
+}
+
+// 913: tre resistori in serie.
+{
+  const D = DATI_P9C.serie;
+  const R = D.r.reduce((a, b) => a + b, 0);
+  const I = D.u / R;
+  const yPila = (D.y0 + D.y1) / 2;
+  const prims: Prim[] = [];
+  // Il filo di sopra con tre buchi per i resistori, il lato destro, il filo di sotto, il lato sinistro con la pila.
+  const bordi = [D.x0, ...D.xr.flatMap((x) => [x - 17, x + 17]), D.x1];
+  for (let k = 0; k < bordi.length; k += 2) prims.push(segmento(P(bordi[k], D.y0), P(bordi[k + 1], D.y0)));
+  prims.push(segmento(P(D.x1, D.y0), P(D.x1, D.y1)), segmento(P(D.x1, D.y1), P(D.x0, D.y1)));
+  prims.push(segmento(P(D.x0, D.y1), P(D.x0, yPila + 4)), segmento(P(D.x0, yPila - 4), P(D.x0, D.y0)));
+  prims.push(...pilaSimbolo(P(D.x0, yPila), true));
+  D.xr.forEach((x, i) => {
+    prims.push(...resistenza(P(x, D.y0), 34, 14));
+    prims.push(scritta(x, D.y0 - 20, `${D.r[i]} Ω`, { corpo: 12 }));
+    prims.push(scritta(x, D.y0 + 24, `${D.r[i] * I} V`, { corpo: 12, tinta: 'blu' }));
+  });
+  prims.push(scritta(D.x0 - 18, yPila, `${D.u} V`, { corpo: 12, ancora: 'fine' }));
+  prims.push(freccia(P(240, D.y1), P(160, D.y1), 'verde', 2.4));
+  prims.push(scritta(200, D.y1 + 18, `I = ${I} A`, { corpo: 12, tinta: 'verde' }));
+  prims.push(scritta(200, D.y1 + 44, `R = ${D.r.join(' Ω + ')} Ω = ${R} Ω`, { corpo: 12 }));
+  registra('fis-p9-serie', fig(400, 228, prims, 'fis.p9.serieDid'));
+}
+
+// 914: due resistori in parallelo.
+{
+  const D = DATI_P9C.parallelo;
+  const yPila = (D.y0 + D.y1) / 2;
+  const xDestra = D.rami[D.rami.length - 1].x;
+  const correnti = D.rami.map((b) => D.u / b.r);
+  const prims: Prim[] = [];
+  prims.push(segmento(P(D.x0, D.y0), P(xDestra, D.y0)), segmento(P(D.x0, D.y1), P(xDestra, D.y1)));
+  prims.push(segmento(P(D.x0, D.y1), P(D.x0, yPila + 4)), segmento(P(D.x0, yPila - 4), P(D.x0, D.y0)));
+  prims.push(...pilaSimbolo(P(D.x0, yPila), true));
+  D.rami.forEach((b, i) => {
+    const yR = (D.y0 + D.y1) / 2;
+    prims.push(segmento(P(b.x, D.y0), P(b.x, yR - 17)), segmento(P(b.x, yR + 17), P(b.x, D.y1)));
+    prims.push(...resistenza(P(b.x, yR), 14, 34));
+    prims.push(scritta(b.x + 14, yR, `${b.r} Ω`, { corpo: 12, ancora: 'inizio' }));
+    prims.push(freccia(P(b.x, D.y0 + 12), P(b.x, D.y0 + 44), 'verde', 2));
+    prims.push(scritta(b.x + 10, D.y0 + 28, `I${i === 0 ? '₁' : '₂'} = ${correnti[i]} A`, { corpo: 12, tinta: 'verde', ancora: 'inizio' }));
+    if (i > 0) prims.push(cerchio(P(D.rami[0].x, D.y0), 3.5, 'base', 'base', 1), cerchio(P(D.rami[0].x, D.y1), 3.5, 'base', 'base', 1));
+  });
+  prims.push(freccia(P(74, D.y0), P(140, D.y0), 'verde', 2.4));
+  prims.push(scritta(107, D.y0 - 16, `I = ${correnti.reduce((a, b) => a + b, 0)} A`, { corpo: 12, tinta: 'verde' }));
+  prims.push(scritta(D.x0 - 18, yPila, `${D.u} V`, { corpo: 12, ancora: 'fine' }));
+  registra('fis-p9-parallelo', fig(400, 222, prims, 'fis.p9.paralleloDid'));
+}
+
+// 914: un circuito misto.
+{
+  const D = DATI_P9C.misto;
+  const rPar = (D.r2 * D.r3) / (D.r2 + D.r3);
+  const I = D.u / (D.r1 + rPar);
+  const uPar = I * rPar;
+  const yPila = (D.yAlto + D.yBasso) / 2;
+  const prims: Prim[] = [];
+  const w = 34;
+  prims.push(segmento(P(D.xPila, D.yAlto), P(D.xR1 - w / 2, D.yAlto)), segmento(P(D.xR1 + w / 2, D.yAlto), P(D.xNodo1, D.yAlto)));
+  prims.push(segmento(P(D.xNodo1, D.yAlto), P(D.xR23 - w / 2, D.yAlto)), segmento(P(D.xR23 + w / 2, D.yAlto), P(D.xNodo2, D.yAlto)));
+  prims.push(segmento(P(D.xNodo1, D.yAlto), P(D.xNodo1, D.yRamo)), segmento(P(D.xNodo1, D.yRamo), P(D.xR23 - w / 2, D.yRamo)));
+  prims.push(segmento(P(D.xR23 + w / 2, D.yRamo), P(D.xNodo2, D.yRamo)), segmento(P(D.xNodo2, D.yRamo), P(D.xNodo2, D.yAlto)));
+  prims.push(segmento(P(D.xNodo2, D.yRamo), P(D.xNodo2, D.yBasso)), segmento(P(D.xNodo2, D.yBasso), P(D.xPila, D.yBasso)));
+  prims.push(segmento(P(D.xPila, D.yBasso), P(D.xPila, yPila + 4)), segmento(P(D.xPila, yPila - 4), P(D.xPila, D.yAlto)));
+  prims.push(...pilaSimbolo(P(D.xPila, yPila), true));
+  prims.push(...resistenza(P(D.xR1, D.yAlto), w, 14), ...resistenza(P(D.xR23, D.yAlto), w, 14), ...resistenza(P(D.xR23, D.yRamo), w, 14));
+  prims.push(cerchio(P(D.xNodo1, D.yAlto), 3.5, 'base', 'base', 1), cerchio(P(D.xNodo2, D.yRamo), 3.5, 'base', 'base', 1));
+  prims.push(scritta(D.xR1, D.yAlto - 20, `R₁ = ${D.r1} Ω`, { corpo: 12 }), scritta(D.xR1, D.yAlto + 24, `${D.r1 * I} V`, { corpo: 12, tinta: 'blu' }));
+  prims.push(scritta(D.xR23, D.yAlto - 20, `R₂ = ${D.r2} Ω`, { corpo: 12 }), scritta(D.xR23, D.yAlto + 22, `I₂ = ${uPar / D.r2} A`, { corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(D.xR23, D.yRamo + 22, `R₃ = ${D.r3} Ω`, { corpo: 12 }), scritta(D.xR23, D.yRamo + 42, `I₃ = ${uPar / D.r3} A`, { corpo: 11, tinta: 'verde' }));
+  prims.push(freccia(P(210, D.yBasso), P(150, D.yBasso), 'verde', 2.4), scritta(180, D.yBasso + 16, `I = ${I} A`, { corpo: 12, tinta: 'verde' }));
+  prims.push(scritta(D.xPila + 18, yPila + 26, `${D.u} V`, { corpo: 12, ancora: 'inizio' }));
+  prims.push(scritta(280, 178, `R₂₃ = ${rPar} Ω`, { corpo: 12 }));
+  registra('fis-p9-misto', fig(400, 236, prims, 'fis.p9.mistoDid'));
+}
+
+// 915: la pila vera e il suo grafico U-I.
+{
+  const D = DATI_P9C.pila;
+  const I = D.u0 / (D.r + D.R);
+  const U = D.u0 - D.r * I;
+  const [c0, c1, c2, c3] = D.cassa;
+  const prims: Prim[] = [];
+  prims.push({ t: 'poly', punti: [P(c0, c1), P(c2, c1), P(c2, c3), P(c0, c3)], bordo: 'tenue', spessore: 1.4, chiusa: true, tratteggio: true });
+  const yB = 95;
+  const yr = 150;
+  prims.push(segmento(P(D.xSinistra, D.yAlto), P(D.xSinistra, yB - 4)), segmento(P(D.xSinistra, yB + 4), P(D.xSinistra, yr - 15)));
+  prims.push(segmento(P(D.xSinistra, yr + 15), P(D.xSinistra, D.yBasso)));
+  prims.push(...pilaSimbolo(P(D.xSinistra, yB), true), ...resistenza(P(D.xSinistra, yr), 14, 30));
+  const yR = (D.yAlto + D.yBasso) / 2;
+  prims.push(segmento(P(D.xSinistra, D.yAlto), P(D.xDestra, D.yAlto)), segmento(P(D.xSinistra, D.yBasso), P(D.xDestra, D.yBasso)));
+  prims.push(segmento(P(D.xDestra, D.yAlto), P(D.xDestra, yR - 17)), segmento(P(D.xDestra, yR + 17), P(D.xDestra, D.yBasso)));
+  prims.push(...resistenza(P(D.xDestra, yR), 14, 34));
+  for (const y of [D.yAlto, D.yBasso]) prims.push(cerchio(P(c2, y), 3.5, 'sfondo', 'base', 1.4));
+  prims.push(scritta(66, yB, `U₀ = ${D.u0} V`, { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(54, yr, `r = ${D.r} Ω`, { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(D.xDestra + 14, yR, `R = ${D.R} Ω`, { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(157, yR, `U = ${U} V`, { corpo: 11, tinta: 'blu' }));
+  prims.push(freccia(P(145, D.yAlto), P(178, D.yAlto), 'verde', 2.2), scritta(162, D.yAlto - 14, `I = ${I} A`, { corpo: 11, tinta: 'verde' }));
+  prims.push(scritta((c0 + c2) / 2, c1 - 13, '', { chiave: 'fis.p9.pilaVera', corpo: 11 }));
+  // Il grafico: U = U₀ − r · I, da I = 0 fino al cortocircuito.
+  const g = D.grafico;
+  const X = (i: number) => g.o.x + i * g.pxA;
+  const Y = (u: number) => g.o.y - u * g.pxV;
+  prims.push(freccia(P(g.o.x, g.o.y), P(X(g.iMax) + 18, g.o.y), 'base', 1.6), freccia(P(g.o.x, g.o.y), P(g.o.x, Y(D.u0) - 20), 'base', 1.6));
+  for (const v of [3, 6, 9]) {
+    prims.push(segmento(P(X(v), g.o.y - 4), P(X(v), g.o.y + 4), 'base', 1.4), scritta(X(v), g.o.y + 14, String(v), { corpo: 11 }));
+    prims.push(segmento(P(g.o.x - 4, Y(v)), P(g.o.x + 4, Y(v)), 'base', 1.4), scritta(g.o.x - 10, Y(v), String(v), { corpo: 11, ancora: 'fine' }));
+  }
+  prims.push(segmento(P(X(0), Y(D.u0)), P(X(D.u0 / D.r), Y(0)), 'blu', 2.4));
+  prims.push(cerchio(P(X(I), Y(U)), 4, 'verde', 'verde', 1));
+  prims.push(scritta(380, g.o.y - 14, 'I (A)', { corpo: 11 }));
+  prims.push(scritta(g.o.x, Y(D.u0) - 32, 'U (V)', { corpo: 11 }));
+  prims.push(scritta(335, 76, 'U = U₀ − r · I', { corpo: 12, tinta: 'blu' }));
+  registra('fis-p9-pila-interna', fig(400, 236, prims, 'fis.p9.pilaDid'));
+}
