@@ -1204,8 +1204,16 @@ anything that must survive lives here instead.
   `lampadina`, `interruttore`, `resistenza` from `fisica.ts` (unchanged). Symbols: voltage U in all four languages (the old « La legge di
   Ohm » writes V in it/en, U in fr/de; lesson 907 says so); work/energy L in Italian and W elsewhere as in part 5; C = Q : U; I = Q : t.
   Swiss facts: MeteoSwiss (about 1.5 strikes per km² a year, more than 3 in southern Ticino; thunderstorm advice). The rule « long line of
-  the battery symbol = + » is sourced from The Physics Classroom (Wikipedia only shows it in an image; library.iec.ch answered 403). Next:
-  block C, 911–915.
+  the battery symbol = + » is sourced from The Physics Classroom (Wikipedia only shows it in an image; library.iec.ch answered 403).
+  Lessons 911–915 (resistance and materials; using Ohm's law in problems, not titled « La legge di Ohm », which is the old lesson; series;
+  parallel and mixed circuits; batteries with open-circuit voltage and internal resistance) were loaded on 1.1.2027 with
+  `fisica_p9c_import_temporaneo` / `_pulizia` (both first time; each lesson staged as soon as it passed its checks; after it: 972 lessons,
+  2916 translations, 972 curriculum rows, 485 lesson_meta, old rows' md5 unchanged). Figures `fis-p9-filo`, `-resistivita` (911 and 914
+  have two figure lines), `-ohm`, `-serie`, `-parallelo`, `-misto`, `-pila-interna` (`DATI_P9C`, helper `yResistivita`); every circuit
+  number is computed from the data, and the tests find junctions by counting the wires that touch each point (battery bars excluded).
+  French says « en dérivation (on dit aussi en parallèle) »; U = U₀ − r · I; 1 A · h = 3600 C. The staging SQL for a new block can be
+  read back from `supabase_migrations.schema_migrations` (name `fisica_p9b_import_temporaneo`). Next: block D, 916–918, then review 990;
+  check Swiss facts (230 V / 50 Hz, electricity price, RCD) on official sources first.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,

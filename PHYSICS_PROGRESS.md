@@ -16,14 +16,15 @@ così una sessione nuova riparte esattamente da qui.
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 9 – Elettricità | 18 | 10 di 19 (argomenti 1–10) | 350 | 13 | it fr de en | in corso |
+| 9 – Elettricità | 18 | 15 di 19 (argomenti 1–15) | 525 | 20 | it fr de en | in corso |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco C (911–915: la resistenza elettrica e i materiali; U = R · I nei
-problemi; le resistenze in serie; le resistenze in parallelo e i circuiti misti; pile e batterie con la resistenza interna). I blocchi A
-(901–905) e B (906–910) sono caricati. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La
+**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco D (916–918: voltmetro e amperometro; potenza ed energia elettrica
+con watt, kWh e bolletta; corrente continua e alternata, rete di casa e sicurezza elettrica), poi il ripasso 990. I blocchi A (901–905),
+B (906–910) e C (911–915) sono caricati. I dati svizzeri del blocco D (230 V e 50 Hz, prezzo dell'elettricità, interruttore
+differenziale) vanno verificati su fonti ufficiali prima di scrivere. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La
 vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese e in tedesco: dalla lezione 907 la
 parte 9 scrive U in tutte le lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
@@ -256,12 +257,17 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 908 | fis-p9-08-condensatore | Il condensatore: immagazzinare carica ed energia | 35 | 35 | fis-p9-condensatore |
 | 909 | fis-p9-09-corrente-ampere | La corrente elettrica e l'ampere | 35 | 35 | fis-p9-corrente |
 | 910 | fis-p9-10-schemi-circuiti | Gli schemi dei circuiti: generatore, utilizzatore, interruttore e simboli | 35 | 35 | fis-p9-simboli, fis-p9-schema |
+| 911 | fis-p9-11-resistenza-materiali | La resistenza elettrica e i materiali | 35 | 35 | fis-p9-filo, fis-p9-resistivita |
+| 912 | fis-p9-12-legge-ohm-problemi | Usare la legge di Ohm nei problemi | 35 | 35 | fis-p9-ohm |
+| 913 | fis-p9-13-resistenze-serie | Le resistenze in serie | 35 | 35 | fis-p9-serie |
+| 914 | fis-p9-14-parallelo-misti | Le resistenze in parallelo e i circuiti misti | 35 | 35 | fis-p9-parallelo, fis-p9-misto |
+| 915 | fis-p9-15-pile-resistenza-interna | Pile e batterie: tensione a vuoto e resistenza interna | 35 | 35 | fis-p9-pila-interna |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 9 (finora lezioni 1–10): 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua. Titoli delle lezioni 1–5: fr « La charge
+Parte 9 (finora lezioni 1–15): 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua. Titoli delle lezioni 1–5: fr « La charge
 électrique : positive et négative, attraction et répulsion », « Comment électriser un corps : frottement, contact, influence et
 électroscope », « Conducteurs et isolants », « La loi de Coulomb : la force entre deux charges », « Le champ électrique et les lignes de
 champ »; de « Die elektrische Ladung: positiv und negativ, Anziehung und Abstossung », « Wie man einen Körper elektrisch auflädt: Reibung,
@@ -280,6 +286,17 @@ diagrams: generator, appliance, switch and symbols ». Simboli: tensione U in tu
 L in italiano e W altrove, come nella parte 5 (L = Q · U, L = ½ · Q · U); capacità C = Q : U in farad; I = Q : t; verso convenzionale
 (fr sens conventionnel, de technische Stromrichtung, en conventional current). Parole degli schemi come la vecchia lezione « Il circuito
 elettrico »: generatore / générateur / Stromquelle / generator, utilizzatore / récepteur / Verbraucher / appliance.
+Titoli delle lezioni 11–15: fr « La résistance électrique et les matériaux », « Utiliser la loi d'Ohm dans les problèmes », « Les résistances
+en série », « Les résistances en dérivation et les circuits mixtes », « Piles et batteries : tension à vide et résistance interne »; de « Der
+elektrische Widerstand und die Materialien », « Das Ohmsche Gesetz in Aufgaben anwenden », « Widerstände in Reihe », « Parallelschaltung und
+gemischte Schaltungen », « Batterien und Akkus: Leerlaufspannung und Innenwiderstand »; en « Electrical resistance and materials », « Using
+Ohm's law in problems », « Resistors in series », « Resistors in parallel and mixed circuits », « Batteries: open-circuit voltage and
+internal resistance ». La lezione 912 non può chiamarsi « La legge di Ohm » (vecchia lezione). Termini: resistività ρ in Ω · m (fr
+résistivité, de spezifischer Widerstand, en resistivity), R = ρ · ℓ : A; in francese « en dérivation (on dit aussi en parallèle) » per il
+parallelo, come la vecchia lezione dice « en parallèle »; in tedesco « in Reihe (in Serie) », « parallel », « Knotenregel »; nodo / nœud /
+Knoten / junction; tensione a vuoto U₀ / tension à vide / Leerlaufspannung / open-circuit voltage; tensione ai morsetti / tension aux bornes /
+Klemmenspannung / terminal voltage; resistenza interna r / résistance interne / Innenwiderstand / internal resistance; U = U₀ − r · I;
+amperora A · h (1 A · h = 3600 C). Nei testi i pedici sono solo ₀ ₁ ₂ ₃ (niente ₖ o ₙ).
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -1071,6 +1088,13 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   freccia I dal + al −), `fis-p9-simboli` (otto simboli, usando `lampadina`, `interruttore` e `resistenza` di `fisica.ts`, solo importati)
   e `fis-p9-schema` (lo stesso circuito dal vero e come schema). 38 chiavi `fis.p9.*` nuove (72 in tutto; « technische Stromrichtung »,
   « Schaltplan », C = Q ÷ U e I = Q ÷ t in inglese); 7 test nuovi in `tests/fisicaP9.test.cjs`.
+- Parte 9, lezioni 11–15 (1 gennaio 2027): nello stesso `figureFisicaP9.ts` i dati `DATI_P9C`, l'aiuto esportato `yResistivita` e
+  sette figure: `fis-p9-filo` (tre strisce di rame: L e A, 2L, 2A, con R, 2R e la chiave `fis.p9.resMezza`), `fis-p9-resistivita` (una
+  tacca ogni 4 potenze di 10 da 10⁻⁸ a 10²⁴, sei materiali della tabella di Wikipedia), `fis-p9-ohm` (rette U-I di 20 Ω e 40 Ω con le guide
+  a 8 V), `fis-p9-serie` (2, 4, 6 Ω a 12 V: 1 A, 2/4/6 V), `fis-p9-parallelo` (6 Ω e 12 Ω a 12 V: 2 A, 1 A, 3 A), `fis-p9-misto` (2 Ω in
+  serie con 6 Ω e 3 Ω in parallelo: R₂₃ = 2 Ω, 3 A, 1 A, 2 A) e `fis-p9-pila-interna` (pila vera U₀ = 9 V, r = 1 Ω con R = 8 Ω; grafico
+  U = U₀ − r · I fino al cortocircuito). Tutti i numeri dei circuiti sono calcolati nel file dai dati, non scritti a mano. 18 chiavi
+  `fis.p9.*` nuove (90 in tutto); 7 test nuovi in `tests/fisicaP9.test.cjs`.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1449,6 +1473,18 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   solo nella scheda della fonte « Voltaic pile », nel testo « coppie zinco-rame » con 0,76 V). Spiegazioni nostre dette come tali: il
   terreno caricato per induzione, il perché del ½ sul grafico Q-U, il consiglio di non aprire apparecchi con condensatori, il paragone del
   tornello e delle biglie, il metodo del dito per leggere uno schema, il fatto che in auto protegga il metallo e non la gomma.
+- Parte 9, lezioni 11–15 (lette l'1 gennaio 2027; nessuna pagina di OpenStax): Wikipedia (English) « Electrical resistance and
+  conductance », « Electrical resistivity and conductivity » (tabella a 20 °C e sue note), « Ohm's law », « Georg Ohm », « Ohm »,
+  « Superconductivity », « K. Alex Müller », « Series and parallel circuits », « Kirchhoff's circuit laws », « Internal resistance »,
+  « Electric battery », « Electromotive force », « Short circuit ». Fatti scelti: R = ρ · ℓ : A e la forma del filo; rame nei fili degli
+  edifici, oro nei contatti, alluminio nelle linee aeree, nichelcromo negli elementi che scaldano; Preece 1867 per il simbolo Ω; Ohm
+  1825–1826 e il libro del 1827, pile di Volta e poi termocoppia; superconduttori di Kamerlingh Onnes (8.4.1911, mercurio, 4,2 K) e di
+  Bednorz e del basilese Müller (IBM, 1986, Nobel 1987); quattro lampadine a 12 V in serie (3 V ciascuna) e in parallelo; Kirchhoff 1845;
+  batterie in parallelo nei portatili; AA alcalina Energizer E91 0,15 Ω a temperatura ambiente, 0,9 Ω a −40 °C (dati del fabbricante
+  citati da Wikipedia); 100 A · h per 5 A per 20 ore. Spiegazioni nostre dette come tali: il tubo con i capelli è di Wikipedia, ma il
+  triangolo U-R-I, il metodo in quattro passi, i tornelli in fila e i caselli affiancati, il perché della somma in serie, il consiglio di
+  non collegare i poli con un metallo e tutti i numeri degli esercizi sono nostri; la frase sulla lampadina a incandescenza dice che il
+  filamento si scalda come spiegazione nostra. Non usato: il nome « partitore di tensione » (non nelle pagine lette).
 
 ## Test effettuati
 
@@ -1871,6 +1907,21 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   titolo; `_pulizia` al primo tentativo (to_regclass null, 0 funzioni, gettone cancellato); dopo: 967 lezioni, 2901 traduzioni, 967 righe di
   curriculum, 480 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35
   domande; schermata guardata (le formule del condensatore con ½, U² e μF).
+- Parte 9, lezioni 11–15 (1 gennaio 2027): `npm run test:math` 1348/1348 (7 test nuovi che rileggono le figure: la resistenza scritta
+  accanto a ogni striscia proporzionale a lunghezza : sezione e il nome « L, 2A » letto sopra ogni striscia; ogni materiale all'altezza del
+  suo valore ricopiato nel test dalla tabella di Wikipedia, con la scala letta dalle tacche; rette U-I per l'origine e R = U : I letta sul
+  disegno uguale alla scritta dello stesso colore; serie senza nodi, I = U : ΣR, tensioni R · I che sommano U, freccia che esce dal polo +;
+  parallelo e misto con i nodi trovati contando i fili che toccano ogni punto (le barre della pila escluse) e un pallino su ogni nodo e solo
+  lì, correnti e tensioni ricalcolate nel test; pila vera con r nel riquadro, R fuori, morsetti sul bordo, retta da U₀ a U₀ : r e punto di
+  lavoro). Al primo giro tre scritte si toccavano o uscivano (« I (A) », « buoni conduttori », « 12 V »), corrette. Fogli di prova guardati.
+  Costruttore senza problemi (testi italiani da 4252 a 5344 caratteri); 980 prove di `isCorrect` per lezione, 0 errori. Database: tabella
+  provvisoria `fisica_p9c_import` creata al primo tentativo e riempita lezione per lezione appena pronta (md5 di ogni lezione uguale alla
+  copia locale; insieme 1d56a829…); nessun doppione di id, slot, titolo o posizione; righe vecchie con le stesse impronte prima e dopo (967
+  lezioni 46b06cdd…, 2901 traduzioni 16b76563…, 967 righe di curriculum 91685f77…, 480 lesson_meta 821266f9…); righe nuove uguali alla
+  tabella provvisoria (0bb6e393…); curriculum `tradotta`, anno 11; tutte le fonti con il titolo; `_pulizia` al primo tentativo (to_regclass
+  null, 0 funzioni, gettone cancellato); dopo: 972 lezioni, 2916 traduzioni, 972 righe di curriculum, 485 lesson_meta. Browser (versione web
+  ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35 domande; schermata guardata (il circuito misto con
+  R₂, R₃ e I₂ nel testo).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 
