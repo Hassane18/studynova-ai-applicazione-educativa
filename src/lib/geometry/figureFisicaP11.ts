@@ -1,0 +1,375 @@
+// Le figure del corso completo di fisica, parte 11 « Fisica moderna » (fis-p11-*, es-fis-p11-*).
+// Disegnate con la regola del centro: il punto p di una scritta è il suo centro visivo.
+// Fonti (lette per intero): Wikipedia (English) « Michelson–Morley experiment » (1887, nessuna differenza di velocità della luce),
+// « Wilhelm Röntgen » (raggi X, 8 novembre 1895), « Henri Becquerel » (1896, la radiazione viene dall'uranio stesso), « J. J. Thomson »
+// (1897, l'elettrone), « Planck constant » (h postulata nel 1900), « Annus mirabilis papers » (1905, Berna), « Rutherford model »
+// (1911, un nucleo compatto), « Bohr model » (1913), « Plum pudding model » (1904), « Geiger–Marsden experiments » (1909, qualche alfa
+// deviata oltre 90°, circa 1 su 8000 torna indietro), « Atomic nucleus » (il nucleo è da 27 000 a 60 000 volte più piccolo dell'atomo),
+// « Black-body radiation », « Wien's displacement law » (b = 2,898 · 10⁻³ m · K), « Rayleigh–Jeans law », « Photoelectric effect »,
+// « Work function » (potassio 2,29 eV), « Balmer series » (656, 486, 434, 410 nm); NIST CODATA 2022 per h, c, e, k e l'energia di
+// Rydberg 13,605 693 eV.
+import { registra, type Figura, type Prim, type Punto, type Tinta } from './figure';
+import { carica, segno } from './figureFisicaP9';
+
+const P = (x: number, y: number): Punto => ({ x, y });
+const d1 = (v: number): number => Math.round(v * 10) / 10;
+
+function fig(w: number, h: number, prims: Prim[], didascaliaChiave?: string): Figura {
+  return { w, h, prims, didascaliaChiave };
+}
+type OpScritta = { chiave?: string; corpo?: number; tinta?: Tinta; peso?: 'normale' | 'forte'; ancora?: 'inizio' | 'mezzo' | 'fine' };
+function scritta(x: number, y: number, testo: string, op: OpScritta = {}): Prim {
+  return { t: 'testo', p: P(d1(x), d1(y)), testo, chiave: op.chiave, corpo: op.corpo ?? 12, tinta: op.tinta, peso: op.peso ?? 'forte', ancora: op.ancora ?? 'mezzo' };
+}
+const segmento = (a: Punto, b: Punto, tinta: Tinta = 'base', spessore = 2, tratteggio = false): Prim =>
+  ({ t: 'linea', da: P(d1(a.x), d1(a.y)), a: P(d1(b.x), d1(b.y)), tinta, spessore, tratteggio: tratteggio || undefined });
+const freccia = (a: Punto, b: Punto, tinta: Tinta, spessore = 2.4): Prim =>
+  ({ t: 'freccia', da: P(d1(a.x), d1(a.y)), a: P(d1(b.x), d1(b.y)), tinta, spessore });
+const cerchio = (c: Punto, r: number, riempi: Tinta | undefined, bordo: Tinta, spessore = 1.4, tratteggio = false): Prim =>
+  ({ t: 'cerchio', c: P(d1(c.x), d1(c.y)), r, riempi, bordo, spessore, tratteggio: tratteggio || undefined });
+const rettangolo = (x0: number, y0: number, x1: number, y1: number, riempi?: Tinta, bordo?: Tinta, spessore = 1.2): Prim =>
+  ({ t: 'poly', punti: [P(d1(x0), d1(y0)), P(d1(x1), d1(y0)), P(d1(x1), d1(y1)), P(d1(x0), d1(y1))], riempi, bordo, spessore, chiusa: true });
+const linea = (punti: Punto[], tinta: Tinta, spessore = 2, tratteggio = false): Prim =>
+  ({ t: 'poly', punti: punti.map((p) => P(d1(p.x), d1(p.y))), bordo: tinta, spessore, chiusa: false, tratteggio: tratteggio || undefined });
+
+// Le costanti fisiche (NIST CODATA 2022; h, c, e e k sono esatte dal 2019).
+export const COSTANTI = {
+  h: 6.62607015e-34, // J · s
+  c: 299792458, // m/s
+  e: 1.602176634e-19, // C, e anche J per eV
+  k: 1.380649e-23, // J/K
+  rydbergEV: 13.605693122990, // eV
+  wien: 2.897771955e-3, // m · K
+};
+// Energia di un fotone in eV dalla lunghezza d'onda in nm: E = h · c : λ.
+export const energiaFotoneEV = (lambdaNm: number): number => (COSTANTI.h * COSTANTI.c) / (lambdaNm * 1e-9) / COSTANTI.e;
+// Frequenza in unità di 10¹⁴ Hz dalla lunghezza d'onda in nm: f = c : λ.
+export const frequenza14 = (lambdaNm: number): number => COSTANTI.c / (lambdaNm * 1e-9) / 1e14;
+// La legge di Planck per unità di lunghezza d'onda, senza le costanti davanti (bastano i rapporti): 1 : (λ⁵ · (e^x − 1)), x = h · c : (λ · k · T).
+export function planck(lambdaNm: number, T: number): number {
+  const l = lambdaNm * 1e-9;
+  const x = (COSTANTI.h * COSTANTI.c) / (l * COSTANTI.k * T);
+  return 1 / (l ** 5 * (Math.exp(x) - 1));
+}
+// La previsione classica (Rayleigh e Jeans) con la stessa scala di planck: per λ grande le due curve coincidono.
+export function rayleighJeans(lambdaNm: number, T: number): number {
+  const l = lambdaNm * 1e-9;
+  return (COSTANTI.k * T) / (COSTANTI.h * COSTANTI.c * l ** 4);
+}
+// Il livello n dell'atomo di idrogeno secondo Bohr, in eV: E = −13,6 eV : n².
+export const livelloBohr = (n: number): number => -COSTANTI.rydbergEV / (n * n);
+
+// Un fotone disegnato come un'onda: mezze onde di Bézier quadratiche (cresta alta « ampiezza ») lungo una retta orizzontale, poi
+// una punta di freccia. La lunghezza d'onda disegnata è lambdaPx; le mezze onde sono intere, quindi la fine cade dove finisce l'ultima.
+export function ondaFotone(x0: number, x1: number, y: number, lambdaPx: number, ampiezza: number, tinta: Tinta): Prim[] {
+  const mezza = lambdaPx / 2;
+  const n = Math.floor((x1 - x0) / mezza);
+  let d = `M${d1(x0)} ${d1(y)}`;
+  for (let i = 0; i < n; i++) {
+    const s = i % 2 === 0 ? -1 : 1;
+    d += ` Q${d1(x0 + mezza * i + mezza / 2)} ${d1(y + s * 2 * ampiezza)} ${d1(x0 + mezza * (i + 1))} ${d1(y)}`;
+  }
+  const fine = x0 + mezza * n;
+  return [{ t: 'path', d, bordo: tinta, spessore: 1.8 }, freccia(P(fine - 1, y), P(fine + 9, y), tinta, 1.8)];
+}
+
+// ---------------------------------------------------------------------------
+// Lezioni 1–5 (posizioni 1101–1105)
+// ---------------------------------------------------------------------------
+
+export const DATI_P11A = {
+  // 1101: le scoperte dal 1887 al 1913 su un asse del tempo verticale, 9 punti per anno; a destra un'etichetta per scoperta, a passo
+  // costante, collegata all'anno da una linea.
+  cronologia: {
+    anno0: 1885, anno1: 1915, x: 60, y0: 44, perAnno: 9, yPrimo: 56, yUltimo: 302, xScritte: 126, xNome: 160,
+    eventi: [
+      { anno: 1887, nome: '', chiaveNome: 'fis.p11.nomeMM', chiave: 'fis.p11.ev1887' },
+      { anno: 1895, nome: 'Röntgen', chiaveNome: '', chiave: 'fis.p11.ev1895' },
+      { anno: 1896, nome: 'Becquerel', chiaveNome: '', chiave: 'fis.p11.ev1896' },
+      { anno: 1897, nome: 'Thomson', chiaveNome: '', chiave: 'fis.p11.ev1897' },
+      { anno: 1900, nome: 'Planck', chiaveNome: '', chiave: 'fis.p11.ev1900' },
+      { anno: 1905, nome: '', chiaveNome: 'fis.p11.nomeEinstein', chiave: 'fis.p11.ev1905' },
+      { anno: 1911, nome: 'Rutherford', chiaveNome: '', chiave: 'fis.p11.ev1911' },
+      { anno: 1913, nome: 'Bohr', chiaveNome: '', chiave: 'fis.p11.ev1913' },
+    ],
+  },
+  // 1102: il « panettone » di Thomson (carica positiva ovunque, elettroni dentro) e l'atomo di Rutherford (nucleo piccolo al centro,
+  // elettroni intorno, quasi tutto vuoto). Il nucleo è ingrandito: vero sarebbe da 27 000 a 60 000 volte più piccolo dell'atomo.
+  modelli: {
+    r: 66, centri: [P(100, 100), P(300, 100)], rElettrone: 8, rNucleo: 7,
+    elettroniThomson: [P(0, 0), P(36, 0), P(18, 31), P(-18, 31), P(-36, 0), P(-18, -31), P(18, -31)],
+    piuThomson: [P(20, 14), P(-20, 14), P(0, -22), P(0, 46), P(38, -28), P(-38, -28), P(48, 24), P(-48, 24)],
+    elettroniRutherford: [P(44, -24), P(-30, -44), P(-50, 16), P(8, 52), P(36, 34)],
+  },
+  // 1102: particelle alfa verso un nucleo d'oro (ingrandito, non in scala). d = distanza minima di un urto frontale; b = distanza della
+  // retta di arrivo dal nucleo. La deviazione vale 2 · arctan(d : (2 · b)): piccola per b grande, oltre 90° per b molto piccolo.
+  lamina: { nucleo: P(250, 124), rNucleo: 6, d: 10, b: [-92, -62, -32, -10, 1, 26, 58, 90], x0: 12, passo: 0.25 },
+  // 1103: le curve del corpo nero (legge di Planck) a 6000, 5000 e 4000 K e la previsione classica a 6000 K; la banda visibile 380–760 nm.
+  corponero: {
+    x0: 56, x1: 366, y0: 214, yCima: 56, lMax: 2000, temperature: [6000, 5000, 4000], tinte: ['blu', 'verde', 'rosso'] as Tinta[],
+    visibile: [380, 760] as [number, number], passoNm: 20, yTaglio: 36,
+  },
+  // 1104: tre fotoni sul potassio (W = 2,29 eV): rosso 700 nm (1,77 eV: nessun elettrone), verde 500 nm (2,48 eV: Kmax = 0,19 eV),
+  // viola 400 nm (3,10 eV: Kmax = 0,81 eV). Sotto, il grafico Kmax = h · f − W.
+  fotoelettrico: {
+    W: 2.29, lastra: [236, 22, 248, 132] as [number, number, number, number], xPartenza: 34, angoloElettrone: 20, fotoni: [
+      { lambda: 700, y: 40, tinta: 'rosso' as Tinta, chiave: 'fis.p11.fotRosso', esito: 'fis.p11.nessunElettrone' },
+      { lambda: 500, y: 80, tinta: 'verde' as Tinta, chiave: 'fis.p11.fotVerde', esito: 'fis.p11.k019' },
+      { lambda: 400, y: 120, tinta: 'viola' as Tinta, chiave: 'fis.p11.fotViola', esito: 'fis.p11.k081' },
+    ],
+    pxPerNm: 1 / 25, ampiezza: 5, pxPerEV: 42,
+    grafico: { x0: 62, y0: 306, pxF: 29, pxK: 56, fMax: 10, kMax: 2 },
+  },
+  // 1105: i livelli dell'idrogeno secondo Bohr (E = −13,6 eV : n², in scala) e le quattro cadute su n = 2 che danno le righe visibili di
+  // Balmer; a destra lo spettro con le righe alle lunghezze d'onda della tabella di Wikipedia (in aria).
+  bohr: {
+    y0: 30, pxPerEV: 17.8, xLivelli: [30, 180], n: [1, 2, 3, 4, 5, 6], xFrecce: [64, 92, 120, 148],
+    balmer: [
+      { n: 3, lambda: 656.279, tinta: 'rosso' as Tinta },
+      { n: 4, lambda: 486.135, tinta: 'celeste' as Tinta },
+      { n: 5, lambda: 434.0472, tinta: 'blu' as Tinta },
+      { n: 6, lambda: 410.1734, tinta: 'viola' as Tinta },
+    ],
+    spettro: { x0: 212, x1: 392, l0: 380, l1: 680, y0: 176, y1: 206 },
+  },
+};
+
+// Lezione 1 — dal 1887 al 1913: le scoperte che aprono la fisica moderna.
+{
+  const D = DATI_P11A.cronologia;
+  const prims: Prim[] = [];
+  const yAnno = (a: number) => D.y0 + (a - D.anno0) * D.perAnno;
+  prims.push(scritta(200, 16, '', { chiave: 'fis.p11.cronologiaTitolo', corpo: 12 }));
+  prims.push(segmento(P(D.x, yAnno(D.anno0)), P(D.x, yAnno(D.anno1)), 'base', 2));
+  for (let a = D.anno0; a <= D.anno1; a += 5) {
+    prims.push(segmento(P(D.x - 5, yAnno(a)), P(D.x + 5, yAnno(a)), 'base', 1.4));
+    prims.push(scritta(D.x - 28, yAnno(a), String(a), { corpo: 10, peso: 'normale' }));
+  }
+  const passo = (D.yUltimo - D.yPrimo) / (D.eventi.length - 1);
+  D.eventi.forEach((ev, i) => {
+    const ya = yAnno(ev.anno);
+    const ys = D.yPrimo + i * passo;
+    prims.push(segmento(P(D.x + 5, ya), P(D.xScritte - 8, ys), 'tenue', 1.2));
+    prims.push(cerchio(P(D.x, ya), 3.5, 'rosso', 'rosso', 1));
+    prims.push(scritta(D.xScritte, ys - 8, String(ev.anno), { corpo: 11, tinta: 'rosso', ancora: 'inizio' }));
+    prims.push(scritta(D.xNome, ys - 8, ev.nome, { chiave: ev.chiaveNome || undefined, corpo: 11, ancora: 'inizio' }));
+    prims.push(scritta(D.xScritte, ys + 8, '', { chiave: ev.chiave, corpo: 10.5, peso: 'normale', ancora: 'inizio' }));
+  });
+  registra('fis-p11-cronologia', fig(400, 320, prims, 'fis.p11.cronologiaDid'));
+}
+
+// Lezione 2 — i modelli dell'atomo di Thomson (1904) e di Rutherford (1911).
+{
+  const D = DATI_P11A.modelli;
+  const prims: Prim[] = [];
+  const [cT, cR] = D.centri;
+  prims.push(cerchio(cT, D.r, 'pienoRosso', 'rosso', 1.6));
+  for (const p of D.piuThomson) prims.push(...segno(P(cT.x + p.x, cT.y + p.y), '+', 4, 1.8));
+  for (const p of D.elettroniThomson) prims.push(...carica(P(cT.x + p.x, cT.y + p.y), D.rElettrone, '−'));
+  prims.push(cerchio(cR, D.r, undefined, 'tenue', 1.4, true));
+  prims.push(...carica(cR, D.rNucleo, '+'));
+  for (const p of D.elettroniRutherford) prims.push(...carica(P(cR.x + p.x, cR.y + p.y), D.rElettrone, '−'));
+  prims.push(scritta(cT.x, 186, 'Thomson, 1904', { corpo: 12 }));
+  prims.push(scritta(cT.x, 204, '', { chiave: 'fis.p11.thomsonNota', corpo: 10.5, peso: 'normale' }));
+  prims.push(scritta(cR.x, 186, 'Rutherford, 1911', { corpo: 12 }));
+  prims.push(scritta(cR.x, 204, '', { chiave: 'fis.p11.rutherfordNota', corpo: 10.5, peso: 'normale' }));
+  prims.push(scritta(200, 226, '', { chiave: 'fis.p11.nonInScala', corpo: 10, peso: 'normale', tinta: 'viola' }));
+  registra('fis-p11-modelli', fig(400, 238, prims, 'fis.p11.modelliDid'));
+}
+
+// La traiettoria di una particella alfa respinta dal nucleo (forza ∝ 1 : r²): velocità 1, costante K = d : 2, così un urto frontale si
+// ferma a distanza d. Passi di Runge-Kutta; la traccia esce dal riquadro.
+export function traiettoriaAlfa(nucleo: Punto, d: number, b: number, x0: number, passo: number, riquadro = { x0: 4, y0: 4, x1: 396, y1: 226 }): Punto[] {
+  const K = d / 2;
+  const acc = (p: Punto): Punto => {
+    const dx = p.x - nucleo.x, dy = p.y - nucleo.y, r3 = (dx * dx + dy * dy) ** 1.5;
+    return P((K * dx) / r3, (K * dy) / r3);
+  };
+  let p = P(x0, nucleo.y + b);
+  let v = P(1, 0);
+  const punti: Punto[] = [p];
+  for (let i = 0; i < 20000; i++) {
+    // Runge-Kutta 4 per il sistema (p, v).
+    const a1 = acc(p);
+    const p2 = P(p.x + (v.x * passo) / 2, p.y + (v.y * passo) / 2), v2 = P(v.x + (a1.x * passo) / 2, v.y + (a1.y * passo) / 2);
+    const a2 = acc(p2);
+    const p3 = P(p.x + (v2.x * passo) / 2, p.y + (v2.y * passo) / 2), v3 = P(v.x + (a2.x * passo) / 2, v.y + (a2.y * passo) / 2);
+    const a3 = acc(p3);
+    const p4 = P(p.x + v3.x * passo, p.y + v3.y * passo), v4 = P(v.x + a3.x * passo, v.y + a3.y * passo);
+    const a4 = acc(p4);
+    p = P(p.x + (passo / 6) * (v.x + 2 * v2.x + 2 * v3.x + v4.x), p.y + (passo / 6) * (v.y + 2 * v2.y + 2 * v3.y + v4.y));
+    v = P(v.x + (passo / 6) * (a1.x + 2 * a2.x + 2 * a3.x + a4.x), v.y + (passo / 6) * (a1.y + 2 * a2.y + 2 * a3.y + a4.y));
+    punti.push(p);
+    if (p.x < riquadro.x0 || p.x > riquadro.x1 || p.y < riquadro.y0 || p.y > riquadro.y1) break;
+  }
+  return punti;
+}
+// Tiene un punto solo quando la direzione cambia abbastanza o ogni 24 unità, più il primo e l'ultimo: la curva resta fedele e corta.
+function semplifica(punti: Punto[]): Punto[] {
+  const out: Punto[] = [punti[0]];
+  let ultimo = punti[0];
+  let dirUltima = Math.atan2(punti[1].y - punti[0].y, punti[1].x - punti[0].x);
+  for (let i = 1; i < punti.length - 1; i++) {
+    const dir = Math.atan2(punti[i + 1].y - punti[i].y, punti[i + 1].x - punti[i].x);
+    const lontano = Math.hypot(punti[i].x - ultimo.x, punti[i].y - ultimo.y);
+    if (Math.abs(dir - dirUltima) > 0.05 || lontano > 24) { out.push(punti[i]); ultimo = punti[i]; dirUltima = dir; }
+  }
+  // Un punto 5 unità prima della fine: l'ultimo tratto (e la freccia) segue davvero la direzione finale.
+  const z = punti[punti.length - 1];
+  let j = punti.length - 2;
+  while (j > 0 && Math.hypot(z.x - punti[j].x, z.y - punti[j].y) < 5) j--;
+  if (out[out.length - 1] !== punti[j]) out.push(punti[j]);
+  out.push(z);
+  return out;
+}
+
+// Lezione 2 — l'esperimento di Geiger e Marsden visto da vicino: alfa verso un nucleo d'oro.
+{
+  const D = DATI_P11A.lamina;
+  const prims: Prim[] = [];
+  for (const b of D.b) {
+    const tr = semplifica(traiettoriaAlfa(D.nucleo, D.d, b, D.x0, D.passo));
+    prims.push(linea(tr, 'verde', 1.6));
+    const a = tr[tr.length - 2], z = tr[tr.length - 1];
+    const l = Math.hypot(z.x - a.x, z.y - a.y);
+    prims.push(freccia(P(z.x - ((z.x - a.x) / l) * 10, z.y - ((z.y - a.y) / l) * 10), z, 'verde', 1.6));
+  }
+  prims.push(...carica(D.nucleo, D.rNucleo, '+'));
+  prims.push(segmento(P(D.nucleo.x + 9, D.nucleo.y), P(D.nucleo.x + 36, D.nucleo.y), 'tenue', 1.2));
+  prims.push(scritta(D.nucleo.x + 42, D.nucleo.y, '', { chiave: 'fis.p11.nucleoOro', corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(14, 16, '', { chiave: 'fis.p11.alfa', corpo: 11, tinta: 'verde', ancora: 'inizio' }));
+  prims.push(scritta(200, 238, '', { chiave: 'fis.p11.laminaNota', corpo: 10.5, peso: 'normale' }));
+  registra('fis-p11-lamina', fig(400, 250, prims, 'fis.p11.laminaDid'));
+}
+
+// Lezione 3 — le curve del corpo nero e la « catastrofe ultravioletta » della fisica classica.
+{
+  const D = DATI_P11A.corponero;
+  const prims: Prim[] = [];
+  const xL = (l: number) => D.x0 + (l / D.lMax) * (D.x1 - D.x0);
+  const picco = planck(COSTANTI.wien / D.temperature[0] * 1e9, D.temperature[0]);
+  const yI = (v: number) => D.y0 - (v / picco) * (D.y0 - D.yCima);
+  prims.push(rettangolo(xL(D.visibile[0]), D.yCima - 8, xL(D.visibile[1]), D.y0, 'pienoOcra', undefined, 0));
+  prims.push(scritta((xL(D.visibile[0]) + xL(D.visibile[1])) / 2, D.yCima - 18, '', { chiave: 'fis.p11.visibile', corpo: 10.5, tinta: 'ocra' }));
+  prims.push(freccia(P(D.x0, D.y0), P(D.x1 + 18, D.y0), 'base', 1.6));
+  prims.push(freccia(P(D.x0, D.y0), P(D.x0, D.yCima - 22), 'base', 1.6));
+  for (let l = 0; l <= D.lMax; l += 500) {
+    prims.push(segmento(P(xL(l), D.y0), P(xL(l), D.y0 + 5), 'base', 1.4));
+    prims.push(scritta(xL(l), D.y0 + 15, String(l), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta((D.x0 + D.x1) / 2, D.y0 + 34, '', { chiave: 'fis.p11.lunghezzaOnda', corpo: 10.5, peso: 'normale' }));
+  prims.push(scritta(D.x0 + 8, D.yCima - 40, '', { chiave: 'fis.p11.intensita', corpo: 10.5, peso: 'normale', ancora: 'inizio' }));
+  // La previsione classica a 6000 K, tratteggiata, tagliata dove esce in alto.
+  const rj: Punto[] = [];
+  for (let l = D.lMax; l >= D.passoNm; l -= D.passoNm) {
+    const y = yI(rayleighJeans(l, D.temperature[0]));
+    if (y < D.yTaglio) {
+      // Ultimo tratto fino al bordo in alto, per bisezione sulla lunghezza d'onda.
+      let lo = l, hi = l + D.passoNm;
+      for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (yI(rayleighJeans(m, D.temperature[0])) < D.yTaglio) lo = m; else hi = m; }
+      rj.push(P(xL(hi), D.yTaglio));
+      break;
+    }
+    rj.push(P(xL(l), y));
+  }
+  prims.push(linea(rj, 'blu', 1.6, true));
+  D.temperature.forEach((T, i) => {
+    const pp: Punto[] = [];
+    for (let l = D.passoNm; l <= D.lMax; l += D.passoNm) pp.push(P(xL(l), yI(planck(l, T))));
+    prims.push(linea([P(D.x0, D.y0), ...pp], D.tinte[i], 2));
+  });
+  // La legenda in alto a destra.
+  const leg = [...D.temperature.map((T, i) => ({ tinta: D.tinte[i], testo: `${T} K`, chiave: '', tratteggio: false })),
+    { tinta: 'blu' as Tinta, testo: '', chiave: 'fis.p11.classica', tratteggio: true }];
+  leg.forEach((r, i) => {
+    const y = 70 + i * 18;
+    prims.push(segmento(P(270, y), P(286, y), r.tinta, 2, r.tratteggio));
+    prims.push(scritta(292, y, r.testo, { chiave: r.chiave || undefined, corpo: 10, tinta: r.tinta, ancora: 'inizio' }));
+  });
+  registra('fis-p11-corponero', fig(400, 262, prims, 'fis.p11.corponeroDid'));
+}
+
+// Lezione 4 — l'effetto fotoelettrico sul potassio: tre colori, e sotto il grafico dell'energia degli elettroni.
+{
+  const D = DATI_P11A.fotoelettrico;
+  const prims: Prim[] = [];
+  const [lx0, ly0, lx1, ly1] = D.lastra;
+  prims.push(rettangolo(lx0, ly0, lx1, ly1, 'grigio', 'base', 1.4));
+  prims.push(scritta((lx0 + lx1) / 2, ly1 + 12, '', { chiave: 'fis.p11.potassio', corpo: 10.5 }));
+  for (const f of D.fotoni) {
+    prims.push(...ondaFotone(D.xPartenza, lx0 - 12, f.y, f.lambda * D.pxPerNm, D.ampiezza, f.tinta));
+    prims.push(scritta(D.xPartenza, f.y - 15, '', { chiave: f.chiave, corpo: 10, peso: 'normale', tinta: f.tinta, ancora: 'inizio' }));
+    const K = energiaFotoneEV(f.lambda) - D.W;
+    if (K > 0) {
+      // Un elettrone esce dalla faccia illuminata, in su e verso sinistra (20° sopra l'orizzontale), con una freccia lunga Kmax · 42.
+      const p = P(lx0 - 8, f.y - 14);
+      const a = (D.angoloElettrone * Math.PI) / 180;
+      const inizio = P(p.x - 6, p.y - 2);
+      const l = K * D.pxPerEV;
+      prims.push(...carica(p, 4.5, '−'));
+      prims.push(freccia(inizio, P(inizio.x - l * Math.cos(a), inizio.y - l * Math.sin(a)), 'blu', 1.6));
+    }
+    prims.push(scritta(lx1 + 8, f.y, '', { chiave: f.esito, corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  }
+  // Il grafico Kmax (eV) in funzione di f (in 10¹⁴ Hz): Kmax = h · f − W, zero fino alla frequenza di soglia f₀ = W : h.
+  const G = D.grafico;
+  const xF = (f: number) => G.x0 + f * G.pxF;
+  const yK = (k: number) => G.y0 - k * G.pxK;
+  prims.push(scritta(200, 162, '', { chiave: 'fis.p11.graficoTitolo', corpo: 10.5 }));
+  prims.push(freccia(P(G.x0, G.y0), P(xF(G.fMax) + 20, G.y0), 'base', 1.6));
+  prims.push(freccia(P(G.x0, G.y0), P(G.x0, yK(G.kMax) - 16), 'base', 1.6));
+  for (let f = 0; f <= G.fMax; f += 2) {
+    prims.push(segmento(P(xF(f), G.y0), P(xF(f), G.y0 + 5), 'base', 1.4));
+    prims.push(scritta(xF(f), G.y0 + 14, String(f), { corpo: 10, peso: 'normale' }));
+  }
+  for (let k = 1; k <= G.kMax; k++) {
+    prims.push(segmento(P(G.x0 - 5, yK(k)), P(G.x0, yK(k)), 'base', 1.4));
+    prims.push(scritta(G.x0 - 12, yK(k), String(k), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xF(G.fMax) + 4, G.y0 - 14, '', { chiave: 'fis.p11.asseF', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(G.x0 + 10, yK(G.kMax) - 12, '', { chiave: 'fis.p11.asseK', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  const hEV = COSTANTI.h / COSTANTI.e * 1e14; // eV per 10¹⁴ Hz
+  const f0 = D.W / hEV;
+  prims.push(segmento(P(xF(f0), G.y0), P(xF(G.fMax), yK(hEV * G.fMax - D.W)), 'rosso', 2));
+  prims.push(scritta(xF(f0), G.y0 + 14, 'f₀', { corpo: 11, tinta: 'rosso' }));
+  for (const f of D.fotoni) {
+    const fr = frequenza14(f.lambda);
+    const K = Math.max(0, hEV * fr - D.W);
+    prims.push(cerchio(P(xF(fr), yK(K)), 4, f.tinta, 'base', 1));
+  }
+  registra('fis-p11-fotoelettrico', fig(400, 330, prims, 'fis.p11.fotoelettricoDid'));
+}
+
+// Lezione 5 — i livelli dell'idrogeno secondo Bohr e le righe di Balmer.
+{
+  const D = DATI_P11A.bohr;
+  const prims: Prim[] = [];
+  const yE = (E: number) => D.y0 - E * D.pxPerEV;
+  const [xa, xb] = D.xLivelli;
+  prims.push(segmento(P(xa, yE(0)), P(xb, yE(0)), 'tenue', 1.2, true));
+  for (const n of D.n) prims.push(segmento(P(xa, yE(livelloBohr(n))), P(xb, yE(livelloBohr(n))), 'base', n <= 3 ? 2 : 1.2));
+  prims.push(scritta(xb + 8, yE(livelloBohr(1)), 'n = 1', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(xb + 8, yE(livelloBohr(1)) - 16, '', { chiave: 'fis.p11.e1', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(xb + 8, yE(livelloBohr(2)), 'n = 2', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(xb + 56, yE(livelloBohr(2)), '', { chiave: 'fis.p11.e2', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(xb + 8, yE(livelloBohr(3)), 'n = 3', { corpo: 11, ancora: 'inizio' }));
+  prims.push(scritta(xb + 56, yE(livelloBohr(3)), '', { chiave: 'fis.p11.e3', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(scritta(xb + 8, yE(0) + 4, 'n = 4, 5, 6 … ∞', { corpo: 10, ancora: 'inizio' }));
+  D.balmer.forEach((r, i) => {
+    prims.push(freccia(P(D.xFrecce[i], yE(livelloBohr(r.n))), P(D.xFrecce[i], yE(livelloBohr(2))), r.tinta, 2));
+  });
+  prims.push(scritta((xa + xb) / 2, yE(livelloBohr(2)) + 16, '', { chiave: 'fis.p11.caduteSu2', corpo: 10, peso: 'normale' }));
+  // Lo spettro: una striscia scura con le quattro righe colorate; i numeri dei nanometri sopra e sotto, alternati.
+  const S = D.spettro;
+  const xS = (l: number) => S.x0 + ((l - S.l0) / (S.l1 - S.l0)) * (S.x1 - S.x0);
+  prims.push(rettangolo(S.x0, S.y0, S.x1, S.y1, 'inchiostro', 'base', 1));
+  D.balmer.forEach((r, i) => {
+    const x = xS(r.lambda);
+    prims.push(segmento(P(x, S.y0 + 2), P(x, S.y1 - 2), r.tinta, 3));
+    const sopra = i % 2 === 1;
+    prims.push(scritta(x, sopra ? S.y0 - 9 : S.y1 + 10, String(Math.round(r.lambda)), { corpo: 10, tinta: r.tinta }));
+  });
+  prims.push(scritta((S.x0 + S.x1) / 2, S.y1 + 28, '', { chiave: 'fis.p11.nm', corpo: 10, peso: 'normale' }));
+  prims.push(scritta((S.x0 + S.x1) / 2, S.y0 - 30, '', { chiave: 'fis.p11.balmer', corpo: 10.5 }));
+  registra('fis-p11-bohr', fig(400, 300, prims, 'fis.p11.bohrDid'));
+}

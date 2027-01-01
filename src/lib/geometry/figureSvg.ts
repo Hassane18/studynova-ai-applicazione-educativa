@@ -54,6 +54,7 @@ import './figureFisicaP7';
 import './figureFisicaP8';
 import './figureFisicaP9';
 import './figureFisicaP10';
+import './figureFisicaP11';
 import './figureCantoni';
 
 const COLORI: Record<Tinta, string> = {
