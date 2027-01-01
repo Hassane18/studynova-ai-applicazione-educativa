@@ -16,15 +16,16 @@ così una sessione nuova riparte esattamente da qui.
 | 6 – Termologia e termodinamica | 15 | 16 di 16 (argomenti 1–15 e ripasso) | 560 | 16 | it fr de en | completata |
 | 7 – Onde e suono | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
 | 8 – Ottica | 14 | 15 di 15 (argomenti 1–14 e ripasso) | 525 | 16 | it fr de en | completata |
-| 9 – Elettricità | 18 | 5 di 19 (argomenti 1–5) | 175 | 6 | it fr de en | in corso |
+| 9 – Elettricità | 18 | 10 di 19 (argomenti 1–10) | 350 | 13 | it fr de en | in corso |
 | 10 – Magnetismo ed elettromagnetismo | 13 | 0 | 0 | 0 | – | da fare |
 | 11 – Fisica moderna | 15 | 0 | 0 | 0 | – | da fare |
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
-**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco B (906–910: l'elettrostatica intorno a noi con fulmini,
-parafulmini e gabbia di Faraday; la tensione e il volt; il condensatore; la corrente e l'ampere; gli schemi dei circuiti). Il blocco A
-(901–905) è caricato. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. I dati svizzeri sui
-fulmini vanno verificati su fonti ufficiali prima della lezione 906.
+**Prossimo punto da sviluppare:** la parte 9 « Elettricità », blocco C (911–915: la resistenza elettrica e i materiali; U = R · I nei
+problemi; le resistenze in serie; le resistenze in parallelo e i circuiti misti; pile e batterie con la resistenza interna). I blocchi A
+(901–905) e B (906–910) sono caricati. L'elenco dei 18 argomenti è stato approvato dall'utente il 31.12.2026 ed è scritto più sotto. La
+vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese e in tedesco: dalla lezione 907 la
+parte 9 scrive U in tutte le lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
 or otherwise be ingested into large language models or generative AI offerings without OpenStax's prior written permission » (c'era già
 nelle copie scaricate per la parte 8). Dalla parte 9 OpenStax non si usa più: le fonti sono Wikipedia, BIPM, NIST e gli uffici svizzeri.
@@ -250,12 +251,17 @@ Parte 4: 735 attività per lingua (2940 nelle quattro lingue), 667 errori tipici
 | 903 | fis-p9-03-conduttori-isolanti | Conduttori e isolanti | 35 | 35 | fis-p9-conduttori |
 | 904 | fis-p9-04-legge-coulomb | La legge di Coulomb: la forza fra due cariche | 35 | 35 | fis-p9-coulomb |
 | 905 | fis-p9-05-campo-elettrico | Il campo elettrico e le linee di campo | 35 | 35 | fis-p9-linee |
+| 906 | fis-p9-06-fulmini-gabbia | L'elettrostatica intorno a noi: fulmini, parafulmini e gabbia di Faraday | 35 | 35 | fis-p9-fulmine, fis-p9-gabbia |
+| 907 | fis-p9-07-tensione-volt | La tensione elettrica e il volt | 35 | 35 | fis-p9-tensioni |
+| 908 | fis-p9-08-condensatore | Il condensatore: immagazzinare carica ed energia | 35 | 35 | fis-p9-condensatore |
+| 909 | fis-p9-09-corrente-ampere | La corrente elettrica e l'ampere | 35 | 35 | fis-p9-corrente |
+| 910 | fis-p9-10-schemi-circuiti | Gli schemi dei circuiti: generatore, utilizzatore, interruttore e simboli | 35 | 35 | fis-p9-simboli, fis-p9-schema |
 
 Parte 5: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 6: 560 attività per lingua (2240 nelle quattro lingue), 560 errori tipici per lingua.
 Parte 7: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
 Parte 8: 525 attività per lingua (2100 nelle quattro lingue), 525 errori tipici per lingua.
-Parte 9 (finora lezioni 1–5): 175 attività per lingua (700 nelle quattro lingue), 175 errori tipici per lingua. Titoli: fr « La charge
+Parte 9 (finora lezioni 1–10): 350 attività per lingua (1400 nelle quattro lingue), 350 errori tipici per lingua. Titoli delle lezioni 1–5: fr « La charge
 électrique : positive et négative, attraction et répulsion », « Comment électriser un corps : frottement, contact, influence et
 électroscope », « Conducteurs et isolants », « La loi de Coulomb : la force entre deux charges », « Le champ électrique et les lignes de
 champ »; de « Die elektrische Ladung: positiv und negativ, Anziehung und Abstossung », « Wie man einen Körper elektrisch auflädt: Reibung,
@@ -264,6 +270,16 @@ elektrische Feld und die Feldlinien »; en « Electric charge: positive and nega
 rubbing, contact, induction and the electroscope », « Conductors and insulators », « Coulomb's law: the force between two charges », « The
 electric field and field lines ». Termini: induzione = influence (fr) = Influenz (de) = induction (en); elettroscopio con pomello e
 foglioline (boule / feuilles, Kugel / Blättchen, ball / leaves); k ≈ 9 · 10⁹ N · m²/C²; E = F : q in N/C (= V/m).
+Titoli delle lezioni 6–10: fr « L'électrostatique autour de nous : éclairs, paratonnerres et cage de Faraday », « La tension électrique et le
+volt », « Le condensateur : stocker des charges et de l'énergie », « Le courant électrique et l'ampère », « Les schémas électriques :
+générateur, récepteur, interrupteur et symboles »; de « Elektrostatik um uns herum: Blitze, Blitzableiter und faradayscher Käfig », « Die
+elektrische Spannung und das Volt », « Der Kondensator: Ladung und Energie speichern », « Der elektrische Strom und das Ampere »,
+« Schaltpläne: Stromquelle, Verbraucher, Schalter und Schaltzeichen »; en « Electrostatics around us: lightning, lightning rods and the
+Faraday cage », « Voltage and the volt », « The capacitor: storing charge and energy », « Electric current and the ampere », « Circuit
+diagrams: generator, appliance, switch and symbols ». Simboli: tensione U in tutte le lingue (la grandezza U, l'unità V); lavoro ed energia
+L in italiano e W altrove, come nella parte 5 (L = Q · U, L = ½ · Q · U); capacità C = Q : U in farad; I = Q : t; verso convenzionale
+(fr sens conventionnel, de technische Stromrichtung, en conventional current). Parole degli schemi come la vecchia lezione « Il circuito
+elettrico »: generatore / générateur / Stromquelle / generator, utilizzatore / récepteur / Verbraucher / appliance.
 Lezioni 6–10: fr « Les états de la matière », « Solides, liquides et gaz », « Les changements d'état », « Température et
 chaleur », « La pression »; de « Die Aggregatzustände », « Festkörper, Flüssigkeiten und Gase », « Die
 Zustandsänderungen », « Temperatur und Wärme », « Der Druck »; en « The states of matter », « Solids, liquids and gases »,
@@ -1046,6 +1062,15 @@ richiede) e, dove serve, le richiamano. Dove una figura vecchia va già bene vie
   `fis-p9-linee` (carica +, carica − e la coppia + e −, con 10 linee calcolate; quelle a ±150° sono state tolte perché il disegno superava i
   12 000 caratteri). 34 chiavi `fis.p9.*` nelle quattro lingue (« Influenz », « stossen sich ab », F : 4 e F ÷ 4 in inglese). Registrato in
   `figureSvg.ts`, aggiunto alle liste di `package.json` e a `controllata` (`fis-p9-`, `es-fis-p9-`); test nuovo `tests/fisicaP9.test.cjs`.
+- Parte 9, lezioni 6–10 (1 gennaio 2027): nello stesso `figureFisicaP9.ts` i dati `DATI_P9B`, l'aiuto esportato `pilaSimbolo` (linea
+  lunga sottile = polo +, corta e spessa = polo −, con il + disegnato) e `yTensione` (scala logaritmica), e sette figure: `fis-p9-fulmine`
+  (nube con 3 + in alto e 5 − in basso, 5 + indotte sul terreno, casa con parafulmine, filo e messa a terra, saetta fino alla punta),
+  `fis-p9-gabbia` (linee del campo che finiscono sulle − della parete sinistra e ripartono dalle + di destra, E = 0 dentro),
+  `fis-p9-tensioni` (una tacca per potenza di 10 da 10⁻² a 10⁹ V, sei tensioni di Wikipedia « Volt »), `fis-p9-condensatore` (piastre,
+  cariche, campo uniforme, pila; grafico Q-U con il triangolo dell'energia), `fis-p9-corrente` (filo di rame, elettroni verso il +,
+  freccia I dal + al −), `fis-p9-simboli` (otto simboli, usando `lampadina`, `interruttore` e `resistenza` di `fisica.ts`, solo importati)
+  e `fis-p9-schema` (lo stesso circuito dal vero e come schema). 38 chiavi `fis.p9.*` nuove (72 in tutto; « technische Stromrichtung »,
+  « Schaltplan », C = Q ÷ U e I = Q ÷ t in inglese); 7 test nuovi in `tests/fisicaP9.test.cjs`.
 - Parte 8, lezioni 1–5 (31 dicembre 2026): il file nuovo `src/lib/geometry/figureFisicaP8.ts` (dati `DATI_P8A`, aiuti `allaX`, `occhio`,
   `puntoSpecchio`, `puntoSullArco`, `angoloRifratto`) con sei figure: `fis-p8-raggi` (tre cartoncini con i fori sul raggio e i tempi della luce
   da Sole e Luna, non in scala), `fis-p8-ombra` (sorgente estesa, corpo opaco, schermo, quattro raggi che separano ombra e penombra, e sotto
@@ -1413,6 +1438,17 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   che dicevano più della fonte (i fili di seta di Gray, il maglione, « liquidi » invece di « fluidi » per du Fay, i fili di casa, « molti »
   invece di « alcuni » libri con k = 9 · 10⁹, il perché della carica di prova piccola, ora detto come spiegazione nostra). Date discordanti
   non usate: l'elettroscopio a foglie d'oro di Bennet (1787 in en.wikipedia, 1786 in it.wikipedia) è detto « alla fine del Settecento ».
+- Parte 9, lezioni 6–10 (lette il 31 dicembre 2026 e l'1 gennaio 2027; nessuna pagina di OpenStax): Wikipedia (English) « Lightning »,
+  « Lightning rod », « Faraday cage », « Electric current », « Voltage », « Volt », « Alessandro Volta », « Voltaic pile », « Capacitor »,
+  « Farad », « Ampere », « André-Marie Ampère », « Circuit diagram », « Electronic symbol »; MeteoSvizzera « Thunderstorm and lightning
+  frequency in Switzerland » (circa 1,5 fulmini per km² all'anno, 60 000–80 000 principali, circa 150 000 con i secondari; Altopiano 1–2,5;
+  Ticino meridionale più di 3) e « Recommendations for action: thunderstorms »; The Physics Classroom « Circuit Symbols and Circuit
+  Diagrams » (la linea lunga della pila è il polo +: Wikipedia lo mostra solo in un'immagine). La pagina IEC 60617 (library.iec.ch) ha
+  risposto 403 e non è citata; PLANAT conferma i numeri di MeteoSvizzera ma non è citata. Dati discordanti non usati: la coppia di metalli
+  della pila di Volta (zinco e argento in « Volt », zinco e rame in « Alessandro Volta »; la lezione dice « rame (o argento) e zinco »
+  solo nella scheda della fonte « Voltaic pile », nel testo « coppie zinco-rame » con 0,76 V). Spiegazioni nostre dette come tali: il
+  terreno caricato per induzione, il perché del ½ sul grafico Q-U, il consiglio di non aprire apparecchi con condensatori, il paragone del
+  tornello e delle biglie, il metodo del dito per leggere uno schema, il fatto che in auto protegga il metallo e non la gomma.
 
 ## Test effettuati
 
@@ -1821,6 +1857,20 @@ Parte 2, argomenti 1–5 (lette il 24.12.2026):
   uguali alla tabella provvisoria (2266764d…); curriculum `tradotta`, anno 11; tutte le fonti con il titolo; dopo: 962 lezioni, 2886
   traduzioni, 962 righe di curriculum, 475 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun
   segnaposto o errore e le 35 domande; schermata guardata (la formula di Coulomb con q₁, r², N · m²/C² e la figura).
+- Parte 9, lezioni 6–10 (1 gennaio 2027): `npm run test:math` 1341/1341 (7 test nuovi: segni della nube e del terreno letti linea per
+  linea, saetta dalla nube alla punta del parafulmine, filo fino alla messa a terra; linee della gabbia che finiscono su una − e ripartono
+  da una +, nessuna dentro, gabbia neutra; tacche della scala equidistanti e ogni punto all'altezza del numero scritto in ogni lingua; nel
+  condensatore tante + quante −, frecce uguali, piastra + collegata alla linea lunga, triangolo del grafico; elettroni verso il + e I dal +
+  al −; geometria degli otto simboli; schema chiuso con fili + buchi = perimetro). Al primo giro 4 errori (la scritta « 1 GV » sopra « U »,
+  « C = Q : U » sull'asse, un test che prendeva un segno − per la retta), corretti. Fogli di prova guardati in italiano, tedesco e francese.
+  Costruttore senza problemi (testi italiani da 4926 a 5799 caratteri); 980 prove di `isCorrect` per lezione, 0 errori. Database: la
+  migrazione `fisica_p9b_import_temporaneo` è scaduta la prima volta in attesa della conferma ed è passata quando l'utente ha chiesto di
+  riprovare; tabella provvisoria riempita lezione per lezione (testi uguali alla copia locale, md5 d23057b8…); nessun doppione; righe
+  vecchie con le stesse impronte prima e dopo (962 lezioni 66adb523…, 2886 traduzioni cae4e237…, 962 righe di curriculum 548ec142…, 475
+  lesson_meta cb46f4ee…); righe nuove uguali alla tabella provvisoria (d1f03a00…); curriculum `tradotta`, anno 11; tutte le fonti con il
+  titolo; `_pulizia` al primo tentativo (to_regclass null, 0 funzioni, gettone cancellato); dopo: 967 lezioni, 2901 traduzioni, 967 righe di
+  curriculum, 480 lesson_meta. Browser (versione web ricostruita): 20/20 pagine con ogni riga, le figure, nessun segnaposto o errore e le 35
+  domande; schermata guardata (le formule del condensatore con ½, U² e μF).
 
 ## Problemi aperti e decisioni da chiedere all'utente
 

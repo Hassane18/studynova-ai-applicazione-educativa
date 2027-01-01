@@ -1195,7 +1195,17 @@ anything that must survive lives here instead.
   `-conduttori`, `-coulomb`, `-linee`. The + and − signs are drawn LINES (`segno`, `carica`), never text, so they can sit inside coloured
   circles without breaking the « no label on a solid fill » test; field lines are traced by `lineaDiCampo` and the test re-derives the field
   and checks every segment within 6°. Two figures first exceeded 12 000 SVG characters and were lightened. Terms: induction = influence
-  (fr) = Influenz (de); k ≈ 9 · 10⁹ N · m²/C²; E = F : q in N/C = V/m. Next: block B, 906–910.
+  (fr) = Influenz (de); k ≈ 9 · 10⁹ N · m²/C²; E = F : q in N/C = V/m.
+  Lessons 906–910 (lightning, lightning rod and Faraday cage; voltage and the volt; the capacitor; current and the ampere; circuit
+  diagrams and symbols) were loaded on 1.1.2027 with `fisica_p9b_import_temporaneo` (timed out once waiting for confirmation, passed when
+  retried at the user's request) / `_pulizia` (first time; after it: 967 lessons, 2901 translations, 967 curriculum rows, 480 lesson_meta,
+  old rows' md5 unchanged). Figures in `figureFisicaP9.ts` (`DATI_P9B`, helpers `pilaSimbolo`, `yTensione`; 906 and 910 have two figure
+  lines): `fis-p9-fulmine`, `-gabbia`, `-tensioni`, `-condensatore`, `-corrente`, `-simboli`, `-schema`; `fis-p9-simboli` IMPORTS
+  `lampadina`, `interruttore`, `resistenza` from `fisica.ts` (unchanged). Symbols: voltage U in all four languages (the old « La legge di
+  Ohm » writes V in it/en, U in fr/de; lesson 907 says so); work/energy L in Italian and W elsewhere as in part 5; C = Q : U; I = Q : t.
+  Swiss facts: MeteoSwiss (about 1.5 strikes per km² a year, more than 3 in southern Ticino; thunderstorm advice). The rule « long line of
+  the battery symbol = + » is sourced from The Physics Classroom (Wikipedia only shows it in an image; library.iec.ch answered 403). Next:
+  block C, 911–915.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
