@@ -22,7 +22,7 @@ così una sessione nuova riparte esattamente da qui.
 | 12 – Astronomia e astrofisica | 15 | 0 | 0 | 0 | – | da fare |
 
 **Prossimo punto da sviluppare:** la parte 10 « Magnetismo ed elettromagnetismo » (13 argomenti, posizioni 1001–1013, ripasso 1090).
-Il suo elenco di argomenti non è scritto da nessuna parte: va proposto all'utente e approvato prima di scrivere. La parte 9 è completa
+Il suo elenco di 13 argomenti è stato approvato dall'utente l'1.1.2027 ed è scritto più sotto; si comincia dal blocco A (1001–1004). La parte 9 è completa
 (lezioni 901–918 e ripasso 990). La vecchia lezione « La legge di Ohm » scrive I = V : R in italiano e in inglese, I = U : R in francese
 e in tedesco: dalla lezione 907 la parte 9 scrive U in tutte le lingue e lo dice.
 **Fonti dalla parte 9 in poi:** le pagine di OpenStax portano la nota « This book may not be used in the training of large language models
@@ -77,6 +77,24 @@ ripasso 990. Capitolo « 16. Parte 9 – Elettricità » (fr « Partie 9 – Él
 Electricity »), anno scolastico 11 come le lezioni vecchie sull'elettricità (curriculum, posizioni 24–25). Nessuno dei 18 titoli c'è già
 nel curriculum (controllato il 31.12.2026). I dati svizzeri (tensione e frequenza della rete, prezzo dell'elettricità, interruttore
 differenziale, fulmini) vanno verificati su fonti ufficiali prima di scrivere le lezioni che li usano.
+
+**Gli argomenti della parte 10 « Magnetismo ed elettromagnetismo ».** Anche questo elenco non era scritto da nessuna parte; l'1 gennaio 2027
+l'utente ha approvato questo, costruito sul Lehrplan 21 (cantone di Zurigo, Natur und Technik, 3º ciclo, letto per intero: NT.5.2 a « effetti
+della corrente, anche magnetico » ed e « funzionamento di motore elettrico e generatore »; NT.2 « modello dei magneti elementari »; NT.5.3 il
+relè; NT.1.2 fornello a induzione e altoparlante) e sul Piano degli studi liceali del Ticino (5.6.2024, DF fisica: campo magnetico, forze
+magnetiche su cariche e correnti e legge di Lorentz, correnti come sorgenti di campo magnetico, aspetti fenomenologici dell'induzione, onde
+elettromagnetiche). La vecchia lezione « Magneti ed elettromagnetismo » (posizione 26) resta com'è e viene citata per titolo.
+Blocco A (1001–1004, magneti e campo): 1 i magneti: poli, forze e materiali magnetici; 2 i magneti elementari: magnetizzare e
+smagnetizzare; 3 il campo magnetico e le linee di campo; 4 il campo magnetico terrestre e la bussola. Blocco B (1005–1008, corrente e
+magnetismo): 5 l'esperimento di Ørsted: la corrente crea un campo magnetico; 6 la bobina e l'elettromagnete (gru, campanello, relè); 7 la
+forza magnetica su una corrente e su una carica in moto (forza di Lorentz, aurora polare); 8 il motore elettrico. Blocco C (1009–1013,
+induzione ed energia): 9 l'induzione elettromagnetica (distinta dall'induzione delle cariche ferme della lezione 902); 10 la legge di Lenz,
+le correnti parassite e il fornello a induzione; 11 il generatore: dalla centrale idroelettrica alla dinamo della bicicletta; 12 il
+trasformatore e il trasporto dell'elettricità ad alta tensione (collegato alla 918); 13 le onde elettromagnetiche: dalla radio ai raggi X
+(collegato alla 814); poi il ripasso 1090. Capitolo « 17. Parte 10 – Magnetismo ed elettromagnetismo » (fr « Partie 10 – Magnétisme et
+électromagnétisme », de « Teil 10 – Magnetismus und Elektromagnetismus », en « Part 10 – Magnetism and electromagnetism »), anno scolastico
+11 come la vecchia lezione sul magnetismo. Nessun titolo c'è già nel curriculum (controllato l'1.1.2027). Fonti: niente OpenStax; Wikipedia e
+uffici svizzeri (swisstopo per la declinazione magnetica, Swissgrid per la rete, UFSP per i campi magnetici), da verificare prima di ogni blocco.
 
 ### Lezioni caricate (database, 4 lingue)
 

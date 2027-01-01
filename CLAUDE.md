@@ -1231,8 +1231,9 @@ anything that must survive lives here instead.
   « Widerstand, ohmsches Gesetz » did not fit the 176-wide box), 28 body lines with three lesson figures, a 35-question test whose guided
   questions reuse lesson figures; no new facts, its 69 sources are the distinct pages cited by lessons 901–918. In the lesson-file helper
   `scelta(...)` the wrong option `errore=` goes after the fourth language tuple, not inside it. Part 9 is complete. Next: part 10
-  « Magnetismo ed elettromagnetismo » (13 topics, positions 1001–1013, review 1090): its topic list is NOT written anywhere, so propose one
-  to the user and get it approved first; the old chapter « 7. Elettricità e magnetismo » holds the natural titles.
+  « Magnetismo ed elettromagnetismo » (13 topics, positions 1001–1013, review 1090): the 13-topic list was approved by the user on 1.1.2027
+  and is written in PHYSICS_PROGRESS.md (built on the Lehrplan 21 NT.5.2 / NT.2 and the Ticino liceo plan, both read in full); chapter
+  « 17. Parte 10 – … », school year 11; the old lesson « Magneti ed elettromagnetismo » (position 26) is cited by title, never changed.
 - Geography « 26 cantoni » (December 2026): new chapters after « 5. Popolazione ed economia », without renumbering:
   « 6. I 26 cantoni » (positions 20–21), then one chapter per BFS major region with one complete lesson per canton
   and a review with quiz maps (« 7. La Regione del Lemano » 22–25: VD, VS, GE, ripasso), then Espace Mittelland,
