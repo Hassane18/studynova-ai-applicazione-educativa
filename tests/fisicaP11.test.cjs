@@ -497,13 +497,205 @@ test('massa ed energia: 1 g · c² ≈ 9 · 10¹³ J ≈ 25 milioni di kWh ≈ u
   assert.ok(xs.includes(r[0].x) && ys.includes(r[0].y), 'allineata alla griglia');
 });
 
+// ---------------------------------------------------------------------------
+// Blocco C: il nucleo
+// ---------------------------------------------------------------------------
+
+// Le masse del NIST, scritte di nuovo qui (non lette dal file delle figure).
+const MH = 1.00782503223, MN = 1.00866491606, UMEV = 931.49410372;
+const NUCLIDI = { '²H': [1, 2, 2.01410177812], '⁴He': [2, 4, 4.00260325413], '¹²C': [6, 12, 12], '⁵⁶Fe': [26, 56, 55.93493633], '²³⁵U': [92, 235, 235.0439301] };
+const legameQui = ([Z, A, m]) => ((Z * MH + (A - Z) * MN - m) * UMEV) / A;
+const cerchiDi = (nome, filtro) => grezze(nome).filter((q) => q.t === 'cerchio' && filtro(q));
+const frecceDi = (nome, tinta) => grezze(nome).filter((q) => q.t === 'freccia' && q.tinta === tinta);
+const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+const P = (x, y) => ({ x, y });
+
+test('il nucleo: dalle tacche, ogni punto blu sta all’energia di legame per nucleone ricalcolata qui con le masse del NIST (entro 0,6 unità); il ferro 56 è il più in alto; la fusione va verso A più grandi, la fissione verso A più piccoli, tutte e due verso il ferro', () => {
+  const nome = 'fis-p11-nucleo';
+  const yAsse = testi(nome).find((t) => t.testo === '50').p.y, xAsse = testi(nome).find((t) => t.testo === '8').p.x;
+  const sx = scalaDaScritte(nome, [0, 50, 100, 150, 200], true, yAsse), sy = scalaDaScritte(nome, [0, 2, 4, 6, 8], false, xAsse);
+  const punti = cerchiDi(nome, (q) => q.riempi === 'blu');
+  assert.equal(punti.length, 5);
+  const valori = {};
+  for (const [sim, dati] of Object.entries(NUCLIDI)) {
+    const v = legameQui(dati), atteso = P(sx.a + sx.b * dati[1], sy.a + sy.b * v);
+    const p = punti.find((q) => dist(q.c, atteso) < 0.6);
+    assert.ok(p, `${sim}: punto a (${atteso.x.toFixed(1)}; ${atteso.y.toFixed(1)})`);
+    const et = testi(nome).find((t) => t.testo === sim);
+    assert.ok(et && dist(et.p, p.c) < 20, `${sim}: etichetta vicina al suo punto`);
+    valori[sim] = v;
+  }
+  // I valori noti: deuterio circa 1,1 MeV, elio 4 circa 7,1, ferro 56 circa 8,8.
+  assert.ok(vic(valori['²H'], 1.112, 0.001) && vic(valori['⁴He'], 7.074, 0.001) && vic(valori['⁵⁶Fe'], 8.790, 0.001));
+  const alto = Object.entries(valori).sort((a, b) => b[1] - a[1])[0][0];
+  assert.equal(alto, '⁵⁶Fe');
+  const xFe = sx.a + sx.b * 56;
+  const [fus] = frecceDi(nome, 'rosso'), [fis] = frecceDi(nome, 'verde');
+  assert.ok(fus.a.x > fus.da.x && fus.a.x < xFe && vic(fus.a.y, fus.da.y), 'fusione: verso destra, a sinistra del ferro');
+  assert.ok(fis.a.x < fis.da.x && fis.a.x > xFe && vic(fis.a.y, fis.da.y), 'fissione: verso sinistra, a destra del ferro');
+  const sfus = testi(nome).find((t) => t.chiave === 'fis.p11.fusione'), sfis = testi(nome).find((t) => t.chiave === 'fis.p11.fissione');
+  assert.ok(dist(sfus.p, fus.da) < 20 && dist(sfis.p, fis.da) < 20, 'ogni parola accanto alla sua freccia');
+});
+
+test('le radiazioni: carta, alluminio e piombo in quest’ordine; il raggio alfa si ferma prima della carta, il beta dopo la carta e prima dell’alluminio, il gamma attraversa tutto e dopo il piombo continua più sottile', () => {
+  const nome = 'fis-p11-radiazioni';
+  const lastra = (riempi) => {
+    const q = grezze(nome).find((r) => r.t === 'poly' && r.riempi === riempi);
+    const xs = q.punti.map((p) => p.x);
+    return { x0: Math.min(...xs), x1: Math.max(...xs) };
+  };
+  const carta = lastra('chiaro'), all = lastra('grigio'), pb = lastra('inchiostro');
+  assert.ok(carta.x1 < all.x0 && all.x1 < pb.x0, 'ordine delle lastre');
+  const [alfa] = frecceDi(nome, 'rosso'), [beta] = frecceDi(nome, 'blu');
+  assert.ok(alfa.a.x < carta.x0, 'alfa fermato dalla carta');
+  assert.ok(beta.a.x > carta.x1 && beta.a.x < all.x0, 'beta passa la carta e si ferma all’alluminio');
+  const gSeg = grezze(nome).find((q) => q.t === 'linea' && q.tinta === 'viola');
+  const [gDopo] = frecceDi(nome, 'viola');
+  assert.ok(gSeg.da.x < carta.x0 && vic(gSeg.a.x, pb.x0, 1.5), 'gamma attraversa carta e alluminio fino al piombo');
+  assert.ok(gDopo.da.x >= pb.x1 && gDopo.a.x > gDopo.da.x, 'gamma continua dopo il piombo');
+  assert.ok(gDopo.spessore < gSeg.spessore, 'indebolito');
+  assert.ok(vic(alfa.da.y, alfa.a.y) && vic(beta.da.y, beta.a.y) && vic(gSeg.da.y, gDopo.a.y), 'raggi orizzontali');
+  for (const [sim, tinta, y] of [['α', 'rosso', alfa.a.y], ['β', 'blu', beta.a.y], ['γ', 'viola', gSeg.a.y]]) {
+    const t = testi(nome).find((q) => q.testo === sim);
+    assert.ok(t && t.tinta === tinta && Math.abs(t.p.y - y) < 16, `${sim} sopra il suo raggio, del suo colore`);
+  }
+  for (const [chiave, l] of [['fis.p11.carta', carta], ['fis.p11.alluminio', all], ['fis.p11.piombo', pb]]) {
+    const t = testi(nome).find((q) => q.chiave === chiave);
+    assert.ok(t.p.x > l.x0 - 0.1 && t.p.x < l.x1 + 0.1, `${chiave} sotto la sua lastra`);
+  }
+});
+
+test('le dosi: tre barre in scala (dalle tacche) lunghe 1,69, 6 e 12 mSv, i valori dell’UFSP scritti di nuovo qui, e ogni scritta porta il suo numero nelle quattro lingue', () => {
+  const nome = 'fis-p11-dosi';
+  const yAsse = testi(nome).find((t) => t.testo === '10').p.y;
+  const sx = scalaDaScritte(nome, [0, 2, 4, 6, 8, 10, 12], true, yAsse);
+  const attese = [['verde', 1.69, 'fis.p11.doseMedici'], ['blu', 6, 'fis.p11.doseMedia'], ['rosso', 12, 'fis.p11.doseTC']];
+  let yPrima = -1;
+  for (const [bordo, mSv, chiave] of attese) {
+    const b = grezze(nome).find((q) => q.t === 'poly' && q.bordo === bordo);
+    const xs = b.punti.map((p) => p.x), ys = b.punti.map((p) => p.y);
+    assert.ok(vic(Math.min(...xs), sx.a, 0.3), `${chiave}: parte da 0`);
+    assert.ok(vic(Math.max(...xs) - Math.min(...xs), mSv * sx.b, 0.3), `${chiave}: ${mSv} mSv`);
+    const t = testi(nome).find((q) => q.chiave === chiave);
+    assert.ok(t.p.y < Math.min(...ys) && Math.min(...ys) - t.p.y < 16, `${chiave}: scritta sopra la barra`);
+    assert.ok(Math.min(...ys) > yPrima, 'dall’alto in basso, dalla più corta alla più lunga');
+    yPrima = Math.min(...ys);
+    for (const l of LINGUE) assert.ok(A.numeriIn(DICT[l][chiave], l).includes(mSv), `${chiave} (${l})`);
+  }
+});
+
+test('il dimezzamento: dalle tacche, la curva rossa è 100 · (1/2)ⁿ entro 0,6 unità; i punti a 2, 3 e 4 tempi valgono 25, 12,5 e 6,25 %; Ötzi, morto verso il 3230 a.C., ha 5256 anni (senza anno zero) e il suo punto verde sta a circa 53 %', () => {
+  const nome = 'fis-p11-dimezzamento';
+  const yAsse = testi(nome).find((t) => t.testo === '3').p.y, xAsse = testi(nome).find((t) => t.testo === '75').p.x;
+  const sx = scalaDaScritte(nome, [0, 1, 2, 3, 4, 5], true, yAsse), sy = scalaDaScritte(nome, [0, 25, 50, 75, 100], false, xAsse);
+  const curva = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'rosso');
+  assert.ok(curva.punti.length > 30);
+  for (const p of curva.punti) {
+    const n = (p.x - sx.a) / sx.b;
+    assert.ok(vic(p.y, sy.a + sy.b * 100 * 0.5 ** n, 0.6), `curva a n = ${n.toFixed(2)}`);
+  }
+  const rossi = cerchiDi(nome, (q) => q.riempi === 'rosso');
+  assert.equal(rossi.length, 3);
+  for (const [n, perc] of [[2, 25], [3, 12.5], [4, 6.25]]) assert.ok(rossi.some((q) => dist(q.c, P(sx.a + sx.b * n, sy.a + sy.b * perc)) < 0.3), `${perc} %`);
+  const anni = 3230 + 2027 - 1, nO = anni / 5730, pO = 100 * 0.5 ** nO;
+  assert.equal(Math.round(pO), 53);
+  const [verde] = cerchiDi(nome, (q) => q.riempi === 'verde');
+  assert.ok(dist(verde.c, P(sx.a + sx.b * nO, sy.a + sy.b * pO)) < 0.3, 'il punto di Ötzi');
+  const guide = grezze(nome).filter((q) => q.t === 'linea' && q.tinta === 'verde' && q.tratteggio);
+  assert.equal(guide.length, 2, 'due tratteggi verso gli assi');
+  const vert = guide.find((g) => vic(g.da.x, g.a.x, 0.05)), oriz = guide.find((g) => vic(g.da.y, g.a.y, 0.05));
+  assert.ok(vert && vic(vert.da.x, verde.c.x, 0.05) && vic(Math.max(vert.da.y, vert.a.y), sy.a, 0.05) && vic(Math.min(vert.da.y, vert.a.y), verde.c.y, 0.05), 'dall’asse del tempo, dritta fino a Ötzi');
+  assert.ok(oriz && vic(oriz.da.y, verde.c.y, 0.05) && vic(Math.min(oriz.da.x, oriz.a.x), sx.a, 0.05) && vic(Math.max(oriz.da.x, oriz.a.x), verde.c.x, 0.05), 'dall’asse delle percentuali, dritta fino a Ötzi');
+  // I dati della figura, bloccati: un anno in più (l’anno zero) sposterebbe il punto di appena 0,01 unità.
+  assert.equal(FP.DATI_P11C.dimezzamento.otziAnni, anni);
+  assert.equal(FP.DATI_P11C.dimezzamento.T, 5730);
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.otzi'], l), [53]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.tempiDimezzamento'], l), [1, 5730]);
+  }
+});
+
+test('la reazione a catena: 1, 2 e 4 nuclei spaccati; ogni nucleo dopo il primo riceve una sola freccia di neutrone, ogni nucleo ne manda due; in tutto 1 + 2 + 4 + 8 = 15 neutroni, e la nota dice 2 nel disegno e 2,5 in media', () => {
+  const nome = 'fis-p11-fissione';
+  const yLeg = testi(nome).find((t) => t.chiave === 'fis.p11.frammenti').p.y;
+  const rossi = cerchiDi(nome, (q) => q.riempi === 'pienoRosso' && !vic(q.c.y, yLeg));
+  const nuclei = rossi.map((r) => {
+    assert.ok(cerchiDi(nome, (q) => q.riempi === 'pienoOcra' && vic(q.c.y, r.c.y) && vic(q.c.x, r.c.x + 8)).length === 1, 'due frammenti accanto');
+    return P(r.c.x + 4, r.c.y);
+  });
+  const colonne = [...new Set(nuclei.map((p) => p.x))].sort((a, b) => a - b);
+  assert.deepEqual(colonne.map((x) => nuclei.filter((p) => p.x === x).length), [1, 2, 4]);
+  const frecce = frecceDi(nome, 'grigio').filter((f) => !vic(f.da.y, yLeg));
+  assert.equal(frecce.length, 15);
+  const ricevute = new Map(nuclei.map((p) => [p, 0])), mandate = new Map(nuclei.map((p) => [p, 0]));
+  for (const f of frecce) {
+    const da = nuclei.find((p) => vic(dist(p, f.da), 11, 0.2));
+    const a = nuclei.find((p) => vic(dist(p, f.a), 11, 0.2));
+    if (da) mandate.set(da, mandate.get(da) + 1); else assert.ok(f.da.x < colonne[0], 'il primo neutrone arriva da sinistra');
+    if (a) {
+      ricevute.set(a, ricevute.get(a) + 1);
+      assert.ok(!da || a.x > da.x, 'i neutroni vanno avanti');
+    } else assert.ok(f.a.x > colonne[2], 'dall’ultima colonna, verso altre fissioni');
+  }
+  for (const p of nuclei) {
+    assert.equal(ricevute.get(p), 1, 'un neutrone per nucleo');
+    assert.equal(mandate.get(p), 2, 'due neutroni da ogni nucleo');
+  }
+  for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.mediaNeutroni'], l), [2, 2.5]);
+});
+
+test('la produzione elettrica 2025: cinque barre nella stessa scala, lunghe come le percentuali dell’UFE scritte di nuovo qui (la più piccola, 0,2 %, ha almeno la larghezza di una riga); la somma fa 100 % e l’idroelettrico è 24,2 + 31,3', () => {
+  const nome = 'fis-p11-produzione';
+  const UFE = [['fis.p11.idro', 55.5], ['fis.p11.nucleare', 27.2], ['fis.p11.fotovoltaico', 11.8], ['fis.p11.termico', 5.3], ['fis.p11.eolico', 0.2]];
+  assert.ok(vic(UFE.reduce((s, [, v]) => s + v, 0), 100, 1e-9));
+  assert.ok(vic(24.2 + 31.3, 55.5, 1e-9));
+  const barre = grezze(nome).filter((q) => q.t === 'poly' && q.chiusa);
+  assert.equal(barre.length, 5);
+  const lungo = (b) => Math.max(...b.punti.map((p) => p.x)) - Math.min(...b.punti.map((p) => p.x));
+  const x0 = Math.min(...barre[0].punti.map((p) => p.x)), scala = lungo(barre[0]) / 55.5;
+  UFE.forEach(([chiave, perc], i) => {
+    const b = barre[i], yb = (b.punti[0].y + b.punti[2].y) / 2;
+    assert.ok(vic(Math.min(...b.punti.map((p) => p.x)), x0), `${chiave}: parte dall’asse`);
+    if (perc >= 1) assert.ok(vic(lungo(b), perc * scala, 0.15), `${chiave}: ${perc} %`);
+    else assert.ok(lungo(b) <= 2, `${chiave}: sottilissima`);
+    const nomeT = testi(nome).find((q) => q.chiave === chiave), percT = testi(nome).find((q) => q.chiave === chiave + 'P');
+    assert.ok(vic(nomeT.p.y, yb) && nomeT.p.x < x0, `${chiave}: nome a sinistra`);
+    assert.ok(vic(percT.p.y, yb) && percT.p.x > x0 + lungo(b), `${chiave}: percentuale a destra`);
+    for (const l of LINGUE) assert.deepEqual(A.numeriIn(DICT[l][chiave + 'P'], l), [perc], `${chiave} (${l})`);
+  });
+});
+
+test('i quark: il protone ha u, u, d e il neutrone u, d, d (scritti di nuovo qui); ogni quark porta la sua carica (+2/3 per u, −1/3 per d) e la riga sotto fa la somma giusta: +1 per il protone, 0 per il neutrone', () => {
+  const nome = 'fis-p11-quark';
+  const ATTESI = { 'fis.p11.protone': ['u', 'u', 'd'], 'fis.p11.neutrone': ['u', 'd', 'd'] };
+  const grandi = cerchiDi(nome, (q) => q.r > 40);
+  assert.equal(grandi.length, 2);
+  const carica = { u: '+2/3', d: '−1/3' }, terzi = { u: 2, d: -1 };
+  for (const g of grandi) {
+    const titolo = testi(nome).find((t) => t.chiave && vic(t.p.x, g.c.x) && t.p.y < g.c.y - g.r);
+    assert.ok(titolo, 'nome della particella sopra');
+    const dentro = testi(nome).filter((t) => (t.testo === 'u' || t.testo === 'd') && dist(t.p, g.c) < g.r);
+    assert.deepEqual(dentro.map((t) => t.testo).sort(), ATTESI[titolo.chiave].slice().sort(), titolo.chiave);
+    for (const q of dentro) {
+      const piccolo = cerchiDi(nome, (c) => c.r < 20 && dist(c.c, q.p) < 0.5);
+      assert.equal(piccolo.length, 1, 'ogni lettera nel suo cerchietto');
+      const ch = testi(nome).filter((t) => t.testo === carica[q.testo] && dist(t.p, q.p) < 24);
+      assert.equal(ch.length, 1, `la carica di ${q.testo} accanto`);
+    }
+    const somma = dentro.reduce((s, t) => s + terzi[t.testo], 0) / 3;
+    const riga = testi(nome).find((t) => vic(t.p.x, g.c.x) && t.p.y > g.c.y + g.r && t.testo.includes('='));
+    assert.equal(riga.testo.split('=').pop().trim(), somma > 0 ? `+${somma}` : String(somma));
+    assert.equal(somma, titolo.chiave === 'fis.p11.protone' ? 1 : 0);
+  }
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
 
 test('le parole: tutte le chiavi fis.p11.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p11.'));
-  assert.equal(chiavi.length, 78);
+  assert.equal(chiavi.length, 115);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -540,5 +732,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p11-bohr', 'fis-p11-corponero', 'fis-p11-cronologia', 'fis-p11-equivalenza', 'fis-p11-fenditure', 'fis-p11-fotoelettrico', 'fis-p11-gamma', 'fis-p11-lamina', 'fis-p11-luci', 'fis-p11-modelli', 'fis-p11-orologio', 'fis-p11-velocita']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p11-bohr', 'fis-p11-corponero', 'fis-p11-cronologia', 'fis-p11-dimezzamento', 'fis-p11-dosi', 'fis-p11-equivalenza', 'fis-p11-fenditure', 'fis-p11-fissione', 'fis-p11-fotoelettrico', 'fis-p11-gamma', 'fis-p11-lamina', 'fis-p11-luci', 'fis-p11-modelli', 'fis-p11-nucleo', 'fis-p11-orologio', 'fis-p11-produzione', 'fis-p11-quark', 'fis-p11-radiazioni', 'fis-p11-velocita']);
 });

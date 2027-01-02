@@ -628,3 +628,240 @@ export const DATI_P11B = {
   prims.push(scritta(200, yF + 12, '', { chiave: 'fis.p11.unaSuMille', corpo: 10, peso: 'normale', tinta: 'rosso' }));
   registra('fis-p11-equivalenza', fig(400, 262, prims, 'fis.p11.equivalenzaDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Blocco C (lezioni 1111–1115): il nucleo.
+// Fonti (lette per intero): NIST « Atomic Weights and Isotopic Compositions » (masse degli isotopi) e CODATA 2022 (massa del
+// neutrone 1,008 664 916 06 u, 1 u = 931,494 103 72 MeV); Wikipedia (English) « Nuclear binding energy » (il ferro 56 è il nucleo
+// più stabile, il nichel 62 ha la massima energia per nucleone; fusione dei leggeri e fissione dei pesanti liberano energia),
+// « Ionizing radiation » (alfa fermati da un foglio di carta, beta da una lastra di alluminio, gamma assorbiti a poco a poco in un
+// materiale denso), UFSP « Esposizione della popolazione svizzera alle radiazioni » (media circa 6 mSv/anno; esami medici 1,69 mSv
+// in media; una TC dell'addome circa 12 mSv), « Radiocarbon dating » (tempo di dimezzamento circa 5730 anni), « Ötzi » (morto verso
+// il 3230 a.C.), « Nuclear fission » (in media 2,5 neutroni per fissione), UFE, comunicato del 18.6.2026 (produzione di elettricità
+// 2025: idroelettrico 55,5 %, nucleare 27,2 %, fotovoltaico 11,8 %, termico 5,3 %, eolico 0,2 %), « Quark » / « Elementary particle »
+// (protone = due up e un down, neutrone = un up e due down; cariche +2/3 e −1/3).
+
+export const MASSE = {
+  H1: 1.00782503223, n: 1.00866491606, uMeV: 931.49410372,
+  // [simbolo per la figura, Z, A, massa atomica in u]
+  nuclidi: [['²H', 1, 2, 2.01410177812], ['⁴He', 2, 4, 4.00260325413], ['¹²C', 6, 12, 12], ['⁵⁶Fe', 26, 56, 55.93493633],
+    ['²³⁵U', 92, 235, 235.0439301]] as [string, number, number, number][],
+};
+/** L'energia di legame per nucleone, in MeV, da una massa atomica (gli elettroni si cancellano con quelli dell'idrogeno 1). */
+export function legamePerNucleone(Z: number, A: number, massa: number): number {
+  return ((Z * MASSE.H1 + (A - Z) * MASSE.n - massa) * MASSE.uMeV) / A;
+}
+/** La frazione che resta dopo un tempo t, con tempo di dimezzamento T. */
+export const rimasto = (t: number, T: number): number => Math.pow(0.5, t / T);
+
+export const DATI_P11C = {
+  nucleo: { x0: 58, y0: 236, pxA: 1.34, pxMeV: 19, Amax: 240, MeVmax: 9, freccia: { y: 3, fusione: [6, 52], fissione: [232, 150] } },
+  radiazioni: { xSorgente: [16, 40], yBarriere: [30, 178], carta: [128, 132], alluminio: [214, 222], piombo: [300, 318],
+    raggi: [{ nome: 'α', y: 60, tinta: 'rosso' as Tinta, fine: 124 }, { nome: 'β', y: 104, tinta: 'blu' as Tinta, fine: 210 },
+      { nome: 'γ', y: 148, tinta: 'viola' as Tinta, fine: 390 }] },
+  dosi: { x0: 20, pxMSv: 30, righe: [{ mSv: 1.69, chiave: 'fis.p11.doseMedici', riempi: 'pienoVerde' as Tinta, bordo: 'verde' as Tinta },
+    { mSv: 6, chiave: 'fis.p11.doseMedia', riempi: 'pieno' as Tinta, bordo: 'blu' as Tinta },
+    { mSv: 12, chiave: 'fis.p11.doseTC', riempi: 'pienoRosso' as Tinta, bordo: 'rosso' as Tinta }], y0: 40, passo: 46, alto: 14 },
+  dimezzamento: { x0: 56, y0: 196, pxT: 60, px100: 150, T: 5730, nT: 5, otziAnni: 3230 + 2027 - 1 },
+  fissione: { x: [56, 156, 256], yCentro: 116, ampiezze: [0, 52, 26], xFine: 350 },
+  produzione: { x0: 128, pxPerc: 4, y0: 40, passo: 26,
+    fonti: [['fis.p11.idro', 55.5, 'pieno', 'blu'], ['fis.p11.nucleare', 27.2, 'pienoViola', 'viola'], ['fis.p11.fotovoltaico', 11.8, 'pienoOcra', 'ocra'],
+      ['fis.p11.termico', 5.3, 'pienoRosso', 'rosso'], ['fis.p11.eolico', 0.2, 'pienoVerde', 'verde']] as [string, number, Tinta, Tinta][] },
+  quark: { centri: [110, 290], y: 104, r: 68, particelle: [['u', 'u', 'd'], ['u', 'd', 'd']] as string[][] },
+};
+const CARICA_QUARK: Record<string, string> = { u: '+2/3', d: '−1/3' };
+
+// Lezione 11 — l'energia di legame per nucleone, calcolata da noi con le masse del NIST, e il verso di fusione e fissione.
+{
+  const D = DATI_P11C.nucleo;
+  const prims: Prim[] = [];
+  const xA = (a: number) => D.x0 + a * D.pxA;
+  const yE = (e: number) => D.y0 - e * D.pxMeV;
+  prims.push(freccia(P(D.x0, D.y0), P(xA(D.Amax) + 14, D.y0), 'base', 1.6));
+  prims.push(freccia(P(D.x0, D.y0), P(D.x0, yE(D.MeVmax) - 16), 'base', 1.6));
+  for (let a = 0; a <= 200; a += 50) {
+    prims.push(segmento(P(xA(a), D.y0), P(xA(a), D.y0 + 5), 'base', 1.2));
+    prims.push(scritta(xA(a), D.y0 + 14, String(a), { corpo: 10, peso: 'normale' }));
+  }
+  for (let e = 0; e <= 8; e += 2) {
+    prims.push(segmento(P(D.x0 - 5, yE(e)), P(D.x0, yE(e)), 'base', 1.2));
+    prims.push(scritta(D.x0 - 13, yE(e), String(e), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xA(D.Amax) + 8, D.y0 - 14, '', { chiave: 'fis.p11.numeroMassa', corpo: 10, ancora: 'fine' }));
+  prims.push(scritta(D.x0 + 8, yE(D.MeVmax) - 30, '', { chiave: 'fis.p11.energiaNucleone', corpo: 10, ancora: 'inizio' }));
+  const sposta: Record<string, [number, number, 'inizio' | 'mezzo' | 'fine']> = {
+    '²H': [12, 0, 'inizio'], '⁴He': [12, 0, 'inizio'], '¹²C': [0, -14, 'mezzo'], '⁵⁶Fe': [0, -14, 'mezzo'], '²³⁵U': [0, -14, 'mezzo'],
+  };
+  for (const [nome, Z, A, m] of MASSE.nuclidi) {
+    const p = P(xA(A), yE(legamePerNucleone(Z, A, m)));
+    prims.push(cerchio(p, 4, 'blu', 'base', 1));
+    const [dx, dy, anc] = sposta[nome];
+    prims.push(scritta(p.x + dx, p.y + dy, nome, { corpo: 10.5, tinta: 'blu', ancora: anc }));
+  }
+  const yF = yE(D.freccia.y);
+  prims.push(freccia(P(xA(D.freccia.fusione[0]), yF), P(xA(D.freccia.fusione[1]), yF), 'rosso', 2.2));
+  prims.push(scritta(xA(D.freccia.fusione[0]), yF - 12, '', { chiave: 'fis.p11.fusione', corpo: 10.5, tinta: 'rosso', ancora: 'inizio' }));
+  prims.push(freccia(P(xA(D.freccia.fissione[0]), yF), P(xA(D.freccia.fissione[1]), yF), 'verde', 2.2));
+  prims.push(scritta(xA(D.freccia.fissione[0]), yF - 12, '', { chiave: 'fis.p11.fissione', corpo: 10.5, tinta: 'verde', ancora: 'fine' }));
+  registra('fis-p11-nucleo', fig(400, 256, prims, 'fis.p11.nucleoDid'));
+}
+
+// Lezione 12 — che cosa ferma alfa, beta e gamma.
+{
+  const D = DATI_P11C.radiazioni;
+  const [yA, yB] = D.yBarriere;
+  const prims: Prim[] = [];
+  prims.push(rettangolo(D.xSorgente[0], 40, D.xSorgente[1], 168, 'pienoOcra', 'ocra', 1.4));
+  prims.push(scritta((D.xSorgente[0] + D.xSorgente[1]) / 2, 184, '', { chiave: 'fis.p11.sorgente', corpo: 10, peso: 'normale' }));
+  prims.push(rettangolo(D.carta[0], yA, D.carta[1], yB, 'chiaro', 'inchiostroTenue', 1));
+  prims.push(rettangolo(D.alluminio[0], yA, D.alluminio[1], yB, 'grigio', 'grigio', 1));
+  prims.push(rettangolo(D.piombo[0], yA, D.piombo[1], yB, 'inchiostro', 'inchiostro', 1));
+  const sotto = yB + 14;
+  prims.push(scritta((D.carta[0] + D.carta[1]) / 2, sotto, '', { chiave: 'fis.p11.carta', corpo: 10, peso: 'normale' }));
+  prims.push(scritta((D.alluminio[0] + D.alluminio[1]) / 2, sotto, '', { chiave: 'fis.p11.alluminio', corpo: 10, peso: 'normale' }));
+  prims.push(scritta((D.piombo[0] + D.piombo[1]) / 2, sotto, '', { chiave: 'fis.p11.piombo', corpo: 10, peso: 'normale' }));
+  const x0 = D.xSorgente[1] + 4;
+  for (const r of D.raggi) {
+    if (r.nome === 'γ') {
+      // Il gamma attraversa carta e alluminio, il piombo lo indebolisce: dopo, una freccia sottile.
+      prims.push(segmento(P(x0, r.y), P(D.piombo[0] - 1, r.y), r.tinta, 2.6));
+      prims.push(freccia(P(D.piombo[1] + 1, r.y), P(r.fine, r.y), r.tinta, 1.2));
+    } else {
+      prims.push(freccia(P(x0, r.y), P(r.fine, r.y), r.tinta, 2.6));
+    }
+    prims.push(scritta(x0 + 14, r.y - 12, r.nome, { corpo: 13, tinta: r.tinta }));
+  }
+  registra('fis-p11-radiazioni', fig(400, 204, prims, 'fis.p11.radiazioniDid'));
+}
+
+// Lezione 12 — tre dosi svizzere in millisievert (UFSP), in scala.
+{
+  const D = DATI_P11C.dosi;
+  const prims: Prim[] = [];
+  const xD = (d: number) => D.x0 + d * D.pxMSv;
+  D.righe.forEach((r, i) => {
+    const y = D.y0 + i * D.passo;
+    prims.push(scritta(D.x0, y - 13, '', { chiave: r.chiave, corpo: 10.5, ancora: 'inizio' }));
+    prims.push(rettangolo(D.x0, y, xD(r.mSv), y + D.alto, r.riempi, r.bordo, 1.2));
+  });
+  const yAsse = D.y0 + D.righe.length * D.passo - 14;
+  prims.push(segmento(P(D.x0, yAsse), P(xD(12), yAsse), 'base', 1.4));
+  for (let d = 0; d <= 12; d += 2) {
+    prims.push(segmento(P(xD(d), yAsse), P(xD(d), yAsse + 5), 'base', 1.2));
+    prims.push(scritta(xD(d), yAsse + 14, String(d), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xD(12), yAsse + 30, '', { chiave: 'fis.p11.mSvAsse', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  registra('fis-p11-dosi', fig(400, yAsse + 42, prims, 'fis.p11.dosiDid'));
+}
+
+// Lezione 13 — il carbonio 14 che resta, in funzione dei tempi di dimezzamento, e Ötzi.
+{
+  const D = DATI_P11C.dimezzamento;
+  const prims: Prim[] = [];
+  const xT = (n: number) => D.x0 + n * D.pxT;
+  const yP = (p: number) => D.y0 - (p / 100) * D.px100;
+  prims.push(freccia(P(D.x0, D.y0), P(xT(D.nT) + 20, D.y0), 'base', 1.6));
+  prims.push(freccia(P(D.x0, D.y0), P(D.x0, yP(100) - 18), 'base', 1.6));
+  for (let n = 0; n <= D.nT; n++) {
+    prims.push(segmento(P(xT(n), D.y0), P(xT(n), D.y0 + 5), 'base', 1.2));
+    prims.push(scritta(xT(n), D.y0 + 14, String(n), { corpo: 10, peso: 'normale' }));
+  }
+  for (let p = 0; p <= 100; p += 25) {
+    prims.push(segmento(P(D.x0 - 5, yP(p)), P(D.x0, yP(p)), 'base', 1.2));
+    prims.push(scritta(D.x0 - 15, yP(p), String(p), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xT(D.nT) + 20, D.y0 + 30, '', { chiave: 'fis.p11.tempiDimezzamento', corpo: 10, ancora: 'fine' }));
+  prims.push(scritta(D.x0 + 10, yP(100) - 14, '', { chiave: 'fis.p11.percentualeC14', corpo: 10, ancora: 'inizio' }));
+  const curva: Punto[] = [];
+  for (let i = 0; i <= 50; i++) curva.push(P(xT((i / 50) * D.nT), yP(100 * rimasto(i / 10, 1))));
+  prims.push(linea(curva, 'rosso', 2));
+  // I punti dopo 2, 3 e 4 tempi (25 %, 12,5 %, 6,25 %); quello dopo 1 tempo starebbe sopra Ötzi.
+  for (let n = 2; n <= 4; n++) prims.push(cerchio(P(xT(n), yP(100 * rimasto(n, 1))), 3.5, 'rosso', 'base', 1));
+  // Ötzi: morto verso il 3230 a.C., cioè 5256 anni prima del 2027 (senza anno zero).
+  const nO = D.otziAnni / D.T;
+  const pO = P(xT(nO), yP(100 * rimasto(D.otziAnni, D.T)));
+  prims.push(segmento(P(pO.x, D.y0), P(pO.x, pO.y), 'verde', 1.2, true));
+  prims.push(segmento(P(D.x0, pO.y), P(pO.x, pO.y), 'verde', 1.2, true));
+  prims.push(cerchio(pO, 4.5, 'verde', 'base', 1));
+  prims.push(scritta(pO.x + 10, pO.y - 12, '', { chiave: 'fis.p11.otzi', corpo: 10.5, tinta: 'verde', ancora: 'inizio' }));
+  registra('fis-p11-dimezzamento', fig(400, 240, prims, 'fis.p11.dimezzamentoDid'));
+}
+
+// Lezione 14 — la reazione a catena: ogni fissione dà due frammenti e (nel disegno) due neutroni; in media sono 2,5.
+{
+  const D = DATI_P11C.fissione;
+  const prims: Prim[] = [];
+  const posti: Punto[][] = [[P(D.x[0], D.yCentro)]];
+  for (let g = 1; g < D.x.length; g++) {
+    const prec = posti[g - 1];
+    posti.push(prec.flatMap((p) => [P(D.x[g], p.y - D.ampiezze[g]), P(D.x[g], p.y + D.ampiezze[g])]));
+  }
+  const neutrone = (a: Punto, b: Punto) => {
+    const L = Math.hypot(b.x - a.x, b.y - a.y);
+    const u = P((b.x - a.x) / L, (b.y - a.y) / L);
+    prims.push(freccia(P(a.x + u.x * 11, a.y + u.y * 11), P(b.x - u.x * 11, b.y - u.y * 11), 'grigio', 1.6));
+  };
+  // Il primo neutrone arriva da sinistra.
+  prims.push(freccia(P(8, D.yCentro), P(D.x[0] - 11, D.yCentro), 'grigio', 1.6));
+  posti.forEach((riga, g) => {
+    for (const p of riga) {
+      // I due frammenti del nucleo spaccato.
+      prims.push(cerchio(P(p.x - 4, p.y), 4.5, 'pienoRosso', 'rosso', 1.2));
+      prims.push(cerchio(P(p.x + 4, p.y), 4.5, 'pienoOcra', 'ocra', 1.2));
+      if (g + 1 < posti.length) {
+        const figli = posti[g + 1].filter((q) => Math.abs(q.y - p.y) <= D.ampiezze[g + 1] + 0.01);
+        for (const q of figli) neutrone(p, q);
+      } else {
+        neutrone(p, P(D.xFine, p.y - 10));
+        neutrone(p, P(D.xFine, p.y + 10));
+      }
+    }
+  });
+  prims.push(scritta(D.xFine + 6, 20, '', { chiave: 'fis.p11.altreFissioni', corpo: 10, peso: 'normale', ancora: 'fine' }));
+  prims.push(scritta(200, 222, '', { chiave: 'fis.p11.mediaNeutroni', corpo: 10, peso: 'normale' }));
+  prims.push(freccia(P(8, 242), P(30, 242), 'grigio', 1.6));
+  prims.push(scritta(36, 242, '', { chiave: 'fis.p11.neutrone', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(cerchio(P(200, 242), 4.5, 'pienoRosso', 'rosso', 1.2));
+  prims.push(cerchio(P(208, 242), 4.5, 'pienoOcra', 'ocra', 1.2));
+  prims.push(scritta(218, 242, '', { chiave: 'fis.p11.frammenti', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  registra('fis-p11-fissione', fig(400, 256, prims, 'fis.p11.fissioneDid'));
+}
+
+// Lezione 14 — la produzione di elettricità in Svizzera nel 2025 (UFE), barre in scala.
+{
+  const D = DATI_P11C.produzione;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 12, '', { chiave: 'fis.p11.produzioneTitolo', corpo: 11 }));
+  D.fonti.forEach(([chiave, perc, riempi, bordo], i) => {
+    const y = D.y0 + i * D.passo;
+    prims.push(scritta(D.x0 - 8, y, '', { chiave, corpo: 10, peso: 'normale', ancora: 'fine' }));
+    const x1 = D.x0 + Math.max(perc * D.pxPerc, 1.5);
+    prims.push(rettangolo(D.x0, y - 7, x1, y + 7, riempi, bordo, 1.2));
+    prims.push(scritta(x1 + 6, y, '', { chiave: chiave + 'P', corpo: 10, tinta: bordo, ancora: 'inizio' }));
+  });
+  prims.push(segmento(P(D.x0, D.y0 - 12), P(D.x0, D.y0 + (D.fonti.length - 1) * D.passo + 12), 'base', 1.4));
+  registra('fis-p11-produzione', fig(400, D.y0 + D.fonti.length * D.passo, prims, 'fis.p11.produzioneDid'));
+}
+
+// Lezione 15 — i quark del protone (u u d) e del neutrone (u d d), con le loro cariche.
+{
+  const D = DATI_P11C.quark;
+  const prims: Prim[] = [];
+  const posto = [P(-22, -16), P(22, -16), P(0, 22)];
+  const chiavi = ['fis.p11.protone', 'fis.p11.neutrone'];
+  D.centri.forEach((cx, k) => {
+    prims.push(cerchio(P(cx, D.y), D.r, undefined, 'base', 1.6));
+    prims.push(scritta(cx, D.y - D.r - 12, '', { chiave: chiavi[k], corpo: 11.5 }));
+    D.particelle[k].forEach((q, i) => {
+      const c = P(cx + posto[i].x, D.y + posto[i].y);
+      prims.push(cerchio(c, 13, q === 'u' ? 'pienoRosso' : 'pieno', q === 'u' ? 'rosso' : 'blu', 1.4));
+      prims.push(scritta(c.x, c.y, q, { corpo: 13, tinta: q === 'u' ? 'rosso' : 'blu' }));
+      const sopra = posto[i].y < 0;
+      prims.push(scritta(c.x, c.y + (sopra ? -22 : 22), CARICA_QUARK[q], { corpo: 10, peso: 'normale' }));
+    });
+    const somma = D.particelle[k].map((q) => CARICA_QUARK[q]).join(' ').replace(/ \+/g, ' + ').replace(/ −/g, ' − ');
+    const totale = D.particelle[k].reduce((s, q) => s + (q === 'u' ? 2 : -1), 0) / 3;
+    prims.push(scritta(cx, D.y + D.r + 14, `${somma} = ${totale > 0 ? '+' : ''}${totale}`, { corpo: 10.5 }));
+  });
+  registra('fis-p11-quark', fig(400, D.y + D.r + 26, prims, 'fis.p11.quarkDid'));
+}
