@@ -345,6 +345,8 @@ test('la doppia fenditura: gli archi hanno centro nella sorgente o nelle due fen
   const puntini = grezze(nome).filter((q) => q.t === 'path' && q.bordo === 'blu');
   assert.equal(strisce.length, 3);
   assert.equal(puntini.length, 3);
+  // La lezione cita questi tre numeri.
+  assert.deepEqual(testi(nome).filter((t) => /^\d+$/.test(t.testo)).map((t) => Number(t.testo)).sort((x, y) => x - y), [25, 100, 400]);
   strisce.forEach((st, i) => {
     const x0 = st.punti[0].x, x1 = st.punti[1].x, y0 = st.punti[0].y, y1 = st.punti[2].y;
     const pp = punti(puntini[i].d).filter((p) => p.cmd === 'M');
