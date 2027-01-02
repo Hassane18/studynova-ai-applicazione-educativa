@@ -373,3 +373,258 @@ function semplifica(punti: Punto[]): Punto[] {
   prims.push(scritta((S.x0 + S.x1) / 2, S.y0 - 30, '', { chiave: 'fis.p11.balmer', corpo: 10.5 }));
   registra('fis-p11-bohr', fig(400, 300, prims, 'fis.p11.bohrDid'));
 }
+
+// ---------------------------------------------------------------------------
+// Lezioni 6–10 (posizioni 1106–1110)
+// Fonti (lette per intero): Wikipedia (English) « Double-slit experiment » (Young 1801; elettroni uno alla volta: le frange si
+// formano poco a poco), « Laser » (luce coerente, emissione stimolata), « Light-emitting diode » (un solo colore, dato dal band gap),
+// « Special relativity » (i due postulati del 1905: la luce ha la stessa velocità per tutti), « Time dilation » (l'orologio a luce,
+// Δt′ = γ · Δt), « Lorentz factor » (tabella: 0,6 → 1,25; 0,866 → 2; 0,98 → 5), « Mass–energy equivalence » (E = m · c²; 1 kg ↔
+// 25,0 miliardi di kWh; nella fissione dell'uranio si perde circa lo 0,1 % della massa); ElCom (economia domestica tipica 4500 kWh).
+// ---------------------------------------------------------------------------
+
+// Il fattore di Lorentz γ = 1 : √(1 − β²), con β = v : c.
+export const gammaLorentz = (beta: number): number => 1 / Math.sqrt(1 - beta * beta);
+// L'intensità sullo schermo di due fenditure puntiformi: cos²(π · Δ : λ), con Δ la differenza dei due percorsi (calcolata esatta).
+export function intensitaDueFenditure(y: number, fenditure: [number, number], xBarriera: number, xSchermo: number, lambda: number): number {
+  const L = xSchermo - xBarriera;
+  const delta = Math.hypot(L, y - fenditure[0]) - Math.hypot(L, y - fenditure[1]);
+  return Math.cos((Math.PI * delta) / lambda) ** 2;
+}
+// Numeri a caso ripetibili (mulberry32), per i puntini degli elettroni.
+function casuale(seme: number): () => number {
+  let a = seme >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+// Le posizioni y di n elettroni che arrivano sullo schermo: scelte a caso con probabilità proporzionale all'intensità (rigetto).
+export function elettroniSulloSchermo(n: number, seme: number, y0: number, y1: number, I: (y: number) => number): number[] {
+  const r = casuale(seme);
+  const out: number[] = [];
+  while (out.length < n) {
+    const y = y0 + r() * (y1 - y0);
+    if (r() < I(y)) out.push(y);
+  }
+  return out;
+}
+function arco(c: Punto, raggio: number, da: number, a: number): string {
+  const p = (g: number) => P(c.x + raggio * Math.cos((g * Math.PI) / 180), c.y + raggio * Math.sin((g * Math.PI) / 180));
+  const A = p(da), B = p(a);
+  return `M${d1(A.x)} ${d1(A.y)} A${raggio} ${raggio} 0 0 1 ${d1(B.x)} ${d1(B.y)}`;
+}
+
+export const DATI_P11B = {
+  fenditure: {
+    sorgente: P(30, 90), xBarriera: 110, fenditure: [72, 108] as [number, number], mezzaApertura: 3, xSchermo: 238,
+    yAlto: 30, yBasso: 150, lambda: 6, ondeSorgente: 13, angoloSorgente: 38, ondeFenditure: 9, angoloFenditure: 55,
+    xCurva: 242, larghezzaCurva: 46,
+    strisce: [{ x: 300, n: 25, seme: 11 }, { x: 332, n: 100, seme: 22 }, { x: 364, n: 400, seme: 33 }], larghezzaStriscia: 26,
+  },
+  luci: {
+    x0: 52, x1: 388, pxPerNm: 1 / 20, ampiezza: 5,
+    righe: [
+      { y0: 8, chiave: 'fis.p11.lampadina', nm: [700, 530, 450], tinte: ['rosso', 'verde', 'blu'] as Tinta[], inizi: [0, 9, 4] },
+      { y0: 90, chiave: 'fis.p11.led', nm: [530, 530, 530], tinte: ['verde', 'verde', 'verde'] as Tinta[], inizi: [0, 9, 17] },
+      { y0: 172, chiave: 'fis.p11.laser', nm: [650, 650, 650], tinte: ['rosso', 'rosso', 'rosso'] as Tinta[], inizi: [0, 0, 0] },
+    ],
+  },
+  velocita: { pxPerMs: 4, treno: 30, palla: 10, xTreno: [30, 280] as [number, number], xPalla: 50 },
+  orologio: { L: 120, beta: 0.6, yBasso: 170, xFermo: 60, xMoto: [150, 240, 330], mezzoSpecchio: 20 },
+  gamma: { x0: 62, pxBeta: 290, y0: 222, pxGamma: 28, gammaMax: 7, punti: [0.6, 0.866, 0.98] },
+  equivalenza: { colonne: 50, righe: 20, lato: 6, x0: 50, y0: 122, rossa: [37, 8] as [number, number], massaKg: 0.001, kWhCasa: 4500 },
+};
+
+// Lezione 6 — la doppia fenditura: onde dalla sorgente e dalle due fenditure, l'intensità sullo schermo (calcolata esatta con la
+// differenza dei percorsi) e, a destra, tre schermi visti di fronte dove arrivano 25, 100 e 400 elettroni uno alla volta.
+{
+  const D = DATI_P11B.fenditure;
+  const prims: Prim[] = [];
+  let onde = '';
+  for (let k = 1; k <= D.ondeSorgente; k++) onde += ' ' + arco(D.sorgente, k * D.lambda, -D.angoloSorgente, D.angoloSorgente);
+  for (const yF of D.fenditure)
+    for (let k = 1; k <= D.ondeFenditure; k++) onde += ' ' + arco(P(D.xBarriera, yF), k * D.lambda, -D.angoloFenditure, D.angoloFenditure);
+  prims.push({ t: 'path', d: onde.trim(), bordo: 'celeste', spessore: 1 });
+  prims.push(cerchio(D.sorgente, 4, 'giallo', 'base', 1.2));
+  // La barriera con le due aperture.
+  const [yA, yB] = D.fenditure;
+  prims.push(segmento(P(D.xBarriera, D.yAlto), P(D.xBarriera, yA - D.mezzaApertura), 'base', 3));
+  prims.push(segmento(P(D.xBarriera, yA + D.mezzaApertura), P(D.xBarriera, yB - D.mezzaApertura), 'base', 3));
+  prims.push(segmento(P(D.xBarriera, yB + D.mezzaApertura), P(D.xBarriera, D.yBasso), 'base', 3));
+  prims.push(segmento(P(D.xSchermo, D.yAlto), P(D.xSchermo, D.yBasso), 'base', 3));
+  // L'intensità, a destra dello schermo.
+  const curva: Punto[] = [];
+  for (let y = D.yAlto; y <= D.yBasso + 0.01; y += 1.5)
+    curva.push(P(D.xCurva + D.larghezzaCurva * intensitaDueFenditure(y, D.fenditure, D.xBarriera, D.xSchermo, D.lambda), y));
+  prims.push(linea(curva, 'rosso', 1.6));
+  // I tre schermi visti di fronte, con gli elettroni come puntini (un tratto corto e spesso ciascuno).
+  const I = (y: number) => intensitaDueFenditure(y, D.fenditure, D.xBarriera, D.xSchermo, D.lambda);
+  for (const s of D.strisce) {
+    prims.push(rettangolo(s.x, D.yAlto, s.x + D.larghezzaStriscia, D.yBasso, undefined, 'base', 1.2));
+    const ys = elettroniSulloSchermo(s.n, s.seme, D.yAlto + 2, D.yBasso - 2, I);
+    const rx = casuale(s.seme + 1000);
+    let d = '';
+    for (const y of ys) {
+      const x = Math.round(s.x + 3 + rx() * (D.larghezzaStriscia - 8));
+      d += `M${x} ${Math.round(y)}H${x + 2}`;
+    }
+    prims.push({ t: 'path', d, bordo: 'blu', spessore: 2 });
+    prims.push(scritta(s.x + D.larghezzaStriscia / 2, D.yBasso + 12, String(s.n), { corpo: 10.5 }));
+  }
+  prims.push(scritta(D.sorgente.x, D.yBasso + 12, '', { chiave: 'fis.p11.sorgente', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(D.xBarriera, D.yBasso + 12, '', { chiave: 'fis.p11.dueFenditure', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(D.xSchermo, D.yBasso + 12, '', { chiave: 'fis.p11.schermo', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(D.xCurva + 20, D.yAlto - 14, '', { chiave: 'fis.p11.intensita', corpo: 10, peso: 'normale', tinta: 'rosso' }));
+  prims.push(scritta(342, D.yAlto - 14, '', { chiave: 'fis.p11.elettroniUno', corpo: 10, peso: 'normale', tinta: 'blu' }));
+  prims.push(scritta(200, D.yBasso + 34, '', { chiave: 'fis.p11.fenditureNota', corpo: 10, peso: 'normale' }));
+  registra('fis-p11-fenditure', fig(400, 196, prims, 'fis.p11.fenditureDid'));
+}
+
+// Lezione 7 — tre sorgenti di luce: la lampadina (colori diversi, partenze a caso), il LED (un colore, partenze a caso) e il laser
+// (un colore, tutte le onde in fase). Le onde sono disegnate con λ : 20.
+{
+  const D = DATI_P11B.luci;
+  const prims: Prim[] = [];
+  for (const r of D.righe) {
+    prims.push(scritta(14, r.y0 + 10, '', { chiave: r.chiave, corpo: 11, ancora: 'inizio' }));
+    for (let i = 0; i < 3; i++) {
+      const y = r.y0 + 32 + 16 * i;
+      prims.push(...ondaFotone(D.x0 + r.inizi[i], D.x1 - 12, y, r.nm[i] * D.pxPerNm, D.ampiezza, r.tinte[i]));
+    }
+  }
+  // Le icone delle sorgenti, a sinistra della riga di mezzo.
+  const yL = D.righe[0].y0 + 48, yE = D.righe[1].y0 + 48, yS = D.righe[2].y0 + 48;
+  prims.push(cerchio(P(28, yL), 11, 'giallo', 'base', 1.4));
+  prims.push({ t: 'path', d: `M${20} ${yE + 10}V${yE - 2}A8 8 0 0 1 36 ${yE - 2}V${yE + 10}Z`, riempi: 'verde', bordo: 'base', spessore: 1.2 });
+  prims.push(rettangolo(14, yS - 8, 42, yS + 8, 'grigio', 'base', 1.2));
+  registra('fis-p11-luci', fig(400, 254, prims, 'fis.p11.luciDid'));
+}
+
+// Lezione 8 — le velocità si sommano per una palla, non per la luce. Frecce in scala: 4 unità per m/s.
+{
+  const D = DATI_P11B.velocita;
+  const prims: Prim[] = [];
+  const [xa, xb] = D.xTreno;
+  const treno = (yT: number) => {
+    prims.push(rettangolo(xa, yT, xb, yT + 40, undefined, 'base', 1.6));
+    for (const x of [xa + 30, xb - 30]) prims.push(cerchio(P(x, yT + 45), 6, 'grigio', 'base', 1.2));
+    prims.push(segmento(P(10, yT + 52), P(390, yT + 52), 'tenue', 2));
+    prims.push(freccia(P(xa, yT - 10), P(xa + D.treno * D.pxPerMs, yT - 10), 'verde', 2.2));
+    prims.push(scritta(xa + D.treno * D.pxPerMs + 10, yT - 10, '', { chiave: 'fis.p11.treno30', corpo: 10, peso: 'normale', tinta: 'verde', ancora: 'inizio' }));
+  };
+  // In alto: la palla lanciata in avanti dentro il treno.
+  prims.push(scritta(200, 10, '', { chiave: 'fis.p11.pallaTitolo', corpo: 11 }));
+  treno(42);
+  prims.push(cerchio(P(D.xPalla, 62), 6, 'arancio', 'base', 1.2));
+  prims.push(freccia(P(D.xPalla + 8, 62), P(D.xPalla + 8 + D.palla * D.pxPerMs, 62), 'arancio', 2.2));
+  prims.push(scritta(D.xPalla + 8 + D.palla * D.pxPerMs + 8, 62, '', { chiave: 'fis.p11.palla10', corpo: 10, peso: 'normale', ancora: 'inizio' }));
+  prims.push(freccia(P(D.xPalla, 110), P(D.xPalla + (D.treno + D.palla) * D.pxPerMs, 110), 'rosso', 2.4));
+  prims.push(scritta(D.xPalla + (D.treno + D.palla) * D.pxPerMs + 8, 110, '', { chiave: 'fis.p11.fermo40', corpo: 10, peso: 'normale', tinta: 'rosso', ancora: 'inizio' }));
+  // In basso: la luce del faro.
+  prims.push(scritta(200, 136, '', { chiave: 'fis.p11.luceTitolo', corpo: 11 }));
+  treno(168);
+  prims.push(cerchio(P(xb + 4, 188), 5, 'giallo', 'base', 1.2));
+  prims.push(freccia(P(xb + 12, 188), P(392, 188), 'giallo', 2.6));
+  prims.push(scritta((xb + 12 + 392) / 2, 176, '', { chiave: 'fis.p11.luceTreno', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  prims.push(scritta((xb + 12 + 392) / 2, 200, '', { chiave: 'fis.p11.luceFermo', corpo: 10, peso: 'normale', ancora: 'mezzo' }));
+  prims.push(scritta(200, 240, '', { chiave: 'fis.p11.velocitaNota', corpo: 10, peso: 'normale' }));
+  registra('fis-p11-velocita', fig(400, 252, prims, 'fis.p11.velocitaDid'));
+}
+
+// Lezione 9 — l'orologio a luce: fermo, il lampo fa su e giù (L = 120); in moto a 0,6 · c, fa la diagonale (150), perché nel
+// frattempo l'orologio avanza di 90. Triangolo 90-120-150: un tic dura 150 : 120 = 1,25 volte di più, proprio γ(0,6).
+{
+  const D = DATI_P11B.orologio;
+  const prims: Prim[] = [];
+  const yA = D.yBasso - D.L;
+  const specchi = (x: number, tinta: Tinta) => {
+    prims.push(segmento(P(x - D.mezzoSpecchio, yA), P(x + D.mezzoSpecchio, yA), tinta, 3));
+    prims.push(segmento(P(x - D.mezzoSpecchio, D.yBasso), P(x + D.mezzoSpecchio, D.yBasso), tinta, 3));
+  };
+  specchi(D.xFermo, 'base');
+  prims.push(freccia(P(D.xFermo, D.yBasso - 3), P(D.xFermo, yA + 3), 'giallo', 2.2));
+  prims.push(scritta(D.xFermo + 14, (yA + D.yBasso) / 2, 'L', { corpo: 12, ancora: 'inizio' }));
+  for (const x of D.xMoto) specchi(x, x === D.xMoto[0] ? 'tenue' : x === D.xMoto[1] ? 'tenue' : 'base');
+  const [x0, x1, x2] = D.xMoto;
+  prims.push(freccia(P(x0, D.yBasso - 3), P(x1, yA + 3), 'giallo', 2.2));
+  prims.push(freccia(P(x1, yA + 3), P(x2, D.yBasso - 3), 'giallo', 2.2));
+  prims.push(segmento(P(x1, yA + 6), P(x1, D.yBasso), 'tenue', 1.2, true));
+  prims.push(scritta(x1 + 10, (yA + D.yBasso) / 2 + 24, 'L', { corpo: 12, ancora: 'inizio' }));
+  prims.push(scritta((x0 + x1) / 2 - 30, (yA + D.yBasso) / 2 - 8, 'c · t', { corpo: 11, ancora: 'mezzo' }));
+  prims.push(freccia(P(x0, D.yBasso + 14), P(x1, D.yBasso + 14), 'verde', 1.8));
+  prims.push(scritta((x0 + x1) / 2, D.yBasso + 26, 'v · t', { corpo: 11, tinta: 'verde' }));
+  prims.push(scritta(D.xFermo, 18, '', { chiave: 'fis.p11.orologioFermo', corpo: 10.5 }));
+  prims.push(scritta((x0 + x2) / 2, 18, '', { chiave: 'fis.p11.orologioMoto', corpo: 10.5 }));
+  prims.push(scritta(200, D.yBasso + 50, '', { chiave: 'fis.p11.orologioNota', corpo: 10, peso: 'normale' }));
+  registra('fis-p11-orologio', fig(400, 232, prims, 'fis.p11.orologioDid'));
+}
+
+// Lezione 9 — il fattore γ in funzione di v : c, con tre punti della tabella di Wikipedia « Lorentz factor ».
+{
+  const D = DATI_P11B.gamma;
+  const prims: Prim[] = [];
+  const xB = (b: number) => D.x0 + b * D.pxBeta;
+  const yG = (g: number) => D.y0 - (g - 1) * D.pxGamma;
+  prims.push(freccia(P(D.x0, D.y0), P(xB(1) + 22, D.y0), 'base', 1.6));
+  prims.push(freccia(P(D.x0, D.y0), P(D.x0, yG(D.gammaMax) - 18), 'base', 1.6));
+  for (let i = 0; i <= 10; i++) prims.push(segmento(P(xB(i / 10), D.y0), P(xB(i / 10), D.y0 + (i % 5 === 0 ? 6 : 3)), 'base', 1.2));
+  prims.push(scritta(xB(0), D.y0 + 15, '0', { corpo: 10, peso: 'normale' }));
+  prims.push(scritta(xB(0.5), D.y0 + 15, '', { chiave: 'fis.p11.d05', corpo: 10, peso: 'normale' }));
+  prims.push(scritta(xB(1), D.y0 + 15, '1', { corpo: 10, peso: 'normale' }));
+  for (let g = 1; g <= D.gammaMax; g++) {
+    prims.push(segmento(P(D.x0 - 5, yG(g)), P(D.x0, yG(g)), 'base', 1.2));
+    prims.push(scritta(D.x0 - 13, yG(g), String(g), { corpo: 10, peso: 'normale' }));
+  }
+  prims.push(scritta(xB(1) + 36, D.y0 - 12, 'v : c', { corpo: 10.5, ancora: 'fine' }));
+  prims.push(scritta(D.x0 + 12, yG(D.gammaMax) - 14, 'γ', { corpo: 12, ancora: 'inizio' }));
+  prims.push(segmento(P(xB(1), D.y0), P(xB(1), yG(D.gammaMax) - 6), 'viola', 1.4, true));
+  prims.push(scritta(xB(1) - 8, yG(D.gammaMax) - 14, '', { chiave: 'fis.p11.limiteLuce', corpo: 10, peso: 'normale', tinta: 'viola', ancora: 'fine' }));
+  // La curva, più fitta dove sale in fretta.
+  const curva: Punto[] = [];
+  const bMax = Math.sqrt(1 - 1 / (D.gammaMax * D.gammaMax));
+  for (let i = 0; i <= 60; i++) {
+    const b = bMax * Math.sin((i / 60) * (Math.PI / 2));
+    curva.push(P(xB(b), yG(gammaLorentz(b))));
+  }
+  prims.push(linea(curva, 'rosso', 2));
+  const chiavi = ['fis.p11.puntoOrologio', 'fis.p11.punto2', 'fis.p11.puntoMuoni'];
+  D.punti.forEach((b, i) => {
+    const p = P(xB(b), yG(gammaLorentz(b)));
+    prims.push(cerchio(p, 4, 'blu', 'base', 1));
+    prims.push(scritta(p.x - 10, p.y - 14, '', { chiave: chiavi[i], corpo: 10, peso: 'normale', tinta: 'blu', ancora: 'fine' }));
+  });
+  registra('fis-p11-gamma', fig(400, 252, prims, 'fis.p11.gammaDid'));
+}
+
+// Lezione 10 — E = m · c²: 1 g di massa vale circa 9 · 10¹³ J, cioè 25 milioni di kWh; sotto, la fissione dell'uranio, dove
+// solo circa lo 0,1 % della massa (1 casella su 1000) diventa energia.
+{
+  const D = DATI_P11B.equivalenza;
+  const prims: Prim[] = [];
+  prims.push(scritta(200, 12, 'E = m · c²', { corpo: 13 }));
+  const box = (x0: number, x1: number, chiave: string, testo = '') => {
+    prims.push(rettangolo(x0, 28, x1, 62, undefined, 'base', 1.4));
+    prims.push(scritta((x0 + x1) / 2, 45, testo, { chiave: chiave || undefined, corpo: 11 }));
+  };
+  box(10, 100, 'fis.p11.unGrammo');
+  prims.push(freccia(P(104, 45), P(122, 45), 'arancio', 2));
+  box(126, 236, '', '9 · 10¹³ J');
+  prims.push(freccia(P(240, 45), P(258, 45), 'arancio', 2));
+  box(262, 392, 'fis.p11.kWh25');
+  prims.push(scritta(200, 80, '', { chiave: 'fis.p11.case', corpo: 10, peso: 'normale' }));
+  // La griglia di 1000 caselle e la casella rossa.
+  prims.push(scritta(200, D.y0 - 14, '', { chiave: 'fis.p11.fissioneNota', corpo: 10, peso: 'normale' }));
+  const xF = D.x0 + D.colonne * D.lato, yF = D.y0 + D.righe * D.lato;
+  const [cx, cy] = D.rossa;
+  prims.push(rettangolo(D.x0 + cx * D.lato, D.y0 + cy * D.lato, D.x0 + (cx + 1) * D.lato, D.y0 + (cy + 1) * D.lato, 'rosso', 'rosso', 0.6));
+  let griglia = '';
+  for (let i = 0; i <= D.colonne; i++) griglia += `M${D.x0 + i * D.lato} ${D.y0}V${yF}`;
+  for (let j = 0; j <= D.righe; j++) griglia += `M${D.x0} ${D.y0 + j * D.lato}H${xF}`;
+  prims.push({ t: 'path', d: griglia, bordo: 'tenue', spessore: 0.6 });
+  prims.push(scritta(200, yF + 12, '', { chiave: 'fis.p11.unaSuMille', corpo: 10, peso: 'normale', tinta: 'rosso' }));
+  registra('fis-p11-equivalenza', fig(400, 262, prims, 'fis.p11.equivalenzaDid'));
+}

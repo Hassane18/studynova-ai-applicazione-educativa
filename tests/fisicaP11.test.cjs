@@ -285,13 +285,223 @@ test('l’atomo di Bohr: i livelli stanno a −13,6 eV : n² in scala; le quattr
 // Secondo e terzo: parole e scritte
 // ---------------------------------------------------------------------------
 
+// I percorsi: punti di arrivo di ogni comando (solo assoluti: M, L, Q, A, H, V).
+function punti(d) {
+  const out = [];
+  const re = /([MLQAHVh])([^MLQAHVh]*)/g;
+  let m, cur = { x: 0, y: 0 };
+  while ((m = re.exec(d))) {
+    const n = m[2].trim().split(/[\s,]+/).filter(Boolean).map(Number);
+    if (m[1] === 'M' || m[1] === 'L') cur = { x: n[0], y: n[1] };
+    else if (m[1] === 'Q') cur = { x: n[2], y: n[3] };
+    else if (m[1] === 'A') cur = { x: n[5], y: n[6], r: n[0] };
+    else if (m[1] === 'H') cur = { x: n[0], y: cur.y };
+    else if (m[1] === 'V') cur = { x: cur.x, y: n[0] };
+    else if (m[1] === 'h') cur = { x: cur.x + n[0], y: cur.y };
+    out.push({ cmd: m[1], ...cur });
+  }
+  return out;
+}
+const lunghezza = (f) => Math.hypot(f.a.x - f.da.x, f.a.y - f.da.y);
+const gammaQui = (b) => 1 / Math.sqrt(1 - b * b);
+
+test('la doppia fenditura: gli archi hanno centro nella sorgente o nelle due fenditure e raggi multipli di λ; la curva è cos²(π · Δ : λ) con Δ calcolata qui dai percorsi veri; i puntini sono quanti dice il numero e stanno soprattutto nelle frange chiare', () => {
+  const nome = 'fis-p11-fenditure';
+  const spessi = grezze(nome).filter((q) => q.t === 'linea' && q.spessore === 3 && vic(q.da.x, q.a.x));
+  const xs = [...new Set(spessi.map((q) => q.da.x))].sort((a, b) => a - b);
+  assert.equal(xs.length, 2, 'una barriera e uno schermo');
+  const [xBar, xSch] = xs;
+  const pezzi = spessi.filter((q) => q.da.x === xBar).sort((a, b) => a.da.y - b.da.y);
+  assert.equal(pezzi.length, 3, 'la barriera ha due aperture');
+  const fend = [(pezzi[0].a.y + pezzi[1].da.y) / 2, (pezzi[1].a.y + pezzi[2].da.y) / 2];
+  const sorg = grezze(nome).find((q) => q.t === 'cerchio' && q.riempi === 'giallo').c;
+  // Gli archi: il centro si ricava dai due estremi (simmetrici rispetto all'orizzontale del centro).
+  const d = grezze(nome).find((q) => q.t === 'path' && q.bordo === 'celeste').d;
+  const archi = [];
+  for (const m of d.matchAll(/M([\d.]+) ([\d.]+) A([\d.]+) [\d.]+ 0 0 1 ([\d.]+) ([\d.]+)/g)) {
+    const [x1, y1, r, x2, y2] = m.slice(1).map(Number);
+    archi.push({ r, c: { x: x1 - Math.sqrt(Math.max(0, r * r - ((y2 - y1) / 2) ** 2)), y: (y1 + y2) / 2 } });
+  }
+  const lambda = Math.min(...archi.map((a) => a.r));
+  const centri = [sorg, { x: xBar, y: fend[0] }, { x: xBar, y: fend[1] }];
+  for (const a of archi) {
+    assert.ok(vic(a.r / lambda, Math.round(a.r / lambda), 1e-6), `raggio ${a.r} non multiplo di λ`);
+    assert.ok(centri.some((c) => Math.hypot(c.x - a.c.x, c.y - a.c.y) < 0.6), `arco di raggio ${a.r} senza centro giusto`);
+  }
+  for (const c of centri) assert.ok(archi.filter((a) => Math.hypot(c.x - a.c.x, c.y - a.c.y) < 0.6).length >= 8, 'archi da ogni centro');
+  const I = (y) => {
+    const L = xSch - xBar;
+    const delta = Math.hypot(L, y - fend[0]) - Math.hypot(L, y - fend[1]);
+    return Math.cos((Math.PI * delta) / lambda) ** 2;
+  };
+  const curva = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'rosso').punti;
+  const s = retta(curva.map((p) => I(p.y)), curva.map((p) => p.x));
+  assert.ok(s.b > 40, 'la curva ha una larghezza visibile');
+  for (const p of curva) assert.ok(Math.abs(s.a + s.b * I(p.y) - p.x) < 0.11, `curva a y = ${p.y}`);
+  const massimi = curva.filter((p, i) => i > 0 && i < curva.length - 1 && p.x > curva[i - 1].x && p.x >= curva[i + 1].x && I(p.y) > 0.9);
+  assert.ok(massimi.length >= 5, `${massimi.length} frange chiare`);
+  // Gli schermi visti di fronte.
+  const strisce = grezze(nome).filter((q) => q.t === 'poly' && q.chiusa && !q.riempi && q.bordo === 'base').sort((a, b) => a.punti[0].x - b.punti[0].x);
+  const puntini = grezze(nome).filter((q) => q.t === 'path' && q.bordo === 'blu');
+  assert.equal(strisce.length, 3);
+  assert.equal(puntini.length, 3);
+  strisce.forEach((st, i) => {
+    const x0 = st.punti[0].x, x1 = st.punti[1].x, y0 = st.punti[0].y, y1 = st.punti[2].y;
+    const pp = punti(puntini[i].d).filter((p) => p.cmd === 'M');
+    assert.equal(punti(puntini[i].d).filter((p) => p.cmd === 'H').length, pp.length, 'ogni puntino è un tratto');
+    const numero = testi(nome).find((t) => vic(t.p.x, (x0 + x1) / 2, 0.6) && /^\d+$/.test(t.testo));
+    assert.equal(pp.length, Number(numero.testo), `striscia ${i + 1}: quanti puntini`);
+    for (const p of pp) assert.ok(p.x >= x0 && p.x + 2 <= x1 && p.y >= y0 && p.y <= y1, 'puntino dentro la striscia');
+    const chiari = pp.filter((p) => I(p.y) > 0.5).length / pp.length;
+    if (pp.length >= 100) assert.ok(chiari > 0.7, `striscia ${i + 1}: solo ${chiari.toFixed(2)} nelle frange chiare`);
+    if (pp.length >= 100) assert.ok(Math.max(...pp.map((p) => p.y)) - Math.min(...pp.map((p) => p.y)) > 0.8 * (y1 - y0), 'puntini su tutto lo schermo');
+  });
+});
+
+test('lampadina, LED e laser: ogni onda ha λ : 20 del suo colore; la lampadina ha tre colori diversi, il LED uno solo con partenze sfasate, il laser uno solo con tutte le onde in fase', () => {
+  const nome = 'fis-p11-luci';
+  const onde = grezze(nome).filter((q) => q.t === 'path' && /Q/.test(q.d)).map((q) => {
+    const pp = punti(q.d);
+    return { tinta: q.bordo, x0: pp[0].x, y: pp[0].y, lambda: 2 * (pp[1].x - pp[0].x), pp };
+  });
+  assert.equal(onde.length, 9);
+  for (const o of onde) for (let i = 1; i < o.pp.length; i++) assert.ok(vic(o.pp[i].x - o.pp[i - 1].x, o.lambda / 2, 0.11), 'mezze onde uguali');
+  const righe = ['fis.p11.lampadina', 'fis.p11.led', 'fis.p11.laser'].map((k) => testi(nome).find((t) => t.chiave === k));
+  assert.ok(righe[0].p.y < righe[1].p.y && righe[1].p.y < righe[2].p.y);
+  const gruppo = (i) => onde.filter((o) => o.y > righe[i].p.y && (i === 2 || o.y < righe[i + 1].p.y)).sort((a, b) => a.y - b.y);
+  const [lamp, led, laser] = [0, 1, 2].map(gruppo);
+  const nm = { rosso: [620, 750], verde: [495, 570], blu: [450, 495] };
+  for (const o of onde) {
+    const l = o.lambda * 20;
+    assert.ok(l >= nm[o.tinta][0] - 1 && l <= nm[o.tinta][1], `${o.tinta} con λ = ${l} nm`);
+  }
+  assert.equal(new Set(lamp.map((o) => o.tinta)).size, 3, 'lampadina: tre colori');
+  assert.equal(new Set(lamp.map((o) => o.lambda)).size, 3, 'lampadina: tre lunghezze d’onda');
+  for (const g of [led, laser]) assert.equal(new Set(g.map((o) => `${o.tinta} ${o.lambda}`)).size, 1, 'un solo colore');
+  const fase = (o) => ((o.x0 % o.lambda) + o.lambda) % o.lambda;
+  assert.equal(new Set(led.map(fase)).size, 3, 'LED: fasi diverse');
+  assert.equal(new Set(laser.map(fase)).size, 1, 'laser: tutte in fase');
+});
+
+test('le velocità: le frecce sono in scala (la stessa per treno, palla e terra) e quella a terra è la somma 30 + 10 = 40; la luce ha una sola freccia, lunga uguale per il treno e per chi sta a terra', () => {
+  const nome = 'fis-p11-velocita';
+  const frecce = (t) => grezze(nome).filter((q) => q.t === 'freccia' && q.tinta === t);
+  const numero = (k) => { const n = A.numeriIn(DICT.it[k], 'it'); assert.equal(n.length, 1); return n[0]; };
+  const [v, u, somma] = ['fis.p11.treno30', 'fis.p11.palla10', 'fis.p11.fermo40'].map(numero);
+  assert.equal(v + u, somma);
+  const treno = frecce('verde'), palla = frecce('arancio')[0], terra = frecce('rosso')[0];
+  assert.equal(treno.length, 2);
+  const k = lunghezza(treno[0]) / v;
+  for (const f of treno) assert.ok(vic(lunghezza(f), v * k, 0.11));
+  assert.ok(vic(lunghezza(palla), u * k, 0.11), 'palla in scala');
+  assert.ok(vic(lunghezza(terra), somma * k, 0.11), 'a terra: la somma');
+  for (const f of [...treno, palla, terra]) assert.ok(vic(f.da.y, f.a.y) && f.a.x > f.da.x, 'tutte verso destra');
+  for (const l of LINGUE) assert.deepEqual([v, u, somma].map((x, i) => A.numeriIn(DICT[l][['fis.p11.treno30', 'fis.p11.palla10', 'fis.p11.fermo40'][i]], l)[0]), [v, u, somma]);
+  const luce = frecce('giallo');
+  assert.equal(luce.length, 1, 'una sola freccia della luce');
+  const sopra = testi(nome).find((t) => t.chiave === 'fis.p11.luceTreno'), sotto = testi(nome).find((t) => t.chiave === 'fis.p11.luceFermo');
+  const mx = (luce[0].da.x + luce[0].a.x) / 2;
+  assert.ok(vic(sopra.p.x, mx, 0.6) && vic(sotto.p.x, mx, 0.6) && sopra.p.y < luce[0].da.y && sotto.p.y > luce[0].da.y, 'le due scritte sulla stessa freccia');
+  for (const l of LINGUE) for (const k2 of ['fis.p11.luceTreno', 'fis.p11.luceFermo']) assert.ok(/\bc$/.test(DICT[l][k2]), `${k2} (${l}) finisce con c`);
+});
+
+test('l’orologio a luce: fermo, il lampo va su per L; in moto, fa la diagonale mentre l’orologio avanza: orizzontale : diagonale = 0,6 e diagonale : L = 1,25 = 1 : √(1 − 0,6²), come scrivono le parole', () => {
+  const nome = 'fis-p11-orologio';
+  const lampi = grezze(nome).filter((q) => q.t === 'freccia' && q.tinta === 'giallo');
+  assert.equal(lampi.length, 3);
+  const fermo = lampi.find((f) => vic(f.da.x, f.a.x));
+  const diag = lampi.filter((f) => f !== fermo).sort((a, b) => a.da.x - b.da.x);
+  const specchi = grezze(nome).filter((q) => q.t === 'linea' && q.spessore === 3);
+  const ySpecchi = [...new Set(specchi.map((q) => q.da.y))].sort((a, b) => a - b);
+  assert.equal(ySpecchi.length, 2);
+  const L = ySpecchi[1] - ySpecchi[0];
+  // Le frecce partono e arrivano a 3 unità dagli specchi: il percorso vero va da specchio a specchio.
+  assert.ok(vic(fermo.da.y - fermo.a.y + 6, L, 0.11), 'fermo: su per L');
+  const dx = diag[0].a.x - diag[0].da.x;
+  assert.ok(vic(diag[1].a.x - diag[1].da.x, dx, 0.11), 'stesso passo');
+  const lung = Math.hypot(dx, L);
+  const beta = dx / lung, g = lung / L;
+  assert.ok(vic(beta, 0.6, 1e-3) && vic(g, 1.25, 1e-3) && vic(g, gammaQui(beta), 1e-3), `β = ${beta}, γ = ${g}`);
+  // Gli specchi dell'orologio in moto stanno nelle tre posizioni, a un passo dx l'una dall'altra.
+  const xMoto = [...new Set(specchi.map((q) => (q.da.x + q.a.x) / 2))].sort((a, b) => a - b).slice(1);
+  assert.deepEqual(xMoto.map((x) => x - xMoto[0]), [0, dx, 2 * dx]);
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.orologioMoto'], l), [0.6]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.orologioNota'], l), [150, 120, 1.25]);
+  }
+});
+
+test('il fattore γ: dalla scala delle tacche ogni punto della curva è 1 : √(1 − β²) entro 0,6 unità; i tre punti blu sono quelli della tabella (0,6 → 1,25; 0,866 → 2; 0,98 → 5); la tratteggiata sta a v = c', () => {
+  const nome = 'fis-p11-gamma';
+  const sy = scalaDaScritte(nome, [1, 2, 3, 4, 5, 6, 7], false, testi(nome).find((t) => t.testo === '3').p.x);
+  const zero = testi(nome).find((t) => t.testo === '0'), uno = testi(nome).find((t) => t.testo === '1' && t.p.y === zero.p.y);
+  const mezzo = testi(nome).find((t) => t.chiave === 'fis.p11.d05');
+  const xB = (b) => zero.p.x + b * (uno.p.x - zero.p.x);
+  assert.ok(vic(mezzo.p.x, xB(0.5), 0.11), 'la tacca 0,5 a metà');
+  const yG = (g) => sy.a + sy.b * g;
+  const curva = grezze(nome).find((q) => q.t === 'poly' && q.bordo === 'rosso').punti;
+  // Distanza vera dalla curva (campionata fitta qui): dove la curva sale ripida, l'arrotondamento a 0,1 sposta molto la y.
+  const vera = [];
+  for (let i = 0; i <= 20000; i++) { const b = (0.995 * i) / 20000; vera.push({ x: xB(b), y: yG(gammaQui(b)) }); }
+  for (const p of curva) {
+    const b = (p.x - zero.p.x) / (uno.p.x - zero.p.x);
+    const dist = Math.min(...vera.map((q) => Math.hypot(q.x - p.x, q.y - p.y)));
+    assert.ok(b >= 0 && b < 1 && dist < 0.6, `curva a β = ${b.toFixed(3)}: ${dist.toFixed(2)} unità`);
+  }
+  const tabella = [[0.6, 1.25], [0.866, 2], [0.98, 5]];
+  const punti = grezze(nome).filter((q) => q.t === 'cerchio' && q.riempi === 'blu').sort((a, b) => a.c.x - b.c.x);
+  assert.equal(punti.length, 3);
+  punti.forEach((q, i) => {
+    const [b, g] = tabella[i];
+    assert.ok(vic(q.c.x, xB(b), 0.11) && Math.abs(q.c.y - yG(gammaQui(b))) < 0.6, `punto ${b}`);
+    // La tabella di Wikipedia arrotonda (0,98 → 5, esatto 5,025).
+    assert.ok(Math.abs(gammaQui(b) - g) < 0.03, 'la tabella è giusta');
+  });
+  const limite = grezze(nome).find((q) => q.t === 'linea' && q.tratteggio);
+  assert.ok(vic(limite.da.x, xB(1), 0.11) && vic(limite.a.x, xB(1), 0.11), 'tratteggiata a v = c');
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.puntoOrologio'], l), [1.25]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.punto2'], l), [0.866, 2]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.puntoMuoni'], l), [5]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.d05'], l), [0.5]);
+  }
+});
+
+test('massa ed energia: 1 g · c² ≈ 9 · 10¹³ J ≈ 25 milioni di kWh ≈ un anno per 5500 economie domestiche da 4500 kWh (calcolato qui); la griglia ha 1000 caselle e una sola rossa, lo 0,1 %', () => {
+  const nome = 'fis-p11-equivalenza';
+  const J = 0.001 * c * c, kWh = J / 3.6e6;
+  assert.ok(vic(J / 1e13, 9, 0.02), `${J} J`);
+  assert.ok(testi(nome).some((t) => t.testo === '9 · 10¹³ J'));
+  for (const l of LINGUE) {
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.kWh25'], l), [25000000]);
+    const n = A.numeriIn(DICT[l]['fis.p11.case'], l);
+    assert.deepEqual(n, [5500, 4500]);
+    assert.equal(Math.round(kWh / 4500 / 100) * 100, 5500);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.fissioneNota'], l), [0.1]);
+    assert.deepEqual(A.numeriIn(DICT[l]['fis.p11.unaSuMille'], l), [1, 1000, 0.1]);
+  }
+  assert.equal(Math.round(kWh / 1e6), 25);
+  const griglia = punti(grezze(nome).find((q) => q.t === 'path' && q.bordo === 'tenue').d);
+  const verticali = griglia.filter((p) => p.cmd === 'V'), orizzontali = griglia.filter((p) => p.cmd === 'H');
+  const xs = verticali.map((p) => p.x).sort((a, b) => a - b), ys = orizzontali.map((p) => p.y).sort((a, b) => a - b);
+  const lato = xs[1] - xs[0];
+  for (let i = 1; i < xs.length; i++) assert.ok(vic(xs[i] - xs[i - 1], lato));
+  for (let i = 1; i < ys.length; i++) assert.ok(vic(ys[i] - ys[i - 1], lato));
+  assert.equal((xs.length - 1) * (ys.length - 1), 1000, 'mille caselle');
+  const rosse = grezze(nome).filter((q) => q.t === 'poly' && q.riempi === 'rosso');
+  assert.equal(rosse.length, 1, 'una sola casella rossa');
+  const r = rosse[0].punti;
+  assert.ok(vic(r[1].x - r[0].x, lato) && vic(r[2].y - r[1].y, lato), 'grande una casella');
+  assert.ok(xs.includes(r[0].x) && ys.includes(r[0].y), 'allineata alla griglia');
+});
+
 test('le figure sono larghe al massimo 400 punti, perché sul telefono le scritte restino leggibili', () => {
   for (const nome of NOMI) assert.ok(F.figura(nome).w <= 400, `${nome}: ${F.figura(nome).w}`);
 });
 
 test('le parole: tutte le chiavi fis.p11.* nelle quattro lingue, con la virgola o il punto giusti, e le figure usano solo chiavi che esistono', () => {
   const chiavi = Object.keys(DICT.it).filter((k) => k.startsWith('fis.p11.'));
-  assert.equal(chiavi.length, 43);
+  assert.equal(chiavi.length, 78);
   for (const k of chiavi) for (const l of LINGUE) {
     assert.ok(DICT[l][k], `${k} (${l})`);
     A.numeriIn(DICT[l][k], l);
@@ -328,5 +538,5 @@ test('nessuna scritta esce dalla figura, in nessuna lingua', () => {
 });
 
 test('le figure sono quelle delle lezioni, tutte registrate', () => {
-  assert.deepEqual(NOMI.slice().sort(), ['fis-p11-bohr', 'fis-p11-corponero', 'fis-p11-cronologia', 'fis-p11-fotoelettrico', 'fis-p11-lamina', 'fis-p11-modelli']);
+  assert.deepEqual(NOMI.slice().sort(), ['fis-p11-bohr', 'fis-p11-corponero', 'fis-p11-cronologia', 'fis-p11-equivalenza', 'fis-p11-fenditure', 'fis-p11-fotoelettrico', 'fis-p11-gamma', 'fis-p11-lamina', 'fis-p11-luci', 'fis-p11-modelli', 'fis-p11-orologio', 'fis-p11-velocita']);
 });
